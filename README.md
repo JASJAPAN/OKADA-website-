@@ -6,6 +6,7 @@
   - `dist/kirishima/` きりしま牧場 天文館店（5言語 × 3ページ）
   - `dist/shikiya/` 四季家 天文館店（日本語 6ページ：トップ／野菜巻き串／コース・メニュー／宴会・忘年会／個室／アクセス）。元データは `src/shikiya/`、直したら `cd src/shikiya && python3 build.py`
   - `dist/mishima/` 三島畜産 鹿児島中央駅店（日本語6ページ＋英語1ページ）
+  - `dist/sumiroan/` 炭炉庵 天文館店（日本語・英語 × 3ページ）。元データは `src/sumiroan/`（`content.py`・`site.css`・`site.js`・`build.py`）。直したら `cd src/sumiroan && python3 build.py`
 - `api/server.js` 全店共通の予約リクエストの受け口。Render の Web サービス `store-reserve-api` で動かし、店ごとのトークノートのノートへ投稿する
 - `src/` 元データ。文言・価格・店舗情報は `content.py`、見た目は `site.css`、組み立ては `build.py`
   - 直したら `cd src && python3 build.py` を実行し、できた `dist/` をコミットする（push すると自動で公開される）

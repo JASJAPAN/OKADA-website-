@@ -10,9 +10,10 @@ const http = require("http");
 
 const PORT = process.env.PORT || 10000;
 const ORIGINS = (process.env.ALLOW_ORIGIN || "").split(",").map((s) => s.trim()).filter(Boolean);
+// 環境変数 TALKNOTE_GROUP_ID_SUMIROAN  炭炉庵の投稿先ノートのID
 const LANG = { ja: "日本語", en: "英語", "zh-cn": "中国語（簡体字）", "zh-tw": "中国語（繁体字）", ko: "韓国語" };
 // 店ごとの投稿先。店を増やすときは、ここに1行足して環境変数 TALKNOTE_GROUP_ID_<店の識別名を大文字で> を入れる
-const STORES = { kirishima: "きりしま牧場" };
+const STORES = { kirishima: "きりしま牧場", sumiroan: "炭炉庵" };
 const groupOf = (store) => process.env["TALKNOTE_GROUP_ID_" + String(store || "").toUpperCase().replace(/[^A-Z0-9]/g, "_")];
 const configured = (store) => Boolean(process.env.TALKNOTE_TOKEN && STORES[store] && groupOf(store));
 
