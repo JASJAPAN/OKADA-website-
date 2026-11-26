@@ -80,14 +80,21 @@ class R:
 
     def course_table(self):
         t, rows = self.t, []
-        for c in COURSES:
-            badge = f'<span class="badge">{self.x(c["name"])}</span>' if c["pop"] else ""
-            name = "" if c["pop"] else self.x(c["name"])
+        for c in [c for c in COURSES if not c.get("kaki")]:
+            badge = f'<span class="badge">{self.x(c["name"])}</span>' if c["pop"] else f'<span class="cn">{self.x(c["name"])}</span>'
             cnt = f'{c["count"]}品' if self.lang == "ja" else f'{c["count"]} dishes'
-            rows.append(f'''<div class="crow"><p class="p num">{self.yen(f"{c['price']:,}")}<small>{t("tax")}</small></p>
-<p class="n">{name}{badge}<span>{cnt}</span></p>
-<dl><div><dt>{t("th_nabe0")}</dt><dd>{self.x(c["n0"])}</dd></div><div><dt>{t("th_nabe1")}</dt><dd>{self.x(c["n1"])}</dd></div></dl></div>''')
-        return '<div class="ctable">' + "".join(rows) + "</div>"
+            cond = self.x(c["days"]) if c["days"][0] != "毎日" else "—"
+            rows.append(f'''<tr><th scope="row"><span class="p num">{self.yen(f"{c['price']:,}")}</span>{badge}<span class="ct">{cnt}</span></th>
+<td data-l="{t("th_maguro")}">{self.x(c["maguro"])}</td><td data-l="{t("th_nabe1")}">{self.x(c["n1"])}</td>
+<td data-l="{t("th_nabe0")}">{self.x(c["n0"])}</td><td data-l="{t("th_cond")}" class="{"none" if cond == "—" else "warn"}">{cond}</td></tr>''')
+        head = "".join(f'<th scope="col">{t(k)}</th>' for k in ("th_price", "th_maguro", "th_nabe1", "th_nabe0", "th_cond"))
+        rules = "".join(f"<li>{self.x(r)}</li>" for r in COURSE_RULES)
+        k = [c for c in COURSES if c.get("kaki")][0]
+        kaki = f'''<div class="kaki"><h3>{t("kaki_h")}　<span class="num">{self.yen(f"{k['price']:,}")}</span><small>{t("tax")}・{k["count"]}{"品" if self.lang == "ja" else " dishes"}</small></h3>
+<p>{self.x(k["maguro"])}。{self.x(k["n0"])}。{self.x(k["n1"])}。</p></div>'''
+        return f'''<p class="tcap">{t("lad_h")}</p><div class="ctable"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+{kaki}<div class="rules"><h3>{t("rules_h")}</h3><ul>{rules}</ul></div>
+<div class="rules"><h3>{t("cancel_h")}</h3><p>{t("cancel_p")}</p></div>'''
 
     def menu(self, keys):
         out = []
@@ -104,8 +111,9 @@ class R:
         t, L = self.t, self.lang
         times = "".join(f"<option>{h}:{m}</option>" for h in range(16, 23) for m in ("00", "30"))
         ppl = "".join(f"<option>{n}{t('people_unit')}</option>" for n in list(range(2, 21)) + [25, 30, 40, 50])
-        crs = "".join(f'<option>{self.yen(f"{c["price"]:,}")} {self.x(c["name"])}（{self.x(k)}）</option>' for c in COURSES
+        crs = "".join(f'<option>{self.yen(f"{c["price"]:,}")} {self.x(c["name"])}（{self.x(k)}）</option>' for c in COURSES if not c.get("kaki")
                       for k in (("鍋なし", "no hot pot"), ("鍋あり", "hot pot")))
+        crs += "".join(f'<option>{self.yen(f"{c["price"]:,}")} {self.x(c["name"])}</option>' for c in COURSES if c.get("kaki"))
         crs += f'<option>{t("c_seat")}</option><option>{t("c_ask")}</option>'
         sel = f'<option value="">{t("sel")}</option>'
         return f'''<div data-rsv-box hidden><form class="form" method="POST" action="{API_URL}/reserve" data-rsv novalidate>
@@ -115,6 +123,7 @@ class R:
 <div class="g c3"><div><label for="d-{L}">{t("f_date")}</label><input id="d-{L}" type="date" name="date" required></div>
 <div><label for="t-{L}">{t("f_time")}</label><select id="t-{L}" name="time" required>{sel}{times}</select></div>
 <div><label for="p-{L}">{t("f_people")}</label><select id="p-{L}" name="people" required>{sel}{ppl}</select></div></div>
+<div class="g"><div><label for="r-{L}">{t("f_room")}</label><select id="r-{L}" name="room"><option value="">—</option><option>{t("f_room1")}</option><option>{t("f_room2")}</option></select></div></div>
 <div class="g"><div><label for="c-{L}">{t("f_course")}</label><select id="c-{L}" name="course" required>{sel}{crs}</select></div></div>
 <div class="g c2"><div><label for="n-{L}">{t("f_name")}</label><input id="n-{L}" name="name" autocomplete="name" required></div>
 <div><label for="e-{L}">{t("f_email")}</label><input id="e-{L}" type="email" name="email" autocomplete="email" required></div></div>
@@ -142,15 +151,19 @@ class R:
             ("i_addr", self.x(STORE["addr"]) + ("" if self.lang == "ja" else f'<br><span lang="ja">{STORE["addr_ja"]}</span>')),
             ("i_tel", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
             ("i_hours", t("i_hours_v")), ("i_closed", t("i_closed_v")), ("i_seats", t("i_seats_v")),
-            ("i_access", t("i_access_v")), ("i_park", t("i_park_v")), ("i_pay", t("i_pay_v"))))
+            ("i_access", t("i_access_v")), ("i_park", t("i_park_v")), ("i_pay", t("i_pay_v")),
+            ("i_smoke", t("i_smoke_v")), ("i_otoshi", t("i_otoshi_v"))))
         faq = "".join(f"<details><summary>{self.x(q)}</summary><p>{self.x(a)}</p></details>" for q, a in FAQ)
         rooms = "".join(f"<li><span>{self.x(n)}</span><span>{self.x(u)}</span></li>" for n, c, u in ROOMS)
         return f'''<section class="hero"><figure class="hero-media">{self.img("shabu", True, 1498, 1050)}</figure>
 <div class="wrap hero-in">
 <p class="yago" aria-hidden="true">炭炉庵<small>すみろあん</small></p>
-<div><span class="kicker">{t("hero_k")}</span><h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1><p class="lead">{t("hero_p")}</p>
+<div><p class="hname"><span class="kicker">{t("hero_k")}</span><b>{t("hero_name")}</b></p><h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1><p class="lead">{t("hero_p")}</p>
+<dl class="ladder"><dt>{t("lad_h")}</dt>{"".join(f'<div><span>{t(k)}</span><b class="num">{t(k + "_v")}</b><small>{t(k + "_n")}</small></div>' for k in ("lad1", "lad2", "lad3"))}<p class="lnote">{t("lad_note")}</p></dl>
 <div class="btns"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a><a class="btn" {self.href("course")}>{t("cta_course")}</a></div></div>
 </div><dl class="facts">{facts}</dl></section>
+
+<section class="def"><div class="wrap"><h2 class="kicker">{t("def_k")}</h2><p>{t("def_p")}</p></div></section>
 
 <section class="sec" id="signature"><div class="wrap">
 <span class="kicker">{t("sig_k")}</span><h2>{t("sig_h")}</h2>
@@ -199,13 +212,13 @@ class R:
 </div></section>
 
 <section class="sec paper" id="party" style="margin-top:48px"><div class="wrap">
-<span class="kicker">{t("course_k")}</span><h2>{t("th_price")}</h2>
+<span class="kicker">{t("course_k")}</span><h2>{t("clist_h")}</h2>
 {self.course_table()}
 <p class="note">{t("course_note")}</p>
 <h3 style="margin-top:48px;font-size:21px">{t("plan_h")}</h3>
 <div class="plans">
 <article><h3>{t("p1_n")}</h3><p class="p num">{self.yen("2,000")}<small>{t("tax")}</small></p><p class="d">{t("p1_d")}</p></article>
-<article><h3>{t("p2_n")}</h3><p class="p num">{self.yen("2,500")}<small>{t("tax")}</small></p><p class="d">{t("p2_d")}</p></article>
+<article><h3>{t("p2_n")}</h3><p class="d">{t("p2_d")}</p></article>
 </div>
 <p class="more"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></p>
 </div></section>
@@ -232,6 +245,7 @@ class R:
 <span class="kicker">{t("room_k")}</span><h2>{t("rt_h")}</h2>
 <table class="tbl"><thead><tr><th scope="col">{t("rt_c1")}</th><th scope="col">{t("rt_c2")}</th><th scope="col">{t("rt_c3")}</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note">{t("rt_note")}</p>
+<div class="tiers"><article><h3>{t("tier1_h")}</h3><p>{t("tier1_p")}</p></article><article><h3>{t("tier2_h")}</h3><p>{t("tier2_p")}</p></article></div>
 <h3 style="margin-top:48px;font-size:21px">{t("big_h")}</h3><p class="intro">{t("big_p")}</p>
 </div></section>
 
@@ -259,16 +273,16 @@ class R:
         rest = {
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
             "name": STORE["name"][i], "alternateName": [STORE["full"], "炭炉庵", "すみろあん", "Sumiroan"],
-            "description": T["d_top"][i], "url": self.canonical(page="top"), "telephone": TEL_INTL,
+            "description": T["def_p"][i], "url": self.canonical(page="top"), "telephone": TEL_INTL,
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("shabu", "toro", "donabe")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0842", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館 地下1階"},
             "areaServed": "天文館", "servesCuisine": ["居酒屋", "黒豚しゃぶしゃぶ", "まぐろ料理", "鹿児島郷土料理", "Izakaya", "Shabu-shabu"],
-            "priceRange": "¥3,500〜¥8,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
+            "priceRange": "¥3,500〜¥9,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, PayPay, Rakuten Pay, d Barai, au PAY, Alipay, WeChat Pay",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "完全個室", "value": True},
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "個室", "value": True},
                                {"@type": "LocationFeatureSpecification", "name": "掘りごたつ", "value": True},
                                {"@type": "LocationFeatureSpecification", "name": "飲み放題", "value": True}],
             "hasMenu": self.canonical(page="course"), "sameAs": SAME_AS, "availableLanguage": ["ja"],
@@ -284,7 +298,7 @@ class R:
                 return o
             secs = [{"@type": "MenuSection", "name": T["course_k"][i], "hasMenuItem":
                      [item(f'{c["name"][i]}（{c["count"]}品・飲み放題付）' if i == 0 else f'{c["name"][i]} ({c["count"]} dishes, free-flow drinks)',
-                           c["price"], c["n0"][i] + " ／ " + c["n1"][i]) for c in COURSES]}]
+                           c["price"], ("お造り：" if i == 0 else "Sashimi: ") + c["maguro"][i] + " ／ " + c["n1"][i] + " ／ " + c["n0"][i]) for c in COURSES]}]
             secs += [{"@type": "MenuSection", "name": T[k][i], "hasMenuItem": [item(n[i], p) for n, p in v]} for k, v in ALC.items()]
             out.append({"@context": "https://schema.org", "@type": "Menu", "name": T["nav_course"][i], "url": self.canonical(), "inLanguage": self.lang, "hasMenuSection": secs})
         if self.page != "top":
