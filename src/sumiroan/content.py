@@ -402,3 +402,8 @@ T.update({
  "d_room": ("天文館の炭炉庵の個室・宴会案内。全席が掘りごたつの個室で、2名・4名・6名・8名用のお部屋があります。9名様以上の宴会は、全員同じ部屋で利用できるかと部屋割りを確認してご案内します。会社宴会・歓送迎会・接待のご相談はお電話で。",
             "Private rooms and parties at Sumiroan, Tenmonkan. Every seat is in a private room with sunken-floor seating, for 2, 4, 6 or 8 guests. For 9 or more, we check whether one room is possible and how rooms will be arranged. Please call."),
 })
+
+# 5回目の壁打ちを反映（黒豚しゃぶの料金FAQ）
+FAQ[2] = (("黒豚しゃぶしゃぶは、いくらで食べられますか。", "How much is the kurobuta shabu-shabu?"),
+  ("単品は2人前からのご注文で、1人前2,178円（税込）です。黒豚しゃぶを選べる鍋ありのコースは2名様からで、通常料金は料理のみお一人様3,500円（税込）から、飲み放題付き4,500円（税込）からです。12月26日〜1月3日は、コース料金にお一人様＋500円が加算されます。各コースの鍋の内容は、コース一覧をご確認ください。",
+   "À la carte it is ¥2,178 per person (tax incl.), minimum two servings. Courses where you can choose kurobuta shabu-shabu (hot-pot version) start at ¥3,500 per person food-only or ¥4,500 with free-flow drinks, from two guests. +¥500 per person from 26 Dec to 3 Jan. See the course list for each hot pot."))
