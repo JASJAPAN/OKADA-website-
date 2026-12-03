@@ -183,7 +183,7 @@ COURSES = [
   "n0": ("黒豚つくねの鉄板焼き／〆 薩摩地鶏そぼろと冬ごぼうの土鍋ご飯", "Kurobuta meatball / clay-pot rice with chicken and burdock"),
   "n1": ("和牛もつ鍋／〆 讃岐うどん", "Wagyu offal hot pot / udon"),
   "hi": ("お造り2種、薩摩地鶏のたたき、若鶏の唐揚げ", "Two kinds of sashimi, chicken tataki, fried chicken")},
- {"price": 4500, "count": 12, "name": ("人気No.1", "Most popular"), "pop": True, "days": ("毎日", "Every day"),
+ {"price": 4500, "count": 12, "name": ("炭炉庵のおすすめ", "Our recommendation"), "pop": True, "days": ("毎日", "Every day"),
   "maguro": ("生まぐろ（冬の鮮魚とお造り3種）", "Fresh tuna (three kinds of sashimi)"),
   "n0": ("黒豚つくねの鉄板焼き／〆 本まぐろ中落ちのねぎとろ土鍋ご飯", "Kurobuta meatball / clay-pot rice with minced bluefin"),
   "n1": ("選べる鍋：鹿児島県産黒豚2種（ロース・バラ）のしゃぶしゃぶ または 和牛もつ鍋／〆 讃岐うどん", "Choice: kurobuta shabu-shabu (loin & belly) or wagyu offal hot pot / udon"),
@@ -349,7 +349,7 @@ FAQ = [
  (("個室はありますか。", "Do you have private rooms?"),
   ("全席が掘りごたつの個室です。2名様・4名様・6名様・8名様用のお部屋があります。", "Every seat is in a private room with sunken-floor seating, for 2, 4, 6 or 8 guests.")),
  (("9名以上の宴会はできますか。全員同じ部屋に入れますか。", "Can 9 or more of us eat together in one room?"),
-  ("承ります。全員同じ部屋でのご利用ができるか、部屋割りがどうなるかは、日時と人数を伺って空き状況を確かめてからご案内します。お電話でご相談ください。",
+  ("9名様以上のご宴会もご相談を承ります。ご希望の日時と人数をお知らせください。同じお部屋でのご利用ができるか、部屋割りがどうなるかを確かめてからご案内します。",
    "Yes, we host larger groups. Whether everyone can be in one room depends on the date and numbers; please call and we will check.")),
  (("黒豚しゃぶしゃぶは、いくらで食べられますか。", "How much is the kurobuta shabu-shabu?"),
   ("単品は1人前2,178円（税込）、2人前からです。飲み放題付きのコースでは、4,500円・5,000円・6,000円の「鍋あり」で黒豚しゃぶしゃぶを選べます（指定がなければ黒豚しゃぶしゃぶでご用意します）。3,500円・4,000円の鍋ありは和牛もつ鍋です。9,000円の鍋ありは鹿児島黒牛と黒豚のしゃぶしゃぶです。",
@@ -361,12 +361,12 @@ FAQ = [
   ("5,000円以上のコースと、牡蠣づくしコース（7,000円）のお造りに入ります。6,000円は赤身と中トロ、9,000円は赤身・中トロ・大トロです。4,500円のお造りは生まぐろです。",
    "Courses from ¥5,000, and the ¥7,000 oyster course. ¥6,000 has lean and medium toro, ¥9,000 adds fatty toro. The ¥4,500 course uses fresh tuna (not bluefin).")),
  (("コースの料金と利用時間を教えてください。", "What do the courses cost, and how long can we stay?"),
-  ("飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・9,000円、牡蠣づくし7,000円（税込・お一人様・2名様から）。3,500円は金・土・祝前日はご利用いただけません。ご利用時間は日〜木・祝日が3時間、金・土・祝前日が2時間です。",
+  ("飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・9,000円、牡蠣づくし7,000円（税込・お一人様・2名様から）。3,500円は金・土・祝前日はご利用いただけません。お席は原則3時間制で、金曜・土曜・祝前日は2時間制です。12月26日〜1月3日は各コースお一人様＋500円です。",
    "¥3,500, ¥4,000, ¥4,500, ¥5,000, ¥6,000, ¥9,000 and the ¥7,000 oyster course, with free-flow drinks (per person, tax incl., from two guests). The ¥3,500 course is not available on Fri, Sat or the eve of a holiday. You may stay 3 hours Sun–Thu and holidays, 2 hours Fri, Sat and holiday eves.")),
  (("飲み放題だけの利用はできますか。", "Can we order free-flow drinks only?"),
   ("単品飲み放題（120分・ビールを含む）が2,000円（税込）です。料理はお好きな単品をご注文ください。", "Yes: 120 minutes, beer included, ¥2,000 (tax incl.). Order food à la carte.")),
  (("当日でも予約できますか。", "Can we book on the day?"),
-  ("承ります。お電話（099-248-9242）でお席をご確認ください。", "Yes. Please call 099-248-9242.")),
+  ("お席が空いていれば承ります。お電話（099-248-9242）でご確認ください。", "Yes, when a room is free. Please call 099-248-9242.")),
  (("最寄りの電停と駐車場を教えてください。", "Nearest tram stop and parking?"),
   ("鹿児島市電「天文館通」電停のすぐそば、フォリス観光ビル天文館の地下1階です。駐車場はありませんので、近くのコインパーキングをご利用ください。",
    "Right by Tenmonkan-dori tram stop, on the basement floor of Foris Kanko Bldg. Tenmonkan. No car park; please use coin parking nearby.")),
@@ -407,3 +407,134 @@ T.update({
 FAQ[2] = (("黒豚しゃぶしゃぶは、いくらで食べられますか。", "How much is the kurobuta shabu-shabu?"),
   ("単品は2人前からのご注文で、1人前2,178円（税込）です。黒豚しゃぶを選べる鍋ありのコースは2名様からで、通常料金は料理のみお一人様3,500円（税込）から、飲み放題付き4,500円（税込）からです。12月26日〜1月3日は、コース料金にお一人様＋500円が加算されます。各コースの鍋の内容は、コース一覧をご確認ください。",
    "À la carte it is ¥2,178 per person (tax incl.), minimum two servings. Courses where you can choose kurobuta shabu-shabu (hot-pot version) start at ¥3,500 per person food-only or ¥4,500 with free-flow drinks, from two guests. +¥500 per person from 26 Dec to 3 Jan. See the course list for each hot pot."))
+
+
+# ================================================================ 第3版（2026-12-03）高級感の作り直し
+ALT.update({
+ "hero": ("湯気の立つ二色鍋から箸で持ち上げた鹿児島県産黒豚のしゃぶしゃぶ", "Kagoshima kurobuta pork lifted from a steaming split hot pot"),
+ "lift": ("二色鍋でしゃぶしゃぶにする鹿児島県産黒豚", "Kagoshima kurobuta shabu-shabu in a split pot"),
+ "set": ("黒い大皿に花の形に盛った鹿児島県産黒豚と野菜、二色鍋", "Kagoshima kurobuta arranged like a flower, with vegetables and the split pot"),
+ "niku": ("花の形に盛った鹿児島県産黒豚のしゃぶしゃぶ肉", "Kagoshima kurobuta slices arranged like a flower"),
+ "tsukune": ("黒豚つくねの鉄板焼き", "Kurobuta meatballs on a hot stone"),
+ "katsu": ("かごしま黒豚のミルフィーユ一口かつ", "Layered kurobuta cutlet bites"),
+ "nankotsu": ("黒豚軟骨の味噌煮", "Miso-braised kurobuta cartilage"),
+ "kaki": ("牡蠣のカンカン焼き", "Oysters steamed in a tin"),
+})
+T.update({
+ "hero_k": ("鹿児島 天文館", "Tenmonkan, Kagoshima"),
+ "hero_name": ("炭炉庵 天文館店", "Sumiroan"),
+ "hero_h": ("黒豚しゃぶしゃぶと、生本まぐろ。", "Kurobuta shabu-shabu and fresh bluefin tuna."),
+ "hero_p": ("全席、掘りごたつの個室。天文館通電停のすぐそば。", "Private rooms with sunken-floor seating, by Tenmonkan-dori tram stop."),
+ "hero_price": ("飲み放題付きの宴会コース", "Party courses with free-flow drinks"), "hero_price_v": ("3,500", "¥3,500"),
+ "hero_price_n": ("金・土・祝前日は4,000円より（税込・お一人様）", "¥4,000 on Fri, Sat & holiday eves (per person, tax incl.)"),
+ "cta_call": ("ご予約", "Reserve"), "cta_course": ("お品書き", "Menu"),
+ "scroll": ("Scroll", "Scroll"),
+ "def_k": ("Sumiroan", "Sumiroan"), "def_h": ("しつらえは料亭、値段は居酒屋。", "A ryotei setting at izakaya prices."),
+ "lad_k": ("Price", "Price"), "lad_h2": ("お値段のこと。", "About the price."),
+ "lad_h": ("飲み放題付きの宴会コース", "Party courses with free-flow drinks"),
+ "sig_k": ("Specialité", "Specialities"), "sig_h": ("炭炉庵の三品。", "Three dishes to know us by."),
+ "s1_n": ("黒豚のしゃぶしゃぶ", "Kagoshima kurobuta shabu-shabu"),
+ "s1_d": ("花のように盛った黒豚を、二色鍋で。出汁は六種から、二つお選びいただけます。", "Kurobuta arranged like a flower, cooked in a split pot. Choose two broths from six."),
+ "s1_p": ("単品 一人前", "À la carte, per person"), "s1_pv": ("2,178", "¥2,178"), "s1_pn": ("円（税込・二人前より）", "(tax incl., min. two)"),
+ "s2_n": ("生本まぐろ", "Fresh bluefin tuna"),
+ "s2_d": ("冷凍していない、生の本まぐろ。希少部位のトロ刺し、生本まぐろと生まぐろを食べ比べるレアステーキ。", "Never-frozen bluefin. Rare-cut toro sashimi, and a seared rare steak comparing bluefin with fresh tuna."),
+ "s2_p": ("トロ刺し", "Toro sashimi"), "s2_pv": ("1,848", "¥1,848"), "s2_pn": ("円（税込）", "(tax incl.)"),
+ "s3_n": ("冬の土鍋ご飯", "Winter clay-pot rice"),
+ "s3_d": ("ご注文をいただいてから、土鍋で炊き上げます。本まぐろ・いくら・うにの「贅沢三宝」をはじめ七種。炊き上がりまで約二十分。", "Cooked to order in a clay pot. Seven kinds, led by bluefin, salmon roe and sea urchin. About twenty minutes."),
+ "s3_p": ("二人前より", "Min. two servings"), "s3_pv": ("1,428", "¥1,428"), "s3_pn": ("円〜2,748円（税込）", "to ¥2,748 (tax incl.)"),
+ "dashi_h": ("選べる出汁　六種", "Six broths"),
+ "win_k": ("Winter", "Winter"), "win_h": ("冬の一品。", "Winter dishes."),
+ "course_k": ("Course", "Courses"), "course_h": ("宴会コース", "Party courses"),
+ "course_p": ("すべて飲み放題付き、個室をご用意します。二名様より。各価格に「鍋なし」と「鍋あり」がございます。", "All include free-flow drinks and a private room, from two guests. Each price comes with or without hot pot."),
+ "cta_menu": ("献立と条件を見る", "See full menus and conditions"),
+ "room_k": ("Private room", "Private rooms"), "room_h": ("全席、掘りごたつの個室。", "Every seat is in a private room."),
+ "cta_room": ("個室・宴会のご案内", "Rooms & parties"),
+ "info_k": ("Access", "Access"), "info_h": ("天文館通電停の、すぐそば。", "By Tenmonkan-dori tram stop."),
+ "faq_k": ("Q & A", "Q & A"), "faq_h": ("よくあるご質問", "Questions"),
+ "rsv_k": ("Reservation", "Reservations"), "rsv_h": ("ご予約・ご相談", "Reservations"),
+ "alc_k": ("À la carte", "À la carte"), "alc_h": ("単品のお品書き", "À la carte"),
+ "clist_h": ("献立のちがい", "What each course includes"),
+ "plan_h": ("飲み放題のみ・二次会", "Drinks only and after-parties"),
+ "rt_h": ("個室の種類", "Room types"), "sc_h": ("ご利用の場面", "Occasions"), "flow_h": ("幹事さまへ", "For organisers"),
+ "nav_reserve": ("ご予約", "Reserve"),
+})
+# 冬の一品（ホットペッパー料理ページの税込価格）
+WINTER = [("tsukune", ("黒豚つくねの鉄板焼き", "Kurobuta meatballs"), "1,098"), ("katsu", ("黒豚のミルフィーユ一口かつ", "Layered kurobuta cutlet"), "1,428"),
+          ("nankotsu", ("黒豚軟骨の味噌煮", "Miso-braised kurobuta cartilage"), "1,098"), ("kaki", ("牡蠣のカンカン焼き 殻付き4個", "Oysters steamed in a tin, four"), "2,198")]
+# トップの品書き用の一言
+SHINA = {3500: ("薩摩地鶏のたたき、枕崎産かつお、黒豚つくね", "Chicken tataki, Makurazaki bonito, kurobuta meatball"),
+         4000: ("お造り二種、薩摩地鶏、土鍋ご飯 または 和牛もつ鍋", "Two kinds of sashimi, chicken, clay-pot rice or wagyu offal hot pot"),
+         4500: ("生まぐろのお造り、ねぎとろ土鍋ご飯 または 黒豚しゃぶしゃぶ", "Fresh tuna sashimi, clay-pot rice or kurobuta shabu-shabu"),
+         5000: ("生本まぐろ赤身、地鶏刺し、選べる土鍋ご飯 または 黒豚しゃぶしゃぶ", "Bluefin, chicken sashimi, clay-pot rice or kurobuta shabu-shabu"),
+         6000: ("生本まぐろ赤身と中トロ、溶岩焼き、黒豚三種のしゃぶしゃぶ", "Bluefin lean and toro, lava-stone grill, three-cut kurobuta shabu-shabu"),
+         9000: ("生本まぐろ大トロ、A5黒毛和牛、黒牛と黒豚のしゃぶしゃぶ", "Fatty toro, A5 wagyu, black beef and kurobuta shabu-shabu"),
+         7000: ("牡蠣六皿と、牡蠣と黒豚の出汁しゃぶ。冬限定", "Six oyster dishes and oyster-kurobuta shabu-shabu. Winter only")}
+T.update({"course_h1": ("お品書き", "Menu"), "occ_k": ("Occasion", "Occasions"), "flow_k": ("How to book", "How to book")})
+T.update({"def_h": ("鹿児島の贅を、日常に。", "Kagoshima's finest, for an ordinary evening."),
+ "def_p": ("炭炉庵（すみろあん）天文館店は、鹿児島市・天文館のフォリス観光ビル天文館 地下1階にある居酒屋です。名物は鹿児島県産黒豚のしゃぶしゃぶと生本まぐろ。全席が掘りごたつの個室で、ご友人とのお食事から会社のご宴会までお使いいただけます。飲み放題付きの宴会コースは二名様から、3,500円（税込・お一人様、金・土・祝前日は4,000円）より。市電「天文館通」電停のすぐそば、16時から24時まで、定休日はありません。",
+           "Sumiroan Tenmonkan is an izakaya on the basement floor of Foris Kanko Bldg. Tenmonkan in Kagoshima City, known for Kagoshima kurobuta pork shabu-shabu and fresh bluefin tuna. Every seat is in a private room with sunken-floor seating, for dinners with friends and company parties alike. Party courses with free-flow drinks start at ¥3,500 per person including tax (¥4,000 on Fridays, Saturdays and the eve of holidays), from two guests. By Tenmonkan-dori tram stop; open 16:00 to 24:00 every day.")})
+# 壁打ち2回目
+T.update({
+ "hero_k": ("鹿児島・天文館", "Tenmonkan, Kagoshima"),
+ "hero_p": ("全席 掘りごたつ個室", "All private rooms, sunken-floor seating"),
+ "hero_p2": ("天文館通電停のすぐそば", "By Tenmonkan-dori tram stop"),
+ "hero_price": ("飲み放題付き宴会コース", "Party courses with free-flow drinks"),
+ "cta_call": ("電話で予約", "Call to reserve"), "cta_course": ("宴会コース", "Courses"),
+ "sig_k": ("Signature", "Signature"),
+ "lad_h2": ("宴のご予算", "Party budgets"), "lad_sub": ("鹿児島の美味を、飲み放題付きのコースで。", "Kagoshima's best, in courses with free-flow drinks."),
+ "lad1": ("宴会コース", "Party courses"), "lad1_d": ("薩摩地鶏のたたき、枕崎産かつお、黒豚つくね", "Chicken tataki, Makurazaki bonito, kurobuta meatball"),
+ "lad2": ("黒豚しゃぶを選べるコース", "With kurobuta shabu-shabu"), "lad2_d": ("生まぐろのお造りと、黒豚二種のしゃぶしゃぶ", "Fresh tuna sashimi and two-cut kurobuta shabu-shabu"), "lad2_n": ("鍋ありのコースで黒豚しゃぶを選んだ場合", "when chosen in the hot-pot version"),
+ "lad3": ("生本まぐろ入りのコース", "With fresh bluefin"), "lad3_d": ("生本まぐろ赤身、薩摩地鶏刺し、選べる土鍋ご飯", "Bluefin, chicken sashimi, clay-pot rice of your choice"), "lad3_n": ("5,000円以上のコースのお造りに入ります", "in the sashimi of courses from ¥5,000"),
+ "lad_note": ("すべて税込・お一人様の料金です。飲み放題付き、二名様より。12月26日〜1月3日は各コースお一人様＋500円です。", "Per person, tax incl., with free-flow drinks, from two guests. +¥500 per person from 26 Dec to 3 Jan."),
+ "cta_menu": ("全七種の宴会コースを見る", "See all seven courses"),
+})
+# 壁打ち3回目の前に入れた誘導
+T.update({
+ "s1_l": ("黒豚しゃぶしゃぶを選べるコースを見る", "Courses with kurobuta shabu-shabu"),
+ "s2_l": ("生本まぐろ入りのコースを見る", "Courses with bluefin"),
+ "s3_l": ("土鍋ご飯の種類と価格を見る", "All clay-pot rice dishes"),
+ "kan_k": ("For organisers", "For organisers"), "kan_h": ("ご宴会のご相談", "Planning a party"),
+ "kan1_h": ("二名様から八名様", "2 to 8 guests"), "kan1_p": ("人数に合う掘りごたつの個室をご用意します。", "A private room to suit your group."),
+ "kan2_h": ("九名様以上", "9 or more"), "kan2_p": ("全員同じ部屋でのご利用ができるか、部屋割りを確かめてご案内します。", "We check whether one room is possible and how rooms will be arranged."),
+ "kan3_h": ("請求書払い", "Invoice"), "kan3_p": ("会社のご宴会は、請求書でのお支払いも承ります。", "Company parties can be paid by invoice."),
+ "kan4_h": ("当日のご予約", "Same day"), "kan4_p": ("当日でも承ります。お電話でお席をご確認ください。", "Same-day bookings are welcome; please call."),
+})
+# 壁打ち3回目
+ROOM_TOTAL = sum(int(c) for _, c, _ in ROOMS)
+T.update({
+ "t_top": ("炭炉庵（すみろあん）天文館店【公式】｜黒豚しゃぶしゃぶ・個室宴会の居酒屋", "Sumiroan Tenmonkan (official) | Kurobuta shabu-shabu & private-room izakaya in Kagoshima"),
+ "d_top": ("鹿児島・天文館の個室居酒屋「炭炉庵（すみろあん）」。鹿児島県産黒豚のしゃぶしゃぶと生本まぐろが名物。全席掘りごたつ個室、飲み放題付き宴会コース3,500円より（金・土・祝前日は4,000円より）。天文館通電停すぐ。",
+           "Sumiroan, a private-room izakaya in Tenmonkan, Kagoshima. Known for Kagoshima kurobuta shabu-shabu and fresh bluefin tuna. Party courses with free-flow drinks from ¥3,500 (¥4,000 on Fri, Sat and days before holidays). By Tenmonkan-dori tram stop."),
+ "t_course": ("黒豚しゃぶしゃぶ・宴会コース｜炭炉庵 天文館店【公式】", "Kurobuta shabu-shabu & party courses | Sumiroan Tenmonkan (official)"),
+ "t_room": ("天文館の個室宴会・掘りごたつ個室｜炭炉庵 天文館店【公式】", "Private rooms & parties in Tenmonkan | Sumiroan (official)"),
+ "def_p1": ("炭炉庵（すみろあん）天文館店は、鹿児島・天文館のフォリス観光ビル天文館 地下1階にある個室居酒屋です。名物は、鹿児島県産黒豚のしゃぶしゃぶと生本まぐろ。",
+            "Sumiroan Tenmonkan is a private-room izakaya on basement level 1 of the Foris Kanko Building in Tenmonkan, Kagoshima. It is known for Kagoshima kurobuta shabu-shabu and fresh bluefin tuna."),
+ "def_p2": ("全席が掘りごたつの個室で、ご友人とのお食事から会社のご宴会までお使いいただけます。市電「天文館通」電停のすぐそばです。",
+            "Every seat is in a private room with sunken-floor seating, for dinners with friends or company parties. It is right by the Tenmonkan-dori tram stop."),
+ "s1_l": ("黒豚しゃぶしゃぶを選べるコース", "Courses with kurobuta shabu-shabu"), "s1_ln": ("4,500円より・鍋ありコース", "from ¥4,500, hot-pot version"),
+ "s2_l": ("生本まぐろ入りの宴会コース", "Party courses with bluefin"), "s2_ln": ("5,000円より", "from ¥5,000"),
+ "s3_l": ("土鍋ご飯のお品書き", "Clay-pot rice menu"), "s3_ln": ("冬限定・七種", "winter only, seven kinds"),
+ "dashi_h": ("選べる出汁、六種。", "Six broths."), "dashi_sub": ("お好みの二種を、一つの鍋で。", "Choose two for one pot."),
+ "room_sub": ("ご友人とのお食事から、会社のご宴会まで。", "From dinner with friends to company parties."),
+ "room_total": ("掘りごたつの個室", "private rooms"), "room_unit": ("室", ""),
+ "kan1_h": ("二名様から八名様", "2 to 8 guests"), "kan1_p": ("人数に合わせた個室をご用意します。", "A room to suit your group."),
+ "kan2_h": ("九名様以上", "9 or more"), "kan2_p": ("全員同じ部屋にできるか、部屋割りを確かめてご案内します。", "We check whether one room is possible and how rooms will be arranged."),
+ "kan3_h": ("会社のご宴会", "Company parties"), "kan3_p": ("請求書でのお支払いをご相談いただけます。", "Payment by invoice can be arranged."),
+ "kan4_h": ("当日のご予約", "Same day"), "kan4_p": ("お席が空いていれば承ります。お電話でご確認ください。", "Welcome when a room is free; please call."),
+ "cta_consult": ("電話で相談", "Call to ask"),
+ "seasonal_k": ("Seasonal", "Seasonal"), "seasonal_h": ("季節限定のご宴会", "Seasonal party course"),
+ "kaki_h": ("牡蠣づくしコース", "Winter oyster course"),
+})
+# 壁打ち4回目
+GEO = (31.59033, 130.55368)   # Googleマップのピン位置（公開前にGBP管理画面で再確認）
+UPDATED = ("2026年12月3日", "3 December 2026")
+T.update({
+ "lad_link": ("献立を見る", "See the menu"),
+ "updated_l": ("献立・料金の確認日", "Menu and prices checked on"),
+ "room_ph_k": ("鹿児島・天文館", "Tenmonkan, Kagoshima"),
+ "room_ph_sub": ("二人で語らう夜も、仲間と囲む宴も。", "For two, or for the whole team."),
+})
+
+# 壁打ち5回目（最終）
+T.update({"hero_price_n": ("金・土・祝前日は4,000円より／12月26日〜1月3日は＋500円（税込・お一人様）", "¥4,000 on Fri, Sat & holiday eves; +¥500 from 26 Dec to 3 Jan (per person, tax incl.)")})
+SHOW_ROOM_TOTAL = True   # 店長確認で室数が違った場合は False にする（トップの「23室」が消える）

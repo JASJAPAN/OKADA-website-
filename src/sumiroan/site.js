@@ -58,7 +58,15 @@
     requestAnimationFrame(function () {
       tick = false; reveal();
       var on = window.scrollY > (window.innerHeight || 700) * 0.7;
-      document.querySelectorAll('.bar').forEach(function (b) { b.classList.toggle('show', on); });
+      document.querySelectorAll('.hd').forEach(function (h) { h.classList.toggle('solid', window.scrollY > 40); });
+      document.querySelectorAll('.bar').forEach(function (b) {
+        if (!b.offsetParent && getComputedStyle(b).display === 'none') return;
+        var scope = b.closest('.view') || document, hb = scope.querySelector('.hero .btns'), show = on;
+        if (hb) show = hb.getBoundingClientRect().bottom < 64;   /* ヒーローの予約ボタンが画面から出てから */
+        var rs = scope.querySelector('.rsv');
+        if (rs && rs.getBoundingClientRect().top < (window.innerHeight || 700) * 0.6) show = false;   /* 最後の予約の段では重ねない */
+        b.classList.toggle('show', show);
+      });
     });
   }, { passive: true });
   window.addEventListener('resize', reveal);

@@ -11,10 +11,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 PAGES = ["top", "course", "room"]
 PATH = {"top": "", "course": "course/", "room": "private-room/"}
-IMGS = ["shabu", "toro", "steak", "donabe", "buta"]
+IMGS = ["hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">')
 
 
 def e(s):
@@ -60,7 +60,7 @@ class R:
                f'<a {self.href("room")}{cur("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a>')
         return f'''<a class="skip" href="#main">{t("skip")}</a>
 <header class="hd"><div class="wrap">
-<a class="brand" {self.href("top")}><b>{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</b><span>{self.x(STORE["tag"])}</span></a>
+<a class="brand" {self.href("top")}><b>炭炉庵</b><span>Sumiroan</span></a>
 <nav class="nav" aria-label="main">{nav}</nav>
 <a class="lang" {self.href(lang=other)} hreflang="{other}" lang="{other}">{LANG_LABEL[other]}</a>
 <a class="call" href="tel:{TEL_INTL}">{t("nav_reserve")} {TEL}</a>
@@ -71,12 +71,26 @@ class R:
     def footer(self):
         t = self.t
         return f'''<footer class="ft"><div class="wrap">
-<p class="name">炭炉庵</p>
-<p>{e(STORE["full"])}<br>{self.x(STORE["addr"])}<br>{TEL}（{TEL_INTL}）</p>
+<p class="name">炭炉庵</p><span class="lat">Sumiroan Tenmonkan</span>
+<p class="addr">{e(STORE["full"])}<br>{self.x(STORE["addr"])}<br>{TEL}</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
-<p style="margin-top:22px">{t("foot_note")}</p>
+<p style="margin-top:30px">{t("foot_note")}</p>
 </div></footer>
-<nav class="bar" aria-label="quick"><a {self.href("course")}>{t("nav_course")}</a><a class="main" href="tel:{TEL_INTL}">{t("cta_call")}</a></nav>'''
+<nav class="bar" aria-label="quick"><a {self.href("course")}>{t("cta_course")}</a><a class="main" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
+
+    def head(self, k, h, intro=None, left=False, rule=False):
+        t = self.t
+        return f'<div class="head{" left" if left else ""}{" rule" if rule else ""} rv"><span class="kicker">{t(k)}</span><h2>{t(h)}</h2>{f"<p class=intro>{t(intro)}</p>" if intro else ""}</div>'
+
+    def shina(self):
+        li = []
+        for c in COURSES:
+            pop = f'<em>{self.x(c["name"])}</em>' if c["pop"] else ""
+            nm = "" if c["pop"] else self.x(c["name"])
+            cond = f'<span class="c">{self.x(c["days"])}</span>' if c["days"][0] != "毎日" else ""
+            price = f'{c["price"]:,}<i>円</i>' if self.lang == "ja" else f'¥{c["price"]:,}'
+            li.append(f'<li><span class="p num">{price}</span><span class="n">{nm}{pop}</span><span class="d">{self.x(SHINA[c["price"]])}</span>{cond}</li>')
+        return '<ul class="shina rv">' + "".join(li) + "</ul>"
 
     def course_table(self):
         t, rows = self.t, []
@@ -84,13 +98,13 @@ class R:
             badge = f'<span class="badge">{self.x(c["name"])}</span>' if c["pop"] else f'<span class="cn">{self.x(c["name"])}</span>'
             cnt = f'{c["count"]}品' if self.lang == "ja" else f'{c["count"]} dishes'
             cond = self.x(c["days"]) if c["days"][0] != "毎日" else "—"
-            rows.append(f'''<tr><th scope="row"><span class="p num">{self.yen(f"{c['price']:,}")}</span>{badge}<span class="ct">{cnt}</span></th>
+            rows.append(f'''<tr id="c{c['price']}"><th scope="row"><span class="p num">{self.yen(f"{c['price']:,}")}</span>{badge}<span class="ct">{cnt}</span></th>
 <td data-l="{t("th_maguro")}">{self.x(c["maguro"])}</td><td data-l="{t("th_nabe1")}">{self.x(c["n1"])}</td>
 <td data-l="{t("th_nabe0")}">{self.x(c["n0"])}</td><td data-l="{t("th_cond")}" class="{"none" if cond == "—" else "warn"}">{cond}</td></tr>''')
         head = "".join(f'<th scope="col">{t(k)}</th>' for k in ("th_price", "th_maguro", "th_nabe1", "th_nabe0", "th_cond"))
         rules = "".join(f"<li>{self.x(r)}</li>" for r in COURSE_RULES)
         k = [c for c in COURSES if c.get("kaki")][0]
-        kaki = f'''<div class="kaki"><h3>{t("kaki_h")}　<span class="num">{self.yen(f"{k['price']:,}")}</span><small>{t("tax")}・{k["count"]}{"品" if self.lang == "ja" else " dishes"}</small></h3>
+        kaki = f'''<div class="seasonal"><span class="kicker">{t("seasonal_k")}</span><h3>{t("seasonal_h")}</h3></div><div class="kaki" id="c{k['price']}"><h3>{t("kaki_h")}　<span class="num">{self.yen(f"{k['price']:,}")}</span><small>{t("tax")}・{k["count"]}{"品" if self.lang == "ja" else " dishes"}</small></h3>
 <p>{self.x(k["maguro"])}。{self.x(k["n0"])}。{self.x(k["n1"])}。</p></div>'''
         return f'''<p class="tcap">{t("lad_h")}</p><div class="ctable"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 {kaki}<div class="rules"><h3>{t("rules_h")}</h3><ul>{rules}</ul></div>
@@ -105,7 +119,7 @@ class R:
 
     def dashi(self):
         li = "".join(f"<li>{self.x(d)}</li>" for d in DASHI)
-        return f'<div class="dashi"><h3>{self.t("dashi_h")}</h3><ol>{li}</ol><p class="note">{self.t("dashi_note")}</p></div>'
+        return f'<div class="dashi rv"><h3>{self.t("dashi_h")}</h3><p class="sub">{self.t("dashi_sub")}</p><ol>{li}</ol><p class="note">{self.t("dashi_note")}</p></div>'
 
     def form(self):
         t, L = self.t, self.lang
@@ -137,8 +151,8 @@ class R:
     def reserve(self):
         t = self.t
         return f'''<section class="sec kon" id="reserve"><div class="wrap rsv">
-<div><span class="kicker">{t("rsv_k")}</span><h2>{t("rsv_h")}</h2><p class="intro">{t("rsv_p")}</p>
-<a class="tel" href="tel:{TEL_INTL}">{TEL}</a><p class="sub">{TEL_INTL}　16:00–24:00</p></div>
+<span class="kicker">{t("rsv_k")}</span><h2>{t("rsv_h")}</h2><p class="intro">{t("rsv_p")}</p>
+<a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><p class="sub">16:00 – 24:00　Open daily</p>
 {self.form()}
 </div></section>'''
 
@@ -154,68 +168,108 @@ class R:
             ("i_access", t("i_access_v")), ("i_park", t("i_park_v")), ("i_pay", t("i_pay_v")),
             ("i_smoke", t("i_smoke_v")), ("i_otoshi", t("i_otoshi_v"))))
         faq = "".join(f"<details><summary>{self.x(q)}</summary><p>{self.x(a)}</p></details>" for q, a in FAQ)
-        rooms = "".join(f"<li><span>{self.x(n)}</span><span>{self.x(u)}</span></li>" for n, c, u in ROOMS)
-        return f'''<section class="hero"><figure class="hero-media">{self.img("shabu", True, 1498, 1050)}</figure>
+        rooms = "".join(f"<li><span>{self.x(n)}</span><b class='num'>{c}<i>{t('room_unit')}</i></b></li>" for n, c, u in ROOMS)
+        def lad(k):
+            v = t(k + "_v")
+            v = v.replace("円から", "<i>円より</i>") if self.lang == "ja" else v
+            anc = {"lad1": "c3500", "lad2": "c4500", "lad3": "c5000"}[k]
+            return f'<div><span>{t(k)}</span><b class="num">{v}</b><em>{t(k + "_d")}</em><small>{t(k + "_n")}</small><a class="llink" {self.href("course", anc)}>{t("lad_link")}</a></div>'
+        def sig(no, k, media):
+            pr = f'<p class="pr">{t(k + "_p")}<span class="num">{t(k + "_pv")}</span>{t(k + "_pn")}</p>'
+            anc = {"s1": "c4500", "s2": "c5000", "s3": "alacarte"}[k]
+            lk = f'<a class="tlink" {self.href("course", anc)}><span>{t(k + "_l")}</span><small>{t(k + "_ln")}</small></a>'
+            return f'<article class="rv"><div class="ph-wrap">{media}</div><div class="tx"><p class="no">No.{no}</p><h3>{t(k + "_n")}</h3><p>{t(k + "_d")}</p>{pr}{lk}</div></article>'
+        win = "".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.yen(p)}</span></figcaption></figure>' for k, n, p in WINTER)
+        hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n")}</small>'
+        return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800)}</figure>
 <div class="wrap hero-in">
-<p class="yago" aria-hidden="true">炭炉庵<small>すみろあん</small></p>
-<div><p class="hname"><span class="kicker">{t("hero_k")}</span><b>{t("hero_name")}</b></p><h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1><p class="lead">{t("hero_p")}</p>
-<dl class="ladder"><dt>{t("lad_h")}</dt>{"".join(f'<div><span>{t(k)}</span><b class="num">{t(k + "_v")}</b><small>{t(k + "_n")}</small></div>' for k in ("lad1", "lad2", "lad3"))}<p class="lnote">{t("lad_note")}</p></dl>
+<div class="hero-copy"><p class="where">{t("hero_k")}</p><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
+<h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1>
+<p class="lead"><b>{t("hero_p")}</b><span>{t("hero_p2")}</span></p>
+<p class="price">{hp}</p>
 <div class="btns"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a><a class="btn" {self.href("course")}>{t("cta_course")}</a></div></div>
-</div><dl class="facts">{facts}</dl></section>
+</div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
 
-<section class="def"><div class="wrap"><h2 class="kicker">{t("def_k")}</h2><p>{t("def_p")}</p></div></section>
+<section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p></div></section>
 
-<section class="sec" id="signature"><div class="wrap">
-<span class="kicker">{t("sig_k")}</span><h2>{t("sig_h")}</h2>
+<section class="sec" id="signature" style="padding-top:0"><div class="wrap">
+{self.head("sig_k", "sig_h", rule=True)}
 <div class="sig">
-<article class="rv"><figure>{self.img("shabu", False, 1498, 1050)}</figure><div><p class="no">{"其の一" if self.lang == "ja" else "01"}</p><h3>{t("s1_n")}</h3><p>{t("s1_d")}</p></div></article>
-<article class="rv"><div class="pair">{self.img("toro")}{self.img("steak")}</div><div><p class="no">{"其の二" if self.lang == "ja" else "02"}</p><h3>{t("s2_n")}</h3><p>{t("s2_d")}</p></div></article>
-<article class="rv"><div class="pair">{self.img("donabe")}{self.img("buta")}</div><div><p class="no">{"其の三" if self.lang == "ja" else "03"}</p><h3>{t("s3_n")}</h3><p>{t("s3_d")}</p></div></article>
+{sig(1, "s1", f'<figure>{self.img("set", False, 1800, 1800)}</figure>')}
+{sig(2, "s2", f'<div class="duo">{self.img("toro")}{self.img("steak")}</div>')}
+{sig(3, "s3", f'<div class="duo">{self.img("donabe")}{self.img("buta")}</div>')}
 </div>
 {self.dashi()}
 </div></section>
 
-<section class="sec paper" id="courses"><div class="wrap">
-<span class="kicker">{t("course_k")}</span><h2>{t("course_h")}</h2><p class="intro">{t("course_p")}</p>
-{self.course_table()}
-<p class="note">{t("course_note")}</p>
+<section class="sec paper" id="price"><div class="wrap">
+{self.head("lad_k", "lad_h2", "lad_sub", rule=True)}
+<dl class="ladder rv">{lad("lad1")}{lad("lad2")}{lad("lad3")}</dl>
+<p class="lnote">{t("lad_note")}</p>
 <p class="more"><a class="btn" {self.href("course")}>{t("cta_menu")}</a></p>
 </div></section>
 
-<section class="sec" id="room"><div class="wrap teaser">
-<div><span class="kicker">{t("room_k")}</span><h2>{t("room_h")}</h2><p class="intro">{t("room_p")}</p>
-<p class="more"><a class="btn" {self.href("room")}>{t("cta_room")}</a></p></div>
-<ul>{rooms}</ul>
+<section class="sec paper" id="winter" style="padding-top:0"><div class="wrap">
+{self.head("win_k", "win_h")}
+<div class="strip rv">{win}</div>
+<p class="note" style="text-align:center">{t("alc_note")}</p>
+</div></section>
+
+<section class="sec" id="room"><div class="wrap">
+{self.head("room_k", "room_h", "room_sub", rule=True)}
+<div class="rooms rv">{f'<p class="total"><b class="num">{ROOM_TOTAL}</b>{t("room_unit")}<span>{t("room_total")}</span></p>' if SHOW_ROOM_TOTAL else ""}
+<ul>{rooms}</ul></div>
+<div class="kanji rv"><dl>{"".join(f"<div><dt>{t(k + '_h')}</dt><dd>{t(k + '_p')}</dd></div>" for k in ("kan1", "kan2", "kan3", "kan4"))}</dl>
+<p class="more"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_consult")}　{TEL}</a><a class="btn" {self.href("room")}>{t("cta_room")}</a></p></div>
 </div></section>
 
 <section class="sec paper" id="access"><div class="wrap">
-<span class="kicker">{t("info_k")}</span><h2>{t("info_h")}</h2>
+{self.head("info_k", "info_h")}
 <div class="info"><dl>{info}</dl>
 <div class="mapbox"><p class="status" data-open="{t("open_now")}" data-closed="{t("closed_now")}"><i></i><span>16:00–24:00</span></p>
 <p class="addr" lang="ja" data-addr>{STORE["addr_ja"]}</p>
 <div class="btns"><a class="btn" href="{MAP_Q}" target="_blank" rel="noopener">{t("map_open")}</a><button class="btn" type="button" data-copy data-done="{t("map_copied")}">{t("map_copy")}</button></div>
-<a class="tel" href="tel:{TEL_INTL}">{TEL}</a></div>
+<a class="tel num" href="tel:{TEL_INTL}">{TEL}</a></div>
 </div></div></section>
 
 <section class="sec" id="faq"><div class="wrap">
-<span class="kicker">{t("faq_k")}</span><h2>{t("faq_h")}</h2>
+{self.head("faq_k", "faq_h")}
 <div class="faq">{faq}</div>
 </div></section>
 {self.reserve()}'''
 
     # ---------------------------------------------------------- コース・料理
+    def phead(self, img, nav, h, lead):
+        t = self.t
+        if img is None:
+            return f'''<section class="ph plain"><div class="wrap">
+<p class="crumb"><a {self.href("top")}>{t("nav_top")}</a>　／　{t(nav)}</p>
+<p class="where">{t("room_ph_k")}</p><h1>{t(h)}</h1><p class="lead">{t("room_ph_sub")}</p><p class="lead2">{t(lead)}</p>
+</div></section>'''
+        return f'''<section class="ph"><figure class="bg">{self.img(img, True, 1800, 1800)}</figure><div class="wrap">
+<p class="crumb"><a {self.href("top")}>{t("nav_top")}</a>　／　{t(nav)}</p>
+<h1>{t(h)}</h1><p class="lead">{t(lead)}</p>
+</div></section>'''
+
     def course(self):
         t = self.t
-        return f'''<section class="ph"><div class="wrap">
-<p class="crumb"><a {self.href("top")}>{t("nav_top")}</a> ／ {t("nav_course")}</p>
-<h1>{t("course_h")}</h1><p class="lead">{t("course_p")}</p>
-</div></section>
+        def lad(k):
+            v = t(k + "_v")
+            v = v.replace("円から", "<i>円より</i>") if self.lang == "ja" else v
+            anc = {"lad1": "c3500", "lad2": "c4500", "lad3": "c5000"}[k]
+            return f'<div><span>{t(k)}</span><b class="num">{v}</b><em>{t(k + "_d")}</em><small>{t(k + "_n")}</small><a class="llink" {self.href("course", anc)}>{t("lad_link")}</a></div>'
+        return f'''{self.phead("niku", "nav_course", "course_h1", "course_p")}
 
-<section class="sec paper" id="party" style="margin-top:48px"><div class="wrap">
-<span class="kicker">{t("course_k")}</span><h2>{t("clist_h")}</h2>
+<section class="sec paper" id="party"><div class="wrap">
+{self.head("lad_k", "lad_h2", "lad_sub", rule=True)}
+<dl class="ladder rv">{lad("lad1")}{lad("lad2")}{lad("lad3")}</dl>
+<p class="lnote">{t("lad_note")}</p>
+<div style="height:clamp(64px,9vw,110px)"></div>
+{self.head("course_k", "clist_h", "course_p")}
 {self.course_table()}
 <p class="note">{t("course_note")}</p>
-<h3 style="margin-top:48px;font-size:21px">{t("plan_h")}</h3>
+<p class="note upd">{t("updated_l")}　<time datetime="2026-12-03">{self.x(UPDATED)}</time></p>
+<h3 class="subh">{t("plan_h")}</h3>
 <div class="plans">
 <article><h3>{t("p1_n")}</h3><p class="p num">{self.yen("2,000")}<small>{t("tax")}</small></p><p class="d">{t("p1_d")}</p></article>
 <article><h3>{t("p2_n")}</h3><p class="d">{t("p2_d")}</p></article>
@@ -224,7 +278,7 @@ class R:
 </div></section>
 
 <section class="sec" id="alacarte"><div class="wrap">
-<span class="kicker">{t("alc_k")}</span><h2>{t("alc_h")}</h2>
+{self.head("alc_k", "alc_h")}
 {self.menu(["c_shabu", "c_maguro", "c_donabe", "c_winter", "c_sumi", "c_kago", "c_shime"])}
 <p class="note">{t("alc_note")}</p>
 {self.dashi()}
@@ -236,28 +290,25 @@ class R:
         t = self.t
         rows = "".join(f'<tr><th scope="row">{self.x(n)}</th><td class="c">{c}</td><td>{self.x(u)}</td></tr>' for n, c, u in ROOMS)
         feat = "".join(f"<article><h3>{t(k + '_h')}</h3><p>{t(k + '_p')}</p></article>" for k in ("sc1", "sc2", "sc3", "sc4"))
-        return f'''<section class="ph"><div class="wrap">
-<p class="crumb"><a {self.href("top")}>{t("nav_top")}</a> ／ {t("nav_room")}</p>
-<h1>{t("room_h")}</h1><p class="lead">{t("room_p")}</p>
-</div></section>
+        return f'''{self.phead(None, "nav_room", "room_h", "room_p")}
 
-<section class="sec paper" style="margin-top:48px"><div class="wrap">
-<span class="kicker">{t("room_k")}</span><h2>{t("rt_h")}</h2>
-<table class="tbl"><thead><tr><th scope="col">{t("rt_c1")}</th><th scope="col">{t("rt_c2")}</th><th scope="col">{t("rt_c3")}</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="note">{t("rt_note")}</p>
+<section class="sec paper"><div class="wrap">
+{self.head("room_k", "rt_h")}
+<table class="tbl rv"><thead><tr><th scope="col">{t("rt_c1")}</th><th scope="col">{t("rt_c2")}</th><th scope="col">{t("rt_c3")}</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="note" style="text-align:center">{t("rt_note")}</p>
 <div class="tiers"><article><h3>{t("tier1_h")}</h3><p>{t("tier1_p")}</p></article><article><h3>{t("tier2_h")}</h3><p>{t("tier2_p")}</p></article></div>
-<h3 style="margin-top:48px;font-size:21px">{t("big_h")}</h3><p class="intro">{t("big_p")}</p>
+<h3 class="subh" style="text-align:center">{t("big_h")}</h3><p class="intro" style="margin-inline:auto">{t("big_p")}</p>
 </div></section>
 
 <section class="sec kon"><div class="wrap">
-<span class="kicker">{t("room_k")}</span><h2>{t("sc_h")}</h2>
-<div class="feat">{feat}</div>
+{self.head("occ_k", "sc_h")}
+<div class="feat rv">{feat}</div>
 <p class="more"><a class="btn" {self.href("course")}>{t("cta_course")}</a></p>
 </div></section>
 
 <section class="sec"><div class="wrap">
-<h2>{t("flow_h")}</h2>
-<ol class="flow"><li>{t("flow1")}</li><li>{t("flow2")}</li><li>{t("flow3")}</li></ol>
+{self.head("flow_k", "flow_h")}
+<ol class="flow rv"><li>{t("flow1")}</li><li>{t("flow2")}</li><li>{t("flow3")}</li></ol>
 </div></section>
 {self.reserve()}'''
 
@@ -278,13 +329,12 @@ class R:
             "address": {"@type": "PostalAddress", "postalCode": "892-0842", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館 地下1階"},
             "areaServed": "天文館", "servesCuisine": ["居酒屋", "黒豚しゃぶしゃぶ", "まぐろ料理", "鹿児島郷土料理", "Izakaya", "Shabu-shabu"],
-            "priceRange": "¥3,500〜¥9,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
+            "priceRange": "¥3,500〜¥9,000", "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "menu": self.canonical(page="course"), "acceptsReservations": True, "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, PayPay, Rakuten Pay, d Barai, au PAY, Alipay, WeChat Pay",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "個室", "value": True},
-                               {"@type": "LocationFeatureSpecification", "name": "掘りごたつ", "value": True},
-                               {"@type": "LocationFeatureSpecification", "name": "飲み放題", "value": True}],
+                               {"@type": "LocationFeatureSpecification", "name": "掘りごたつ", "value": True}],
             "hasMenu": self.canonical(page="course"), "sameAs": SAME_AS, "availableLanguage": ["ja"],
         }
         out = [rest]
@@ -327,7 +377,7 @@ class R:
 <meta property="og:url" content="{self.canonical()}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111316">
+<meta name="theme-color" content="#0e0e0d">
 <meta name="format-detection" content="telephone=no">
 {FONTS}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -335,7 +385,7 @@ class R:
 <script>document.documentElement.classList.add("js");window.SR_API="{API_URL}";window.SR_STORE="{STORE_ID}";</script>
 {self.jsonld()}
 </head>
-<body>
+<body class="{"" if self.page == "top" else "sub"}">
 {self.body()}
 <script src="/assets/site.js" defer></script>
 </body>
@@ -343,7 +393,7 @@ class R:
 '''
 
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b2a45"/>'
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0e0e0d"/>'
            '<text x="32" y="46" font-size="40" text-anchor="middle" fill="#fff" font-family="serif">炭</text></svg>')
 
 
@@ -367,7 +417,7 @@ def build_site():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
-    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     return urls
 
 
@@ -378,7 +428,7 @@ def build_preview():
         im = Image.open(os.path.join(ROOT, "img", k + ".jpg")); im.thumbnail((900, 900))
         b = io.BytesIO(); im.save(b, "JPEG", quality=68, optimize=True)
         imgs[k] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-    views = "".join(f'<div class="view" data-view="{l}-{p}" lang="{l}" hidden>{R(l, p, "preview").body()}</div>' for l in LANGS for p in PAGES)
+    views = "".join(f'<div class="view{"" if p == "top" else " sub"}" data-view="{l}-{p}" lang="{l}" hidden>{R(l, p, "preview").body()}</div>' for l in LANGS for p in PAGES)
     css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
     js = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
     doc = f'''<!DOCTYPE html>
