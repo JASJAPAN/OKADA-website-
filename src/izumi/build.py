@@ -150,7 +150,7 @@ class R:
         if not items:
             return ""
         li = "".join(f'<details><summary>{e(self.x(q))}</summary><p>{e(self.x(a))}</p></details>' for q, a in items)
-        m = f'<p class="more"><a class="btn line-ink" href="{self.url(page="guide")}">{self.t("more_faq")}</a></p>' if more else ""
+        m = f'<p class="more"><a class="lk" href="{self.url(page="guide")}">{self.t("more_faq")}<span aria-hidden="true">›</span></a></p>' if more else ""
         return f'''<section class="sec paper" id="faq"><div class="wrap narrow">
 <p class="lbl">{self.t("lbl_faq")}</p><h2>{self.t("s_faq")}</h2><div class="faq">{li}</div>{m}
 </div></section>'''
@@ -171,48 +171,54 @@ class R:
     def label(self, k):
         return f'<p class="lbl">{self.t(k)}</p>'
 
-    # ---- トップ
+    # ---- トップ（Apple風：黒い面に料理、大きな見出し、角丸のタイル）
+    def chev(self, href, text, cls="lk"):
+        return f'<a class="{cls}" href="{href}">{text}<span aria-hidden="true">›</span></a>'
+
     def top(self):
         t = self.t
-        cells = [(t("f1_k"), t("f1_v")), (t("a_hours"), t("chip1")), (t("f3_k"), t("chip2")), (t("f4_k"), t("chip3"))]
-        facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in cells)
-        feats = ""
-        for p, img, h, d in (("rooms", "room", "f_rooms_h", "f_rooms_p"), ("kagoshima", "plates", "f_kago_h", "f_kago_p"), ("guide", "spread", "f_guide_h", "f_guide_p")):
-            feats += f'''<a class="feat" href="{self.url(page=p)}"><figure>{self.img(img, 480, 480)}</figure>
-<h3>{t(h)}</h3><p>{t(d)}</p><span class="go">{t("see")}</span></a>'''
-        visit = "".join(f"<li>{t(k)}</li>" for k in ("v1", "v2", "v3", "v4"))
+        tiles = ""
+        for p, img, h, d, tone in (("rooms", "room", "t_rooms_h", "t_rooms_p", "light"),
+                                    ("kagoshima", "plates", "t_kago_h", "t_kago_p", "dark"),
+                                    ("course", "spread", "t_side_h", "t_side_p", "dark"),
+                                    ("guide", None, "t_visit_h", "t_visit_p", "light")):
+            pic = f'<div class="tile-img">{self.img(img, 480, 480)}</div>' if img else \
+                  '<p class="pay" aria-hidden="true"><span>Alipay</span><span>WeChat Pay</span><span>UnionPay</span><span>English</span><span>中文</span></p>'
+            tiles += f'''<article class="tile {tone}"><h3>{t(h)}</h3><p>{t(d)}</p>
+<p class="links">{self.chev(self.url(page=p), t("more_link"))}</p>{pic}</article>'''
+        cards = ""
+        for n, c in enumerate(COURSES):
+            lis = "".join(f"<li>{e(self.x(name))}</li>" for name, start in MATRIX if start == n)
+            pop = f'<p class="new">{t("stamp")}</p>' if c["popular"] else '<p class="new">&nbsp;</p>'
+            inc = f'<p class="inc">{e(t("c_includes").format(self.cshort(COURSES[n - 1])))}＋</p>' if n else '<p class="inc">&nbsp;</p>'
+            cards += f'''<li class="cc">{pop}<h3>{self.cname(c)}</h3><p class="cp"><b class="num">{c["price"]:,}</b>{"円" if self.lang == "ja" else ""}<small>{t("tax_in")}</small></p>
+<p class="cm">{e(self.x(c["mean"]))}</p><hr>{inc}<ul>{lis}</ul>{self.chev(self.url(page="course", anchor=c["id"]), t("more_link"))}</li>'''
+        hls = "".join(f'''<li><p class="hn"><b>{t(f"hl{k}_n")}</b><span>{t(f"hl{k}_u")}</span></p><p>{t(f"hl{k}_c")}</p></li>''' for k in range(1, 5))
         return f'''<section class="hero"><div class="wrap">
-<div class="ht">
-<p class="eyebrow">{t("eyebrow2")}</p>
+<p class="eyebrow">{t("a_eyebrow")}</p>
 <h1>{t("catch")}</h1>
-<p class="hp">{t("hero_p")}</p>
-<div class="price"><p class="pk">{t("from_price")}</p><p class="pv">{self.yen(2980)}<em>{t("tag_from")}</em></p><p class="pt">{t("tax")}</p></div>
-<p class="cta"><a class="btn shu" href="{self.url(page="course")}">{t("cta_course")}</a><a class="btn line" href="tel:{TEL_INTL}">{t("cta_tel")}<span class="num">{TEL}</span></a></p>
-</div>
-<figure class="hv">{self.img("tsubo", 724, 724, eager=True)}<figcaption>{t("alt_tsubo")}</figcaption></figure>
-<p class="vert" aria-hidden="true">いずみ精肉店</p>
-</div></section>
-<section class="facts"><div class="wrap"><dl>{facts}</dl></div></section>
-
-<section class="sec paper" id="courses"><div class="wrap">
-{self.label("lbl_course")}
-<h2>{t("course_h")}</h2>
-<p class="intro">{t("course_p")} <span class="taxn">{t("tax")}</span></p>
-{self.ladder()}
-<p class="more"><a class="btn ink" href="{self.url(page="course")}">{t("more_course")}</a></p>
+<p class="sub">{t("a_sub")}</p>
+<p class="cta"><a class="pill" href="{self.url(page="course")}">{t("cta_course")}</a>{self.chev("tel:" + TEL_INTL, t("call_link") + " " + TEL)}</p>
+<figure class="hv">{self.img("tsubo", 724, 724, eager=True)}</figure>
 </div></section>
 
-<section class="sec dark"><div class="wrap">
-{self.label("lbl_house")}
-<h2>{t("house_h")}</h2>
-<div class="feats">{feats}</div>
+<section class="tiles"><div class="grid">{tiles}</div></section>
+
+<section class="sec white" id="courses"><div class="wrap">
+<h2 class="big">{t("cmp_title")}</h2>
+<p class="center sub2">{t("course_p")}</p>
+<ol class="cards">{cards}</ol>
+<p class="center">{self.chev(self.url(page="course"), t("cmp_all"))}</p>
 </div></section>
 
-<section class="sec paper2"><div class="wrap split">
-<div>{self.label("lbl_visit")}<h2>{t("s_visit")}</h2><ul class="dots">{visit}</ul>
-<p class="more"><a class="btn ink" href="{self.url(page="guide")}">{t("more_guide")}</a></p></div>
-<div id="access"><h2 class="h3">{t("s_access_short")}</h2>{self.info(short=True)}
-<p class="more"><a class="btn line-ink" href="{self.url(page="access")}">{t("more_access")}</a></p></div>
+<section class="sec gray"><div class="wrap">
+<h2 class="big">{t("hl_title")}</h2>
+<ul class="hls">{hls}</ul>
+</div></section>
+
+<section class="sec white" id="access"><div class="wrap split">
+<div><h2>{t("s_access_short")}</h2><p class="sub2">{t("ac_lead")}</p><p>{self.chev(self.url(page="access"), t("more_access"))}</p></div>
+<div>{self.info(short=True)}</div>
 </div></section>
 {self.faq_block(more=True)}
 {self.reserve()}'''
@@ -220,7 +226,7 @@ class R:
     def info(self, short=False):
         t = self.t
         ja_addr = "" if self.lang == "ja" else f'<p class="taxi"><span>{t("taxi")}</span><b lang="ja">{ADDR_JA}</b></p>'
-        rows = [(t("a_addr"), f'<span>{e(self.x(STORE["addr"]))}</span>{ja_addr}<p class="acts"><a class="btn line-ink sm" href="{MAP_URL}" rel="noopener">{t("map_open")}</a><button class="btn line-ink sm" type="button" data-copy="{e(ADDR_JA)}" data-done="{e(t("map_copied"))}">{t("map_copy")}</button></p>'),
+        rows = [(t("a_addr"), f'<span>{e(self.x(STORE["addr"]))}</span>{ja_addr}<p class="acts"><a class="btn sm" href="{MAP_URL}" rel="noopener">{t("map_open")}</a><button class="btn sm" type="button" data-copy="{e(ADDR_JA)}" data-done="{e(t("map_copied"))}">{t("map_copy")}</button></p>'),
                 (t("a_hours"), f'{t("a_h1")}<br>{t("a_h2")}'),
                 (t("a_tel"), f'<a class="num" href="tel:{TEL_INTL}">{TEL}</a>（{TEL_INTL}）')]
         if not short:
@@ -387,19 +393,6 @@ class R:
 '''
 
 
-def subset_display_font(out):
-    """見出し用の明朝を、日本語ページで使っている字だけに絞って書き出す（中国本土でも外部に取りに行かない）。"""
-    import glob, re
-    chars = set("壱弐参肆伍0123456789,.、。・／（）「」〜ー")
-    for f in glob.glob(os.path.join(out, "**", "index.html"), recursive=True):
-        chars |= set(re.sub(r"<[^>]+>", "", open(f, encoding="utf-8").read()))
-    from fontTools import subset
-    opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["palt", "kern", "liga"]; opt.name_IDs = ["*"]
-    font = subset.load_font(os.path.join(ROOT, "fonts", "ShipporiMinchoB1-ExtraBold.ttf"), opt)
-    sub = subset.Subsetter(opt); sub.populate(text="".join(chars)); sub.subset(font)
-    subset.save_font(font, os.path.join(out, "assets", "fonts", "display.woff2"), opt)
-
-
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -408,10 +401,6 @@ def main():
         shutil.copy(os.path.join(ROOT, "img", f"{k}.jpg"), os.path.join(OUT, "assets", "img", f"{k}.jpg"))
     for f in ("site.css", "site.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
-    os.makedirs(os.path.join(OUT, "assets", "fonts"))
-    for f in os.listdir(os.path.join(ROOT, "fonts")):
-        if f.endswith(".woff2"):
-            shutil.copy(os.path.join(ROOT, "fonts", f), os.path.join(OUT, "assets", "fonts", f))
     urls = []
     for lang in LANGS:
         for page in PAGES:
@@ -421,7 +410,6 @@ def main():
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(r.render())
             urls.append(r.abs())
-    subset_display_font(OUT)
     if MODE == "site":
         with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
