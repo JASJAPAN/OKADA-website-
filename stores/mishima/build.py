@@ -2,31 +2,47 @@
 """三島畜産 鹿児島中央駅店 サイトのビルド。  python3 build.py → ../../dist/mishima/"""
 import html, json, os, shutil
 from content import *
+import intl
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f'{n:,}<small>円（税込）</small>'
-NAV = [("", "トップ"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("access/", "アクセス"), ("faq/", "よくある質問")]
+NAV = [("", "トップ"), ("warayaki/", "藁焼き"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("access/", "アクセス"), ("faq/", "よくある質問")]
+LANGS = [("ja", "", "日本語")] + [(v["code"], v["path"], v["label"]) for v in intl.L.values()]
+HREF = {"ja": "ja", "ko": "ko", "en": "en", "zh-Hant": "zh-Hant", "zh-Hans": "zh-Hans"}
+ALT_ALL = [(HREF[c], p) for c, p, _ in LANGS] + [("x-default", "")]
 TITLES = dict(NAV)
 
 
-def restaurant_ld():
-    return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-            "name": FULL, "alternateName": [NAME, "三島畜産", "Mishima Chikusan Kagoshima-Chuo Station"],
-            "url": SITE_URL + "/", "telephone": TEL_INTL,
-            "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressRegion": "鹿児島県", "addressLocality": "鹿児島市",
-                        "streetAddress": "中央町7-1 地下1階", "addressCountry": "JP"},
-            "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
-            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-            "servesCuisine": ["鹿児島郷土料理", "居酒屋", "黒豚しゃぶしゃぶ", "地鶏料理", "藁焼き"],
-            "priceRange": "¥3,000〜¥4,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
-            "paymentAccepted": "現金, クレジットカード, 電子マネー, QRコード決済", "currenciesAccepted": "JPY",
-            "maximumAttendeeCapacity": 150,
-            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("個室", "掘りごたつ", "貸切", "飲み放題", "英語メニュー")],
-            "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("katsuo", "torisashi", "warayaki", "kakuni")],
-            "description": "JR鹿児島中央駅から徒歩約3分。全150席、掘りごたつの個室で、薩摩地鶏・黒豚・きびなご・枕崎産かつおの藁焼きなど鹿児島の郷土料理を出す居酒屋。2.5時間飲み放題付きコースは3,500円（税込）から。"}
+SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。わらの火で焼く枕崎産かつおのたたきと30日熟成の国産牛、薩摩地鶏の刺身、"
+           "黒豚のしゃぶしゃぶと角煮、釜飯など、鹿児島の郷土料理をお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。"
+           "営業は毎日16時から24時、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
+
+
+def restaurant_ld(lang="ja"):
+    d = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
+         "name": FULL, "alternateName": [NAME, "三島畜産", "Mishima Chikusan", "미시마 치쿠산", "三島畜產", "三岛畜产"],
+         "url": SITE_URL + "/", "telephone": TEL_INTL,
+         "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressRegion": "鹿児島県", "addressLocality": "鹿児島市",
+                     "streetAddress": "中央町7-1 地下1階", "addressCountry": "JP"},
+         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
+         "hasMap": MAP,
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
+         "servesCuisine": ["鹿児島郷土料理", "居酒屋", "藁焼き", "黒豚しゃぶしゃぶ", "地鶏料理", "釜飯"],
+         "priceRange": "¥3,000〜¥10,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
+         "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
+         "maximumAttendeeCapacity": 150,
+         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "掘りごたつ", "貸切", "飲み放題", "英語併記メニュー")],
+         "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("katsuo", "torisashi", "warayaki", "kakuni")],
+         "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES],
+         "description": SUMMARY}
+    if lang != "ja":
+        t = intl.L[lang]
+        d["description"] = t["summary"]
+        d["inLanguage"] = lang
+    return d
 
 
 def crumbs_ld(path):
@@ -35,14 +51,30 @@ def crumbs_ld(path):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
-def page(path, title, desc, body, ld=(), lang="ja", alt=None):
+def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None):
     nav = "".join(f'<a href="/{p}"{" aria-current=\"page\"" if p == path else ""}>{t}</a>' for p, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     url = SITE_URL + "/" + path
     alts = ""
     if alt:
         alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}/{p}">\n' for l, p in alt)
-    en = lang == "en"
+    en = lang != "ja"
+    langsw = "".join(f'<a href="/{p}" lang="{c}" hreflang="{HREF[c]}"{" aria-current=\"true\"" if c == lang else ""}>{lb}</a>' for c, p, lb in LANGS)
+    if T:
+        ids = ["dishes", "course", "visit", "info", "faq"]
+        nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in zip(ids, T["nav"]))
+        home = "/" + T["path"]
+        brand = f'{e(T["store"])}<span>{e(T["store_sub"])}</span>'
+        foot_name, foot_lines = T["store"] + "（三島畜産 鹿児島中央駅店）", f'{e(T["info"][2][1])}<br>{e(T["tel_label"])} <a class="num" href="tel:{TEL_INTL}">{TEL_INTL}</a>　{e(T["info"][0][1])}'
+        foot_links = f'<a href="/" lang="ja">{e(T["ja_site"])}</a>'
+        foot_small = e(T["tax"])
+        bar = f'<a href="#dishes">{e(T["nav"][0])}</a><a class="main num" href="tel:{TEL_INTL}">{TEL}</a><a href="{MAP}" target="_blank" rel="noopener">Map</a>'
+    else:
+        home, brand = "/", "三島畜産<span>鹿児島中央駅店</span>"
+        foot_name, foot_lines = NAME, f'〒{ZIP} {ADDR}<br>電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a>　営業 {HOURS}（定休日なし）'
+        foot_links = "".join(f'<a href="/{p}">{t}</a>' for p, t in NAV)
+        foot_small = f"正式な店名：{FULL}<br>運営：{OPERATOR}　価格はすべて税込です。内容は仕入れにより変わることがあります。"
+        bar = f'<a href="/course/">コース</a><a class="main num" href="tel:{TEL_INTL}">{TEL}</a><a href="/access/">アクセス</a>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -56,7 +88,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
+<meta property="og:locale" content="{og}">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#171411">
 <meta property="og:image" content="{SITE_URL}/assets/img/katsuo.jpg">
@@ -64,23 +96,25 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None):
 <link rel="stylesheet" href="/assets/site.css">
 {lds}</head>
 <body>
-<a class="skip" href="#main">{"Skip to content" if en else "本文へ"}</a>
+<a class="skip" href="#main">{"Skip" if en else "本文へ"}</a>
 <header class="hd"><div class="wrap">
-<a class="brand" href="/">三島畜産<span>鹿児島中央駅店</span></a>
-<nav class="nav" aria-label="メニュー">{nav}<a href="/en/" lang="en"{" aria-current=\"page\"" if en else ""}>English</a></nav>
+<a class="brand" href="{home}">{brand}</a>
+<nav class="nav" aria-label="メニュー">{nav}</nav>
 <a class="tel num" href="tel:{TEL_INTL}">{TEL}</a>
-</div></header>
+</div><div class="langs"><div class="wrap">{langsw}</div></div></header>
 <main id="main">
 {body}
 </main>
 <footer class="ft"><div class="wrap">
-<p class="name">{NAME}</p>
-<p>〒{ZIP} {ADDR}<br>電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a>　営業 {HOURS}（定休日なし）</p>
-<div class="links">{"".join(f'<a href="/{p}">{t}</a>' for p, t in NAV)}<a href="/en/" lang="en">English</a></div>
-<p><small>正式な店名：{FULL}<br>運営：{OPERATOR}　価格はすべて税込です。内容は仕入れにより変わることがあります。</small></p>
+<div class="wara" aria-hidden="true"></div>
+<p class="name">{e(foot_name)}</p>
+<p>{foot_lines}</p>
+<div class="links">{foot_links}</div>
+<div class="links langlinks">{langsw}</div>
+<p><small>{foot_small}</small></p>
 </div></footer>
-<nav class="bar" aria-label="{"Quick links" if en else "すぐ使う"}">
-<a href="/course/">{"Courses" if en else "コース"}</a><a class="main num" href="tel:{TEL_INTL}">{TEL}</a><a href="/access/">{"Access" if en else "アクセス"}</a>
+<nav class="bar" aria-label="quick">
+{bar}
 </nav>
 </body>
 </html>
@@ -104,7 +138,7 @@ def price_rows(link=True):
     out = ""
     for c in COURSES:
         nm = f'<a href="/course/#{c["id"]}">{c["name"]}</a>' if link else c["name"]
-        pop = '<span class="pop">一番人気</span>' if c.get("popular") else ""
+        pop = ""
         note = "・" + c["note"] if c["note"] else ""
         out += (f'<li><p class="pp num">{c["price"]:,}<small>円</small></p><div><h3>{nm}{pop}</h3>'
                 f'<p>{e(c["lead"])}</p><p class="sub">{c["count"]}・2.5時間飲み放題付き{note}</p></div></li>')
@@ -122,60 +156,80 @@ def closing():
 
 def top():
     faq = "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in FAQ[:5])
+    pick = {c["price"]: c for c in COURSES}
+    def occ(label, price, text):
+        c = pick[price]
+        return (f'<li><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
+                f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
+                f'<p class="pp num">{price:,}<small>円</small></p></li>')
     body = f"""<section class="hero">
 {img("katsuo", "わらの火で焼いた枕崎産かつおのたたき", eager=True)}
 <div class="wrap">
 <div>
-<h1><span>鹿児島の郷土料理を、</span><span>掘りごたつの個室で。</span></h1>
-<p class="lead">薩摩地鶏の刺身と炭火のたたき、黒豚の角煮としゃぶしゃぶ、わらの火で焼く枕崎のかつお。鹿児島中央駅から歩いて3分の店で、2名様の個室からお出ししています。</p>
-<p class="meta"><span>鹿児島中央駅 <b>徒歩3分</b></span><span>毎日 <b class="num">16:00〜24:00</b></span><span>コース <b class="num">3,500〜10,000円</b></span></p>
-{telbig()}
+<h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
+<p class="copy"><span>藁火と、</span><span>鹿児島の郷土料理。</span></p>
+<p class="sub2">鹿児島中央駅 徒歩3分<i></i>全席 掘りごたつの個室</p>
+<p class="herotel"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div>
-<p class="yago">三島畜産<small>鹿児島中央駅店</small></p>
 </div></section>
 
-<section class="sec" id="meibutsu"><div class="wrap">
+<section class="sec lead-sec"><div class="wrap">
+<div class="wara" aria-hidden="true"></div>
+<p class="summary">{SUMMARY}</p>
+</div></section>
 
-<h2>鹿児島の名物を、ひと通り</h2>
-<p class="intro">旅行や出張で鹿児島に来た方が、食べておきたいと思う料理を一軒で。</p>
+<section class="sec" id="warabi"><div class="wrap">
+<h2>藁火（わらび）</h2>
+<p class="intro">藁焼きは、燃え上がるわらの炎で食材の表面を焼き、わら特有の香ばしさをまとわせる調理法です。三島畜産では、枕崎産のかつおと、30日熟成の国産牛を藁焼きでお出ししています。</p>
 <div class="block">
-<article class="dish"><figure>{img("torisashi", "薩摩地鶏の刺身と炭火のたたき")}</figure>
-<div><p class="no">薩摩地鶏</p><h3>朝引きの地鶏を、刺身とたたきで</h3>
-<p>鹿児島で地鶏といえば、生で食べる文化があります。朝引きの薩摩地鶏を刺身と炭火のたたきにして、甘い九州の醤油と生姜を添えてお出しします。</p>
-<p class="price">薩摩地鶏刺し 1,078円</p></div></article>
-<article class="dish"><figure>{img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ")}</figure>
-<div><p class="no">藁焼き</p><h3>わらの火で、一気に焼き上げる</h3>
-<p>わらの高い火で表面だけを焼き、香りをまとわせます。枕崎産のかつおのたたきのほか、30日熟成させた国産牛の赤身とロースも藁焼きにしています。</p>
-<p class="price">藁焼きカツオのたたき 1,078円　熟成国産牛 食べ比べ 3,960円</p></div></article>
-<article class="dish"><figure>{img("kakuni", "薩摩黒豚の角煮")}</figure>
-<div><p class="no">黒豚</p><h3>かごしま黒豚を、角煮としゃぶしゃぶで</h3>
-<p>黒豚はじっくり煮込んだ角煮のほか、しゃぶしゃぶ、軟骨の味噌煮、知覧茶を使った溶岩焼きで。締めはさつまうどん、甘味は鹿児島のかき氷「しろくま」です。</p>
-<p class="price">黒豚の角煮 1,078円　黒豚のしゃぶしゃぶ 2,178円</p></div></article>
+<article class="dish"><figure class="ph4">{img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ")}</figure>
+<div class="pair">
+<div><p class="no">かつお</p><h3>枕崎産かつおの、藁焼きたたき</h3>
+<p>表面は香ばしく、中は生のまま。薬味を添えてお出しします。</p>
+<p class="price">藁焼きカツオのたたき <span class="num">1,078円</span></p></div>
+<div><p class="no">熟成牛</p><h3>30日熟成の国産牛を、赤身とロースで</h3>
+<p>赤身とロースを藁焼きにして、ひと皿に盛り合わせます。</p>
+<p class="price">食べ比べ <span class="num">3,960円</span>　赤身・ロース 各 <span class="num">2,728円</span></p></div>
+</div></article>
+</div>
+<p class="more"><a class="link" href="/warayaki/">藁焼きについて</a></p>
+</div></section>
+
+<section class="sec tone" id="meibutsu"><div class="wrap">
+<h2>鹿児島の郷土料理</h2>
+<p class="intro">旅行や出張で鹿児島に来た方が、食べておきたいと思う料理を一軒で。</p>
+<div class="trio block">
+<article><figure class="ph4">{img("torisashi", "薩摩地鶏の刺身と炭火のたたき")}</figure><h3>薩摩地鶏の刺身</h3><p>朝引きの地鶏を刺身と炭火のたたきで。甘い九州の醤油と生姜を添えます。</p><p class="price num">1,078円</p></article>
+<article><figure class="ph4">{img("kakuni", "黒豚の角煮")}</figure><h3>黒豚の角煮としゃぶしゃぶ</h3><p>黒豚は角煮、しゃぶしゃぶ、軟骨の味噌煮、溶岩焼きで。</p><p class="price num">角煮 1,078円　しゃぶしゃぶ 2,178円</p></article>
+<article><figure class="ph4">{img("satsumaage", "さつま揚げの盛り合わせ")}</figure><h3>さつま揚げ、きびなご</h3><p>きびなごはお造りとフライで。締めはさつまうどん、甘味は「しろくま」。</p><p class="price num">各 1,078円</p></article>
 </div>
 <p class="more"><a class="link" href="/menu/">お品書きを見る</a></p>
 </div></section>
 
-<div class="band">{img("sashimi", "鮮魚のお造り三種盛り")}{img("nikuzushi", "黒毛和牛の肉寿司")}{img("satsumaage", "さつま揚げの盛り合わせ")}</div>
-
-<section class="sec tone" id="course"><div class="wrap">
-<div class="head-row"><div><h2>コース</h2></div><a class="link" href="/course/">献立と条件を見る</a></div>
-<p class="intro">鹿児島の料理を組んだ、2.5時間の飲み放題付きのコースです。8,000円と10,000円は、お一人ずつ盛り付けてお出しします。</p>
-<div class="block">{price_rows()}</div>
+<section class="sec" id="course"><div class="wrap">
+<div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>
+<p class="intro">2.5時間の飲み放題付き、3,500円から10,000円まで七つのコースがあります。ここでは席の目的ごとに三つをご紹介します。</p>
+<ol class="prices occs block">
+{occ("会食・接待に", 8000, "天ぷら、黒毛和牛の焼きすき、うなぎか黒毛和牛の釜飯。お一人ずつ盛り付けてお出しします。")}
+{occ("お祝いの席に", 10000, "錦江湾の鮮魚五種、月日貝、かつおの藁焼き。鍋ありは鹿児島県産黒毛和牛のすき焼きです。")}
+{occ("ご宴会に", 4500, "薩摩地鶏の炭火たたき、かつおのたたき、黒豚軟骨の味噌煮。鍋ありは黒豚しゃぶしゃぶかもつ鍋を選べます。")}
+</ol>
+<p class="taxnote">価格はお一人様・税込です。どのコースも鍋なし・鍋ありを選べます。ご予約は2名様から。</p>
 </div></section>
 
-<section class="sec" id="room"><div class="wrap room">
+<section class="sec tone" id="room"><div class="wrap room">
 <figure>{img("room4", "掘りごたつの個室（4名様用）")}<figcaption>掘りごたつの個室（4名様用）</figcaption></figure>
-<div><h2>すべての席が、掘りごたつの個室</h2>
+<div><h2>全席、掘りごたつの個室</h2>
 <p class="intro">足を伸ばして座れます。全150席、2名様から着席で最大150名様までお受けします。</p>
 <div class="rows block" style="margin-top:56px">
 <div><h3>2〜6名様</h3><p>接待や会食、ご家族でのお食事、旅行中の夕食に。</p></div>
-<div><h3>8名様・10名様</h3><p>部署の飲み会、歓送迎会、同窓会に。人数に合わせて部屋をご用意します。</p></div>
-<div><h3>それ以上・貸切</h3><p>着席で最大150名様まで。会社のご宴会は請求書払いもご相談いただけます。</p></div>
+<div><h3>8名様・10名様</h3><p>部署の飲み会、歓送迎会、同窓会に。</p></div>
+<div><h3>それ以上・貸切</h3><p>着席で最大150名様まで。請求書払いもご相談いただけます。</p></div>
 </div>
 <p class="more"><a class="link" href="/private-room/">個室・宴会について</a></p></div>
 </div></section>
 
-<section class="sec tone" id="access"><div class="wrap two">
+<section class="sec" id="access"><div class="wrap two">
 <div><h2>店舗情報</h2>
 <dl class="dl2">
 <div><dt>店名</dt><dd>{NAME}</dd></div>
@@ -189,9 +243,109 @@ def top():
 <p class="more"><a class="link" href="/faq/">質問をすべて見る</a></p></div>
 </div></section>
 {closing()}"""
-    return page("", f"{NAME}｜鹿児島中央駅 徒歩3分の個室居酒屋・鹿児島郷土料理",
-                "JR鹿児島中央駅から徒歩約3分。掘りごたつの個室で、薩摩地鶏・黒豚・きびなご・かつおの藁焼きなど鹿児島の郷土料理をお出しします。全150席、2名様から最大150名様まで。2.5時間飲み放題付きコースは3,500円（税込）から。",
-                body, [restaurant_ld()], alt=[("ja", ""), ("en", "en/"), ("x-default", "")])
+    return page("", f"鹿児島中央駅 徒歩3分の個室居酒屋｜{NAME}【藁焼き・鹿児島郷土料理】",
+                "JR鹿児島中央駅から徒歩約3分の個室居酒屋。わらの火で焼くかつおと熟成牛、薩摩地鶏の刺身、黒豚しゃぶしゃぶなど鹿児島の郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
+                body, [restaurant_ld()], alt=ALT_ALL)
+
+
+# ------------------------------------------------------------ 藁焼き
+def warayaki():
+    body = f'''<section class="ph">{img("katsuo", "", eager=True)}<div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ 藁焼き</p>
+<h1>藁焼き</h1>
+<p class="lead">藁焼きは、稲わらを燃やした火で食材の表面を焼く調理法です。三島畜産 鹿児島中央駅店では、枕崎産のかつおと、30日熟成させた国産牛を藁焼きでお出ししています。</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="wara" aria-hidden="true"></div>
+<h2>藁焼きとは</h2>
+<div class="rows block">
+<div><h3>わらの火の特徴</h3><p>わらは火がつくと一気に燃え上がり、短い時間で高い温度になります。そのため、中まで火を入れずに表面だけを焼くことができます。</p></div>
+<div><h3>香り</h3><p>わらが燃えるときの煙が食材につき、独特の香ばしさが残ります。かつおのたたきが藁焼きで作られてきたのは、この香りのためです。</p></div>
+<div><h3>たたきとの関係</h3><p>かつおのたたきは、表面を焼いて中は生のまま切り分ける料理です。火の入り方が浅いので、生の魚が苦手な方はスタッフにお伝えください。</p></div>
+</div>
+</div></section>
+<section class="sec tone"><div class="wrap">
+<h2>藁焼きの料理</h2>
+<div class="block">
+<article class="dish"><figure class="ph4">{img("katsuo", "藁焼きカツオのたたき")}</figure>
+<div><p class="no">かつお</p><h3>藁焼きカツオのたたき</h3>
+<p>かつおの町として知られる枕崎のかつおを使います。10,000円の極みコースにも「枕崎産かつおの藁焼きたたき 薬味添え」が入ります。</p>
+<p class="price">単品 <span class="num">1,078円</span></p></div></article>
+<article class="dish"><figure class="ph4">{img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ")}</figure>
+<div><p class="no">熟成牛</p><h3>30日熟成国産牛の藁焼き</h3>
+<p>30日熟成させた国産牛を、赤身とロースの二つの部位でご用意しています。両方を盛り合わせた食べ比べもあります。</p>
+<p class="price">赤身 <span class="num">2,728円</span>　ロース <span class="num">2,728円</span>　食べ比べ <span class="num">3,960円</span></p></div></article>
+</div>
+<p class="more links-row"><a class="link" href="/menu/">お品書きを見る</a><a class="link" href="/course/">コースを見る</a></p>
+</div></section>
+{closing()}'''
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": "藁焼きとは何ですか。", "acceptedAnswer": {"@type": "Answer", "text": "稲わらを燃やした火で食材の表面を焼く調理法です。わらは一気に燃え上がって高い温度になるため、中まで火を入れずに表面だけを焼け、煙の香ばしさが食材に残ります。"}},
+        {"@type": "Question", "name": "三島畜産 鹿児島中央駅店の藁焼きは何がありますか。", "acceptedAnswer": {"@type": "Answer", "text": "藁焼きカツオのたたき（1,078円）、30日熟成国産牛の赤身の藁焼き（2,728円）、ロースの藁焼き（2,728円）、赤身とロースの食べ比べ（3,960円）があります。価格は税込です。"}}]}
+    return page("warayaki/", f"藁焼き（かつおのたたき・30日熟成国産牛）｜{NAME}",
+                "藁焼きは稲わらの火で表面だけを焼く調理法。三島畜産 鹿児島中央駅店では枕崎産かつおのたたき（1,078円）と30日熟成国産牛の赤身・ロース（各2,728円、食べ比べ3,960円）を藁焼きでお出しします。",
+                body, [ld, crumbs_ld("warayaki/")])
+
+
+# ------------------------------------------------------------ 外国語（1言語1ページに必要な情報をまとめる）
+def intl_page(code):
+    T = intl.L[code]
+    yen_ = lambda n: f'<span class="num">¥{n:,}</span>'
+    dishes = "".join(
+        f'<article><figure class="ph4">{img(ph, nm)}</figure><h3>{e(nm)}</h3><p class="ja" lang="ja">{e(ja)}</p><p>{e(tx)}</p><p class="price">{yen_(intl.P[pk])}</p></article>'
+        for ph, nm, ja, tx, pk in T["dishes"])
+    more = "".join(f'<li><span>{e(n)}</span><span class="p">{yen_(intl.P[k])}</span></li>' for n, k in T["more"])
+    courses = "".join(f'<li><span>{e(n)}</span><span class="p">{yen_(p)}</span></li>' for n, p in zip(T["courses"], intl.COURSE_PRICES))
+    notes = "".join(f"<li>{e(n)}</li>" for n in T["course_notes"])
+    visit = "".join(f"<div><h3>{e(a)}</h3><p>{e(b_)}</p></div>" for a, b_ in T["visit"])
+    card = "".join(f'<li><p class="jp" lang="ja">{e(ja)}</p><p>{e(tr[code])}</p></li>' for ja, tr in intl.CARD)
+    info = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in T["info"])
+    faq = "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in T["faq"])
+    body = f'''<section class="hero intl">
+{img("katsuo", T["dishes"][0][1], eager=True)}
+<div class="wrap"><div>
+<h1>{e(T["h1"])}<b>{e(T["store"])}</b></h1>
+<p class="copy"><span>{e(T["copy"])}</span></p>
+<p class="sub2">{e(T["sub"])}</p>
+<p class="herotel"><a class="link" href="#visit">{e(T["nav"][2])}</a><span>{e(T["tel_label"])} <a class="num" href="tel:{TEL_INTL}">{TEL_INTL}</a></span></p>
+</div></div></section>
+<section class="sec lead-sec"><div class="wrap"><div class="wara" aria-hidden="true"></div><p class="summary">{e(T["summary"])}</p></div></section>
+<section class="sec" id="dishes"><div class="wrap">
+<h2>{e(T["h_dishes"])}</h2>
+<div class="trio six block">{dishes}</div>
+<h3 class="subh">{e(T["h_more"])}</h3>
+<ul class="oshi narrow">{more}</ul>
+<p class="taxnote">{e(T["tax"])} {e(T["more_note"])}</p>
+</div></section>
+<section class="sec tone" id="course"><div class="wrap">
+<h2>{e(T["h_course"])}</h2>
+<p class="intro">{e(T["course_intro"])}</p>
+<ul class="oshi narrow block">{courses}</ul>
+<ul class="notes" style="margin-top:32px">{notes}</ul>
+</div></section>
+<section class="sec" id="visit"><div class="wrap">
+<h2>{e(T["h_visit"])}</h2>
+<div class="rows block">{visit}</div>
+<h3 class="subh">{e(T["h_card"])}</h3>
+<p class="intro" style="margin-top:12px">{e(T["card_intro"])}</p>
+<ul class="card">{card}</ul>
+<h3 class="subh">{e(T["h_raw"])}</h3>
+<p class="intro" style="margin-top:12px">{e(T["raw"])}</p>
+</div></section>
+<section class="sec tone" id="info"><div class="wrap two">
+<div><h2>{e(T["h_info"])}</h2><dl class="dl2">{info}</dl>
+<p class="more links-row"><a class="link" href="{MAP}" target="_blank" rel="noopener">{e(T["map"])}</a><a class="link" href="/menu/" lang="ja">{e(T["ja_site"])}</a></p></div>
+<div id="faq"><h2>{e(T["h_faq"])}</h2><div class="faq">{faq}</div></div>
+</div></section>
+<section class="closing">{img("warayaki", "")}<div class="wrap"><h2>{e(T["store"])}</h2><p>{e(T["info"][0][1])}</p>
+<p class="telbig"><span>{e(T["tel_label"])}</span><a class="num" href="tel:{TEL_INTL}">{TEL_INTL}</a></p></div></section>'''
+    fq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": code,
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in T["faq"]]}
+    mn = {"@context": "https://schema.org", "@type": "Menu", "inLanguage": code, "name": T["h_dishes"], "url": SITE_URL + "/" + T["path"],
+          "hasMenuSection": [{"@type": "MenuSection", "name": T["h_dishes"], "hasMenuItem":
+              [{"@type": "MenuItem", "name": nm, "description": tx, "offers": {"@type": "Offer", "price": intl.P[pk], "priceCurrency": "JPY"}} for _, nm, _, tx, pk in T["dishes"]] +
+              [{"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": intl.P[k], "priceCurrency": "JPY"}} for n, k in T["more"]]}]}
+    return page(T["path"], T["title"], T["desc"], body, [restaurant_ld(code), mn, fq], lang=code, alt=ALT_ALL, og=T["og"], T=T)
 
 
 # ------------------------------------------------------------ コース
@@ -294,9 +448,9 @@ def room():
 <section class="sec tone"><div class="wrap">
 <h2>こんな席に</h2>
 <div class="rows block">
-<article><h3>会社の宴会</h3><p>忘年会、新年会、歓送迎会、懇親会。2.5時間飲み放題付きのコースは3,500円（税込）から。請求書払いもご相談いただけます。</p></article>
-<article><h3>接待・会食</h3><p>8,000円と10,000円のコースは、お一人ずつ盛り付けてお出しします。県外からのお客様には、鹿児島の名物を揃えたコースを。</p></article>
-<article><h3>旅行・出張の夕食</h3><p>駅から近く、24時まで営業しています。鹿児島の郷土料理をひと通り召し上がれる「鹿児島三大名物堪能コース」があります。</p></article>
+<div><h3>接待・会食</h3><p>2名・4名・6名用の個室でお受けします。8,000円の薫りコースと10,000円の極みコースは、お一人ずつ盛り付けてお出しします（個々盛り）。新幹線の駅から徒歩約3分なので、県外からのお客様との席にもお使いいただけます。</p></div>
+<div><h3>旅行・出張の夕食</h3><p>2名様から個室をご利用いただけます。地鶏刺し、黒豚の角煮、さつま揚げ、きびなご、黒豚しゃぶしゃぶをひと通り召し上がれる「鹿児島三大名物堪能コース」（5,000円・2.5時間飲み放題付き）があります。単品でのご注文もできます。営業は24時までです。</p></div>
+<div><h3>会社の宴会</h3><p>忘年会、新年会、歓送迎会、懇親会に。8名・10名用の個室のほか、人数に合わせて部屋をご用意し、着席で最大150名様までお受けします。2.5時間飲み放題付きのコースは3,500円からで、請求書払いもご相談いただけます。</p></div>
 </div>
 <p class="more"><a class="link" href="/course/">コースを見る</a></p>
 </div></section>
@@ -375,48 +529,12 @@ def faq():
 
 
 # ------------------------------------------------------------ English
-def english():
-    rows = "".join(f'<li><span>{n}</span><span class="p num">¥{c["price"]:,}</span></li>' for n, c in zip(
-        ["Fuyuyoi course (10 dishes, Sun–Thu and holidays only)", "Fuyukaze course (11 dishes)", "Fuyuutage course (12 dishes, most popular)",
-         "Minori course (12 dishes, with seared wagyu)", "Irodori course (13 dishes)", "Kaori course (14 dishes, individually plated)", "Kiwami course (15 dishes, individually plated)"], COURSES))
-    body = f'''<section class="ph">{img("katsuo", "", eager=True)}<div class="wrap">
-<p class="crumb"><a href="/" lang="ja">トップ</a> ／ English</p>
-<h1 style="letter-spacing:.02em">Mishima Chikusan, Kagoshima-Chuo Station</h1>
-<p class="lead">A Kagoshima-cuisine izakaya with private rooms, about three minutes on foot from JR Kagoshima-Chuo Station. Every table is in a private room with sunken (horigotatsu) seating, for two guests up to parties of 150.</p>
-<p class="telbig"><span>Reservations by phone</span><a class="num" href="tel:{TEL_INTL}">+81-99-813-8722</a></p><p class="more" style="margin-top:32px"><a class="link" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a></p>
-</div></section>
-<section class="sec"><div class="wrap two">
-<div><h2 style="letter-spacing:.02em">What we serve</h2>
-<p style="margin-top:28px">Local dishes of Kagoshima: Satsuma jidori chicken as sashimi and charcoal-seared tataki, Kurobuta black pork shabu-shabu and braised pork, kibinago (silver-stripe herring) as sashimi or fried, satsuma-age fish cakes, and bonito from Makurazaki seared over burning straw. Rice is cooked to order in individual kama pots. Shochu from Kagoshima is on the drinks list.</p>
-<p style="margin-top:20px">A menu book with English is available in the restaurant. Please note that several local specialities are served raw (chicken, fish, horse meat); tell the staff if you prefer cooked dishes only.</p>
-<h2 style="letter-spacing:.02em;margin-top:96px">Set courses</h2>
-<p>All courses include 2.5 hours of all-you-can-drink (2 hours on Fridays, Saturdays and days before holidays). Prices are per person, tax included, for two or more guests. Each price is offered with or without a hot pot. Without drinks, each course is ¥1,000 less.</p>
-<ul class="oshi" style="margin-top:12px">{rows}<li><span>Kagoshima Three Specialities course (with Kurobuta shabu-shabu)</span><span class="p num">¥5,000</span></li></ul>
-<p style="margin-top:12px;font-size:14.5px">From 26 December to 3 January, courses are ¥500 more per person. Single dishes start at about ¥500; see the <a href="/menu/" lang="ja">à la carte menu (Japanese)</a>.</p></div>
-<div><h2 style="letter-spacing:.02em">Hours and access</h2>
-<dl class="dl2">
-<div><dt>Hours</dt><dd>16:00–24:00 daily<br>Last order: food 23:00, drinks 23:30</dd></div>
-<div><dt>Closed</dt><dd>No regular closing day. Please call about the New Year period.</dd></div>
-<div><dt>Address</dt><dd>{ADDR_EN}<br><span lang="ja">〒{ZIP} {ADDR}</span></dd></div>
-<div><dt>Access</dt><dd>About 3 minutes on foot from JR Kagoshima-Chuo Station (Shinkansen). About 3 minutes from Takamibashi tram stop.</dd></div>
-<div><dt>Seats</dt><dd>150, all in private rooms with sunken seating</dd></div>
-<div><dt>Payment</dt><dd>Cash; Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay; Alipay, WeChat Pay, PayPay; transit IC cards</dd></div>
-<div><dt>Smoking</dt><dd>Separate smoking area</dd></div>
-<div><dt>Children</dt><dd>Welcome</dd></div>
-<div><dt>Parking</dt><dd>None. Coin-operated car parks are nearby.</dd></div>
-<div><dt>Booking</dt><dd>By phone: <a class="num" href="tel:{TEL_INTL}">+81-99-813-8722</a> (from Japan: {TEL})</dd></div>
-</dl></div>
-</div></section>'''
-    ld = restaurant_ld(); ld["description"] = "Kagoshima-cuisine izakaya with private rooms, about 3 minutes on foot from JR Kagoshima-Chuo Station. Satsuma chicken, Kurobuta pork shabu-shabu, straw-seared bonito. Courses with 2.5 hours of all-you-can-drink from ¥3,500."
-    return page("en/", "Mishima Chikusan Kagoshima-Chuo Station | Private-room izakaya, Kagoshima local cuisine",
-                "Private-room izakaya 3 minutes from JR Kagoshima-Chuo Station serving Kagoshima local cuisine: Satsuma chicken, Kurobuta pork shabu-shabu, straw-seared bonito. Open 16:00–24:00 daily. Courses with all-you-can-drink from ¥3,500.",
-                body, [ld], lang="en", alt=[("ja", ""), ("en", "en/"), ("x-default", "")])
-
-
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
-    pages = {"": top(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq(), "en/": english()}
+    pages = {"": top(), "warayaki/": warayaki(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq()}
+    for code, T in intl.L.items():
+        pages[T["path"]] = intl_page(code)
     for path, htm in pages.items():
         d = os.path.join(OUT, path)
         os.makedirs(d, exist_ok=True)
@@ -426,8 +544,12 @@ def main():
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(OUT, "assets", "img"))
     open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#171411"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#c2a36b" font-family="serif">三</text></svg>')
-    sm = "".join(f"<url><loc>{SITE_URL}/{p}</loc></url>" for p in pages)
-    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
+    import datetime
+    today = datetime.date.today().isoformat()
+    xl = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE_URL}/{p}"/>' for h, p in ALT_ALL)
+    lp = {p for _, p in ALT_ALL}
+    sm = "".join(f"<url><loc>{SITE_URL}/{p}</loc><lastmod>{today}</lastmod>{xl if p in lp else ''}</url>" for p in pages)
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print("built", len(pages), "pages →", os.path.normpath(OUT))
 

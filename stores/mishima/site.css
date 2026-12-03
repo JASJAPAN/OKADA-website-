@@ -218,3 +218,87 @@ h1,h2,h3{font-family:var(--f-min);font-weight:400;margin:0;line-height:1.6;lette
   .hero>img{animation:settle 2.4s cubic-bezier(.2,.6,.2,1) both}
   @keyframes settle{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
 }
+
+/* ===== 2026-12 ブランドの軸「藁火」：藁束の平行線、写真の統一処理、用途別コース、外国語ページ ===== */
+.wara{height:26px;width:120px;margin:0 0 44px;background:repeating-linear-gradient(90deg,var(--wara) 0 1px,transparent 1px 9px);opacity:.75;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+.sec h2{position:relative;padding-top:34px}
+.sec h2::before{content:"";position:absolute;left:0;top:0;width:46px;height:14px;background:repeating-linear-gradient(90deg,var(--wara) 0 1px,transparent 1px 9px);opacity:.8}
+.two h2,.room h2{padding-top:34px}
+.ft .wara{margin-bottom:36px}
+.closing h2{padding-top:0}.closing h2::before{display:none}
+
+/* 写真：暖色に寄せて白い皿と明るい木目を落ち着かせ、周辺を少し落とす */
+.dish figure img,.trio figure img,.band img,.room figure img{filter:brightness(.9) saturate(.86) contrast(1.06) sepia(.09)}
+figure.ph4{position:relative;margin:0;overflow:hidden}
+figure.ph4 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+figure.ph4::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(23,20,17,.34) 100%)}
+.dish figure.ph4::after{display:none}
+.dish{grid-template-columns:5fr 6fr;gap:88px}
+.dish:nth-child(even){grid-template-columns:6fr 5fr}
+.dish .price .num{color:var(--ink);font-size:17px}
+
+/* 最初の一面 */
+.hero .wrap{grid-template-columns:1fr}
+.hero h1{font-family:var(--f-go);font-size:13px;letter-spacing:.3em;line-height:1.8;color:var(--wara);text-shadow:none}
+.hero h1 b{display:block;font-family:var(--f-min);font-weight:400;font-size:clamp(20px,2.4vw,26px);letter-spacing:.34em;color:var(--ink);margin-top:10px}
+.hero .copy{font-family:var(--f-min);font-size:clamp(30px,5.4vw,64px);letter-spacing:.14em;line-height:1.6;margin-top:44px;text-shadow:0 2px 22px rgba(0,0,0,.45)}
+.hero .copy span{display:inline-block}
+.hero .sub2{margin-top:30px;font-size:14.5px;letter-spacing:.2em;color:#ddd5c7;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.hero .sub2 i{width:34px;height:1px;background:var(--wara)}
+.herotel{margin-top:54px;display:flex;flex-wrap:wrap;align-items:baseline;gap:18px 44px}
+.herotel span{font-size:12.5px;letter-spacing:.2em;color:var(--soft)}
+.herotel span a{font-family:var(--f-min);font-size:22px;letter-spacing:.1em;color:var(--ink);text-decoration:none;margin-left:10px}
+.hero.intl .copy{font-size:clamp(26px,4.2vw,50px);letter-spacing:.06em}
+.hero.intl h1{letter-spacing:.14em}.hero.intl h1 b{letter-spacing:.14em}
+@media(max-width:700px){.hero .wrap{margin-top:-40px}.hero h1{font-size:11.5px;letter-spacing:.2em}.hero h1 b{font-size:19px}.hero .copy{font-size:30px;margin-top:26px;letter-spacing:.08em}.hero.intl .copy{font-size:25px}.hero .sub2{font-size:13px;letter-spacing:.1em}.herotel{margin-top:36px}}
+
+/* 一段落の紹介 */
+.lead-sec{padding:110px 0 30px}
+.summary{font-family:var(--f-min);font-size:clamp(16.5px,1.7vw,19px);line-height:2.3;letter-spacing:.08em;max-width:44em;color:#e4dccd}
+@media(max-width:860px){.lead-sec{padding:72px 0 10px}}
+
+/* 三つ並び（写真は縦長） */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 44px}
+.trio h3{font-size:19px;margin-top:26px;letter-spacing:.12em}
+.trio p{margin-top:12px;color:#d8d0c2;font-size:14.5px}
+.trio .price{font-family:var(--f-min);color:var(--ink);font-size:16px;letter-spacing:.06em}
+.trio .ja{font-size:12px;color:var(--soft);margin-top:4px;letter-spacing:.08em}
+@media(max-width:860px){.trio{grid-template-columns:1fr 1fr;gap:44px 18px}.trio h3{font-size:16.5px}}
+@media(max-width:480px){.trio:not(.six){grid-template-columns:1fr}}
+
+/* 用途別コース */
+.occs li{grid-template-columns:9em 1fr auto;gap:8px 48px}
+.occs .occ{font-size:13px;letter-spacing:.2em;color:var(--wara);padding-top:6px}
+.occs .pp{text-align:right}
+@media(max-width:700px){.occs li{grid-template-columns:1fr}.occs .pp{text-align:left;order:3;margin-top:8px}}
+
+/* 言語切り替え */
+.langs{border-top:1px solid var(--line-2)}
+.langs .wrap{display:flex;justify-content:flex-end;gap:22px;font-size:11.5px;letter-spacing:.12em;padding:7px 0}
+.langs a{text-decoration:none;color:var(--soft)}
+.langs a[aria-current]{color:var(--wara)}
+.langs a:hover{color:var(--ink)}
+.langlinks{font-size:12.5px;margin:0 0 30px}
+@media(max-width:860px){.langs .wrap{justify-content:flex-start;gap:18px;overflow-x:auto;white-space:nowrap}}
+html{scroll-padding-top:120px}
+
+/* 外国語ページ */
+.subh{font-size:19px;margin-top:88px;letter-spacing:.1em}
+.oshi.narrow{max-width:760px}
+.oshi.narrow.block{margin-top:56px}
+.card{list-style:none;margin:28px 0 0;padding:0;max-width:760px;border:1px solid var(--line)}
+.card li{padding:22px 28px;border-bottom:1px solid var(--line-2)}
+.card li:last-child{border-bottom:0}
+.card .jp{font-family:var(--f-min);font-size:19px;letter-spacing:.08em;color:var(--ink)}
+.card p+p{font-size:13.5px;color:var(--soft);margin-top:4px}
+:lang(ko) body,:lang(ko){--f-min:"Nanum Myeongjo","AppleMyungjo","Batang","Noto Serif KR",serif;--f-go:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+:lang(zh-Hant){--f-min:"Songti TC","PMingLiU","Noto Serif TC","Noto Serif CJK TC",serif;--f-go:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+:lang(zh-Hans){--f-min:"Songti SC","SimSun","Noto Serif SC","Noto Serif CJK SC",serif;--f-go:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+:lang(en){--f-min:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--f-go:"Helvetica Neue",Arial,system-ui,sans-serif}
+:lang(en) body,:lang(ko) body{letter-spacing:.01em}
+:lang(en) h1,:lang(en) h2,:lang(en) h3,:lang(ko) h2,:lang(ko) h3{letter-spacing:.02em}
+[lang="ja"]{--f-min:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;--f-go:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;font-family:var(--f-go)}
+.card .jp[lang="ja"]{font-family:var(--f-min)}
+.dish .pair>div+div{margin-top:64px;padding-top:56px;border-top:1px solid var(--line-2)}
+.langs .wrap{padding:5px 0}
