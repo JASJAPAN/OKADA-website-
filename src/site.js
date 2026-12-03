@@ -46,7 +46,7 @@
       var mo = now.getUTCMonth() + 1, d = now.getUTCDate();
       var min = now.getUTCHours() * 60 + now.getUTCMinutes();
       var closedDay = (mo === 12 && d === 31) || (mo === 1 && d === 1);
-      var open = !closedDay && ((min >= 660 && min < 840) || (min >= 1020 && min < 1320));
+      var open = !closedDay && ((min >= 660 && min < 840) || (min >= 1080 && min < 1320));
       var span = el.querySelector('span');
       if (!el.dataset.hours) el.dataset.hours = span.textContent;
       span.textContent = (open ? el.dataset.open : el.dataset.closed) + '｜' + el.dataset.hours.replace(/^[^0-9]*/, '');

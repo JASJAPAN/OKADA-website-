@@ -438,13 +438,13 @@ h1,h2,h3{font-weight:400}
 .band{gap:2px;background:var(--sumi)}
 
 /* 開幕 */
-.intro{display:none}
-.js .intro{display:flex;position:fixed;inset:0;z-index:90;background:#0f0c0a;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;animation:introOut 2.3s cubic-bezier(.6,0,.2,1) forwards}
-.intro b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,6vw,36px);letter-spacing:.5em;margin-right:-.5em;color:#f3ebdd;animation:introIn 1.2s ease-out both}
-.intro span{font-family:var(--f-num);font-size:12px;letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:var(--gold);animation:introIn 1.2s .25s ease-out both}
+.x-splash{display:none}
+.js .x-splash{display:flex;position:fixed;inset:0;z-index:90;background:#0f0c0a;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;animation:introOut 2.3s cubic-bezier(.6,0,.2,1) forwards}
+.x-splash b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,6vw,36px);letter-spacing:.5em;margin-right:-.5em;color:#f3ebdd;animation:introIn 1.2s ease-out both}
+.x-splash span{font-family:var(--f-num);font-size:12px;letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:var(--gold);animation:introIn 1.2s .25s ease-out both}
 @keyframes introIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes introOut{0%,62%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.js .intro{display:none}}
+@media(prefers-reduced-motion:reduce){.js .x-splash{display:none}}
 .ft{padding-top:84px}.ft .name{letter-spacing:.3em;font-weight:400}
 
 /* ================= v4: 記号を減らし、主役を決める ================= */
@@ -486,3 +486,18 @@ h1,h2,h3{font-weight:400}
   html[lang="en"] .hero2 h1{font-size:42px;line-height:1.1}
   html:not([lang="ja"]) .hero2 .wrap.hero2-in{grid-template-columns:320px minmax(0,1fr) 280px}
 }
+
+/* v5: 追加ブロック */
+.quick{margin-top:64px;padding:34px 30px;border:1px solid rgba(185,160,112,.32);max-width:760px}
+.quick h3{font-family:var(--f-display);font-weight:500;font-size:19px;letter-spacing:.12em;color:#f6efe2;margin-bottom:12px}
+.quick p{font-size:14.5px;line-height:2;color:#d8cebd}
+.recog{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
+.recog li{padding:18px 0;border-top:1px solid rgba(185,160,112,.28);font-size:14.5px;letter-spacing:.06em;color:#eee4d2}
+.recog li small{display:block;font-size:11px;letter-spacing:.24em;color:var(--gold,#b9a070);margin-bottom:6px;text-transform:uppercase}
+@media(min-width:900px){.recog{grid-template-columns:1fr 1fr;gap:40px}}
+.eps{display:grid;gap:28px;margin-top:8px}
+.eps blockquote{margin:0;padding:30px 28px;border-left:1px solid rgba(185,160,112,.6);font-family:var(--f-display);font-size:16.5px;line-height:2.1;letter-spacing:.06em;color:#f1e8d8}
+@media(min-width:900px){.eps{grid-template-columns:1fr 1fr;gap:48px}}
+.ft .sns{margin-top:18px}.ft .sns a{color:inherit;letter-spacing:.1em;border-bottom:1px solid rgba(185,160,112,.5);padding-bottom:2px;text-decoration:none}
+
+.pillars h3,.quick h3,.sub h3{text-wrap:balance}

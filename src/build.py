@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "dist", STORE_ID)
 PAGES = ["top", "course", "anniv"]
 PATH = {"top": "", "course": "course/", "anniv": "celebrations/"}
-IMGS = ["steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut"]
+IMGS = ["steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
 
@@ -95,7 +95,8 @@ class R:
 <p class="name">{e(self.x(STORE["name"]))}</p>
 <p>{e(self.x(STORE["addr"]))}<br><span class="num">{TEL}</span>（+81-99-248-7400）</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("anniv")}>{t("nav_anniv")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
-<p style="margin-top:24px">{t("foot_note")}<br>{t("foot_op")}</p>
+<p class="sns"><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener">{t("insta")}</a></p>
+<p style="margin-top:24px">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick">
 <a {self.href("course")}>{t("nav_course")}</a>
@@ -120,7 +121,7 @@ class R:
 
     def form(self):
         t = self.t
-        times = [f"{h}:{m}" for h in (11, 12, 13) for m in ("00", "30")] + [f"{h}:{m}" for h in range(17, 22) for m in ("00", "30")]
+        times = [f"{h}:{m}" for h in (11, 12, 13) for m in ("00", "30")] + [f"{h}:{m}" for h in range(18, 22) for m in ("00", "30")]
         times = [x for x in times if x != "13:30" or True]
         topt = "".join(f"<option>{x}</option>" for x in times)
         popt = "".join(f"<option>{n}{t('people_unit')}</option>" for n in range(1, 21))
@@ -177,12 +178,12 @@ class R:
             ("i_name", e(self.x(STORE["name"])) + ("" if self.lang == "ja" else f'<br><span lang="ja">{STORE["full"][0]}</span>')),
             ("i_addr", e(self.x(STORE["addr"])) + ("" if self.lang == "ja" else f'<br><span lang="ja">{STORE["addr_ja"]}</span>')),
             ("i_tel", f'<a class="num" href="tel:{TEL_INTL}">{TEL}</a>（+81-99-248-7400）'),
-            ("i_hours", t("i_hours_v")), ("i_closed", t("i_closed_v")), ("i_seats", t("i_seats_v")),
+            ("i_hours", t("i_hours_v")), ("i_closed", t("i_closed_v")), ("i_seats", t("i_seats_v")), ("i_smoke", t("i_smoke_v")),
             ("i_access", t("i_access_v")), ("i_pay", t("i_pay_v")), ("i_lang", t("i_lang_v"))))
         mapq = "https://www.google.com/maps/search/?api=1&query=" + "%E3%81%8D%E3%82%8A%E3%81%97%E3%81%BE%E7%89%A7%E5%A0%B4+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA3-5"
         dishes = (f'<article class="lead rv"><figure>{self.img("sushi", None)}</figure><div><h3>{e(t("s1_n"))}</h3><p>{e(t("s1_d"))}</p></div></article><div class="sub">'
                   + "".join(f'<article class="rv"><figure>{self.img(k, None)}</figure><h3>{e(t(nm))}</h3><p>{e(t(d))}</p></article>'
-                            for k, nm, d in (("aburi", "s2_n", "s2_d"), ("rossini", "s3_n", "s3_d"), ("steak", "s4_n", "s4_d"))) + "</div>")
+                            for k, nm, d in (("aburi", "s2_n", "s2_d"), ("rossini", "s3_n", "s3_d"), ("sirloin", "s4_n", "s4_d"))) + "</div>")
         tabs = "".join(
             f'<button type="button" role="tab" data-tab="{c["id"]}" aria-selected="{"true" if c["popular"] else "false"}">'
             f'{"<span class=dot></span>" if c["popular"] else ""}<span class="en">{c["en"]}</span><span class="num">{self.yen_plain(f"{c["price"]:,}")}</span></button>' for c in COURSES)
@@ -204,7 +205,7 @@ class R:
 <p class="lead">{t("hero_p")}</p>
 <div class="btns"><a class="btn solid" {self.href("top", "reserve")}>{t("cta_reserve")}</a><a class="btn" {self.href("course")}>{t("cta_course")}</a></div>
 </div></div>
-<div class="wrap"><p class="place rv"><span>{e(self.x(STORE["name"]))}</span><span>{t("info_h")}</span><span class="num">11:00–14:00 / 17:00–22:00</span></p></div></section>
+<div class="wrap"><p class="place rv"><span>{e(self.x(STORE["name"]))}</span><span>{t("info_h")}</span><span class="num">11:00–14:00 / 18:00–22:00</span></p></div></section>
 
 <section class="sec way" id="about"><div class="wrap">
 <div class="way-top"><div><span class="kicker">Our way</span><h2 class="rv">{t("about_h")}</h2></div><figure class="rv d1">{self.img("cut", None)}</figure></div>
@@ -226,7 +227,7 @@ class R:
 <p class="more"><a class="btn" {self.href("course")}>{t("course_more")}</a></p>
 </div></section>
 
-<div class="band">{self.img("sushi", None)}{self.img("rossini", None)}{self.img("aburi", None)}</div>
+<div class="band">{self.img("b1", None)}{self.img("b2", None)}{self.img("b3", None)}</div>
 
 <section class="sec" id="lunch"><span class="bigword" aria-hidden="true">Lunch</span><div class="wrap duo frame">
 <figure>{self.img("spread", None)}</figure>
@@ -240,7 +241,7 @@ class R:
 <p class="more"><a class="btn" {self.href("course", "lunch")}>{t("nav_course")}</a></p></div>
 </div></section>
 
-<section class="stmt" id="celebrate">{self.img("room", None)}
+<section class="stmt" id="celebrate">{self.img("cele", None)}
 <div class="wrap"><span class="kicker rv">Celebrations</span><h2 class="rv d1">{"".join("<span>"+x+"</span>" for x in t("anniv_h").replace("、","、|").replace("，","，|").split("|"))}</h2>
 <p class="rv d2">{t("anniv_p")}</p>
 <p class="more rv d2"><a class="btn" {self.href("anniv")}>{t("nav_anniv")}</a></p></div>
@@ -250,12 +251,15 @@ class R:
 <figure>{self.img("room", None)}</figure>
 <div><span class="kicker">The room</span><h2>{t("seat_h")}</h2><span class="rule"></span>
 <p class="intro">{t("seat_p")}</p></div>
-</div></section>
+</div>
+<div class="wrap"><div class="quick rv"><h3>{t("quick_k")}</h3><p>{t("quick_p")}</p></div>
+<ul class="recog rv"><li><small>{t("rec_k")}</small>{t("rec1")}</li><li><small>{t("rec_k")}</small>{t("rec2")}</li></ul></div>
+</section>
 
 <section class="sec paper" id="access"><span class="bigword" aria-hidden="true">Access</span><div class="wrap">
 <span class="kicker">Hours &amp; access</span><h2>{t("info_h")}</h2><span class="rule"></span>
 <div class="info"><dl>{info}</dl>
-<div class="mapbox"><p class="status" data-open="{e(t("open_now"))}" data-closed="{e(t("closed_now"))}"><i></i><span>11:00–14:00 / 17:00–22:00</span></p><p class="addr" lang="ja" data-addr>{STORE["addr_ja"]}</p>
+<div class="mapbox"><p class="status" data-open="{e(t("open_now"))}" data-closed="{e(t("closed_now"))}"><i></i><span>11:00–14:00 / 18:00–22:00</span></p><p class="addr" lang="ja" data-addr>{STORE["addr_ja"]}</p>
 <p class="hint">{t("map_hint")}</p>
 <div class="btns"><a class="btn" href="{mapq}" target="_blank" rel="noopener">{t("map_open")}</a>
 <button class="btn" type="button" data-copy data-done="{e(t("map_copied"))}">{t("map_copy")}</button></div>
@@ -337,7 +341,7 @@ class R:
 
 <section class="sec"><div class="wrap duo frame">
 <figure>{self.img("dessert", None, eager=True)}</figure>
-<figure>{self.img("spread", None)}</figure>
+<figure>{self.img("glass", None)}</figure>
 </div></section>
 
 <section class="sec paper"><div class="wrap">
@@ -347,9 +351,14 @@ class R:
 </div></section>
 
 <section class="sec"><div class="wrap duo flip">
-<figure>{self.img("room", None)}</figure>
+<figure>{self.img("room2", None)}</figure>
 <div><span class="kicker">Surprise</span><h2>{t("flow_h")}</h2><span class="rule"></span>
 <ol class="flow"><li>{t("flow1")}</li><li>{t("flow2")}</li><li>{t("flow3")}</li></ol></div>
+</div></section>
+
+<section class="sec deep"><div class="wrap">
+<span class="kicker">Stories</span><h2>{t("ep_h")}</h2><span class="rule"></span>
+<div class="eps"><blockquote>{t("ep1")}</blockquote><blockquote>{t("ep2")}</blockquote></div>
 </div></section>
 {self.reserve()}'''
 
@@ -371,17 +380,19 @@ class R:
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("steak", "sushi", "room")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0843", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "千日町3-5 くらかわビル1階"},
-            "servesCuisine": ["和牛ステーキ", "肉寿司", "Wagyu steak", "Wagyu sushi"],
+            "servesCuisine": ["和牛ステーキ", "肉寿司", "Wagyu steak", "Wagyu sushi"], "description": self.t("d_top"),
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Private rooms", "value": True}],
+            "award": ["サントリー 神泡超達人店"],
             "priceRange": "¥1,800〜¥15,000", "acceptsReservations": True,
             "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, Alipay, WeChat Pay, PayPay",
             "openingHoursSpecification": [
                 {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": o, "closes": c}
-                for o, c in (("11:00", "14:00"), ("17:00", "22:00"))],
+                for o, c in (("11:00", "14:00"), ("18:00", "22:00"))],
             "specialOpeningHoursSpecification": [
                 {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}],
             "hasMenu": self.canonical(page="course"),
-            "sameAs": ["https://www.hotpepper.jp/strJ003737356/", "https://tabelog.com/kagoshima/A4601/A460101/46014710/", "https://r.gnavi.co.jp/fbxs200/", "https://restaurant.ikyu.com/121127/"],
+            "smokingAllowed": False, "sameAs": ["https://www.instagram.com/kirishimafarm/", "https://www.hotpepper.jp/strJ003737356/", "https://tabelog.com/kagoshima/A4601/A460101/46014710/", "https://r.gnavi.co.jp/fbxs200/", "https://restaurant.ikyu.com/121127/"],
             "availableLanguage": ["ja", "en", "zh"],
         }
         out = [rest]
@@ -439,8 +450,8 @@ def build_site():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, "assets", "img"))
     for k in IMGS:
-        shutil.copy(os.path.join(ROOT, "img3", f"{k}.jpg"), os.path.join(OUT, "assets", "img", f"{k}.jpg"))
-    shutil.copy(os.path.join(ROOT, "img3", "og.jpg"), os.path.join(OUT, "assets", "img", "og.jpg"))
+        shutil.copy(os.path.join(ROOT, "img4", f"{k}.jpg"), os.path.join(OUT, "assets", "img", f"{k}.jpg"))
+    shutil.copy(os.path.join(ROOT, "img4", "og.jpg"), os.path.join(OUT, "assets", "img", "og.jpg"))
     for f in ("site.css", "site.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
     urls = []
@@ -478,7 +489,7 @@ def build_preview():
             views.append(f'<div class="view" data-view="{lang}-{page}" lang="{HTML_LANG[lang]}" hidden>\n{r.body()}\n</div>')
     imgs = {}
     for k in IMGS:
-        with open(os.path.join(ROOT, "img3", f"{k}.jpg"), "rb") as f:
+        with open(os.path.join(ROOT, "img4", f"{k}.jpg"), "rb") as f:
             imgs[k] = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
     css = read("site.css")
     js = read("site.js")
