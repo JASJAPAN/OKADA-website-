@@ -65,20 +65,20 @@ def header(page):
 def footer():
     links = '<a href="/">トップ</a>' + "".join(f'<a href="{PATH[p]}">{t}</a>' for p, t in NAV)
     return f"""<footer class="ft"><div class="wrap">
-<p class="name">四季家 天文館店</p>
-<p>{TAG}<br>〒{ZIP} {ADDR}<br><span class="num">{TEL}</span></p>
+<p class="name">四季家</p>
+<p>{FULL}<br>〒{ZIP} {ADDR}<br><span class="num">{TEL}</span>　{ACCESS}</p>
 <div class="links">{links}</div>
 <small>料理写真はイメージです。内容・価格は仕入れにより変わることがあります。価格はすべて税込です。</small>
 </div></footer>
-<nav class="bar" aria-label="予約"><a href="/course/">コースを見る</a><a class="main" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>"""
+<nav class="bar" aria-label="予約"><a href="/course/">品書き</a><a class="main" href="tel:{TEL_INTL}">電話で予約　{TEL}</a></nav>"""
 
 
-def reserve(policy=False):
-    pol = f'<p class="policy">{CANCEL}</p>' if policy else ""
-    return f"""<section class="sec tint rsv" id="reserve"><div class="wrap">
-<h2>ご予約はお電話で</h2>
-<a class="num-big num" href="tel:{TEL_INTL}">{TEL}</a>
-<p>営業時間中（16:00〜）に承ります。年中無休</p>{pol}
+def reserve():
+    return f"""<section class="sec dark rsv" id="reserve"><div class="wrap">
+<h2>ご予約</h2>
+<a class="big num" href="tel:{TEL_INTL}">{TEL}</a>
+<p>お電話で承ります。営業時間 16:00〜／年中無休</p>
+<a class="btn" href="tel:{TEL_INTL}">電話で予約する</a>
 </div></section>"""
 
 
@@ -86,90 +86,106 @@ def faq(items):
     return '<div class="faq">' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items) + "</div>"
 
 
-def tiles():
-    out = ""
+def head(tag, h2, lead="", level="h2"):
+    return f'<div class="head"><span class="tag" aria-hidden="true">{tag}</span><div><{level}>{h2}</{level}>{f"<p class=lead>{lead}</p>" if lead else ""}</div></div>'
+
+
+def fig(k, name="", sub="", cls="ph45", eager=False):
+    cap = f'<figcaption class="cap">{f"<b>{name}</b>" if name else ""}{sub}</figcaption>' if (name or sub) else ""
+    return f'<figure class="{cls}">{img(k, eager)}{cap}</figure>'
+
+
+def shinagaki():
+    """冬コース6種の品書き。写真のカードを並べず、献立表の形で6つとも見せる。"""
+    li = ""
     for c in COURSES:
-        d = f'<span class="d lim">{c["limit"]}</span>' if c.get("limit") else '<span class="d">毎日</span>'
-        out += f'<a class="tile" href="/course/#{c["id"]}">{img(COURSE_IMG[c["id"]])}<span class="p num">{yen(c["price"])}</span><span class="n">{c["name"]}　{c["n"][0]}品</span>{d}</a>'
-    return f'<div class="tiles">{out}</div>'
+        lim = f'<em>{c["limit"]}</em>' if c.get("limit") else ""
+        dishes = COMPARE[c["id"]][1].replace("／", "・")
+        li += f'<li><a href="/course/#{c["id"]}"><span class="n">{c["name"].replace("コース", "")}{lim}</span><span class="p num">{yen(c["price"])}</span><span class="d">{e(dishes)}　全{c["n"][0]}品</span></a></li>'
+    return f'<ul class="shina">{li}</ul>'
 
 
-def grid(items, cls=""):
-    return f'<div class="grid {cls}">' + "".join(f'<figure>{img(k)}<figcaption>{n}{f"<span>{p}</span>" if p else ""}</figcaption></figure>' for k, n, p in items) + "</div>"
+ASSURE = '<div class="assure"><div><b class="num">3,500円〜</b><span>飲み放題付き</span></div><div><b class="num">2〜70名</b><span>扉付きの個室</span></div><div><b>徒歩2分</b><span>天文館通電停</span></div></div>'
+NOMI = "飲み放題は日曜〜木曜が時間無制限、金曜・土曜・祝前日は2時間制です。"
 
 
 def info_block():
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
         ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a class="num" href="tel:{TEL_INTL}">{TEL}</a>'),
-        ("営業時間", "<br>".join(f"{d}　{h}<br><small>{lo}</small>" for d, h, lo in HOURS)), ("定休日", "なし"),
-        ("アクセス", ACCESS + "。駐車場なし"), ("お支払い", "現金・クレジットカード（銀聯含む）・交通系IC・iD・QUICPay・PayPay・楽天ペイ・au PAY・Alipay・WeChat Pay")))
+        ("営業時間", "<br>".join(f"{d}　{h}<br><small>{lo}</small>" for d, h, lo in HOURS)), ("定休日", "なし（年中無休）"),
+        ("アクセス", ACCESS + "。駐車場はありません"), ("個室", "全席扉付きの完全個室。2名様〜最大70名様"),
+        ("ご予算", "飲み放題付きコース 3,500円〜8,000円（税込）"),
+        ("お支払い", "現金・クレジットカード（銀聯含む）・交通系IC・iD・QUICPay・PayPay・楽天ペイ・au PAY・Alipay・WeChat Pay")))
     mapq = "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%AD%A3%E5%AE%B6+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA1-26"
     return f"""<div class="info"><dl class="rows">{info}</dl>
-<div class="map"><p class="status" data-status><i></i><span>16:00〜</span></p><p class="addr">{ADDR}</p><p class="note">{ACCESS}。エレベーターで7階へ</p>
-<div class="btns"><a class="btn" href="{mapq}" target="_blank" rel="noopener">Googleマップで開く</a></div></div></div>"""
+<div class="map"><p class="status" data-status><i></i><span>16:00〜</span></p><p class="addr">{ADDR}</p><p class="fine">{ACCESS}。エレベーターで7階へお上がりください。</p>
+<a class="btn line" href="{mapq}" target="_blank" rel="noopener">Googleマップで開く</a></div></div>"""
 
 
-def ph(page, h1, lead, jump=""):
+def ph(page, tag, h1, lead, jump=""):
     return f"""<section class="ph"><div class="wrap">
-<p class="crumb"><a href="/">トップ</a> ／ {LABEL[page]}</p>
-<h1>{h1}</h1><p class="lead">{lead}</p>{jump}
+<p class="crumb"><a href="/">四季家 天文館店</a>　／　{LABEL[page]}</p>
+{head(tag, h1, lead, "h1")}{jump}
 </div></section>"""
-
-
-MAKI6 = [("maki-tomato", "トマト巻き", "418円"), ("maki-lettuce", "レタス巻き", "418円"), ("maki-enoki", "えのき巻き", "418円"),
-         ("maki-okra", "オクラ巻き", ""), ("maki-shiso-cheese", "しそチーズ巻き", ""), ("maki-ninjin", "にんじん巻き", "418円")]
 
 
 # ------------------------------------------------------------------ トップ
 def top():
     return f"""<section class="hero">
 <figure>{img("hero-maki", eager=True)}</figure>
-<div class="txt wrap"><h1><em>天文館の</em><em>完全個室居酒屋</em> <em>四季家</em></h1>
-<p class="sub">黒豚の野菜巻き串と、飲み放題付きコース。</p>
-<ul class="facts"><li>天文館通電停<b>徒歩2分</b></li><li>個室<b>2〜70名</b></li><li>コース<b>3,500円〜</b></li></ul>
-<div class="btns"><a class="btn tel" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></div></div>
+<div class="txt wrap"><h1>天文館の完全個室居酒屋 四季家</h1>
+<p class="copy"><span>黒豚で巻く、</span><span>十三の野菜。</span></p>
+<p class="sub">鹿児島県産黒豚の野菜巻き串<b class="num">1本418円〜</b>税込</p>
+<a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a></div>
 </section>
 
+<section class="strip"><div class="wrap"><p>{SEASON.replace("・", "も、")}も。</p>{ASSURE}<p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a></p></div></section>
+
 <section class="sec" id="yasaimaki"><div class="wrap">
-<h2>看板料理は、黒豚の野菜巻き串</h2>
-<p class="lead"><b>1本418円〜</b>　鹿児島県産黒豚で巻いた13種類</p>
-{grid(MAKI6, "c3")}
-<p class="more"><a class="link" href="/yasaimaki/">13種類すべて見る</a></p>
+{head("名物", "黒豚の野菜巻き串", "鹿児島県産黒豚のバラ肉で、野菜を一本ずつ巻いて焼き上げます。トマト、レタス、えのきなど13種類。")}
+{fig("makibox", cls="ph32 bleed")}
+<div class="row4">{fig("maki-tomato", "トマト巻き", "418円")}{fig("maki-lettuce", "レタス巻き", "418円")}{fig("maki-enoki", "えのき巻き", "418円")}{fig("maki-shiso-cheese", "しそチーズ巻き")}</div>
+<a class="link" href="/yasaimaki/">野菜巻き串 13種類を見る</a>
 </div></section>
 
-<section class="sec tint"><div class="wrap">
-<h2>串しゃぶ</h2>
-<p class="lead">野菜巻き串を、だしにくぐらせて。<b>1人前2,178円</b>（2人前〜）</p>
-<figure class="full">{img("kushishabu")}</figure>
+<section class="sec dark"><div class="wrap split">
+{fig("kushishabu")}
+<div>{head("鍋", "串しゃぶ", "野菜巻き串を、だしにさっとくぐらせて。ポン酢と胡麻だれでお召し上がりください。")}
+<p class="price num">1人前 2,178円<small>税込・2人前から</small></p></div>
 </div></section>
 
 <section class="sec" id="courses"><div class="wrap">
-<h2>飲み放題付き 冬コース</h2>
-<p class="lead">飲み放題は<b>日〜木 時間無制限</b>／金・土・祝前日 2時間</p>
-{tiles()}
-<p class="more"><a class="link" href="/enkai/">宴会・忘年会のご案内</a></p>
+{head("宴", "<span>飲み放題付き</span> <span>冬の品書き</span>", "コースは6種類。すべて飲み放題付きで、2名様から承ります。" + NOMI)}
+{fig("hero-table", cls="ph16 bleed")}
+<div class="narrow" style="margin-top:44px">{shinagaki()}
+<p class="fine">価格はお一人様・税込。どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。</p>
+<a class="link" href="/course/">献立と単品メニュー</a></div>
 </div></section>
 
-<section class="sec tint" id="room"><div class="wrap">
-<h2>全席、扉付きの個室</h2>
-<div class="nums"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数</span></div></div>
-<div class="rooms"><figure>{img("room4")}<figcaption>掘りごたつ個室</figcaption></figure><figure>{img("room10")}<figcaption>10名様前後</figcaption></figure></div>
-<p class="more"><a class="link" href="/private-room/">個室のご案内</a></p>
+<section class="sec dark"><div class="wrap">
+{head("締め", "<span>締めは、</span><span>せいろ蒸しご飯</span>", "鍋なしのコースは、卓上で蒸し上げるせいろで締めます。具はコースごとに替わります。")}
+<div class="row3 c3">{fig("seiro-kanpachi", "かんぱちといくら", "冬椿コース")}{fig("seiro-wagyu", "黒毛和牛といくら", "冬錦コース")}{fig("seiro-kani", "ズワイガニとうに", "冬銀コース")}</div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-<h2>ほかにも</h2>
-{grid([("fondue", "野菜巻き串のチーズフォンデュ", "1人前2,178円"), ("seiro-kanpachi", "せいろ蒸しご飯", "コースの締め"), ("yogan-buta", "知覧茶薫る黒豚の溶岩焼き", "2,728円"), ("sanshu", "鹿児島三味串盛り合わせ", "1,078円")])}
-<p class="more"><a class="link" href="/course/#alacarte">メニューと価格</a></p>
+<section class="sec" id="room"><div class="wrap">
+{head("個室", "全席、扉付きの個室", "掘りごたつとテーブルの個室があります。少人数のお食事から会社の忘年会まで、2名様から最大70名様。")}
+<div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
+<div class="rooms"><figure>{img("room4")}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
+<a class="link" href="/private-room/">個室のご案内</a>
 </div></section>
 
-<section class="sec tint" id="access"><div class="wrap">
-<h2>店舗情報</h2>
+<section class="sec dark about" id="about"><div class="narrow">
+<h2>四季家について</h2>
+<p>{DEFINITION}</p>
+</div></section>
+
+<section class="sec" id="access"><div class="wrap">
+{head("案内", "店舗情報")}
 {info_block()}
 </div></section>
 
-<section class="sec" id="faq"><div class="wrap">
-<h2>よくあるご質問</h2>
+<section class="sec" id="faq" style="padding-top:0"><div class="narrow">
+{head("問答", "よくあるご質問")}
 {faq(FAQ)}
 </div></section>
 {reserve()}"""
@@ -177,30 +193,27 @@ def top():
 
 # ------------------------------------------------------------------ 野菜巻き串
 def maki():
-    groups = "".join(f'<h3 style="font-size:16px;margin-top:30px">{g}</h3>' + grid([("maki-" + k, n, p) for k, n, p in items], "c3") for g, items in MAKI)
-    return ph("maki", "黒豚の野菜巻き串", "鹿児島県産黒豚のバラ肉で、野菜を一本ずつ巻いて焼きます。<b>1本418円〜</b>") + f"""
-<section class="sec" style="padding-top:22px"><div class="wrap">
-<figure class="full" style="margin-top:0">{img("makibox", eager=True)}</figure>
-</div></section>
+    groups = "".join(f'<h3 style="font-size:17px;letter-spacing:.3em;margin-top:56px">{g}</h3><div class="row3 c3">' + "".join(fig("maki-" + k, n, p) for k, n, p in items) + "</div>" for g, items in MAKI)
+    return ph("maki", "名物", "黒豚の野菜巻き串", "四季家 天文館店の看板料理。鹿児島県産黒豚のバラ肉で、13種類の野菜を一本ずつ巻いて焼き上げます。<b class=num>1本418円〜</b>（税込）") + f"""
+<section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-maki", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="sec tint" id="list" style="padding-top:40px"><div class="wrap">
-<h2>13種類</h2>
-<p class="lead">価格の表示がない串は、店頭のメニューでご確認ください。写真は焼く前です。</p>
+<section class="sec" id="list"><div class="wrap">
+{head("十三種", "野菜巻き串 13種類", "葉もの、きのこ、実もの、チーズ入りまで。写真は焼く前の串です。価格の表示がない串は、店頭のメニューでご確認ください。")}
 {groups}
 </div></section>
 
-<section class="sec" id="kushishabu"><div class="wrap">
-<h2>串しゃぶ・チーズフォンデュ</h2>
-<div class="pair">
-<figure>{img("kushishabu2")}<h3>串しゃぶ</h3><p>だしにくぐらせて、ポン酢と胡麻だれで。<b>1人前2,178円</b>（2人前〜）</p></figure>
-<figure>{img("fondue")}<h3>チーズフォンデュ</h3><p>温めたチーズにつけて。<b>1人前2,178円</b>（2人前〜）</p></figure>
+<section class="sec dark" id="kushishabu"><div class="wrap">
+{head("鍋", "串しゃぶ・チーズフォンデュ", "焼くだけでなく、だしにくぐらせる串しゃぶ、チーズにつけるチーズフォンデュでもお出ししています。")}
+<div class="row3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+{fig("kushishabu2", "野菜巻き串の串しゃぶ", "だしにくぐらせて、ポン酢と胡麻だれで。<br><i class=num>1人前 2,178円</i>（税込・2人前から）")}
+{fig("fondue", "野菜巻き串のチーズフォンデュ", "温めたチーズにつけて。<br><i class=num>1人前 2,178円</i>（税込・2人前から）")}
 </div>
-<p class="note">冬コース6種すべてに野菜巻き串が入ります。串しゃぶのコース（5,000円）、チーズフォンデュの女子会コース（4,000円）もあります。</p>
-<p class="more"><a class="link" href="/course/">コースを見る</a></p>
+<p class="fine">冬コース6種類すべてに野菜巻き串が入ります。串しゃぶのコース（5,000円）、チーズフォンデュの女子会コース（4,000円）もあります。</p>
+<a class="link" href="/course/">品書きを見る</a>
 </div></section>
 
-<section class="sec tint" id="faq"><div class="wrap">
-<h2>よくあるご質問</h2>
+<section class="sec" id="faq"><div class="narrow">
+{head("問答", "よくあるご質問")}
 {faq(FAQ_MAKI)}
 </div></section>
 {reserve()}"""
@@ -211,69 +224,65 @@ def course():
     blocks = ""
     for c in COURSES:
         s, m, f = COMPARE[c["id"]]
-        tags = [f"お造り {s}"] + m.split("／") + [f.split("（")[0]]
         dl = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in c["menu"])
-        lim = f'<span class="d">{c["limit"]}</span>' if c.get("limit") else ""
-        blocks += f"""<article class="course" id="{c["id"]}">{img(COURSE_IMG[c["id"]])}
-<div><h3>{c["name"]}{lim}</h3><p class="p num">{yen(c["price"])}<small>税込・飲み放題付き</small></p>
-<p class="note" style="margin-top:2px">鍋なし {c["n"][0]}品／鍋あり {c["n"][1]}品</p>
-<ul class="main">{"".join(f"<li>{e(t)}</li>" for t in tags)}</ul>
-<details class="menu"><summary>献立を見る（鍋なし）</summary><dl>{dl}</dl><p class="nabe">鍋あり：{e(c["nabe"])}</p></details></div></article>"""
-    sp = "".join(f'<div><span class="k">{p}</span><span><b>{n}</b>　{k}</span></div>' for n, p, k, d in SPECIAL)
+        lim = f'<em>{c["limit"]}</em>' if c.get("limit") else ""
+        blocks += f"""<article class="course" id="{c["id"]}">{fig(COURSE_IMG[c["id"]])}
+<div><h3>{c["name"]}{lim}</h3>
+<p class="dishes">お造り{s}<br>{e(m.replace("／", "・"))}<br>{e(f)}</p>
+<p class="price num">{yen(c["price"])}<small>税込・飲み放題付き／鍋なし {c["n"][0]}品・鍋あり {c["n"][1]}品</small></p>
+<details class="menu"><summary>献立を見る</summary><dl>{dl}</dl><p class="nabe">鍋あり：{e(c["nabe"])}</p></details></div></article>"""
+    sp = "".join(f'<div><span class="k num">{p}</span><span>{n}　<small>{k}</small></span></div>' for n, p, k, d in SPECIAL)
     alc = "".join(f"<div><h3>{h}</h3><ul>" + "".join(f"<li><span>{e(n)}</span><span class=num>{p}</span></li>" for n, p in items) + "</ul></div>" for h, items in ALC)
-    jump = '<div class="jump">' + "".join(f'<a href="#{c["id"]}">{yen(c["price"])}</a>' for c in COURSES) + '<a href="#special">串しゃぶほか</a><a href="#alacarte">単品</a></div>'
-    return ph("course", "コース・メニュー", "すべて飲み放題付き・2名様から。飲み放題は<b>日〜木 時間無制限</b>／金・土・祝前日 2時間", jump) + f"""
-<section class="sec" style="padding-top:20px"><div class="wrap">
+    jump = '<div class="jump">' + "".join(f'<a class="num" href="#{c["id"]}">{c["name"].replace("コース", "")} {yen(c["price"])}</a>' for c in COURSES) + '<a href="#special">串しゃぶほか</a><a href="#alacarte">単品</a></div>'
+    return ph("course", "品書き", "コース・メニュー", "コースはすべて飲み放題付き・2名様から。" + NOMI, jump) + f"""
+<section class="sec" style="padding-top:40px"><div class="wrap">
 {blocks}
-<p class="note">価格はお一人様・税込。12月26日〜1月3日はお一人様500円加算。鍋のご指定がない場合はもつ鍋でご用意します。</p>
+<p class="fine">価格はお一人様・税込。12月26日〜1月3日はお一人様500円を加算します。鍋のご指定がない場合は、もつ鍋でご用意します。食物アレルギーのある方はご予約の際にお知らせください。</p>
 </div></section>
 
-<section class="sec tint" id="special"><div class="wrap">
-<h2>串しゃぶ・女子会・飲み放題</h2>
+<section class="sec dark" id="special"><div class="narrow">
+{head("別誂え", "串しゃぶ・女子会・飲み放題")}
 <div class="rows">{sp}</div>
 </div></section>
 
 <section class="sec" id="alacarte"><div class="wrap">
-<h2>単品メニュー</h2>
+{head("単品", "単品メニュー", "お席のみのご予約でも、単品でご注文いただけます。価格は税込、抜粋です。")}
 <div class="alc">{alc}</div>
-<p class="note">価格は税込。抜粋です。</p>
 </div></section>
 {reserve()}"""
 
 
 # ------------------------------------------------------------------ 宴会・忘年会
 def enkai():
-    return f"""<section class="ph"><div class="wrap">
-<p class="crumb"><a href="/">トップ</a> ／ {LABEL["enkai"]}</p>
-<h1>天文館の{SEASON}・宴会</h1>
-<p class="lead">全席扉付きの個室で、2名様から最大70名様まで。飲み放題付きコース3,500円〜</p></div>
-<div class="wrap"><figure class="full">{img("table", eager=True)}</figure></div></section>
+    return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から最大70名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
+<section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="sec" id="courses"><div class="wrap">
-<h2>コースは6種類</h2>
-<p class="lead">どの価格も<b>鍋なし</b>（締めはせいろ蒸しご飯）か<b>鍋あり</b>（もつ鍋か黒豚しゃぶ）</p>
-{tiles()}
+<section class="strip"><div class="wrap">{ASSURE}</div></section>
+
+<section class="sec" id="courses"><div class="narrow">
+{head("品書き", "飲み放題付きコース 6種類", "どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。")}
+{shinagaki()}
+<p class="fine">価格はお一人様・税込、2名様から。コース名を押すと献立が開きます。12月26日〜1月3日はお一人様500円を加算します。</p>
 </div></section>
 
-<section class="sec tint"><div class="wrap">
-<h2>人数</h2>
-<div class="nums"><div><b>2〜8名</b><span>4・6・8名用の個室</span></div><div><b>10〜30名</b><span>人数に合わせた個室</span></div><div><b>最大70名</b><span>部屋の組み方はお電話で</span></div></div>
-<h2 style="margin-top:44px">飲み放題</h2>
-<div class="nums"><div><b>時間無制限</b><span>日〜木・祝日</span></div><div><b>2時間</b><span>金・土・祝前日</span></div><div><b>約80種</b><span>生ビール・焼酎ほか</span></div></div>
+<section class="sec dark"><div class="wrap">
+{head("飲み放題", "<span>日曜〜木曜は、</span><span>時間無制限</span>", "平日の忘年会や、ゆっくり話したい集まりに。生ビール、ハイボール、焼酎、カクテルなど約80種類。")}
+<div class="assure"><div><b>無制限</b><span>日曜〜木曜・祝日</span></div><div><b>2時間</b><span>金曜・土曜・祝前日</span></div><div><b>約80種</b><span>生ビール・焼酎ほか</span></div></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-<h2>幹事様へ</h2>
+<section class="sec"><div class="narrow">
+{head("幹事様へ", "ご予約について")}
 <dl class="rows">
-<div><dt>ご予約</dt><dd>お電話で。日時・人数・コース・鍋のあり／なしをお伝えください</dd></div>
-<div><dt>お支払い</dt><dd>請求書払いにも対応しています</dd></div>
-<div><dt>お祝い</dt><dd>メッセージ入りのデザートプレートをご用意できます</dd></div>
+<div><dt>ご予約</dt><dd>お電話（<a class="num" href="tel:{TEL_INTL}">{TEL}</a>）で承ります。日時・人数・コース・鍋のあり／なしをお伝えください。</dd></div>
+<div><dt>人数</dt><dd>2名様から最大70名様まで。お部屋の組み方は人数に合わせてご案内します。</dd></div>
+<div><dt>お支払い</dt><dd>現金、クレジットカード、電子マネー、QRコード決済。請求書払いにも対応しています。</dd></div>
+<div><dt>お祝い</dt><dd>メッセージ入りのデザートプレートをご用意できます。</dd></div>
+<div><dt>キャンセル</dt><dd><small>{CANCEL}</small></dd></div>
 </dl>
-<p class="note">{CANCEL}　12月26日〜1月3日はお一人様500円加算。</p>
 </div></section>
 
-<section class="sec tint" id="faq"><div class="wrap">
-<h2>よくあるご質問</h2>
+<section class="sec" id="faq" style="padding-top:0"><div class="narrow">
+{head("問答", "よくあるご質問")}
 {faq(FAQ_ENKAI)}
 </div></section>
 {reserve()}"""
@@ -281,17 +290,17 @@ def enkai():
 
 # ------------------------------------------------------------------ 個室
 def room():
-    rows = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b, _ in ROOMS)
-    return ph("room", "個室", "全席、扉付きの完全個室。掘りごたつとテーブルがあります。") + f"""
-<section class="sec" style="padding-top:22px"><div class="wrap">
-<div class="nums"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数</span></div></div>
-<div class="rooms">{img("room4", eager=True)}{img("room10")}</div>
-<dl class="rows" style="margin-top:28px">{rows}</dl>
-<p class="more"><a class="link" href="/enkai/">宴会・忘年会のご案内</a></p>
+    rows = "".join(f"<div><dt>{a}</dt><dd>{e(c)}</dd></div>" for a, b, c in ROOMS)
+    return ph("room", "個室", "個室のご案内", "四季家 天文館店は、全席が扉付きの完全個室です。掘りごたつとテーブルの個室があり、2名様から最大70名様までご利用いただけます。") + f"""
+<section class="sec"><div class="narrow">
+<div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
+<div class="rooms"><figure>{img("room4", eager=True)}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
+<dl class="rows" style="margin-top:44px">{rows}</dl>
+<a class="link" href="/enkai/">忘年会・宴会のご案内</a>
 </div></section>
 
-<section class="sec tint"><div class="wrap">
-<h2>よくあるご質問</h2>
+<section class="sec" style="padding-top:0"><div class="narrow">
+{head("問答", "よくあるご質問")}
 {faq(FAQ_ROOM)}
 </div></section>
 {reserve()}"""
@@ -299,18 +308,23 @@ def room():
 
 # ------------------------------------------------------------------ アクセス
 def access():
-    return ph("access", "アクセス・営業時間", f"{ACCESS}。フォリス観光ビル天文館の7階です。") + f"""
-<section class="sec" style="padding-top:22px"><div class="wrap">
+    return ph("access", "案内", "アクセス・営業時間", f"{ACCESS}。鹿児島市東千石町、フォリス観光ビル天文館の7階です。") + f"""
+<section class="sec"><div class="wrap">
 {info_block()}
-<dl class="rows" style="margin-top:32px">
-<div><dt>市電</dt><dd>「天文館通」で降りて徒歩2分。鹿児島中央駅からは駅前の電停から市電で</dd></div>
-<div><dt>ビル</dt><dd>フォリス観光ビル天文館のエレベーターで7階へ</dd></div>
-<div><dt>お車</dt><dd>専用駐車場はありません。近くのコインパーキングをご利用ください</dd></div>
-<div><dt>タクシー</dt><dd>「東千石町のフォリス観光ビル天文館」とお伝えください</dd></div>
-</dl></div></section>
+</div></section>
 
-<section class="sec tint"><div class="wrap">
-<h2>よくあるご質問</h2>
+<section class="sec dark"><div class="narrow">
+{head("道順", "行き方")}
+<dl class="rows">
+<div><dt>市電</dt><dd>「天文館通」電停で降りて徒歩2分。鹿児島中央駅からは、駅前の電停から市電に乗ります。</dd></div>
+<div><dt>ビル</dt><dd>フォリス観光ビル天文館のエレベーターで7階へお上がりください。</dd></div>
+<div><dt>お車</dt><dd>専用の駐車場はありません。近くのコインパーキングをご利用ください。</dd></div>
+<div><dt>タクシー</dt><dd>「東千石町のフォリス観光ビル天文館」とお伝えください。</dd></div>
+</dl>
+</div></section>
+
+<section class="sec"><div class="narrow">
+{head("問答", "よくあるご質問")}
 {faq(FAQ_ACCESS)}
 </div></section>
 {reserve()}"""
@@ -378,9 +392,12 @@ def document(page):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf6ee">
+<meta name="theme-color" content="#211F1C">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {jsonld(page)}
 </head>
