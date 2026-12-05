@@ -7,12 +7,14 @@ import base64, html, json, os, re, shutil, sys
 from urllib.parse import quote
 from content import *
 from blog import POSTS
+from diary import DIARY
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 PATH = {"top": "", "course": "course/", "menu": "menu/", "banquet": "banquet/", "blog": "blog/"}
 PATH.update({"b-" + p["slug"]: "blog/" + p["slug"] + "/" for p in POSTS})
-POST = {"b-" + p["slug"]: p for p in POSTS}
+PATH.update({"b-" + p["slug"]: "blog/" + p["slug"] + "/" for p in DIARY})
+POST = {"b-" + p["slug"]: p for p in POSTS + DIARY}
 NAV = [("top", "トップ"), ("course", "コース"), ("menu", "メニュー"), ("banquet", "個室・宴会"), ("blog", "南薩だより")]
 def _sizes():
     from PIL import Image
@@ -323,6 +325,10 @@ def post_list(posts):
     return '<ul class="posts">' + "".join(f'<li><a href="/blog/{p["slug"]}/"><figure>{img(p["img"])}</figure><div><time datetime="{p["date"]}">{jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></div></a></li>' for p in posts) + "</ul>"
 
 
+def hibi_list(items):
+    return '<ul class="hibi">' + "".join(f'<li><a href="/blog/{p["slug"]}/"><time datetime="{p["date"]}">{jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></a></li>' for p in items) + "</ul>"
+
+
 def blog():
     return f"""<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 南薩だより</p>
@@ -330,6 +336,9 @@ def blog():
 <p>鹿児島の料理と焼酎のこと、宴会の段取りのこと。店でよく聞かれることを、書いて残していきます。</p>
 </div></section>
 <section class="sec"><div class="wrap">{post_list(POSTS)}</div></section>
+<section class="sec paper" id="hibi"><div class="wrap"><h2>日々のこと</h2>
+<p class="hibi-lead">店の会計の記録を見返して、その日に出た料理や人数のことを、毎日ひとつずつ書いています。</p>
+{hibi_list(DIARY)}</div></section>
 {reserve()}"""
 
 
@@ -343,8 +352,10 @@ def article(page):
         elif k == "ul": out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
         elif k == "dl": out.append('<dl class="pdl">' + "".join(f'<div><dt>{e(n)}<span class="num">{e(v)}</span></dt><dd>{inline(d)}</dd></div>' for n, v, d in b[1]) + "</dl>")
         elif k == "img": out.append(f'<figure class="pfig">{img(b[1], alt=b[2])}<figcaption>{e(b[2])}</figcaption></figure>')
-    pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    others = [q for q in POSTS if q is not p][:2]
+    hibi = "src" in p
+    pts = "" if hibi else '<ul class="points">' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul>"
+    src = f'<p class="psrc">この記事は、{jdate(p["src"])}の店の会計記録をもとに書いています。人数と杯数は記録のままです。</p>' if hibi else ""
+    others = [q for q in DIARY if q is not p][:3] if hibi else [q for q in POSTS if q is not p][:2]
     return f"""<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">南薩だより</a></p>
 <h1 class="ptitle">{e(p["title"])}</h1>
@@ -354,11 +365,12 @@ def article(page):
 <figure class="phero">{img(p["img"], True)}</figure>
 <div class="pbody">
 <p class="plead">{e(p["lead"])}</p>
-<ul class="points">{pts}</ul>
+{pts}
 {"".join(out)}
+{src}
 <p class="psign">{NAME}<br>〒{ZIP} {ADDR}／<a href="tel:{TEL_INTL}">{TEL}</a>／16:00〜24:00・無休</p>
 </div></div></article>
-<section class="sec paper"><div class="wrap"><h2>ほかの便り</h2>{post_list(others)}</div></section>
+<section class="sec paper"><div class="wrap"><h2>{"ほかの日" if hibi else "ほかの便り"}</h2>{(hibi_list(others) if others else '<p><a href="/blog/">南薩だよりの一覧へ</a></p>') if hibi else post_list(others)}</div></section>
 {reserve()}"""
 
 
@@ -415,7 +427,7 @@ def jsonld(page):
     if page == "blog":
         out.append({"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": "南薩だより", "url": SITE_URL + "/blog/", "inLanguage": "ja",
                     "publisher": {"@id": SITE_URL + "/#restaurant"},
-                    "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE_URL + "/blog/" + p["slug"] + "/", "datePublished": p["date"]} for p in POSTS]})
+                    "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE_URL + "/blog/" + p["slug"] + "/", "datePublished": p["date"]} for p in POSTS + DIARY]})
     if page in POST:
         p = POST[page]
         pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": NAME, "url": SITE_URL + "/"}
@@ -505,7 +517,7 @@ def llms():
          "## 使い方ごとの案内"] + [f"- {n}（{k}）：{d}" for n, k, d, *_ in SCENES] + ["",
          "## 冬のコース（飲み放題付き・税込・お一人様。どの価格にも鍋なしと鍋ありがあります）"] + [f"- {c['price']:,}円　{c['name']}（全{c['count']}品）：{c['lead']}" for c in COURSES] + [
          f"- {SANDAI['price']:,}円　{SANDAI['name']}（全{SANDAI['count']}品）：{SANDAI['lead']}", "",
-         "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [
+         "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in DIARY[:30]] + [
          f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)", "",
          "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
     return "\n".join(L)
