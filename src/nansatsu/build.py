@@ -29,6 +29,20 @@ e = lambda s: html.escape(str(s), quote=True)
 yen = lambda n: f"{n:,}" if isinstance(n, int) else n
 
 
+def zei(p):
+    """税込の価格（"1,078" など）を「税抜 円（税込 円）」にする。単品と飲み物の一覧・注記だけに使う（コースと飲み放題は税込のまま）。"""
+    n = int(str(p).replace(",", ""))
+    nuki = round(n / 1.1)
+    if int(nuki * 1.1 + 0.5) != n:      # 税抜に戻せない価格は税込のまま
+        return f"{n:,}円"
+    return f'{nuki:,}円<small class="zk">（税込{n:,}円）</small>'
+
+
+def zei_text(t):
+    """注記の文中の「◯円」を同じ形に直す。"""
+    return re.sub(r"(\d[\d,]*)円", lambda m: zei(m.group(1)), t)
+
+
 def img(k, eager=False, alt=None):
     w, h = SIZE[k]
     return (f'<img src="/assets/img/{k}.jpg" srcset="/assets/img/{k}-640.webp 640w, /assets/img/{k}.webp {w}w" sizes="(min-width:900px) 50vw, 100vw" '
@@ -64,7 +78,7 @@ def footer(lang="ja"):
 <p class="ft-copy">鹿児島を、個室で食べる。</p>
 <p>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00　無休</p>
 <p class="ft-links">{links}</p>
-<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。価格はすべて税込です。<br>運営：株式会社MBI</p>
+<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。<br>運営：株式会社MBI</p>
 </div></footer>
 <nav class="bar" aria-label="予約"><a href="{url("course")}">コースを見る</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
 
@@ -231,16 +245,16 @@ def course():
 
 def menu():
     def block(title, key, items, note):
-        li = "".join(f'<li><span>{e(n)}</span><span class="num">{p}円</span></li>' for n, p in items)
+        li = "".join(f'<li><span>{e(n)}</span><span class="num">{zei(p)}</span></li>' for n, p in items)
         fig = f'<figure>{img(key)}</figure>' if key else ""
-        return f'<section class="mblock">{fig}<div><h3>{title}</h3><ul class="plist">{li}</ul>{f"<p class=note>{note}</p>" if note else ""}</div></section>'
+        return f'<section class="mblock">{fig}<div><h3>{title}</h3><ul class="plist">{li}</ul>{f"<p class=note>{zei_text(note)}</p>" if note else ""}</div></section>'
     food = "".join(block(*f) for f in FOOD)
     drink = "".join(block(t, None, items, note) for t, items, note in DRINK)
     nomi = "".join(f'<div class="row"><h3>{n}</h3><p class="d"><b>{p}</b><br>{d}</p></div>' for n, p, d in NOMI)
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ メニュー</p>
 <h1>単品と飲み物</h1>
-<p>鹿児島の名物から、冬だけの釜飯、焼酎まで。価格はすべて税込です。</p>
+<p>鹿児島の名物から、冬だけの釜飯、焼酎まで。単品の価格は税抜で、（　）内が税込です。</p>
 <p class="anchors"><a href="#food">料理</a><a href="#drink">飲み物</a><a href="#nomihodai">飲み放題</a></p>
 </div></section>
 <section class="sec" id="food"><div class="wrap"><h2>料理</h2><div class="mgrid">{food}</div></div></section>

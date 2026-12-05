@@ -353,3 +353,19 @@ html:lang(zh-Hant){--f-min:"Songti TC","Noto Serif CJK TC","Source Han Serif TC"
 html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body:"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif}
 .gmap{display:block;width:100%;height:320px;border:1px solid var(--line);margin-top:40px;filter:grayscale(.35) contrast(1.02)}
 @media(min-width:900px){.gmap{height:400px;margin-top:56px}}
+
+/* ---------- 2026-12-05 スマホの「黒豚」欄：見出しを先に、写真2枚を同じ大きさで横に並べる（片側だけ空くのを直した） */
+@media(max-width:899px){
+  .buta{grid-template-columns:1fr 1fr;gap:26px 14px;align-items:start}
+  .buta-t{grid-column:1/-1;order:-1}
+  .buta-t p{max-width:none}
+  .buta-b{width:100%;margin:0}
+  .buta-a img,.buta-b img{aspect-ratio:1/1}
+  .buta figcaption{font-size:12.5px;line-height:1.8;margin-top:12px}
+  .buta figcaption b{font-size:17px;letter-spacing:.08em;margin-bottom:4px}
+}
+/* 単品の価格：税抜を主に、税込は小さく（　）で */
+.zk{font-family:var(--f-body);font-size:.72em;color:var(--cha);letter-spacing:0;margin-left:2px;white-space:nowrap}
+.plist li{align-items:baseline}
+.plist .num{text-align:right}
+.note .zk{font-size:.9em}
