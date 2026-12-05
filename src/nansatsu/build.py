@@ -80,7 +80,7 @@ def footer(lang="ja"):
 <p class="ft-copy">鹿児島を、個室で食べる。</p>
 <p>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00　無休</p>
 <p class="ft-links">{links}</p>
-<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。<br>運営：株式会社MBI</p>
+<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。</p>
 </div></footer>
 <nav class="bar" aria-label="予約"><a href="{url("course")}">コースを見る</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
 
@@ -415,8 +415,7 @@ def restaurant(lang="ja"):
             "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": "tel:" + TEL_INTL, "actionPlatform": "https://schema.org/MobileWebPlatform"},
                                 "result": {"@type": "FoodEstablishmentReservation", "name": "お電話でのご予約（16:00〜24:00）"}},
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
-                               ("完全個室", "掘りごたつ", "貸切（最大200名）", "飲み放題", "英語併記メニュー", "お子様用の椅子・食器", "請求書払いの相談", "サプライズプレート")],
-            "parentOrganization": {"@type": "Organization", "name": "株式会社MBI"}}
+                               ("完全個室", "掘りごたつ", "貸切（最大200名）", "飲み放題", "英語併記メニュー", "お子様用の椅子・食器", "請求書払いの相談", "サプライズプレート")]}
 
 
 def jsonld(page):
