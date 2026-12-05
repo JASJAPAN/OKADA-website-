@@ -337,7 +337,7 @@ def blog():
 </div></section>
 <section class="sec"><div class="wrap">{post_list(POSTS)}</div></section>
 <section class="sec paper" id="hibi"><div class="wrap"><h2>日々のこと</h2>
-<p class="hibi-lead">店の会計の記録を見返して、その日に出た料理や人数のことを、毎日ひとつずつ書いています。</p>
+<p class="hibi-lead">その日に出た料理や、お迎えした人数のこと。店の毎日を、ひとつずつ書いています。</p>
 {hibi_list(DIARY)}</div></section>
 {reserve()}"""
 
@@ -354,7 +354,7 @@ def article(page):
         elif k == "img": out.append(f'<figure class="pfig">{img(b[1], alt=b[2])}<figcaption>{e(b[2])}</figcaption></figure>')
     hibi = "src" in p
     pts = "" if hibi else '<ul class="points">' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul>"
-    src = f'<p class="psrc">この記事は、{jdate(p["src"])}の店の会計記録をもとに書いています。人数と杯数は記録のままです。</p>' if hibi else ""
+    src = ""
     others = [q for q in DIARY if q is not p][:3] if hibi else [q for q in POSTS if q is not p][:2]
     return f"""<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">南薩だより</a></p>
