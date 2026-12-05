@@ -139,7 +139,7 @@ SANCHI = [("枕崎", "かつお。藁の火で炙ります。"), ("知覧", "茶
 
 def top():
     sara = "".join(f'<li><figure>{img(k)}</figure><h3>{n}</h3><p>{d}</p></li>' for k, n, d in SARA)
-    rooms = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for n, d in ROOMS)
+    rooms = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for n, _, d in ROOMS)
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     sanchi = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in SANCHI)
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
@@ -271,8 +271,33 @@ def scene_cards():
     return "".join(f'<article><h3>{n}<small>{k}</small></h3><p>{d}</p><p class="go"><a href="{url(pg, an)}">{lt}</a></p></article>' for n, k, d, pg, an, lt in SCENES)
 
 
+def seat_svg(n):
+    """個室の席数を、卓と座布団の図で見せる（席数のめやす。間取り図ではない）。n=0 は、つなげた宴会場。"""
+    def room(x, y, k, w=None):
+        half = (k + 1) // 2
+        w = w or max(44, half * 22 + 12)
+        o = [f'<rect x="{x}" y="{y}" width="{w}" height="70" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>',
+             f'<rect x="{x + 10}" y="{y + 27}" width="{w - 20}" height="16" fill="currentColor" opacity=".8"/>']
+        step = (w - 20) / half
+        for i in range(half):
+            cx = x + 10 + step * (i + .5)
+            o.append(f'<circle cx="{cx:.1f}" cy="{y + 15}" r="5.5" fill="currentColor" opacity=".9"/>')
+            if i < k - half:
+                o.append(f'<circle cx="{cx:.1f}" cy="{y + 55}" r="5.5" fill="currentColor" opacity=".9"/>')
+        return "".join(o), w
+    if n:
+        body, w = room(1, 1, n)
+        return f'<svg class="zs" viewBox="0 0 {w + 2} 72" role="img" aria-label="{n}名様の個室の席数の図">{body}</svg>'
+    parts, x = [], 1
+    for _ in range(3):
+        body, w = room(x, 1, 10, 100)
+        parts.append(body); x += 100
+    parts.append('<text x="318" y="42" font-size="20" fill="currentColor">…</text>')
+    return f'<svg class="zs" viewBox="0 0 345 72" role="img" aria-label="個室をつなげた宴会場の図">{"".join(parts)}</svg>'
+
+
 def banquet():
-    rooms = "".join(f'<div class="row"><h3>{n}</h3><p class="d">{d}</p></div>' for n, d in ROOMS)
+    rooms = "".join(f'<li>{seat_svg(k)}<h3>{n}</h3><p>{d}</p></li>' for n, k, d in ROOMS)
     sc = scene_cards()
     flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
     return f'''<section class="ph"><div class="wrap">
@@ -282,9 +307,11 @@ def banquet():
 </div></section>
 <section class="sec night"><div class="wrap duo">
 <figure>{img("room", True)}</figure>
-<div><h2>人数で選ぶ個室</h2><div class="rows">{rooms}</div>
-<p class="note">貸切は200名様まで承ります。人数とご予算はご相談ください。</p></div>
-</div></section>
+<div><h2>人数で選ぶ個室</h2>
+<p class="intro">2名様の個室から、仕切りを外してつなげる宴会場まで。全席が、足を下ろして座れる掘りごたつです。</p></div>
+</div>
+<div class="wrap"><ul class="zaseki">{rooms}</ul>
+<p class="note">図は席数のめやすです。実際の卓の並びは、人数に合わせてご用意します。貸切は200名様まで（着席）。人数とご予算はご相談ください。</p></div></section>
 <section class="sec" id="scene"><div class="wrap"><h2>こんな日に。</h2><div class="feat scene">{sc}</div>
 <p class="more"><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
 <section class="sec paper"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
