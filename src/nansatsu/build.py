@@ -1,0 +1,590 @@
+# -*- coding: utf-8 -*-
+"""南薩農場 鹿児島天文館店 サイトのビルド。
+  python3 build.py            → dist/nansatsu/  公開用
+  python3 build.py --preview  → あわせて preview-nansatsu.html（確認用の1ファイル）も作る
+日本語はトップ／コース／メニュー／個室・宴会／南薩だより（ブログ。一覧と記事。記事は blog.py）、外国語は案内ページ1枚ずつ。"""
+import base64, html, json, os, re, shutil, sys
+from urllib.parse import quote
+from content import *
+from blog import POSTS
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
+PATH = {"top": "", "course": "course/", "menu": "menu/", "banquet": "banquet/", "blog": "blog/"}
+PATH.update({"b-" + p["slug"]: "blog/" + p["slug"] + "/" for p in POSTS})
+POST = {"b-" + p["slug"]: p for p in POSTS}
+NAV = [("top", "トップ"), ("course", "コース"), ("menu", "メニュー"), ("banquet", "個室・宴会"), ("blog", "南薩だより")]
+def _sizes():
+    from PIL import Image
+    return {f[:-4]: Image.open(os.path.join(ROOT, "img", f)).size for f in os.listdir(os.path.join(ROOT, "img")) if f.endswith(".jpg")}
+
+
+SIZE = _sizes()
+IMGS = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, "img")) if f.endswith(".jpg") and f != "og.jpg")
+ALT = {"kamameshi": "湯気の立つ黒毛和牛の釜飯", "spread": "鍋を囲む宴会コースの料理", "torisashi": "薩摩地鶏刺し", "kibinago": "きびなごのお造り", "katsuo": "藁焼きカツオのたたき",
+       "kakuni": "黒豚の角煮", "satsumaage": "さつま揚げの盛り合わせ", "shabu": "黒豚のしゃぶしゃぶ", "tsukune": "黒豚つくねの鉄板焼き", "basashi": "熊本直送の赤身馬刺し",
+       "gokai": "地鶏の豪快焼き", "sake": "鮭といくらの釜飯", "sashimi": "鮮魚のお造り三種盛り", "room": "掘りごたつの個室", "wagyu": "黒毛和牛の釜飯", "warayaki": "熟成国産牛の藁焼き食べ比べ"}
+FONTS = ''
+e = lambda s: html.escape(str(s), quote=True)
+yen = lambda n: f"{n:,}" if isinstance(n, int) else n
+
+
+def img(k, eager=False, alt=None):
+    w, h = SIZE[k]
+    return (f'<img src="/assets/img/{k}.jpg" srcset="/assets/img/{k}-640.webp 640w, /assets/img/{k}.webp {w}w" sizes="(min-width:900px) 50vw, 100vw" '
+            f'alt="{e(alt or ALT.get(k, ""))}" width="{w}" height="{h}"{' fetchpriority="high"' if eager else ' loading="lazy"'} decoding="async">')
+
+
+def url(page, anchor=""):
+    return "/" + PATH[page] + (f"#{anchor}" if anchor else "")
+
+
+def header(page, lang="ja"):
+    nav = "".join(f'<a href="{url(p)}"{" aria-current=page" if p == (page if page in dict(NAV) else "blog") else ""}>{t}</a>' for p, t in NAV)
+    langs = "".join(f'<li><a href="{"/" if l == "ja" else f"/{l}/"}" lang="{HTML_LANG[l]}" hreflang="{HTML_LANG[l]}"{" aria-current=true" if l == lang else ""}>{GLABEL[l]}</a></li>' for l in ["ja"] + GL)
+    home = "/" if lang == "ja" else f"/{lang}/"
+    return f'''<a class="skip" href="#main">本文へ</a>
+<header class="hd"><div class="wrap">
+<a class="brand" href="{home}"><span class="mon" aria-hidden="true"></span><b>南薩農場</b><small>{"鹿児島天文館店" if lang == "ja" else "Nansatsu Nojo"}</small></a>
+{f'<nav class="nav" aria-label="メインメニュー">{nav}</nav>' if lang == "ja" else ""}
+<details class="langsel"><summary>{GLABEL[lang]}</summary><ul>{langs}</ul></details>
+<a class="hd-tel" href="tel:{TEL_INTL}"><span>{"ご予約" if lang == "ja" else G["call"][GL.index(lang)]}</span> {TEL}</a>
+</div></header>'''
+
+
+def footer(lang="ja"):
+    if lang != "ja":
+        i = GL.index(lang)
+        return f'''<footer class="ft"><div class="wrap"><p class="ft-name">南薩農場 <small>{e(G["name"][i])}</small></p>
+<p lang="ja">〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL_INTL}</a></p><p class="ft-note">{e(G["foot"][i])}</p></div></footer>
+<nav class="bar"><a href="{MAP_URL}" target="_blank" rel="noopener">{e(G["map"][i])}</a><a class="go" href="tel:{TEL_INTL}">{e(G["call"][i])} {TEL}</a></nav>'''
+    links = "".join(f'<a href="{url(p)}">{t}</a>' for p, t in NAV) + f'<a href="{url("top", "access")}">アクセス</a>'
+    return f'''<footer class="ft"><div class="wrap">
+<p class="ft-name"><span class="mon" aria-hidden="true"></span>南薩農場 <small>鹿児島天文館店</small></p>
+<p class="ft-copy">鹿児島を、個室で食べる。</p>
+<p>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00　無休</p>
+<p class="ft-links">{links}</p>
+<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。価格はすべて税込です。<br>運営：株式会社MBI</p>
+</div></footer>
+<nav class="bar" aria-label="予約"><a href="{url("course")}">コースを見る</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
+
+
+def reserve():
+    return f'''<section class="rsv" id="reserve"><div class="wrap">
+<div><h2>人数とご予算を、お電話でお聞かせください。</h2>
+<p>個室とコースを、こちらでご提案します。11名様以上の宴会、貸切、請求書払いのご相談もこの番号へどうぞ。</p></div>
+<div class="rsv-box"><a class="rsv-tel" href="tel:{TEL_INTL}">{TEL}</a>
+<p>受付 16:00〜24:00（毎日）</p>
+<p class="small">キャンセル料：{CANCEL}</p></div>
+</div></section>'''
+
+
+def menu_ol(items):
+    out = []
+    for it in items:
+        note = f'<small>{e(it[2])}</small>' if len(it) > 2 else ""
+        dish = e(it[1]).replace("　①", "<br>①").replace("　②", "<br>②").replace("／", "<br>")
+        out.append(f'<li><span class="cat">{e(it[0])}</span><span class="dish">{dish}{note}</span></li>')
+    return '<ol class="kondate">' + "".join(out) + "</ol>"
+
+
+def kon_cols(c):
+    return f'<div class="kon" data-kon="no"><h4>鍋なし</h4>{menu_ol(c["no"])}</div><div class="kon" data-kon="nabe"><h4>鍋あり</h4>{menu_ol(c["nabe"])}</div>'
+
+
+def oshinagaki():
+    """冬の品書き。主力の5,000円は写真と献立を開いて見せ、ほかの価格は細罫の一覧（押すと献立が開く）。"""
+    m = next(c for c in COURSES if c["main"])
+    feat = f'''<article class="fcourse" id="{m["id"]}" data-course>
+<div class="fc-head"><h3>{m["name"]}</h3>
+<p class="price"><b>{yen(m["price"])}</b>円</p>
+<p class="fc-meta">税込・お一人様／全{m["count"]}品／飲み放題付き</p>
+<p class="fc-lead">{e(m["lead"])}</p>
+<div class="fc-ph"><figure>{img("spread")}</figure><figure>{img("wagyu")}</figure></div></div>
+<div class="fc-menu"><div class="nabe-sw" role="group" aria-label="鍋の有無"><button type="button" data-nabe="no" aria-pressed="true">鍋なし</button><button type="button" data-nabe="nabe" aria-pressed="false">鍋あり</button></div>
+{kon_cols(m)}</div>
+</article>'''
+    rows = "".join(f'''<details class="crow" id="{c["id"]}"><summary><span class="cn">{c["name"]}</span><span class="cl">{e(c["lead"])}</span><span class="cc">全{c["count"]}品</span><span class="cp"><b>{yen(c["price"])}</b>円</span></summary>
+<div class="cbody">{kon_cols(c)}</div></details>''' for c in COURSES if not c["main"])
+    return f'<div class="oshina">{feat}<div class="crows">{rows}</div></div>'
+
+
+COURSE_NOTE = "コースは2名様から、当日のご予約も承ります。飲み放題は2時間30分（金・土・祝前日は2時間制）、ラストオーダーは終了の30分前です。＋500円でプラチナ飲み放題に、＋500円で30分延長できます。料理のみの場合は1,000円引き。12月26日〜1月3日は、年末年始料金としてお一人様500円を加算します。"
+
+SARA = [("torisashi", "薩摩地鶏の刺身", "朝引きの地鶏を、刺身で。甘い醤油と生姜で食べるのが鹿児島の流儀です。"),
+        ("kibinago", "きびなごのお造り", "銀の帯が光る、鹿児島の小さな魚。酢味噌で。"),
+        ("katsuo", "かつおのたたき", "枕崎のかつおを藁の火で炙り、香りをまとわせます。"),
+        ("satsumaage", "さつま揚げ", "魚のすり身を揚げた、鹿児島の味。おろし生姜で。")]
+
+
+SANCHI = [("枕崎", "かつお。藁の火で炙ります。"), ("知覧", "茶。アイスと、焼酎の茶割りに。"), ("南薩", "冬の野菜。コースの旬彩に。"),
+          ("錦江湾", "冬の魚。お造りに。"), ("鹿児島", "黒豚、地鶏、黒毛和牛。")]
+
+
+def top():
+    sara = "".join(f'<li><figure>{img(k)}</figure><h3>{n}</h3><p>{d}</p></li>' for k, n, d in SARA)
+    rooms = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for n, d in ROOMS)
+    faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    sanchi = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in SANCHI)
+    info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
+        ("店名", NAME + f"<br><small>{FULL}</small>"), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
+        ("営業時間", "16:00〜24:00<br>料理ラストオーダー 23:00／ドリンク 23:30"), ("定休日", "なし（毎日営業）"),
+        ("席", "全230席。全席が掘りごたつの個室です。ご宴会は最大200名様まで。"), ("アクセス", "鹿児島市電「天文館通」電停から徒歩2分。駐車場はありません（近くにコインパーキングがあります）。"),
+        ("お支払い", PAY), ("外国語", "英語を併記したメニューブックがあります。")))
+    return f'''<section class="hero"><div class="hero-in">
+<figure class="hero-ph">{img("kamameshi", True)}</figure>
+<h1><span>鹿児島を、</span><span>個室で食べる。</span></h1>
+<div class="hero-txt"><p>黒豚、薩摩地鶏、枕崎のかつお。炊きたての釜飯。<br>鹿児島の旨いものを囲む、天文館の個室居酒屋。</p>
+<p class="btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn" href="{url("course")}">冬の品書きを見る</a></p>
+<p class="status" data-status><i></i><span>16:00〜24:00　毎日営業</span></p></div>
+</div></section>
+
+<section class="sec v tochi" id="nansatsu"><div class="wrap">
+<h2>南薩。</h2>
+<div class="tochi-g"><p class="tochi-lead">南薩は、薩摩半島の南のこと。<br>かつおの港、枕崎。<br>茶畑のつづく、知覧。<br>その土地の名を、掲げています。</p>
+<dl class="sanchi">{sanchi}</dl></div>
+<svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><path d="M50 1V99M1 50H99"/></svg>
+</div></section>
+
+<section class="sec night v" id="sara"><div class="wrap">
+<h2>薩摩の皿。</h2>
+<div class="buta"><figure class="buta-a">{img("shabuniku", alt="黒豚しゃぶしゃぶ")}<figcaption><b>黒豚しゃぶしゃぶ</b>薄切りの黒豚を、鰹だしにくぐらせて。締めは雑炊か、うどん。</figcaption></figure>
+<div class="buta-t"><h3>黒豚</h3><p>鹿児島といえば、まず黒豚。しゃぶしゃぶと角煮、この二皿から始めてください。</p></div>
+<figure class="buta-b">{img("kakuni", alt="黒豚の角煮")}<figcaption><b>黒豚の角煮</b>箸で切れるまで、煮込みます。</figcaption></figure></div>
+<ul class="sara">{sara}</ul>
+<p class="more"><a class="btn" href="{url("menu")}">単品と飲み物を見る</a></p>
+</div></section>
+
+<section class="sec paper" id="room"><div class="wrap duo">
+<figure>{img("room")}</figure>
+<div><h2>二人から、二百人まで。</h2>
+<p class="intro">全席が、足を下ろして座れる掘りごたつの個室です。仕切りを外せば、人数に合わせた一部屋になります。</p>
+<ul class="rooms">{rooms}</ul>
+<p class="more"><a class="btn" href="{url("banquet")}">個室と宴会のご案内</a></p></div>
+</div></section>
+
+<section class="sec night v" id="scene"><div class="wrap">
+<h2>こんな日に。</h2>
+<div class="feat scene">{scene_cards()}</div>
+</div></section>
+
+<section class="sec v" id="course"><div class="wrap">
+<h2>冬の宴。</h2>
+<p class="intro">飲み放題付きのコースを、七つの価格でご用意しました。どの価格にも、鍋なしと鍋ありがあります。</p>
+{oshinagaki()}
+<p class="note">{COURSE_NOTE}</p>
+<p class="more"><a class="btn" href="{url("course")}">三大名物コース・二次会プランを見る</a></p>
+</div></section>
+
+<section class="sec paper" id="access"><div class="wrap">
+<h2>天文館通電停から、歩いて二分。</h2>
+<div class="info"><dl>{info}</dl>
+<div class="mapbox"><p class="addr" data-addr>{ADDR}</p><p class="hint">フォリス観光ビル天文館の3階です。タクシーではこの住所をお見せください。</p>
+<p class="btns"><a class="btn" href="{MAP_URL}" target="_blank" rel="noopener">Googleマップで開く</a><button class="btn" type="button" data-copy data-done="コピーしました">住所をコピー</button></p></div></div>
+<iframe class="gmap" title="南薩農場 鹿児島天文館店の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={quote("南薩農場 鹿児島天文館店 " + ADDR)}&z=17&hl=ja&output=embed"></iframe>
+</div></section>
+
+<section class="sec v" id="tayori"><div class="wrap">
+<h2>南薩だより</h2>
+{post_list(POSTS[:3])}
+<p class="more"><a class="btn" href="{url("blog")}">便りの一覧</a></p>
+</div></section>
+
+<section class="sec paper" id="faq"><div class="wrap">
+<h2>よくあるご質問</h2>
+<div class="faq">{faq}</div>
+</div></section>
+{reserve()}'''
+
+
+def course():
+    sd = SANDAI
+    plans = "".join(f'<div class="row"><h3>{n}</h3><p class="p">{p}<small>円</small></p><p class="d">{d}</p></div>' for n, p, d in PLANS)
+    return f'''<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ コース</p>
+<h1>冬の宴。</h1>
+<p>飲み放題付きのコースを、3,500円から10,000円まで七つの価格でご用意しました。歓送迎会、忘年会・新年会、接待、ご旅行の食事に。</p>
+</div></section>
+
+<section class="sec" id="kondate"><div class="wrap">
+<h2>冬の品書き</h2>
+<p class="intro">どの価格にも、鍋なしと鍋ありがあります。品数は同じです。コース名を押すと献立が開きます。</p>
+{oshinagaki()}
+<p class="note">{COURSE_NOTE}</p>
+<p class="note">選べる鍋と釜飯は、ご予約のときにお知らせください。仕入れにより内容が変わることがあります。</p>
+</div></section>
+
+<section class="sec paper" id="sandai"><div class="wrap duo">
+<figure>{img("shabu")}</figure>
+<div><h2>{sd["name"]}</h2>
+<p class="price"><b>{yen(sd["price"])}</b>円</p><p class="fc-meta">税込・お一人様／全{sd["count"]}品／飲み放題付き</p>
+<p class="intro">{sd["lead"]}</p>
+{menu_ol(sd["menu"])}</div>
+</div></section>
+
+<section class="sec" id="plans"><div class="wrap">
+<h2>軽く飲みたい日、二次会に</h2>
+<div class="rows">{plans}</div>
+</div></section>
+{reserve()}'''
+
+
+def menu():
+    def block(title, key, items, note):
+        li = "".join(f'<li><span>{e(n)}</span><span class="num">{p}円</span></li>' for n, p in items)
+        fig = f'<figure>{img(key)}</figure>' if key else ""
+        return f'<section class="mblock">{fig}<div><h3>{title}</h3><ul class="plist">{li}</ul>{f"<p class=note>{note}</p>" if note else ""}</div></section>'
+    food = "".join(block(*f) for f in FOOD)
+    drink = "".join(block(t, None, items, note) for t, items, note in DRINK)
+    nomi = "".join(f'<div class="row"><h3>{n}</h3><p class="d"><b>{p}</b><br>{d}</p></div>' for n, p, d in NOMI)
+    return f'''<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ メニュー</p>
+<h1>単品と飲み物</h1>
+<p>鹿児島の名物から、冬だけの釜飯、焼酎まで。価格はすべて税込です。</p>
+<p class="anchors"><a href="#food">料理</a><a href="#drink">飲み物</a><a href="#nomihodai">飲み放題</a></p>
+</div></section>
+<section class="sec" id="food"><div class="wrap"><h2>料理</h2><div class="mgrid">{food}</div></div></section>
+<section class="sec paper" id="drink"><div class="wrap"><h2>飲み物</h2><div class="mgrid plain">{drink}</div></div></section>
+<section class="sec" id="nomihodai"><div class="wrap"><h2>飲み放題</h2>
+<div class="rows">{nomi}</div>
+<p class="note">日曜から木曜は、単品の飲み放題が割引になる期間があります。お電話でおたずねください。</p></div></section>
+{reserve()}'''
+
+
+def scene_cards():
+    return "".join(f'<article><h3>{n}<small>{k}</small></h3><p>{d}</p><p class="go"><a href="{url(pg, an)}">{lt}</a></p></article>' for n, k, d, pg, an, lt in SCENES)
+
+
+def banquet():
+    rooms = "".join(f'<div class="row"><h3>{n}</h3><p class="d">{d}</p></div>' for n, d in ROOMS)
+    sc = scene_cards()
+    flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
+    return f'''<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
+<h1>2名様から200名様まで、全席個室。</h1>
+<p>天文館で、人数に合わせた個室をご用意します。全230席、すべて掘りごたつです。</p>
+</div></section>
+<section class="sec night"><div class="wrap duo">
+<figure>{img("room", True)}</figure>
+<div><h2>人数で選ぶ個室</h2><div class="rows">{rooms}</div>
+<p class="note">貸切は200名様まで承ります。人数とご予算はご相談ください。</p></div>
+</div></section>
+<section class="sec" id="scene"><div class="wrap"><h2>こんな日に。</h2><div class="feat scene">{sc}</div>
+<p class="more"><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
+<section class="sec paper"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
+<p class="note">キャンセル料：{CANCEL}</p></div></section>
+{reserve()}'''
+
+
+def guide(lang):
+    i = GL.index(lang)
+    g = lambda k: e(G[k][i])
+    keys = ["torisashi", "kibinago", "katsuo", "kakuni", "satsumaage", "shabu"]
+    sig = "".join(f'<li><figure>{img(k, alt=n[i])}</figure><div><h3>{e(n[i])}</h3><p>{e(d[i])}</p></div></li>' for k, (n, d) in zip(keys, G["sig"]))
+    summ = {"en": [c["en"][1] for c in COURSES], "zh-cn": G["course_zh"], "zh-tw": G["course_tw"], "ko": G["course_ko"]}[lang]
+    rows = "".join(f'<tr><th scope="row">{c["en"][0]}<small lang="ja">{c["name"]}</small></th><td class="num">¥{yen(c["price"])}</td><td class="num">{c["count"]} {g("dishes")}</td><td>{e(s)}</td></tr>' for c, s in zip(COURSES, summ))
+    info = "".join(f"<div><dt>{e(k[i])}</dt><dd>{e(v[i])}</dd></div>" for k, v in G["rows"])
+    return f'''<section class="hero g"><div class="hero-in">
+<figure class="hero-ph">{img("kamameshi", True, G["name"][i])}</figure>
+<h1>{g("h1")}</h1>
+<div class="hero-txt"><p>{g("lead")}</p>
+<p class="btns"><a class="btn fill" href="tel:{TEL_INTL}">{g("call")} {TEL_INTL}</a><a class="btn" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a></p></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2>{g("sig_h")}</h2><ul class="sig">{sig}</ul><p class="note">{g("sig_note")} {g("raw")}</p></div></section>
+<section class="sec soil"><div class="wrap"><h2>{g("course_h")}</h2><p class="intro">{g("course_p")}</p>
+<div class="tbl"><table><tbody>{rows}</tbody></table></div><p class="note">{g("course_note")}</p></div></section>
+<section class="sec paper"><div class="wrap"><h2>{g("info_h")}</h2>
+<div class="info"><dl>{info}</dl>
+<div class="mapbox"><p class="hint">{g("taxi")}</p><p class="addr" lang="ja" data-addr>{ADDR}</p>
+<p class="btns"><a class="btn" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a></p>
+<p class="hint"><a href="/course/" lang="ja" hreflang="ja">{g("jp")}</a></p></div></div></div></section>'''
+
+
+# ---------------------------------------------------------------- 読みもの
+jdate = lambda d: "{}年{}月{}日".format(*(int(x) for x in d.split("-")))
+inline = lambda t: re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', e(t))
+
+
+def post_list(posts):
+    return '<ul class="posts">' + "".join(f'<li><a href="/blog/{p["slug"]}/"><figure>{img(p["img"])}</figure><div><time datetime="{p["date"]}">{jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></div></a></li>' for p in posts) + "</ul>"
+
+
+def blog():
+    return f"""<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ 南薩だより</p>
+<h1>南薩だより</h1>
+<p>鹿児島の料理と焼酎のこと、宴会の段取りのこと。店でよく聞かれることを、書いて残していきます。</p>
+</div></section>
+<section class="sec"><div class="wrap">{post_list(POSTS)}</div></section>
+{reserve()}"""
+
+
+def article(page):
+    p = POST[page]
+    out = []
+    for b in p["body"]:
+        k = b[0]
+        if k == "h2": out.append(f"<h2>{e(b[1])}</h2>")
+        elif k == "p": out.append(f"<p>{inline(b[1])}</p>")
+        elif k == "ul": out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
+        elif k == "dl": out.append('<dl class="pdl">' + "".join(f'<div><dt>{e(n)}<span class="num">{e(v)}</span></dt><dd>{inline(d)}</dd></div>' for n, v, d in b[1]) + "</dl>")
+        elif k == "img": out.append(f'<figure class="pfig">{img(b[1], alt=b[2])}<figcaption>{e(b[2])}</figcaption></figure>')
+    pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
+    others = [q for q in POSTS if q is not p][:2]
+    return f"""<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">南薩だより</a></p>
+<h1 class="ptitle">{e(p["title"])}</h1>
+<p><time datetime="{p["date"]}">{jdate(p["date"])}</time>　{NAME}</p>
+</div></section>
+<article class="sec post"><div class="wrap">
+<figure class="phero">{img(p["img"], True)}</figure>
+<div class="pbody">
+<p class="plead">{e(p["lead"])}</p>
+<ul class="points">{pts}</ul>
+{"".join(out)}
+<p class="psign">{NAME}<br>〒{ZIP} {ADDR}／<a href="tel:{TEL_INTL}">{TEL}</a>／16:00〜24:00・無休</p>
+</div></div></article>
+<section class="sec paper"><div class="wrap"><h2>ほかの便り</h2>{post_list(others)}</div></section>
+{reserve()}"""
+
+
+def render(page):
+    return article(page) if page in POST else globals()[page]()
+
+
+# ---------------------------------------------------------------- head
+TITLE = {"top": "南薩農場 鹿児島天文館店｜天文館の全席個室居酒屋・鹿児島郷土料理と宴会コース",
+         "course": "天文館の宴会コース・忘年会（飲み放題付き3,500円〜）｜南薩農場 鹿児島天文館店",
+         "menu": "メニュー｜黒豚しゃぶしゃぶ・地鶏刺し・きびなご・焼酎｜南薩農場 鹿児島天文館店",
+         "banquet": "天文館の個室宴会・接待・歓送迎会（2名〜最大200名）｜南薩農場 鹿児島天文館店"}
+DESC = {"top": "鹿児島・天文館の全席個室居酒屋。黒豚、薩摩地鶏、枕崎のかつお、釜飯。飲み放題付きコースは3,500円から。掘りごたつ個室は2名様から、宴会は最大200名様まで。天文館通電停 徒歩2分、16時〜24時、無休。",
+        "course": "南薩農場 鹿児島天文館店の宴会コース。飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・8,000円・10,000円。鍋なし・鍋ありの献立と、鹿児島三大名物堪能コースの内容。",
+        "menu": "南薩農場 鹿児島天文館店の単品メニューと飲み物の価格（税込）。黒豚しゃぶしゃぶ2,178円、薩摩地鶏刺し・きびなご・黒豚の角煮は各1,078円。冬の釜飯、鹿児島の焼酎、飲み放題の内容も載せています。",
+        "banquet": "天文館で宴会・忘年会・歓送迎会・接待に使える個室。掘りごたつ個室は2名・4名・6名・10名、つなげて最大200名様。貸切、請求書払い、キャンセル料のご案内。"}
+
+
+TITLE["blog"] = "南薩だより｜南薩農場 鹿児島天文館店のブログ"
+DESC["blog"] = "鹿児島の郷土料理の頼み方、焼酎の選び方、天文館での宴会の段取り。南薩農場 鹿児島天文館店が、店でよく聞かれることを書いたブログ「南薩だより」の一覧です。"
+for _k, _p in POST.items():
+    TITLE[_k], DESC[_k] = _p["title"] + "｜南薩農場 鹿児島天文館店", _p["desc"]
+
+
+def restaurant(lang="ja"):
+    return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
+            "name": NAME, "alternateName": [FULL, "南薩農場", G["name"][0], "Nansatsu Nojo"],
+            "url": SITE_URL + "/", "telephone": TEL_INTL,
+            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("kamameshi", "spread", "room")],
+            "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館3F"},
+            "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "hasMap": MAP_URL,
+            "servesCuisine": ["居酒屋", "鹿児島郷土料理", "黒豚しゃぶしゃぶ", "釜飯", "Izakaya", "Kagoshima regional cuisine"],
+            "priceRange": "¥3,500〜¥10,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
+            "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, Alipay, WeChat Pay, au PAY",
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
+            "maximumAttendeeCapacity": 200, "hasMenu": SITE_URL + "/menu/", "sameAs": SAME_AS,
+            "description": DESC["top"],
+            "keywords": "天文館 居酒屋, 天文館 個室, 鹿児島 郷土料理, 黒豚しゃぶしゃぶ, 地鶏刺し, きびなご, 忘年会, 歓送迎会, 接待, 宴会, 飲み放題",
+            "areaServed": {"@type": "City", "name": "鹿児島市"},
+            "containedInPlace": {"@type": "Place", "name": "フォリス観光ビル天文館"},
+            "knowsLanguage": ["ja", "en"],
+            "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": "tel:" + TEL_INTL, "actionPlatform": "https://schema.org/MobileWebPlatform"},
+                                "result": {"@type": "FoodEstablishmentReservation", "name": "お電話でのご予約（16:00〜24:00）"}},
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
+                               ("個室", "掘りごたつ", "貸切（最大200名）", "飲み放題", "英語併記メニュー", "請求書払いの相談", "サプライズプレート")],
+            "parentOrganization": {"@type": "Organization", "name": "株式会社MBI"}}
+
+
+def jsonld(page):
+    out = [restaurant()]
+    if page == "top":
+        out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": NAME,
+                    "alternateName": "南薩農場", "inLanguage": "ja", "publisher": {"@id": SITE_URL + "/#restaurant"}})
+    if page == "blog":
+        out.append({"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": "南薩だより", "url": SITE_URL + "/blog/", "inLanguage": "ja",
+                    "publisher": {"@id": SITE_URL + "/#restaurant"},
+                    "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE_URL + "/blog/" + p["slug"] + "/", "datePublished": p["date"]} for p in POSTS]})
+    if page in POST:
+        p = POST[page]
+        pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": NAME, "url": SITE_URL + "/"}
+        out.insert(0, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+                       "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "inLanguage": "ja",
+                       "image": SITE_URL + "/assets/img/" + p["img"] + ".jpg", "mainEntityOfPage": SITE_URL + "/" + PATH[page],
+                       "author": pub, "publisher": pub})
+        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "南薩だより", "item": SITE_URL + "/blog/"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": SITE_URL + "/" + PATH[page]}]})
+    elif page != "top":
+        out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": dict(NAV)[page], "item": SITE_URL + "/" + PATH[page]}]})
+    if page == "top":
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]})
+    if page == "course":
+        items = [{"@type": "MenuItem", "name": f'{c["name"]}（飲み放題付き・全{c["count"]}品）', "description": c["lead"], "offers": {"@type": "Offer", "price": c["price"], "priceCurrency": "JPY"}} for c in COURSES]
+        items.append({"@type": "MenuItem", "name": SANDAI["name"], "description": SANDAI["lead"], "offers": {"@type": "Offer", "price": SANDAI["price"], "priceCurrency": "JPY"}})
+        out.append({"@context": "https://schema.org", "@type": "Menu", "name": "宴会コース", "url": SITE_URL + "/course/", "inLanguage": "ja", "hasMenuSection": [{"@type": "MenuSection", "name": "飲み放題付きコース", "hasMenuItem": items}]})
+    if page == "menu":
+        secs = [{"@type": "MenuSection", "name": t, "hasMenuItem": [{"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": int(p.replace(",", "")), "priceCurrency": "JPY"}} for n, p in items]} for t, _, items, _ in FOOD]
+        secs += [{"@type": "MenuSection", "name": t, "hasMenuItem": [{"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": int(p.replace(",", "")), "priceCurrency": "JPY"}} for n, p in items]} for t, items, _ in DRINK]
+        out.append({"@context": "https://schema.org", "@type": "Menu", "name": "単品メニューと飲み物", "url": SITE_URL + "/menu/", "inLanguage": "ja", "hasMenuSection": secs})
+    return "\n".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in out)
+
+
+PRELOAD = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in ("mincho", "gothic"))
+
+
+def document(page, lang="ja"):
+    if lang == "ja":
+        title, desc, canon, body, ld = TITLE[page], DESC[page], SITE_URL + "/" + PATH[page], render(page), jsonld(page)
+    else:
+        i = GL.index(lang)
+        title, desc, canon, body = G["title"][i], G["desc"][i], f"{SITE_URL}/{lang}/", guide(lang)
+        ld = '<script type="application/ld+json">' + json.dumps(restaurant(), ensure_ascii=False) + "</script>"
+    alts = ""
+    if page == "top":
+        alts = f'<link rel="alternate" hreflang="ja" href="{SITE_URL}/">' + "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE_URL}/{l}/">' for l in GL) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">'
+    return f'''<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+{alts}
+<meta property="og:type" content="{"article" if page in POST else "restaurant"}">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE_URL}/assets/img/{POST[page]["img"] if page in POST else "og"}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a17">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{PRELOAD if lang == "ja" or lang == "en" else ""}<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+{ld}
+</head>
+<body class="p-{"post" if page in POST else page}">
+{header(page, lang)}
+<main id="main">
+{body}
+</main>
+{footer(lang)}
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+
+import datetime
+TODAY = datetime.date.today().isoformat()
+
+
+def llms():
+    """AI向けの案内（llms.txt）。店の事実を、短い文と一覧でまとめる。"""
+    L = [f"# {NAME}", "", f"> {DESC['top']}", "",
+         "## 基本情報", f"- 正式名：{FULL}", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約は電話で。受付16:00〜24:00）",
+         "- 営業時間：16:00〜24:00（料理ラストオーダー23:00、ドリンク23:30）、定休日なし", "- 席：全230席、全席が掘りごたつの個室。2名・4名・6名・10名用があり、仕切りを外して最大200名まで",
+         "- 料理：鹿児島の郷土料理（黒豚しゃぶしゃぶ、薩摩地鶏の刺身、きびなご、枕崎のかつおのたたき、さつま揚げ、釜飯）と焼酎", "",
+         "## 使い方ごとの案内"] + [f"- {n}（{k}）：{d}" for n, k, d, *_ in SCENES] + ["",
+         "## 冬のコース（飲み放題付き・税込・お一人様。どの価格にも鍋なしと鍋ありがあります）"] + [f"- {c['price']:,}円　{c['name']}（全{c['count']}品）：{c['lead']}" for c in COURSES] + [
+         f"- {SANDAI['price']:,}円　{SANDAI['name']}（全{SANDAI['count']}品）：{SANDAI['lead']}", "",
+         "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [
+         f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)", "",
+         "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
+    return "\n".join(L)
+
+
+def build():
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(os.path.join(OUT, "assets", "img"))
+    from PIL import Image
+    for k in IMGS + ["og"]:
+        shutil.copy(os.path.join(ROOT, "img", f"{k}.jpg"), os.path.join(OUT, "assets", "img", f"{k}.jpg"))
+        if k != "og":
+            im = Image.open(os.path.join(ROOT, "img", f"{k}.jpg")).convert("RGB")
+            im.save(os.path.join(OUT, "assets", "img", f"{k}.webp"), "WEBP", quality=80, method=6)
+            sm = im.copy(); sm.thumbnail((640, 640)); sm.save(os.path.join(OUT, "assets", "img", f"{k}-640.webp"), "WEBP", quality=78, method=6)
+    for f in ("site.css", "site.js", "favicon.svg"):
+        shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
+    shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(OUT, "assets", "fonts"))
+    pages = [("ja", p) for p in PATH] + [(l, "top") for l in GL]
+    urls = []
+    for lang, page in pages:
+        d = os.path.join(OUT, PATH[page] if lang == "ja" else lang)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(document(page, lang))
+        urls.append(SITE_URL + "/" + (PATH[page] if lang == "ja" else lang + "/"))
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(llms())
+    return pages
+
+
+def preview(pages):
+    """確認用の1ファイル。全ページを内蔵し、リンクで切り替える。"""
+    css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
+    js = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+    views, hrefs = [], {}
+    for lang, page in pages:
+        vid = page if lang == "ja" else lang
+        hrefs["/" + (PATH[page] if lang == "ja" else lang + "/")] = vid
+        views.append(f'<div class="view p-{page}" id="v-{vid}" lang="{HTML_LANG[lang]}" hidden>{header(page, lang)}<main>{render(page) if lang == "ja" else guide(lang)}</main>{footer(lang)}</div>')
+    doc = "".join(views)
+    for fn in os.listdir(os.path.join(ROOT, "fonts")):
+        b = base64.b64encode(open(os.path.join(ROOT, "fonts", fn), "rb").read()).decode()
+        css = css.replace(f"url(/assets/fonts/{fn})", f"url(data:font/woff2;base64,{b})")
+    from PIL import Image
+    import io
+    imgs = {}
+    for k in IMGS:
+        im = Image.open(os.path.join(ROOT, "img", f"{k}.jpg")); im.thumbnail((640, 640))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=66)
+        imgs[k] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        doc = doc.replace(f'src="/assets/img/{k}.jpg"', f'data-i="{k}"')
+    doc = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", doc).replace(' loading="lazy"', "")
+    js = "window.NS_IMG=" + json.dumps(imgs) + ";document.querySelectorAll('img[data-i]').forEach(function(i){i.src=NS_IMG[i.dataset.i]});" + js
+    def sub(m):
+        path, anchor = m.group(1), m.group(2) or ""
+        return f'href="#{hrefs[path]}" data-view="{hrefs[path]}" data-anchor="{anchor[1:]}"' if path in hrefs else m.group(0)
+    doc = re.sub(r'href="(/[a-z\-/]*)(#[a-z0-9]+)?"', sub, doc)
+    nav = "document.addEventListener('click',function(ev){var a=ev.target.closest('a[data-view]');if(!a)return;ev.preventDefault();show(a.dataset.view,a.dataset.anchor)});function show(v,an){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});var el=an&&document.querySelector('#v-'+v+' #'+an);if(el)el.scrollIntoView();else scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}show(document.getElementById('v-'+(location.hash||'#top').slice(1))?location.hash.slice(1):'top');"
+    with open(os.path.join(ROOT, "..", "..", "preview-nansatsu.html"), "w", encoding="utf-8") as f:
+        f.write(f'<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>南薩農場 鹿児島天文館店 サイト案</title>{FONTS}<style>{css}</style></head><body><script>document.documentElement.classList.add("js")</script>{doc}<script>{js}</script><script>{nav}</script></body></html>')
+
+
+def mkfonts(src):
+    """使っている文字だけを切り出した書体を fonts/ に作る。文言を大きく変えたら作り直す。
+    python3 build.py --fonts <ttfのあるフォルダ>"""
+    import subprocess, glob
+    chars = set()
+    for f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
+        if any(f"{os.sep}{l}{os.sep}" in f for l in ("zh-cn", "zh-tw", "ko")):
+            continue    # 中国語・韓国語のページは、その言語の書体で表示する（日本語の字形を混ぜない）
+        chars |= set(re.sub(r"<script.*?</script>|<[^>]+>", "", open(f, encoding="utf-8").read(), flags=re.S))
+    chars |= set("0123456789,.-+〜～円名様品税込")
+    txt = os.path.join(ROOT, "fonts", "_chars.txt")
+    os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
+    open(txt, "w", encoding="utf-8").write("".join(sorted(c for c in chars if c >= " ")))
+    for ttf, out in (("ShipporiMinchoB1-Regular.ttf", "mincho.woff2"),
+                     ("ZenKakuGothicNew-Regular.ttf", "gothic.woff2"), ("ZenKakuGothicNew-Bold.ttf", "gothic-b.woff2")):
+        subprocess.run(["pyftsubset", os.path.join(src, ttf), f"--text-file={txt}", "--flavor=woff2", "--layout-features=*",
+                        f"--output-file={os.path.join(ROOT, 'fonts', out)}"], check=True)
+    os.remove(txt)
+
+
+if __name__ == "__main__":
+    if "--fonts" in sys.argv:
+        os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
+        open(os.path.join(ROOT, "fonts", ".keep"), "w").close()
+        build(); mkfonts(sys.argv[sys.argv.index("--fonts") + 1]); os.remove(os.path.join(ROOT, "fonts", ".keep"))
+    pages = build()
+    if "--preview" in sys.argv:
+        preview(pages)
+    print(len(pages), "pages")
