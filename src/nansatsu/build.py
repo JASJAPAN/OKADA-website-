@@ -524,6 +524,9 @@ def build():
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms())
+    for name, body in VERIFY.items():   # 検索エンジンの所有確認ファイル（消すと確認が外れる）
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            f.write(body)
     return pages
 
 

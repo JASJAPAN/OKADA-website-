@@ -7,6 +7,8 @@
 """
 
 SITE_URL = "https://nansatsu-nojo.onrender.com"   # 独自ドメインを取ったら差し替える
+# 検索エンジンの所有確認ファイル。サイトの直下に置く。消すと確認が外れる。
+VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html"}
 API_URL = ""            # 予約リクエストの受け口（全店共通）。空の間は電話の案内だけ
 STORE_ID = "nansatsu"
 TEL = "099-248-7402"
