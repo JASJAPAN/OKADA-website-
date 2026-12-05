@@ -32,17 +32,17 @@
 - 5,000円　鹿児島三大名物堪能コース（全10品）：黒豚しゃぶしゃぶ、薩摩地鶏の刺身、枕崎のかつお。県外からのお客様のおもてなしに。
 
 ## ページ
-- [トップ](https://nansatsu-nojo.onrender.com/)
-- [コース](https://nansatsu-nojo.onrender.com/course/)
-- [メニュー](https://nansatsu-nojo.onrender.com/menu/)
-- [個室・宴会](https://nansatsu-nojo.onrender.com/banquet/)
-- [南薩だより](https://nansatsu-nojo.onrender.com/blog/)
-- [黒豚しゃぶしゃぶとは。鹿児島での食べ方と、天文館で食べるときの値段](https://nansatsu-nojo.onrender.com/blog/kurobuta-shabushabu/)：鹿児島に来たら一度は、と言われる黒豚しゃぶしゃぶ。どんな料理で、どう食べるのかをまとめました。
-- [天文館で接待・会食の店を選ぶとき、確かめる五つのこと](https://nansatsu-nojo.onrender.com/blog/settai/)：取引先を鹿児島でもてなす。店選びで外せない点は、五つです。
-- [鹿児島の郷土料理、天文館で最初に頼む五皿](https://nansatsu-nojo.onrender.com/blog/kyodo-ryori/)：鹿児島に来て、何を食べればいいか。迷ったら、この五つから始めてください。
-- [天文館で宴会の幹事をするとき、先に決める四つのこと](https://nansatsu-nojo.onrender.com/blog/enkai-kanji/)：幹事を任されたら、店に電話する前に四つだけ決めておくと、話が一度で済みます。
-- [鹿児島の焼酎、最初の一杯の選び方](https://nansatsu-nojo.onrender.com/blog/shochu/)：鹿児島で「酒」といえば、焼酎のことです。銘柄が多くて迷う方へ、最初の一杯の選び方を。
-- [English](https://nansatsu-nojo.onrender.com/en/) / [简体中文](https://nansatsu-nojo.onrender.com/zh-cn/) / [繁體中文](https://nansatsu-nojo.onrender.com/zh-tw/) / [한국어](https://nansatsu-nojo.onrender.com/ko/)
+- [トップ](https://nansatsu-nojo.jp/)
+- [コース](https://nansatsu-nojo.jp/course/)
+- [メニュー](https://nansatsu-nojo.jp/menu/)
+- [個室・宴会](https://nansatsu-nojo.jp/banquet/)
+- [南薩だより](https://nansatsu-nojo.jp/blog/)
+- [黒豚しゃぶしゃぶとは。鹿児島での食べ方と、天文館で食べるときの値段](https://nansatsu-nojo.jp/blog/kurobuta-shabushabu/)：鹿児島に来たら一度は、と言われる黒豚しゃぶしゃぶ。どんな料理で、どう食べるのかをまとめました。
+- [天文館で接待・会食の店を選ぶとき、確かめる五つのこと](https://nansatsu-nojo.jp/blog/settai/)：取引先を鹿児島でもてなす。店選びで外せない点は、五つです。
+- [鹿児島の郷土料理、天文館で最初に頼む五皿](https://nansatsu-nojo.jp/blog/kyodo-ryori/)：鹿児島に来て、何を食べればいいか。迷ったら、この五つから始めてください。
+- [天文館で宴会の幹事をするとき、先に決める四つのこと](https://nansatsu-nojo.jp/blog/enkai-kanji/)：幹事を任されたら、店に電話する前に四つだけ決めておくと、話が一度で済みます。
+- [鹿児島の焼酎、最初の一杯の選び方](https://nansatsu-nojo.jp/blog/shochu/)：鹿児島で「酒」といえば、焼酎のことです。銘柄が多くて迷う方へ、最初の一杯の選び方を。
+- [English](https://nansatsu-nojo.jp/en/) / [简体中文](https://nansatsu-nojo.jp/zh-cn/) / [繁體中文](https://nansatsu-nojo.jp/zh-tw/) / [한국어](https://nansatsu-nojo.jp/ko/)
 
 ## よくあるご質問
 - 個室はありますか。何名から使えますか。 全席が掘りごたつの完全個室です。2名様から使えます。2名・4名・6名・10名の個室があり、仕切りを外してつなげると最大200名様までの宴会ができます。
