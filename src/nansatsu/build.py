@@ -80,7 +80,7 @@ def footer(lang="ja"):
 <p class="ft-copy">鹿児島を、個室で食べる。</p>
 <p>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00　無休</p>
 <p class="ft-links">{links}</p>
-<p class="ft-note">正式な店名は「{FULL}」です。料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。</p>
+<p class="ft-note">{FULL}<br>料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。</p>
 </div></footer>
 <nav class="bar" aria-label="予約"><a href="{url("course")}">コースを見る</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
 
@@ -143,7 +143,7 @@ def top():
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     sanchi = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in SANCHI)
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
-        ("店名", NAME + f"<br><small>{FULL}</small>"), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
+        ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
         ("営業時間", "16:00〜24:00<br>料理ラストオーダー 23:00／ドリンク 23:30"), ("定休日", "なし（毎日営業）"),
         ("席", "全230席。全席が掘りごたつの完全個室です。ご宴会は最大200名様まで。"), ("アクセス", "鹿児島市電「天文館通」電停から徒歩2分。駐車場はありません（近くにコインパーキングがあります）。"),
         ("お支払い", PAY), ("外国語", "英語を併記したメニューブックがあります。")))
@@ -359,7 +359,7 @@ def article(page):
     return f"""<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">南薩だより</a></p>
 <h1 class="ptitle">{e(p["title"])}</h1>
-<p><time datetime="{p["date"]}">{jdate(p["date"])}</time>　{NAME}</p>
+<p><time datetime="{p["date"]}">{jdate(p["date"])}</time>　{FULL}</p>
 </div></section>
 <article class="sec post"><div class="wrap">
 <figure class="phero">{img(p["img"], True)}</figure>
@@ -368,7 +368,7 @@ def article(page):
 {pts}
 {"".join(out)}
 {src}
-<p class="psign">{NAME}<br>〒{ZIP} {ADDR}／<a href="tel:{TEL_INTL}">{TEL}</a>／16:00〜24:00・無休</p>
+<p class="psign">{FULL}<br>〒{ZIP} {ADDR}／<a href="tel:{TEL_INTL}">{TEL}</a>／16:00〜24:00・無休</p>
 </div></div></article>
 <section class="sec paper"><div class="wrap"><h2>{"ほかの日" if hibi else "ほかの便り"}</h2>{(hibi_list(others) if others else '<p><a href="/blog/">南薩だよりの一覧へ</a></p>') if hibi else post_list(others)}</div></section>
 {reserve()}"""
@@ -397,7 +397,7 @@ for _k, _p in POST.items():
 
 def restaurant(lang="ja"):
     return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-            "name": NAME, "alternateName": [FULL, "南薩農場", G["name"][0], "Nansatsu Nojo"],
+            "name": FULL, "alternateName": [NAME, "南薩農場", G["name"][0], "Nansatsu Nojo"],
             "url": SITE_URL + "/", "telephone": TEL_INTL,
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("kamameshi", "spread", "room")],
             "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館3F"},
@@ -421,7 +421,7 @@ def restaurant(lang="ja"):
 def jsonld(page):
     out = [restaurant()]
     if page == "top":
-        out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": NAME,
+        out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": FULL,
                     "alternateName": "南薩農場", "inLanguage": "ja", "publisher": {"@id": SITE_URL + "/#restaurant"}})
     if page == "blog":
         out.append({"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": "南薩だより", "url": SITE_URL + "/blog/", "inLanguage": "ja",
@@ -429,7 +429,7 @@ def jsonld(page):
                     "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": SITE_URL + "/blog/" + p["slug"] + "/", "datePublished": p["date"]} for p in POSTS + DIARY]})
     if page in POST:
         p = POST[page]
-        pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": NAME, "url": SITE_URL + "/"}
+        pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": FULL, "url": SITE_URL + "/"}
         out.insert(0, {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
                        "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "inLanguage": "ja",
                        "image": SITE_URL + "/assets/img/" + p["img"] + ".jpg", "mainEntityOfPage": SITE_URL + "/" + PATH[page],
@@ -478,7 +478,7 @@ def document(page, lang="ja"):
 <link rel="canonical" href="{canon}">
 {alts}
 <meta property="og:type" content="{"article" if page in POST else "restaurant"}">
-<meta property="og:site_name" content="{NAME}">
+<meta property="og:site_name" content="{FULL}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
@@ -509,8 +509,8 @@ TODAY = datetime.date.today().isoformat()
 
 def llms():
     """AI向けの案内（llms.txt）。店の事実を、短い文と一覧でまとめる。"""
-    L = [f"# {NAME}", "", f"> {DESC['top']}", "",
-         "## 基本情報", f"- 正式名：{FULL}", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約は電話で。受付16:00〜24:00）",
+    L = [f"# {FULL}", "", f"> {DESC['top']}", "",
+         "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」「南薩農場」）", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約は電話で。受付16:00〜24:00）",
          "- 営業時間：16:00〜24:00（料理ラストオーダー23:00、ドリンク23:30）、定休日なし", "- 席：全230席、全席が掘りごたつの完全個室。2名・4名・6名・10名用があり、仕切りを外して最大200名まで",
          "- 料理：鹿児島の郷土料理（黒豚しゃぶしゃぶ、薩摩地鶏の刺身、きびなご、枕崎のかつおのたたき、さつま揚げ、釜飯）と焼酎", "",
          "## 使い方ごとの案内"] + [f"- {n}（{k}）：{d}" for n, k, d, *_ in SCENES] + ["",
