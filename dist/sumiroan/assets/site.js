@@ -130,4 +130,27 @@
     var m0 = (location.hash || '').replace('#', '').match(new RegExp('^(' + LANGS + ')-(' + PAGES + ')$'));
     show(m0 ? m0[1] : 'ja', m0 ? m0[2] : 'top', '');
   } else { setStatus(document); reveal(); }
+
+  /* 見取り図：押すと大きく表示 */
+  document.addEventListener('click', function (ev) {
+    var li = ev.target.closest && ev.target.closest('.floor li');
+    if (!li) return;
+    var was = li.classList.contains('zoom');
+    li.parentNode.querySelectorAll('li.zoom').forEach(function (x) { x.classList.remove('zoom'); });
+    if (!was) { li.classList.add('zoom'); li.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    track('floorplan_select', { label: (li.querySelector('h3') || {}).textContent });
+  });
+  /* 計測：GA4（gtag／dataLayer）が入っていれば送る。入っていなければ何もしない */
+  function track(name, p) {
+    p = p || {}; p.language = document.documentElement.lang || 'ja';
+    if (typeof window.gtag === 'function') window.gtag('event', name, p);
+    else if (Array.isArray(window.dataLayer)) { p.event = name; window.dataLayer.push(p); }
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('hotpepper.jp') > -1) track('reservation_click', { booking_provider: 'hotpepper', cta_position: a.getAttribute('data-cta') || 'other' });
+    else if (h.indexOf('tel:') === 0) track('phone_click', { cta_position: a.closest('.bar') ? 'sticky' : a.closest('.hero') ? 'hero' : a.closest('#layout') ? 'floorplan' : 'other' });
+  });
 })();

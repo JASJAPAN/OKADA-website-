@@ -538,3 +538,103 @@ T.update({
 # 壁打ち5回目（最終）
 T.update({"hero_price_n": ("金・土・祝前日は4,000円より／12月26日〜1月3日は＋500円（税込・お一人様）", "¥4,000 on Fri, Sat & holiday eves; +¥500 from 26 Dec to 3 Jan (per person, tax incl.)")})
 SHOW_ROOM_TOTAL = True   # 店長確認で室数が違った場合は False にする（トップの「23室」が消える）
+
+# ===== 2026-12-06 間取り・ネット予約・人気の裏付け（出どころはホットペッパーの掲載） =====
+NET_URL = "https://www.hotpepper.jp/strJ003474520/yoyaku/"
+REVIEW_SRC = ("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ003474520/report/", "4.1", "147", ("2026年12月", "Dec 2026"))
+MAX_GUESTS = 230
+UPDATED = ("2026年12月6日", "6 December 2026")
+ROOMS = [
+ (("4名様", "4 guests"), "2", ("お二人から。ご家族、少人数の飲み会、接待", "From two guests: families, small gatherings")),
+ (("6名様", "6 guests"), "14", ("職場の飲み会、女子会、誕生日", "Work gatherings, birthdays")),
+ (("8名様", "8 guests"), "6", ("部署の飲み会、接待、顔合わせ", "Team gatherings, business dinners")),
+]
+ROOM_TOTAL = sum(int(c) for _, c, _ in ROOMS)
+# 宴会の席の取り方。ホットペッパーに載せている席レイアウト図（パターン1〜7）と同じ卓の並び・同じ範囲。
+# 区画: C1〜C7=中央の6名卓（1段に2卓）, R1〜R5=右の8名卓, R6・R7=右の4名卓, L6・L7=左の8名卓, S2=2名卓, S12=12名卓
+FLOOR_PLANS = [
+ (("20名様前後", "About 20"), {"C4", "C5"}, [("c", 4, 5)], ("6名卓を4つ、ひと続きに。部署の飲み会、少人数の歓送迎会に。", "Four six-seat tables joined. Team dinners and small send-offs.")),
+ (("30名様前後", "About 30"), {"C1", "C2", "C3"}, [("c", 1, 3)], ("6名卓を6つ。課やチームの忘年会、同期会に。", "Six six-seat tables. Year-end parties for a team.")),
+ (("40名様前後", "About 40"), {"R1", "R2", "R3", "R4", "R5"}, [("r", 1, 5)], ("8名卓を5つ並べた一列。会社の宴会、同窓会に。", "A row of five eight-seat tables. Company parties, reunions.")),
+ (("50名様前後", "About 50"), {"C4", "C5", "C6", "C7"}, [("c", 4, 7)], ("6名卓を8つ。支店や事業部の宴会に。", "Eight six-seat tables. Branch or division parties.")),
+ (("60名様前後", "About 60"), {"C6", "C7", "L6", "L7", "R4", "R5"}, [("lc", 6, 7), ("r", 4, 5)], ("6名卓4つと8名卓4つ。歓送迎会、懇親会に。", "Four six-seat and four eight-seat tables. Receptions and send-offs.")),
+ (("100名様前後", "About 100"), {"C4", "C5", "C6", "C7", "R1", "R2", "R3", "R4", "R5"}, [("c", 4, 7), ("r", 1, 5)], ("6名卓8つと8名卓5つ。全社の忘年会、結婚式の二次会に。", "Eight six-seat and five eight-seat tables. Company-wide parties.")),
+ (("貸切 最大230名様", "Whole venue, up to 230"), "ALL", [("all", 0, 0)], ("店内をまるごと貸切に。着席で最大230名様まで。", "The whole restaurant, seated, for up to 230 guests.")),
+]
+FAQ = [f for f in FAQ if "9名以上" not in f[0][0] and "個室はありますか" not in f[0][0] and "当日でも予約" not in f[0][0]]
+FAQ[0:0] = [
+ (("個室はありますか。", "Do you have private rooms?"),
+  ("全席が、壁と扉で仕切った掘りごたつの個室です。4名様用が2室、6名様用が14室、8名様用が6室あります。お二人でもご利用いただけます。",
+   "Yes. Every seat is in a private room with walls, a door and sunken-floor seating: two rooms for 4, fourteen for 6 and six for 8. Parties of two are welcome.")),
+ (("20名、50名、100名の宴会はできますか。", "Can you seat 20, 50 or 100 guests together?"),
+  ("できます。個室の仕切りを外して、20名様・30名様・40名様・50名様・60名様・100名様前後の一部屋にします。貸切は最大230名様です。席の取り方は「個室・宴会」のページの見取り図に載せています。",
+   "Yes. We open the partitions to make one room for about 20, 30, 40, 50, 60 or 100 guests, and the whole venue seats up to 230. See the floor plans on the Private rooms page.")),
+ (("ネットで予約できますか。当日でも予約できますか。", "Can we book online, or on the day?"),
+  ("ネット予約はホットペッパーグルメの予約ページで24時間受け付けています。当日のご予約、10名様以上のご宴会、お席のご相談はお電話（099-248-9242）が確実です。",
+   "Online booking is open 24 hours on Hot Pepper Gourmet. For same-day bookings, parties of 10 or more, or seating questions, please call 099-248-9242.")),
+]
+T.update({
+ "cta_net": ("ネットで予約", "Book online"), "cta_call": ("電話で予約", "Call"), "cta_course_t": ("宴会コースを見る", "See the courses"),
+ "net_note": ("24時間受付。ホットペッパーグルメの予約ページが開きます。", "Open 24 hours. Opens our booking page on Hot Pepper Gourmet."),
+ "nav_reserve": ("ご予約", "Reserve"),
+ "hero_p": ("全席 扉付きの掘りごたつ個室", "All private rooms, with doors and sunken-floor seating"),
+ "room_h": ("全席、扉のある掘りごたつ個室。", "Every seat in a private room."),
+ "room_sub": ("お二人の夜から、230名様の貸切まで。", "From dinner for two to the whole venue for 230."),
+ "room_p": ("全席が、壁と扉で仕切った掘りごたつの個室です。4名様・6名様・8名様の個室が22室。仕切りを外せば、20名様から100名様前後の一部屋になり、貸切は最大230名様まで承ります。",
+            "Every seat is in a private room with walls, a door and sunken-floor seating: 22 rooms for 4, 6 or 8. Open the partitions and they become one room for 20 to about 100 guests; the whole venue seats up to 230."),
+ "rt_note": ("室数はホットペッパーグルメの掲載と同じです。お二人でのご利用は4名様用の個室にご案内します。", "Room counts match our Hot Pepper Gourmet listing. Parties of two are seated in a room for four."),
+ "tier1_h": ("2〜8名様", "2 to 8 guests"), "tier1_p": ("4名様・6名様・8名様用の個室から、人数に合うお部屋をご用意します。", "A room for 4, 6 or 8, to suit your group."),
+ "tier2_h": ("10名様以上", "10 or more"), "tier2_p": ("個室の仕切りを外して、人数に合わせた一部屋にします。下の見取り図をご覧ください。", "We open the partitions to make one room for your group. See the floor plans below."),
+ "fl_k": ("Floor plan", "Floor plan"), "fl_h": ("店内の見取り図と、宴会の席の取り方", "Floor plan and party layouts"),
+ "fl_p": ("個室の仕切りを外して、人数に合わせた一部屋にします。色の付いた卓と枠が、その人数で使う範囲です。", "We open the partitions to make one room for your group. Highlighted tables and the frame show the area used."),
+ "fl_note": ("卓の並びは店内のとおりです。人数は着席のめやすで、前後の人数にも合わせます。ここにない人数も、お電話でご相談ください。", "Tables are drawn as they stand in the restaurant. Numbers are seated guides; we adjust for groups in between. Please call for other sizes."),
+ "fl_link": ("店内の見取り図を見る", "See the floor plans"),
+ "kan1_h": ("二名様から八名様", "2 to 8 guests"), "kan1_p": ("人数に合わせた個室をご用意します。", "A room to suit your group."),
+ "kan2_h": ("二十名様から百名様", "20 to 100 guests"), "kan2_p": ("個室の仕切りを外して、全員が同じ一部屋に。貸切は最大230名様まで。", "Partitions open to seat everyone in one room. Whole venue up to 230."),
+ "big_h": ("幹事さまへ", "For organisers"),
+ "big_p": ("日にちとおおよその人数が分かれば、使える部屋をすぐにお答えします。人数が前後しても、見取り図の範囲を広げて合わせます。", "Tell us the date and a rough headcount and we will tell you which room is free. If numbers change, we widen the area."),
+ "fact1": ("口コミ", "Reviews"), "fact1_u": ("件", ""), "fact2": ("掘りごたつ個室", "Private rooms"), "fact2_u": ("室", ""), "fact3": ("貸切", "Whole venue"), "fact3_u": ("名様まで", " guests"),
+ "fact_src": ("口コミの件数と評価（5点中{r}）は{s}、{d}時点。", "Review count and rating ({r} of 5) from {s}, as of {d}."),
+ "def_p2": ("全席が扉のある掘りごたつの個室で、お二人のお食事から230名様の貸切までお使いいただけます。市電「天文館通」電停のすぐそばです。",
+            "Every seat is in a private room with a door and sunken-floor seating, for dinner for two up to the whole venue for 230. It is right by the Tenmonkan-dori tram stop."),
+ "rsv_p": ("ネット予約は24時間。当日のご予約、10名様以上のご宴会、お席のご相談はお電話が確実です。", "Book online any time. For same-day bookings, parties of 10 or more, or seating questions, please call."),
+ "d_top": ("鹿児島・天文館の個室居酒屋「炭炉庵（すみろあん）」。鹿児島県産黒豚のしゃぶしゃぶと生本まぐろが名物。全席が扉のある掘りごたつ個室、貸切は最大230名様。飲み放題付き宴会コース3,500円より（金・土・祝前日は4,000円より）。天文館通電停すぐ。",
+           "Sumiroan, a private-room izakaya in Tenmonkan, Kagoshima. Known for Kagoshima kurobuta shabu-shabu and fresh bluefin tuna. Every seat in a private room; whole venue up to 230. Party courses with free-flow drinks from ¥3,500 (¥4,000 on Fri, Sat and days before holidays)."),
+})
+for c in COURSES:
+    if c.get("pop"):
+        c["name"] = ("一番人気", "Most booked")
+
+T.update({"fact2": ("扉付き個室", "Private rooms"), "fact3": ("貸切 最大", "Whole venue"), "fact3_u": ("名", "")})
+T.update({
+ "i_seats_v": ("全席、扉のある掘りごたつ個室（4名・6名・8名、全22室）。仕切りを外して20〜100名様の一部屋、貸切は最大230名様。分煙", "All private rooms with doors and sunken-floor seating (22 rooms for 4, 6 or 8). Rooms open into one for 20 to 100; whole venue up to 230."),
+ "d_room": ("天文館の炭炉庵の個室・宴会案内。全席が扉のある掘りごたつ個室（4名・6名・8名、全22室）。仕切りを外して20名〜100名様の一部屋に、貸切は最大230名様。店内の見取り図と席の取り方を掲載。",
+            "Private rooms and parties at Sumiroan, Tenmonkan. 22 private rooms with doors and sunken-floor seating; rooms open into one for 20 to 100 guests, whole venue up to 230. Floor plans included."),
+})
+# 壁打ち6回目
+T.update({
+ "cta_net": ("空席確認・ネット予約", "Check availability & book"), "cta_net_s": ("ネット予約", "Book online"),
+ "room_top_h": ("天文館に、二十二の個室。", "Twenty-two private rooms in Tenmonkan."),
+ "room_sub": ("全席、壁と扉で仕切った掘りごたつ個室。お二人の夜から、230名様の貸切まで。", "Every seat behind walls and a door, with sunken-floor seating. From dinner for two to the whole venue for 230."),
+ "room_ph_sub": ("お二人の夜から、230名様の貸切まで。", "From dinner for two to the whole venue for 230."),
+ "s3_d": ("冬にだけ炊く、七つの土鍋ご飯。ご注文をいただいてから炊き上げます。本まぐろ・いくら・うにの「贅沢三宝」をはじめ七種。炊き上がりまで約二十分。",
+          "Seven clay-pot rice dishes, cooked only in winter and only to order: from bluefin, salmon roe and sea urchin onwards. About twenty minutes."),
+ "fact1": ("口コミ", "Reviews"), "fact1_s": ("評価 4.1／5", "Rated 4.1 of 5"), "fact2_s": ("全席 掘りごたつ", "Sunken-floor seating"), "fact3_s": ("着席のご宴会", "Seated parties"),
+ "fact_src": ("口コミの件数と評価は{s}の掲載、{d}時点。", "Review count and rating from {s}, as of {d}."),
+ "fl_h": ("店内の見取り図と、宴会のお席。", "Floor plan and party seating"),
+ "fl_note": ("卓の並びは店内のとおりで、入口・厨房・通路は省いています。人数は着席のめやすで、前後の人数にも合わせます。ここにない人数も、お電話でご相談ください。",
+             "Tables are drawn as they stand; entrance, kitchen and corridors are omitted. Numbers are seated guides and we adjust for sizes in between."),
+ "lg_on": ("ご利用いただくお席", "Tables used"), "lg_off": ("そのほかのお席", "Other tables"), "lg_box": ("一部屋にする範囲", "Area opened into one room"), "lg_tap": ("図を押すと大きく表示します。", "Tap a plan to enlarge."),
+})
+T.update({"fl_h": ("見取り図と、宴会のお席。", "Floor plan and party seating")})
+# 壁打ち7回目
+T.update({
+ "hero_price_n": ("金・土・祝前日は4,000円より<br>12月26日〜1月3日は＋500円<br>税込・お一人様", "¥4,000 on Fri, Sat & holiday eves<br>+¥500 from 26 Dec to 3 Jan<br>Per person, tax incl."),
+ "fact3_s": ("店内まるごと", "The whole venue"),
+ "rsv_p": ("お二人のお食事から、大人数のご宴会まで。", "From dinner for two to large parties."),
+ "rsv_tel_note": ("当日のご予約・10名様以上のご宴会は、お電話でのご相談がおすすめです。", "For same-day bookings and parties of 10 or more, we recommend calling."),
+ "kashi_k": ("Private booking", "Private booking"), "kashi_h": ("店内貸切", "Whole venue"), "kashi_u": ("名様まで", " guests"), "kashi_max": ("最大", "Up to "),
+ "kashi_p": ("店内をまるごと貸切に。大規模なご宴会は、お電話でご相談ください。", "The whole restaurant for your party. Please call to plan a large event."),
+})
+FLOOR_PLANS[-1] = (FLOOR_PLANS[-1][0], "ALL", FLOOR_PLANS[-1][2], ("店内をまるごと貸切に。最大230名様まで。", "The whole restaurant, for up to 230 guests."))
+FAQ = [((q), (a[0].replace("お電話（099-248-9242）が確実です", "お電話（099-248-9242）でのご相談がおすすめです"), a[1])) for q, a in FAQ]

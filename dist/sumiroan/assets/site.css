@@ -483,3 +483,73 @@ html[lang="en"] .hero .yago{letter-spacing:.2em}
 @media(min-width:980px){html[lang="en"] .hd nav a{letter-spacing:.08em}html[lang="en"] .hd .lang{margin-left:14px}}
 .sig article>*{min-width:0}.tlink{max-width:100%}.tlink span{white-space:normal}
 html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[lang="en"] .sig h3 *{white-space:normal!important}
+
+/* ===== 2026-12-06 ネット予約・数字の裏付け・見取り図 ===== */
+.hd .call.net{background:var(--paper);color:var(--ink);border-color:var(--paper);margin-right:8px}
+.hd .call.net:hover{background:#fff}
+.hlink{margin:18px 0 0}
+.hlink a{font-size:14px;letter-spacing:.14em;color:#fff;text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:5px}
+.hlink a::after{content:"　→";color:var(--brass)}
+@media(max-width:560px){.hlink{text-align:center;margin-top:16px}}
+.bar{grid-template-columns:1fr 1.25fr}
+.rsv-net{margin:34px 0 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rsv-net .btn{min-width:240px}
+.rsv-net span{font-size:13px;color:#d0c9be;letter-spacing:.08em}
+.rsv .tel{margin-top:30px;font-size:clamp(28px,5.4vw,44px)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:clamp(40px,6vw,60px) auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px 6px;text-align:center}
+.facts div+div{border-left:1px solid var(--line)}
+.facts dt{font-size:12.5px;letter-spacing:.2em;color:var(--brass)}
+.facts dd{margin:8px 0 0;color:#fff;font-size:13px;letter-spacing:.1em}
+.facts b{font-weight:400;font-size:clamp(30px,5vw,42px);letter-spacing:.02em;margin-right:.1em;line-height:1.1}
+.def .fsrc{font-size:12px;color:#a8a294;margin-top:14px;letter-spacing:.06em;text-align:center}
+.fsrc a{color:inherit}
+.floor{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:36px 16px}
+.floor li{min-width:0}
+.floor .fm{display:block;width:100%;height:auto;background:#161614;border:1px solid var(--line)}
+.floor .fm text{font-family:var(--f-num,serif)}
+.floor h3{font-size:17px;letter-spacing:.1em;margin:14px 0 0;color:#fff;font-weight:500}
+.floor p{font-size:13.5px;line-height:1.85;margin:6px 0 0;color:#d0c9be;font-family:var(--f-go,sans-serif)}
+.floor li:last-child{grid-column:1/-1;max-width:calc(50% - 8px);margin-inline:auto}
+@media(min-width:900px){.floor{grid-template-columns:repeat(4,1fr);gap:48px 26px}.floor li:last-child{grid-column:auto;max-width:none}.floor h3{font-size:19px}}
+#layout .subh{margin-top:clamp(56px,7vw,80px);color:#fff}
+#layout .more{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#layout{scroll-margin-top:70px}
+@media(max-width:560px){#layout .more{flex-direction:column}#layout .more .btn{width:100%}}
+.facts{max-width:720px}
+.facts b{font-size:clamp(32px,5vw,46px)}
+.facts small{display:block;font-size:12.5px;color:#d0c9be;margin-top:8px;letter-spacing:.1em}
+.legend{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#d0c9be;margin:0 0 6px;font-family:var(--f-go,sans-serif)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:16px;height:12px}
+.legend .on{background:#b0915a}.legend .off{background:#3d3a34}.legend .bx{border:1.5px solid #f3eee4;border-radius:2px;background:none}
+.lgtap{text-align:center;font-size:12.5px;color:#a8a294;margin:0 0 26px}
+.floor li{cursor:zoom-in;transition:none}
+.floor li.zoom{grid-column:1/-1!important;max-width:560px!important;margin-inline:auto;width:100%;cursor:zoom-out}
+.floor li:focus-visible{outline:1px solid var(--brass);outline-offset:6px}
+.floor{gap:36px 14px}
+.floor h3{font-size:16px}.floor p{font-size:14px;line-height:1.8}
+@media(min-width:900px){.floor{gap:48px 24px}.floor h3{font-size:18px}.lgtap{display:none}.floor li{cursor:default}.floor li.zoom{max-width:none!important;grid-column:auto!important}}
+@media(min-width:980px){.hero .btns{flex-wrap:nowrap}.hero .btn{padding:0 22px;white-space:nowrap}.hero-copy{max-width:560px}}
+/* 壁打ち7回目 */
+.hero .price small{font-size:13.5px;line-height:1.75;color:#e9e4d8;margin-top:8px;display:block}
+.hero .btns{margin-top:22px}
+.facts dt{color:#c9ad77;font-size:13px}
+.facts small{color:#d0c9be;font-size:13px}
+.facts b{font-size:clamp(32px,5vw,46px)}
+.def .fsrc{margin-top:16px;color:#b5ae9f}
+@media(min-width:900px){.floor{grid-template-columns:repeat(3,1fr);max-width:980px;margin-inline:auto}}
+.floor li:last-child{grid-column:auto;max-width:none}
+.kashi{display:grid;gap:22px;align-items:center;max-width:760px;margin:clamp(32px,5vw,48px) auto 0;padding-top:clamp(32px,5vw,48px);border-top:1px solid var(--line)}
+.kashi .fm{display:block;width:100%;height:auto;background:#161614;border:1px solid var(--line)}
+.kashi .ktx{text-align:center}
+.kashi h3{font-size:20px;letter-spacing:.24em;color:#fff;margin:8px 0 0;font-weight:500}
+.kashi .kn{color:#fff;font-size:15px;letter-spacing:.14em;margin:10px 0 0}
+.kashi .kn b{font-weight:400;font-size:clamp(28px,4vw,36px);margin:0 .12em;letter-spacing:.02em}
+.kashi .ktx p:last-child{font-size:14px;color:#d0c9be;margin-top:12px;line-height:1.9}
+@media(min-width:760px){.kashi{grid-template-columns:300px 1fr;gap:48px}.kashi .ktx{text-align:left}}
+.rsv-net .btn{width:320px;max-width:100%;min-height:56px;font-size:15.5px}
+.rsv-net span{font-size:12.5px}
+.rsv-tn{font-size:14px;color:#d0c9be;margin:30px auto 0;max-width:30em;line-height:1.9}
+.rsv .tel{margin-top:14px;font-size:clamp(28px,4.4vw,34px);min-height:48px}
+@media(max-width:560px){.rsv-net .btn{width:100%}}

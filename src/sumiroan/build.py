@@ -63,10 +63,10 @@ class R:
 <a class="brand" {self.href("top")}><b>炭炉庵</b><span>Sumiroan</span></a>
 <nav class="nav" aria-label="main">{nav}</nav>
 <a class="lang" {self.href(lang=other)} hreflang="{other}" lang="{other}">{LANG_LABEL[other]}</a>
-<a class="call" href="tel:{TEL_INTL}">{t("nav_reserve")} {TEL}</a>
+<a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net_s")}</a><a class="call" href="tel:{TEL_INTL}">{TEL}</a>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
-<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>'''
+<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>'''
 
     def footer(self):
         t = self.t
@@ -76,7 +76,7 @@ class R:
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
 <p style="margin-top:30px">{t("foot_note")}</p>
 </div></footer>
-<nav class="bar" aria-label="quick"><a {self.href("course")}>{t("cta_course")}</a><a class="main" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
+<nav class="bar" aria-label="quick"><a class="main" data-cta="sticky" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
 
     def head(self, k, h, intro=None, left=False, rule=False):
         t = self.t
@@ -152,6 +152,8 @@ class R:
         t = self.t
         return f'''<section class="sec kon" id="reserve"><div class="wrap rsv">
 <span class="kicker">{t("rsv_k")}</span><h2>{t("rsv_h")}</h2><p class="intro">{t("rsv_p")}</p>
+<p class="rsv-net"><a class="btn solid" data-cta="footer" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><span>{t("net_note")}</span></p>
+<p class="rsv-tn">{t("rsv_tel_note")}</p>
 <a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><p class="sub">16:00 – 24:00　Open daily</p>
 {self.form()}
 </div></section>'''
@@ -180,17 +182,20 @@ class R:
             lk = f'<a class="tlink" {self.href("course", anc)}><span>{t(k + "_l")}</span><small>{t(k + "_ln")}</small></a>'
             return f'<article class="rv"><div class="ph-wrap">{media}</div><div class="tx"><p class="no">No.{no}</p><h3>{t(k + "_n")}</h3><p>{t(k + "_d")}</p>{pr}{lk}</div></article>'
         win = "".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.yen(p)}</span></figcaption></figure>' for k, n, p in WINTER)
-        hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n")}</small>'
+        hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n").replace("&lt;br&gt;", "<br>")}</small>'
         return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800)}</figure>
 <div class="wrap hero-in">
 <div class="hero-copy"><p class="where">{t("hero_k")}</p><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
 <h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1>
 <p class="lead"><b>{t("hero_p")}</b><span>{t("hero_p2")}</span></p>
 <p class="price">{hp}</p>
-<div class="btns"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a><a class="btn" {self.href("course")}>{t("cta_course")}</a></div></div>
+<div class="btns"><a class="btn solid" data-cta="hero" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="btn" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>
+<p class="hlink"><a {self.href("course")}>{t("cta_course_t")}</a></p></div>
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
 
-<section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p></div></section>
+<section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
+<dl class="facts rv"><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[3]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
+<p class="fsrc">{t("fact_src").format(s=f'<a href="{REVIEW_SRC[1]}" target="_blank" rel="noopener">{REVIEW_SRC[0]}</a>', d=self.x(REVIEW_SRC[4]))}</p></div></section>
 
 <section class="sec" id="signature" style="padding-top:0"><div class="wrap">
 {self.head("sig_k", "sig_h", rule=True)}
@@ -216,11 +221,11 @@ class R:
 </div></section>
 
 <section class="sec" id="room"><div class="wrap">
-{self.head("room_k", "room_h", "room_sub", rule=True)}
+{self.head("room_k", "room_top_h", "room_sub", rule=True)}
 <div class="rooms rv">{f'<p class="total"><b class="num">{ROOM_TOTAL}</b>{t("room_unit")}<span>{t("room_total")}</span></p>' if SHOW_ROOM_TOTAL else ""}
 <ul>{rooms}</ul></div>
 <div class="kanji rv"><dl>{"".join(f"<div><dt>{t(k + '_h')}</dt><dd>{t(k + '_p')}</dd></div>" for k in ("kan1", "kan2", "kan3", "kan4"))}</dl>
-<p class="more"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_consult")}　{TEL}</a><a class="btn" {self.href("room")}>{t("cta_room")}</a></p></div>
+<p class="more"><a class="btn solid" {self.href("room", "layout")}>{t("fl_link")}</a><a class="btn" href="tel:{TEL_INTL}">{t("cta_consult")}　{TEL}</a></p></div>
 </div></section>
 
 <section class="sec paper" id="access"><div class="wrap">
@@ -286,6 +291,44 @@ class R:
 {self.reserve()}'''
 
     # ---------------------------------------------------------- 個室・宴会
+    def floor_svg(self, on, boxes, label):
+        """店内の見取り図。on の区画の卓に色を付け、boxes の範囲を枠で囲む。卓の並びはホットペッパー掲載の席レイアウト図と同じ。"""
+        o = []
+        allon = on == "ALL"
+        CX, CW, RX, LX = (118, 176), 46, 268, 16
+        ry = lambda r: 14 + (r - 1) * 40
+
+        def table(x, y, w, seats, zone, lab=True):
+            hit = allon or zone in on
+            fill, sc, tx = ("#b0915a", "#e9dcc0", "#0e0e0d") if hit else ("#3d3a34", "#5a564c", "#a8a294")
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="18" fill="{fill}"/>')
+            n = max(1, seats // 2); step = w / n
+            for i in range(n):
+                sx = x + step * i + step * .22
+                for sy in (y - 4.5, y + 20):
+                    o.append(f'<rect x="{sx:.1f}" y="{sy}" width="{step * .56:.1f}" height="2.5" fill="{sc}"/>')
+            if lab:
+                o.append(f'<text x="{x + w / 2}" y="{y + 13}" text-anchor="middle" font-size="10" fill="{tx}">{seats}</text>')
+
+        for r in range(1, 8):
+            for cx in CX:
+                table(cx, ry(r), CW, 6, f"C{r}")
+        for r in range(1, 6):
+            table(RX, ry(r), 60, 8, f"R{r}")
+        for r in (6, 7):
+            table(RX + 22, ry(r), 38, 4, f"R{r}")
+            table(LX, ry(r), 60, 8, f"L{r}")
+        table(184, ry(8), 26, 2, "S2")
+        table(238, ry(8), 90, 12, "S12")
+        for kind, a, b in boxes:
+            if kind == "all":
+                x, y, w, h = 6, 4, 332, ry(8) + 26
+            else:
+                x, w = {"c": (CX[0] - 8, CX[1] + CW + 8 - (CX[0] - 8)), "r": (RX - 8, 76), "lc": (LX - 8, CX[1] + CW + 8 - (LX - 8))}[kind]
+                y, h = ry(a) - 9, ry(b) - ry(a) + 36
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="none" stroke="#f3eee4" stroke-width="1.6"/>')
+        return f'<svg class="fm" viewBox="0 0 344 {ry(8) + 36}" role="img" aria-label="{e(label)}の席の取り方を示した店内の見取り図">{"".join(o)}</svg>'
+
     def room(self):
         t = self.t
         rows = "".join(f'<tr><th scope="row">{self.x(n)}</th><td class="c">{c}</td><td>{self.x(u)}</td></tr>' for n, c, u in ROOMS)
@@ -297,10 +340,21 @@ class R:
 <table class="tbl rv"><thead><tr><th scope="col">{t("rt_c1")}</th><th scope="col">{t("rt_c2")}</th><th scope="col">{t("rt_c3")}</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note" style="text-align:center">{t("rt_note")}</p>
 <div class="tiers"><article><h3>{t("tier1_h")}</h3><p>{t("tier1_p")}</p></article><article><h3>{t("tier2_h")}</h3><p>{t("tier2_p")}</p></article></div>
-<h3 class="subh" style="text-align:center">{t("big_h")}</h3><p class="intro" style="margin-inline:auto">{t("big_p")}</p>
 </div></section>
 
-<section class="sec kon"><div class="wrap">
+<section class="sec" id="layout"><div class="wrap">
+{self.head("fl_k", "fl_h", "fl_p", rule=True)}
+<p class="legend"><span><i class="on"></i>{t("lg_on")}</span><span><i class="off"></i>{t("lg_off")}</span><span><i class="bx"></i>{t("lg_box")}</span></p>
+<p class="lgtap">{t("lg_tap")}</p>
+<ul class="floor rv">{"".join(f'<li tabindex="0">{self.floor_svg(on, boxes, self.x(n))}<h3>{self.x(n)}</h3><p>{self.x(d)}</p></li>' for n, on, boxes, d in FLOOR_PLANS[:-1])}</ul>
+<div class="kashi rv"><div class="kfig">{self.floor_svg("ALL", FLOOR_PLANS[-1][2], self.x(FLOOR_PLANS[-1][0]))}</div>
+<div class="ktx"><span class="kicker">{t("kashi_k")}</span><h3>{t("kashi_h")}</h3><p class="kn">{t("kashi_max")}<b class="num">{MAX_GUESTS}</b>{t("kashi_u")}</p><p>{t("kashi_p")}</p></div></div>
+<p class="note" style="text-align:center">{t("fl_note")}</p>
+<h3 class="subh" style="text-align:center">{t("big_h")}</h3><p class="intro" style="margin-inline:auto">{t("big_p")}</p>
+<p class="more"><a class="btn solid" href="tel:{TEL_INTL}">{t("cta_consult")}　{TEL}</a><a class="btn" data-cta="floorplan" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a></p>
+</div></section>
+
+<section class="sec paper"><div class="wrap">
 {self.head("occ_k", "sc_h")}
 <div class="feat rv">{feat}</div>
 <p class="more"><a class="btn" {self.href("course")}>{t("cta_course")}</a></p>
@@ -324,12 +378,12 @@ class R:
         rest = {
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
             "name": STORE["name"][i], "alternateName": [STORE["full"], "炭炉庵", "すみろあん", "Sumiroan"],
-            "description": T["def_p"][i], "url": self.canonical(page="top"), "telephone": TEL_INTL,
-            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("shabu", "toro", "donabe")],
+            "description": T["def_p1"][i] + T["def_p2"][i], "url": self.canonical(page="top"), "telephone": TEL_INTL,
+            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "set", "toro", "donabe")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0842", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館 地下1階"},
             "areaServed": "天文館", "servesCuisine": ["居酒屋", "黒豚しゃぶしゃぶ", "まぐろ料理", "鹿児島郷土料理", "Izakaya", "Shabu-shabu"],
-            "priceRange": "¥3,500〜¥9,000", "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "menu": self.canonical(page="course"), "acceptsReservations": True, "currenciesAccepted": "JPY",
+            "priceRange": "¥3,500〜¥9,000", "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "menu": self.canonical(page="course"), "acceptsReservations": NET_URL, "maximumAttendeeCapacity": MAX_GUESTS, "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, PayPay, Rakuten Pay, d Barai, au PAY, Alipay, WeChat Pay",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
