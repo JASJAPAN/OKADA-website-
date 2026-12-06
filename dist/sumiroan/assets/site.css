@@ -645,21 +645,3 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .others a{display:block;padding:16px 4px;text-decoration:none;color:var(--ink);font-size:15.5px;line-height:1.7}
 @media(max-width:560px){.pbody>p,.ans li{font-size:15px}}
 @media(max-width:560px){.post .ph.plain h1{white-space:normal;font-size:20px;line-height:1.8}}
-
-/* ===== 写真の地を墨にそろえる（grade.py）。写真は墨の地に置く ===== */
-.sgrid .ph-wrap,.bcard .ph-wrap{aspect-ratio:1/1;background:var(--sumi)}
-.pfig img{aspect-ratio:1/1;max-width:560px;margin-inline:auto;background:var(--sumi)}
-.pfig{background:var(--sumi)}
-#winter .strip figcaption .n{color:#fff}
-#winter .strip figcaption .num{color:#e9e4d8}
-#winter .note{color:#b5ae9f}
-.hero .btns{margin-top:30px}
-.hero .lead{margin-top:22px}
-
-/* 切り抜いた写真は墨の地に置く。ブログの一覧も墨の地 */
-.sgrid .ph-wrap,.bcard .ph-wrap,.pfig,.pfig img{background:none}
-.jr .bcard time{color:var(--brass)}
-.jr .bcard h3{color:#fff}
-.jr .bcard p{color:#d0c9be}
-.jr .bcard .tl{color:#fff;border-bottom-color:var(--brass)}
-.post .sec.paper .pfig{background:var(--sumi)}

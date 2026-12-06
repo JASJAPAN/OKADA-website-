@@ -240,7 +240,7 @@ class R:
 <p class="more"><a class="btn" {self.href("course")}>{t("cta_menu")}</a></p>
 </div></section>
 
-<section class="sec" id="winter"><div class="wrap">
+<section class="sec paper" id="winter" style="padding-top:0"><div class="wrap">
 {self.head("win_k", "win_h")}
 <div class="strip rv">{win}</div>
 <p class="note" style="text-align:center">{t("alc_note")}</p>
@@ -402,7 +402,7 @@ class R:
     def blog_teaser(self):
         if self.lang != "ja":
             return ""
-        return f'''<section class="sec jr" id="journal"><div class="wrap">
+        return f'''<section class="sec paper" id="journal"><div class="wrap">
 <div class="head rv"><span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><p class="intro">{BLOG_LEAD}</p></div>
 <div class="blist rv">{self.blog_cards(3)}</div>
 <p class="more"><a class="btn" {self.href("blog")}>{self.t("blog_all")}</a></p></div></section>'''
@@ -411,7 +411,7 @@ class R:
         return f'''<section class="ph plain"><div class="wrap">
 <p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　{BLOG_NAME}</p>
 <p class="where">Journal</p><h1>{BLOG_NAME}</h1><p class="lead">{BLOG_LEAD}</p></div></section>
-<section class="sec jr"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
+<section class="sec paper"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
 {self.reserve()}'''
 
     def post(self):
