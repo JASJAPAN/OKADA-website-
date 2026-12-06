@@ -82,7 +82,10 @@ def footer(lang="ja"):
 <p class="ft-links">{links}</p>
 <p class="ft-note">{FULL}<br>料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。</p>
 </div></footer>
-<nav class="bar" aria-label="予約"><a href="{url("course")}">コースを見る</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
+<nav class="bar" aria-label="予約"><a href="https://www.hotpepper.jp/strJ003985349/yoyaku/" target="_blank" rel="noopener">ネットで予約</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
+
+
+NET_URL = "https://www.hotpepper.jp/strJ003985349/yoyaku/"
 
 
 def reserve():
@@ -91,6 +94,7 @@ def reserve():
 <p>個室とコースを、こちらでご提案します。11名様以上の宴会、貸切、請求書払いのご相談もこの番号へどうぞ。</p></div>
 <div class="rsv-box"><a class="rsv-tel" href="tel:{TEL_INTL}">{TEL}</a>
 <p>受付 16:00〜24:00（毎日）</p>
+<p class="rsv-net"><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a><span>24時間受付。ホットペッパーグルメの予約ページが開きます。</span></p>
 <p class="small">キャンセル料：{CANCEL}</p></div>
 </div></section>'''
 
@@ -160,7 +164,7 @@ def top():
 <figure class="hero-ph">{img("kamameshi", True)}</figure>
 <h1><span>鹿児島を、</span><span>個室で食べる。</span></h1>
 <div class="hero-txt"><p>黒豚、薩摩地鶏、枕崎のかつお。炊きたての釜飯。<br>鹿児島の旨いものを囲む、天文館の個室居酒屋。</p>
-<p class="btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn" href="{url("course")}">冬の品書きを見る</a></p>
+<p class="btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a><a class="btn" href="{url("course")}">冬の品書きを見る</a></p>
 <p class="status" data-status><i></i><span>16:00〜24:00　毎日営業</span></p></div>
 </div></section>
 
@@ -509,7 +513,7 @@ def restaurant(lang="ja"):
             "priceRange": "¥3,500〜¥10,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, Alipay, WeChat Pay, au PAY",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-            "maximumAttendeeCapacity": 230, "hasMenu": SITE_URL + "/menu/", "sameAs": SAME_AS,
+            "maximumAttendeeCapacity": 230, "acceptsReservations": NET_URL, "hasMenu": SITE_URL + "/menu/", "sameAs": SAME_AS,
             "description": DESC["top"],
             "keywords": "天文館 居酒屋, 天文館 完全個室, 天文館 個室, 鹿児島 郷土料理, 黒豚しゃぶしゃぶ, 地鶏刺し, きびなご, 忘年会, 歓送迎会, 接待, 宴会, 飲み放題",
             "areaServed": {"@type": "City", "name": "鹿児島市"},
