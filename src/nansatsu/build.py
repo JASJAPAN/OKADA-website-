@@ -141,9 +141,9 @@ SANCHI = [("枕崎", "かつお。藁の火で炙ります。"), ("知覧", "茶
           ("錦江湾", "冬の魚。お造りに。"), ("鹿児島", "黒豚、地鶏、黒毛和牛。")]
 
 
-def reviews():
+def reviews(items=None):
     name, link, score, count, asof = REVIEW_SRC
-    li = "".join(f'<li><blockquote>{e(t)}</blockquote><p>{who}｜{when}</p></li>' for t, who, when in REVIEWS)
+    li = "".join(f'<li><blockquote>{e(t)}</blockquote><p>{who}｜{when}</p></li>' for t, who, when in (items or REVIEWS))
     return f'''<section class="sec" id="koe"><div class="wrap"><h2>お客様の声</h2>
 <p class="intro">{name}にいただいた口コミから。評価は{score}（口コミ{count}件、{asof}時点）です。</p>
 <ul class="koe">{li}</ul>
@@ -159,12 +159,13 @@ def top():
         ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
         ("営業時間", "16:00〜24:00<br>料理ラストオーダー 23:00／ドリンク 23:30"), ("定休日", "なし（毎日営業）"),
         ("席", "全230席。全席が掘りごたつの完全個室です。ご宴会は最大230名様まで。"), ("アクセス", "鹿児島市電「天文館通」電停から徒歩2分。駐車場はありません（近くにコインパーキングがあります）。"),
-        ("お支払い", PAY), ("外国語", "英語を併記したメニューブックがあります。")))
+        ("お支払い", PAY), ("たばこ", "分煙（全席が仕切りのある完全個室）。喫煙専用室はありません。"), ("お子様連れ", "歓迎です。お子様用の椅子と食器があります。"), ("外国語", "英語を併記したメニューブックがあります。")))
     return f'''<section class="hero"><div class="hero-in">
 <figure class="hero-ph">{img("kamameshi", True)}</figure>
 <h1><span>鹿児島を、</span><span>個室で食べる。</span></h1>
 <div class="hero-txt"><p>黒豚、薩摩地鶏、枕崎のかつお。炊きたての釜飯。<br>鹿児島の旨いものを囲む、天文館の個室居酒屋。</p>
 <p class="btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a><a class="btn" href="{url("course")}">冬の品書きを見る</a></p>
+<ul class="facts"><li>全席掘りごたつの完全個室</li><li>2名様〜最大230名様</li><li>飲み放題付きコース 3,500円〜</li><li>天文館通電停から徒歩2分</li></ul>
 <p class="status" data-status><i></i><span>16:00〜24:00　毎日営業</span></p></div>
 </div></section>
 
@@ -373,6 +374,7 @@ def banquet():
     ph = {2: "room2", 4: "room4", 6: "room6", 10: "room10", 20: "room", 0: "hall"}
     rooms = "".join(f'<li><figure>{img(ph[k], alt=n + "の個室" if k else None)}</figure><h3>{n}</h3><p>{d}</p></li>' for n, k, d in ROOMS)
     sc = scene_cards()
+    sogaku = "".join(f'<tr><th scope="row">{n}名様</th>' + "".join(f'<td class="num">{yen(n * p)}円</td>' for p in (4000, 5000, 6000)) + "</tr>" for n in (15, 30, 50, 70, 100))
     plans = "".join(f'<li>{floor_svg(on, box, n)}<h3>{n}</h3><p>{d}</p></li>' for n, on, box, d in FLOOR_PLANS)
     flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
     return f'''<section class="ph"><div class="wrap">
@@ -390,8 +392,11 @@ def banquet():
 <section class="sec paper" id="layout"><div class="wrap"><h2>店内の見取り図と、宴会の席の取り方</h2>
 <p class="intro">個室の仕切りを外して、人数に合わせた一部屋にします。色の付いた卓と太い枠が、その人数で使う範囲です。</p>
 <ul class="floor">{plans}</ul>
+<h3 class="sub">人数とコースで見る、総額のめやす</h3>
+<div class="tbl"><table class="sogaku"><thead><tr><th scope="col">人数</th><th scope="col">4,000円</th><th scope="col">5,000円</th><th scope="col">6,000円</th></tr></thead><tbody>{sogaku}</tbody></table></div>
+<p class="note">お一人様4,000円・5,000円・6,000円のコースで計算した総額です。税込、飲み放題付き。{COURSE_NOTE}</p>
 <p class="note">卓の並びは店内のとおりです。人数は着席のめやすで、前後の人数にも合わせます。ここにない人数も、お電話でご相談ください。</p></div></section>
-{reviews()}
+{reviews(REVIEWS_ENKAI)}
 <section class="sec" id="scene"><div class="wrap"><h2>こんな日に。</h2><div class="feat scene">{sc}</div>
 <p class="more"><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
 <section class="sec"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
