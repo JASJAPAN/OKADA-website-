@@ -390,6 +390,7 @@ class R:
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, PayPay, Rakuten Pay, d Barai, au PAY, Alipay, WeChat Pay",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
+            "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"} for d in ("2026-12-31", "2027-01-01")],
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "個室", "value": True},
                                {"@type": "LocationFeatureSpecification", "name": "掘りごたつ", "value": True}],
             "hasMenu": self.canonical(page="course"), "sameAs": SAME_AS, "availableLanguage": ["ja"],
