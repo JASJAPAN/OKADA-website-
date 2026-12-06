@@ -194,6 +194,8 @@ class R:
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
 
 <section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
+<div class="sanchi rv"><span class="kicker">{t("san_k")}</span><h3>{t("san_h")}</h3><p class="sp">{t("san_p")}</p>
+<dl>{"".join(f"<div><dt><small>{self.x(a)}</small>{self.x(b)}</dt><dd>{self.x(c)}</dd></div>" for a, b, c in SANCHI)}</dl></div>
 <dl class="facts rv"><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[3]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
 <p class="fsrc">{t("fact_src").format(s=f'<a href="{REVIEW_SRC[1]}" target="_blank" rel="noopener">{REVIEW_SRC[0]}</a>', d=self.x(REVIEW_SRC[4]))}</p></div></section>
 

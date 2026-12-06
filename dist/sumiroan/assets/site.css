@@ -553,3 +553,14 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .rsv-tn{font-size:14px;color:#d0c9be;margin:30px auto 0;max-width:30em;line-height:1.9}
 .rsv .tel{margin-top:14px;font-size:clamp(28px,4.4vw,34px);min-height:48px}
 @media(max-width:560px){.rsv-net .btn{width:100%}}
+/* 鹿児島県産 */
+.sanchi{max-width:720px;margin:clamp(56px,8vw,88px) auto 0;text-align:center}
+.sanchi h3{font-size:clamp(21px,3vw,30px);letter-spacing:.2em;color:#fff;margin:12px 0 0;font-weight:500}
+.def .sanchi .sp{font-size:15px;color:#d0c9be;margin:16px auto 0;max-width:30em;line-height:2}
+.sanchi dl{margin:34px 0 0;border-top:1px solid var(--line);text-align:left}
+.sanchi dl div{display:grid;grid-template-columns:11.5em 1fr;gap:20px;align-items:baseline;padding:18px 6px;border-bottom:1px solid var(--line)}
+.sanchi dt{color:#fff;font-size:18px;letter-spacing:.16em}
+.sanchi dt small{display:inline-block;min-width:5.6em;font-size:12.5px;color:var(--brass);letter-spacing:.2em;margin-right:.4em}
+.sanchi dd{margin:0;font-size:14px;color:#d0c9be;line-height:1.8;font-family:var(--f-go,sans-serif)}
+@media(max-width:560px){.sanchi dl div{grid-template-columns:1fr;gap:4px;padding:16px 4px}.sanchi dt{font-size:17px}}
+.sanchi dl div{grid-template-columns:15em 1fr}.sanchi dt{white-space:nowrap}@media(max-width:560px){.sanchi dl div{grid-template-columns:1fr}}

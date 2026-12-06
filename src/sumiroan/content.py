@@ -638,3 +638,24 @@ T.update({
 })
 FLOOR_PLANS[-1] = (FLOOR_PLANS[-1][0], "ALL", FLOOR_PLANS[-1][2], ("店内をまるごと貸切に。最大230名様まで。", "The whole restaurant, for up to 230 guests."))
 FAQ = [((q), (a[0].replace("お電話（099-248-9242）が確実です", "お電話（099-248-9242）でのご相談がおすすめです"), a[1])) for q, a in FAQ]
+
+# ===== 2026-12-06 鹿児島県産へのこだわり（どれも献立にある名前だけ） =====
+SANCHI = [
+ (("鹿児島県産", "Kagoshima"), ("黒豚", "Kurobuta pork"), ("しゃぶしゃぶ、つくねの鉄板焼き、ミルフィーユかつ、土鍋ご飯", "Shabu-shabu, meatball, cutlet, clay-pot rice")),
+ (("薩摩", "Satsuma"), ("地鶏", "Jidori chicken"), ("たたき、刺し、もも肉の溶岩焼き", "Tataki, sashimi, lava-stone grill")),
+ (("枕崎", "Makurazaki"), ("かつお", "Bonito"), ("たたき", "Tataki")),
+ (("鹿児島", "Kagoshima"), ("黒牛・黒毛和牛", "Wagyu beef"), ("黒豚と食べ比べるしゃぶしゃぶ、溶岩焼き", "Shabu-shabu with kurobuta, lava-stone grill")),
+ (("知覧", "Chiran"), ("茶", "Tea"), ("抹茶とほうじ茶のアイス", "Matcha and hojicha ice cream")),
+]
+T.update({
+ "san_k": ("From Kagoshima", "From Kagoshima"), "san_h": ("鹿児島県産に、こだわる。", "Kagoshima, on every table."),
+ "san_p": ("黒豚、地鶏、かつお、黒牛、茶。鹿児島で育ったものを、鹿児島の真ん中で。", "Pork, chicken, bonito, beef and tea raised in Kagoshima, served in the heart of the city."),
+ "def_p1": ("炭炉庵（すみろあん）天文館店は、鹿児島・天文館のフォリス観光ビル天文館 地下1階にある、鹿児島県産にこだわる個室居酒屋です。名物は、鹿児島県産黒豚のしゃぶしゃぶと生本まぐろ。",
+            "Sumiroan Tenmonkan is a private-room izakaya on basement level 1 of the Foris Kanko Building in Tenmonkan, Kagoshima, built around produce from Kagoshima. It is known for Kagoshima kurobuta shabu-shabu and fresh bluefin tuna."),
+ "d_top": ("鹿児島・天文館の個室居酒屋「炭炉庵（すみろあん）」。鹿児島県産黒豚のしゃぶしゃぶと生本まぐろが名物。薩摩地鶏、枕崎産かつおなど鹿児島県産にこだわる。全席が扉のある掘りごたつ個室、貸切は最大230名様。飲み放題付き宴会コース3,500円より。天文館通電停すぐ。",
+           "Sumiroan, a private-room izakaya in Tenmonkan, Kagoshima, built around local produce: Kagoshima kurobuta shabu-shabu, Satsuma chicken, Makurazaki bonito, and fresh bluefin tuna. Every seat in a private room; whole venue up to 230. Party courses with free-flow drinks from ¥3,500."),
+})
+FAQ.insert(3, (("鹿児島県産の食材は、何が食べられますか。", "Which Kagoshima ingredients do you serve?"),
+  ("鹿児島県産黒豚（しゃぶしゃぶ、つくねの鉄板焼き、ミルフィーユかつ）、薩摩地鶏（たたき、刺し、溶岩焼き）、枕崎産かつおのたたき、鹿児島黒牛と黒豚の食べ比べしゃぶしゃぶ、鹿児島県産黒毛和牛の溶岩焼き、知覧茶のアイスなどをご用意しています。",
+   "Kagoshima kurobuta pork (shabu-shabu, meatball, cutlet), Satsuma jidori chicken (tataki, sashimi, lava-stone grill), Makurazaki bonito tataki, Kagoshima beef, and Chiran tea ice cream.")))
+T.update({"fact2_s": ("掘りごたつ", "Sunken-floor seating")})
