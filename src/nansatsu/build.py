@@ -145,7 +145,7 @@ def top():
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
         ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'),
         ("営業時間", "16:00〜24:00<br>料理ラストオーダー 23:00／ドリンク 23:30"), ("定休日", "なし（毎日営業）"),
-        ("席", "全230席。全席が掘りごたつの完全個室です。ご宴会は最大200名様まで。"), ("アクセス", "鹿児島市電「天文館通」電停から徒歩2分。駐車場はありません（近くにコインパーキングがあります）。"),
+        ("席", "全230席。全席が掘りごたつの完全個室です。ご宴会は最大230名様まで。"), ("アクセス", "鹿児島市電「天文館通」電停から徒歩2分。駐車場はありません（近くにコインパーキングがあります）。"),
         ("お支払い", PAY), ("外国語", "英語を併記したメニューブックがあります。")))
     return f'''<section class="hero"><div class="hero-in">
 <figure class="hero-ph">{img("kamameshi", True)}</figure>
@@ -305,7 +305,7 @@ FLOOR_PLANS = [
     ("70名様前後", {"C1", "C2", "C3", "C4"}, (106, 16, 148, 166), "中央の個室8つをすべてつなげます。支店や事業部の宴会に。"),
     ("100名様前後", {"C1", "C2", "C3", "C4", "B"}, (106, 16, 148, 308), "中央の個室と広間をひと続きに。全社の忘年会、結婚式の二次会に。"),
     ("100名様を超える宴会", {"L", "C1", "C2", "C3", "C4", "B"}, (4, 4, 250, 322), "左の列の個室まで広げます。人数に合わせて範囲を決めます。"),
-    ("貸切 200名様まで", {"L", "C1", "C2", "C3", "C4", "B", "R"}, (4, 4, 352, 322), "店内をまるごと貸切に。着席で200名様までご利用いただけます。"),
+    ("貸切 最大230名様", {"L", "C1", "C2", "C3", "C4", "B", "R"}, (4, 4, 352, 322), "店内をまるごと貸切に。最大230名様までご利用いただけます。"),
 ]
 
 
@@ -349,7 +349,9 @@ def floor_svg(on, box, label):
         table(301, y + 15, 33, 20, 3, "R")
     bx, by, bw, bh = box
     o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3" fill="none" stroke="#1c1a17" stroke-width="2.5"/>')
-    return f'<svg class="fm" viewBox="0 0 360 330" role="img" aria-label="{label}の席の取り方を示した店内の見取り図">{"".join(o)}</svg>'
+    o.append('<line x1="10" y1="340" x2="150" y2="340" stroke="#b9b09d" stroke-width="1"/><line x1="210" y1="340" x2="350" y2="340" stroke="#b9b09d" stroke-width="1"/>'
+             '<text x="180" y="345" text-anchor="middle" font-size="13" fill="#6b5a43" letter-spacing="2">入口側</text>')
+    return f'<svg class="fm" viewBox="0 0 360 356" role="img" aria-label="{label}の席の取り方を示した店内の見取り図">{"".join(o)}</svg>'
 
 
 def banquet():
@@ -359,7 +361,7 @@ def banquet():
     flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
-<h1>2名様から200名様まで、全席完全個室。</h1>
+<h1>2名様から230名様まで、全席完全個室。</h1>
 <p>天文館で、人数に合わせた個室をご用意します。全230席、すべて掘りごたつです。</p>
 </div></section>
 <section class="sec night"><div class="wrap duo">
@@ -470,11 +472,11 @@ def render(page):
 TITLE = {"top": "南薩農場 鹿児島天文館店｜天文館の全席完全個室居酒屋・鹿児島郷土料理と宴会コース",
          "course": "天文館の宴会コース・忘年会（飲み放題付き3,500円〜）｜南薩農場 鹿児島天文館店",
          "menu": "メニュー｜黒豚しゃぶしゃぶ・地鶏刺し・きびなご・焼酎｜南薩農場 鹿児島天文館店",
-         "banquet": "天文館の個室宴会・接待・歓送迎会（2名〜最大200名）｜南薩農場 鹿児島天文館店"}
-DESC = {"top": "鹿児島・天文館の全席完全個室居酒屋。黒豚、薩摩地鶏、枕崎のかつお、釜飯。飲み放題付きコースは3,500円から。掘りごたつ個室は2名様から、宴会は最大200名様まで。天文館通電停 徒歩2分、16時〜24時、無休。",
+         "banquet": "天文館の個室宴会・接待・歓送迎会（2名〜最大230名）｜南薩農場 鹿児島天文館店"}
+DESC = {"top": "鹿児島・天文館の全席完全個室居酒屋。黒豚、薩摩地鶏、枕崎のかつお、釜飯。飲み放題付きコースは3,500円から。掘りごたつ個室は2名様から、宴会は最大230名様まで。天文館通電停 徒歩2分、16時〜24時、無休。",
         "course": "南薩農場 鹿児島天文館店の宴会コース。飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・8,000円・10,000円。鍋なし・鍋ありの献立と、鹿児島三大名物堪能コースの内容。",
         "menu": "南薩農場 鹿児島天文館店の単品メニューと飲み物の価格（税込）。黒豚しゃぶしゃぶ2,178円、薩摩地鶏刺し・きびなご・黒豚の角煮は各1,078円。冬の釜飯、鹿児島の焼酎、飲み放題の内容も載せています。",
-        "banquet": "天文館で宴会・忘年会・歓送迎会・接待に使える個室。掘りごたつ個室は2名・4名・6名・10名、つなげて最大200名様。貸切、請求書払い、キャンセル料のご案内。"}
+        "banquet": "天文館で宴会・忘年会・歓送迎会・接待に使える個室。掘りごたつ個室は2名・4名・6名・10名、つなげて最大230名様。貸切、請求書払い、キャンセル料のご案内。"}
 
 
 TITLE["blog"] = "南薩だより｜南薩農場 鹿児島天文館店のブログ"
@@ -494,7 +496,7 @@ def restaurant(lang="ja"):
             "priceRange": "¥3,500〜¥10,000", "acceptsReservations": True, "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, Alipay, WeChat Pay, au PAY",
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-            "maximumAttendeeCapacity": 200, "hasMenu": SITE_URL + "/menu/", "sameAs": SAME_AS,
+            "maximumAttendeeCapacity": 230, "hasMenu": SITE_URL + "/menu/", "sameAs": SAME_AS,
             "description": DESC["top"],
             "keywords": "天文館 居酒屋, 天文館 完全個室, 天文館 個室, 鹿児島 郷土料理, 黒豚しゃぶしゃぶ, 地鶏刺し, きびなご, 忘年会, 歓送迎会, 接待, 宴会, 飲み放題",
             "areaServed": {"@type": "City", "name": "鹿児島市"},
@@ -503,7 +505,7 @@ def restaurant(lang="ja"):
             "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": "tel:" + TEL_INTL, "actionPlatform": "https://schema.org/MobileWebPlatform"},
                                 "result": {"@type": "FoodEstablishmentReservation", "name": "お電話でのご予約（16:00〜24:00）"}},
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
-                               ("完全個室", "掘りごたつ", "貸切（最大200名）", "飲み放題", "英語併記メニュー", "お子様用の椅子・食器", "請求書払いの相談", "サプライズプレート")]}
+                               ("完全個室", "掘りごたつ", "貸切（最大230名）", "飲み放題", "英語併記メニュー", "お子様用の椅子・食器", "請求書払いの相談", "サプライズプレート")]}
 
 
 def jsonld(page):
@@ -599,7 +601,7 @@ def llms():
     """AI向けの案内（llms.txt）。店の事実を、短い文と一覧でまとめる。"""
     L = [f"# {FULL}", "", f"> {DESC['top']}", "",
          "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」「南薩農場」）", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約は電話で。受付16:00〜24:00）",
-         "- 営業時間：16:00〜24:00（料理ラストオーダー23:00、ドリンク23:30）、定休日なし", "- 席：全230席、全席が掘りごたつの完全個室。2名・4名・6名・10名用があり、仕切りを外して最大200名まで",
+         "- 営業時間：16:00〜24:00（料理ラストオーダー23:00、ドリンク23:30）、定休日なし", "- 席：全230席、全席が掘りごたつの完全個室。2名・4名・6名・10名用があり、仕切りを外して最大230名まで",
          "- 料理：鹿児島の郷土料理（黒豚しゃぶしゃぶ、薩摩地鶏の刺身、きびなご、枕崎のかつおのたたき、さつま揚げ、釜飯）と焼酎", "",
          "## 使い方ごとの案内"] + [f"- {n}（{k}）：{d}" for n, k, d, *_ in SCENES] + ["",
          "## 冬のコース（飲み放題付き・税込・お一人様。どの価格にも鍋なしと鍋ありがあります）"] + [f"- {c['price']:,}円　{c['name']}（全{c['count']}品）：{c['lead']}" for c in COURSES] + [
