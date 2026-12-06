@@ -564,3 +564,10 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .sanchi dd{margin:0;font-size:14px;color:#d0c9be;line-height:1.8;font-family:var(--f-go,sans-serif)}
 @media(max-width:560px){.sanchi dl div{grid-template-columns:1fr;gap:4px;padding:16px 4px}.sanchi dt{font-size:17px}}
 .sanchi dl div{grid-template-columns:15em 1fr}.sanchi dt{white-space:nowrap}@media(max-width:560px){.sanchi dl div{grid-template-columns:1fr}}
+/* 数字4つ */
+.facts.f4{grid-template-columns:repeat(2,1fr);max-width:860px}
+.facts.f4 div:nth-child(3){border-left:0}
+.facts.f4 div:nth-child(n+3){border-top:1px solid var(--line)}
+@media(min-width:760px){.facts.f4{grid-template-columns:1.25fr 1fr 1fr 1fr}.facts.f4 div:nth-child(3){border-left:1px solid var(--line)}.facts.f4 div:nth-child(n+3){border-top:0}}
+.facts.f4 b{font-size:clamp(30px,4.2vw,42px)}
+.def .fsrc{max-width:46em;margin-inline:auto;line-height:1.8}

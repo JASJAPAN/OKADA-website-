@@ -659,3 +659,18 @@ FAQ.insert(3, (("鹿児島県産の食材は、何が食べられますか。", 
   ("鹿児島県産黒豚（しゃぶしゃぶ、つくねの鉄板焼き、ミルフィーユかつ）、薩摩地鶏（たたき、刺し、溶岩焼き）、枕崎産かつおのたたき、鹿児島黒牛と黒豚の食べ比べしゃぶしゃぶ、鹿児島県産黒毛和牛の溶岩焼き、知覧茶のアイスなどをご用意しています。",
    "Kagoshima kurobuta pork (shabu-shabu, meatball, cutlet), Satsuma jidori chicken (tataki, sashimi, lava-stone grill), Makurazaki bonito tataki, Kagoshima beef, and Chiran tea ice cream.")))
 T.update({"fact2_s": ("掘りごたつ", "Sunken-floor seating")})
+
+# ===== 2026-12-06 予約台帳（レストランボード）の実績。人数の集計だけを使う。お客様の情報は使わない =====
+# ご来店数：2025年12月〜2026年11月の合計 14,276名（予約＋直接来店）。年に一度見直す
+# 一番人気：2026年9月〜12月、どの月も4,500円コースの予約人数が最多（9月225名・10月214名・11月228名・12月342名）
+# 12月は60名を超える宴会の予約あり（63名）。12月31日・1月1日は休み
+VISITS = ("14,000", ("2025年12月〜2026年11月", "Dec 2025 – Nov 2026"))
+T.update({
+ "fact0": ("この一年のご来店", "Guests this past year"), "fact0_u": ("名様超", "+"), "fact0_s": ("ご予約と当日のご来店", "Bookings and walk-ins"),
+ "fact_src": ("ご来店数は{p}の当店の予約台帳による集計。口コミの件数と評価は{s}の掲載、{d}時点。", "Guest count from our own booking records, {p}. Review count and rating from {s}, as of {d}."),
+ "pop_note": ("「一番人気」は、2026年9月〜12月のご予約人数による当店の集計です。", "“Most booked” is based on our own booking numbers, Sep–Dec 2026."),
+ "big_p": ("日にちとおおよその人数が分かれば、使える部屋をすぐにお答えします。六十名様を超えるご宴会も、ご予約をいただいています。人数が前後しても、見取り図の範囲を広げて合わせます。",
+           "Tell us the date and a rough headcount and we will tell you which room is free. We regularly host parties of more than sixty. If numbers change, we widen the area."),
+ "i_closed_v": ("12月31日・1月1日（ほかは無休）", "31 Dec and 1 Jan (open every other day)"),
+ "rsv_hours": ("16:00 – 24:00　12月31日・1月1日は休業", "16:00 – 24:00   Closed 31 Dec & 1 Jan"),
+})

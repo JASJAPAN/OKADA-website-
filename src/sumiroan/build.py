@@ -154,7 +154,7 @@ class R:
 <span class="kicker">{t("rsv_k")}</span><h2>{t("rsv_h")}</h2><p class="intro">{t("rsv_p")}</p>
 <p class="rsv-net"><a class="btn solid" data-cta="footer" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><span>{t("net_note")}</span></p>
 <p class="rsv-tn">{t("rsv_tel_note")}</p>
-<a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><p class="sub">16:00 – 24:00　Open daily</p>
+<a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><p class="sub">{t("rsv_hours")}</p>
 {self.form()}
 </div></section>'''
 
@@ -196,8 +196,8 @@ class R:
 <section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
 <div class="sanchi rv"><span class="kicker">{t("san_k")}</span><h3>{t("san_h")}</h3><p class="sp">{t("san_p")}</p>
 <dl>{"".join(f"<div><dt><small>{self.x(a)}</small>{self.x(b)}</dt><dd>{self.x(c)}</dd></div>" for a, b, c in SANCHI)}</dl></div>
-<dl class="facts rv"><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[3]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
-<p class="fsrc">{t("fact_src").format(s=f'<a href="{REVIEW_SRC[1]}" target="_blank" rel="noopener">{REVIEW_SRC[0]}</a>', d=self.x(REVIEW_SRC[4]))}</p></div></section>
+<dl class="facts f4 rv"><div><dt>{t("fact0")}</dt><dd><b class="num">{VISITS[0]}</b>{t("fact0_u")}<small>{t("fact0_s")}</small></dd></div><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[3]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
+<p class="fsrc">{t("fact_src").format(p=self.x(VISITS[1]), s=f'<a href="{REVIEW_SRC[1]}" target="_blank" rel="noopener">{REVIEW_SRC[0]}</a>', d=self.x(REVIEW_SRC[4]))}</p></div></section>
 
 <section class="sec" id="signature" style="padding-top:0"><div class="wrap">
 {self.head("sig_k", "sig_h", rule=True)}
@@ -275,6 +275,7 @@ class R:
 {self.head("course_k", "clist_h", "course_p")}
 {self.course_table()}
 <p class="note">{t("course_note")}</p>
+<p class="note">{t("pop_note")}</p>
 <p class="note upd">{t("updated_l")}　<time datetime="2026-12-03">{self.x(UPDATED)}</time></p>
 <h3 class="subh">{t("plan_h")}</h3>
 <div class="plans">
