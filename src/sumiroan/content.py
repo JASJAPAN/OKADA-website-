@@ -674,3 +674,24 @@ T.update({
  "i_closed_v": ("12月31日・1月1日（ほかは無休）", "31 Dec and 1 Jan (open every other day)"),
  "rsv_hours": ("16:00 – 24:00　12月31日・1月1日は休業", "16:00 – 24:00   Closed 31 Dec & 1 Jan"),
 })
+
+# ===== 2026-12-06 夜2：社長の指示（場面の見やすさ・茶だし・Google口コミ・出典を書かない・単品は税抜（税込）・分煙） =====
+REVIEW_SRC = ("Google", "", "4.4", "478", ("2026年12月", "Dec 2026"))
+SANCHI[-1] = (("鹿児島", "Kagoshima"), ("茶", "Green tea"), ("しゃぶしゃぶの出汁「かごしま茶だし」", "“Kagoshima green tea broth” for shabu-shabu"))
+T.update({
+ "fact1": ("Googleの口コミ", "Google reviews"), "fact1_u": ("／5", " / 5"), "fact1_s": ("478件・2026年12月", "478 reviews, Dec 2026"),
+ "s1_pn": ("・二人前より", " (tax incl., min. two)"), "s2_pn": ("", " (tax incl.)"), "s3_pn": ("", " to ¥2,748 (tax incl.)"),
+ "alc_note": ("単品の価格は税抜で、（　）内が税込です。コースと飲み放題の価格は税込です。掲載は一部で、内容と価格は変わることがあります。", "All prices include tax. This is part of the menu; dishes and prices may change."),
+ "kan3_h": ("分煙", "Smoking"), "kan3_p": ("分煙を徹底しています。たばこの煙が気にならないので、吸わない方も安心。吸われる方も、お席でお楽しみいただけます。", "Smoking and non-smoking are kept strictly apart, so non-smokers are comfortable and smokers are welcome too."),
+ "kan4_h": ("会社のご宴会・当日のご予約", "Company parties, same day"), "kan4_p": ("請求書でのお支払いをご相談いただけます。当日も、お席が空いていれば承ります。", "Payment by invoice can be arranged. Same-day bookings are welcome when a room is free."),
+ "sc5_h": ("海外からのお客様", "Guests from overseas"), "sc5_p": ("英語のご案内ページがあります。お支払いは銀聯・Alipay・WeChat Payにも対応しています。", "We have an English guide, and accept UnionPay, Alipay and WeChat Pay."),
+ "sc6_h": ("たばこを吸う方・吸わない方", "Smokers and non-smokers"), "sc6_p": ("分煙を徹底しています。煙が気にならないので、どなたにも安心してお過ごしいただけます。", "Smoking areas are kept strictly apart, so everyone can relax."),
+ "i_seats_v": ("全席、扉のある掘りごたつ個室（4名・6名・8名、全22室）。仕切りを外して20〜100名様の一部屋、貸切は最大230名様。分煙を徹底", "All private rooms with doors and sunken-floor seating (22 rooms for 4, 6 or 8). Rooms open into one for 20 to 100; whole venue up to 230. Strictly separated smoking."),
+})
+def _fix(a):
+    return (a[0].replace("知覧茶のアイスなど", "しゃぶしゃぶの出汁「かごしま茶だし」など").replace("1人前2,178円（税込）", "1人前1,980円（税込2,178円）"), a[1].replace("and Chiran tea ice cream", "and a Kagoshima green tea broth for shabu-shabu"))
+FAQ = [(q, _fix(a)) for q, a in FAQ]
+FAQ.append((("たばこは吸えますか。煙は気になりませんか。", "Can we smoke? Will smoke bother us?"),
+  ("分煙を徹底しています。全席が壁と扉で仕切った個室なので、たばこの煙が気になりません。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。",
+   "Smoking and non-smoking are kept strictly apart, and every seat is in a room with walls and a door, so smoke does not travel. Non-smokers are comfortable and smokers are welcome.")))
+T.update({"kan4_h": ("法人・当日のご予約", "Company parties, same day")})

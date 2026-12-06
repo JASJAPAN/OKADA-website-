@@ -51,6 +51,15 @@ class R:
     def yen(self, s):
         return f"{s}円" if self.lang == "ja" else f"¥{s}"
 
+    def nuki(self, s):
+        """単品の価格：日本語は「税抜 円（税込 円）」。税抜に戻せない価格と英語は税込のまま。"""
+        if self.lang != "ja":
+            return f"¥{s}"
+        n = int(str(s).replace(",", "")); k = round(n / 1.1)
+        if int(k * 1.1 + 0.5) != n:
+            return f"{s}円"
+        return f'{k:,}円<small class="zk">（税込{n:,}円）</small>'
+
     # ---------------------------------------------------------- 共通
     def header(self):
         t = self.t
@@ -113,7 +122,7 @@ class R:
     def menu(self, keys):
         out = []
         for k in keys:
-            li = "".join(f'<li><span>{self.x(n)}</span><span class="num">{self.yen(p)}</span></li>' for n, p in ALC[k])
+            li = "".join(f'<li><span>{self.x(n)}</span><span class="num">{self.nuki(p)}</span></li>' for n, p in ALC[k])
             out.append(f'<div><h3>{self.t(k)}</h3><ul>{li}</ul></div>')
         return '<div class="menu">' + "".join(out) + "</div>"
 
@@ -177,11 +186,14 @@ class R:
             anc = {"lad1": "c3500", "lad2": "c4500", "lad3": "c5000"}[k]
             return f'<div><span>{t(k)}</span><b class="num">{v}</b><em>{t(k + "_d")}</em><small>{t(k + "_n")}</small><a class="llink" {self.href("course", anc)}>{t("lad_link")}</a></div>'
         def sig(no, k, media):
-            pr = f'<p class="pr">{t(k + "_p")}<span class="num">{t(k + "_pv")}</span>{t(k + "_pn")}</p>'
+            pv = t(k + "_pv")
+            if self.lang == "ja":
+                pv = self.nuki(pv) + (f'〜{self.nuki("2,748")}' if k == "s3" else "")
+            pr = f'<p class="pr">{t(k + "_p")}<span class="num">{pv}</span>{t(k + "_pn")}</p>'
             anc = {"s1": "c4500", "s2": "c5000", "s3": "alacarte"}[k]
             lk = f'<a class="tlink" {self.href("course", anc)}><span>{t(k + "_l")}</span><small>{t(k + "_ln")}</small></a>'
             return f'<article class="rv"><div class="ph-wrap">{media}</div><div class="tx"><p class="no">No.{no}</p><h3>{t(k + "_n")}</h3><p>{t(k + "_d")}</p>{pr}{lk}</div></article>'
-        win = "".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.yen(p)}</span></figcaption></figure>' for k, n, p in WINTER)
+        win = "".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.nuki(p)}</span></figcaption></figure>' for k, n, p in WINTER)
         hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n").replace("&lt;br&gt;", "<br>")}</small>'
         return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800)}</figure>
 <div class="wrap hero-in">
@@ -196,8 +208,8 @@ class R:
 <section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
 <div class="sanchi rv"><span class="kicker">{t("san_k")}</span><h3>{t("san_h")}</h3><p class="sp">{t("san_p")}</p>
 <dl>{"".join(f"<div><dt><small>{self.x(a)}</small>{self.x(b)}</dt><dd>{self.x(c)}</dd></div>" for a, b, c in SANCHI)}</dl></div>
-<dl class="facts f4 rv"><div><dt>{t("fact0")}</dt><dd><b class="num">{VISITS[0]}</b>{t("fact0_u")}<small>{t("fact0_s")}</small></dd></div><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[3]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
-<p class="fsrc">{t("fact_src").format(p=self.x(VISITS[1]), s=f'<a href="{REVIEW_SRC[1]}" target="_blank" rel="noopener">{REVIEW_SRC[0]}</a>', d=self.x(REVIEW_SRC[4]))}</p></div></section>
+<dl class="facts f4 rv"><div><dt>{t("fact0")}</dt><dd><b class="num">{VISITS[0]}</b>{t("fact0_u")}<small>{t("fact0_s")}</small></dd></div><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[2]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
+</div></section>
 
 <section class="sec" id="signature" style="padding-top:0"><div class="wrap">
 {self.head("sig_k", "sig_h", rule=True)}
@@ -275,7 +287,6 @@ class R:
 {self.head("course_k", "clist_h", "course_p")}
 {self.course_table()}
 <p class="note">{t("course_note")}</p>
-<p class="note">{t("pop_note")}</p>
 <p class="note upd">{t("updated_l")}　<time datetime="2026-12-03">{self.x(UPDATED)}</time></p>
 <h3 class="subh">{t("plan_h")}</h3>
 <div class="plans">
@@ -335,7 +346,7 @@ class R:
     def room(self):
         t = self.t
         rows = "".join(f'<tr><th scope="row">{self.x(n)}</th><td class="c">{c}</td><td>{self.x(u)}</td></tr>' for n, c, u in ROOMS)
-        feat = "".join(f"<article><h3>{t(k + '_h')}</h3><p>{t(k + '_p')}</p></article>" for k in ("sc1", "sc2", "sc3", "sc4"))
+        feat = "".join(f"<article><h3>{t(k + '_h')}</h3><p>{t(k + '_p')}</p></article>" for k in ("sc1", "sc2", "sc3", "sc4", "sc5", "sc6"))
         return f'''{self.phead(None, "nav_room", "room_h", "room_p")}
 
 <section class="sec paper"><div class="wrap">

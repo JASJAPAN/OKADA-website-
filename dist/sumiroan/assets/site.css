@@ -571,3 +571,15 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 @media(min-width:760px){.facts.f4{grid-template-columns:1.25fr 1fr 1fr 1fr}.facts.f4 div:nth-child(3){border-left:1px solid var(--line)}.facts.f4 div:nth-child(n+3){border-top:0}}
 .facts.f4 b{font-size:clamp(30px,4.2vw,42px)}
 .def .fsrc{max-width:46em;margin-inline:auto;line-height:1.8}
+/* 税抜（税込） */
+.zk{font-size:.72em;letter-spacing:.02em;margin-left:.2em;opacity:.8;white-space:nowrap}
+.strip figcaption .zk{display:inline}
+.sig .pr .num{font-size:1.25em}
+.menu li .num{white-space:nowrap;text-align:right}
+/* ご利用の場面：生成りの地で読める色に */
+.paper .feat{background:none;border:0;border-top:1px solid var(--line-ink);gap:0}
+.paper .feat article{background:none;padding:26px 6px;border-bottom:1px solid var(--line-ink)}
+.paper .feat h3{color:var(--ink);font-size:18px;letter-spacing:.14em}
+.paper .feat p{color:#504b43;font-size:14.5px;line-height:1.9;margin-top:8px}
+@media(min-width:760px){.paper .feat{grid-template-columns:1fr 1fr;column-gap:48px}}
+.kanji dl div{grid-template-columns:13em 1fr}@media(max-width:560px){.kanji dl div{grid-template-columns:1fr}}
