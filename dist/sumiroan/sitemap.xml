@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sumiroan.onrender.com/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/course/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/private-room/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/blog/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/blog/kurobuta-shabu/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/blog/enkai-kanji/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/blog/kagoshima-san/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/en/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/en/course/</loc></url>
-  <url><loc>https://sumiroan.onrender.com/en/private-room/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/course/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/private-room/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/blog/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/blog/kurobuta-shabu/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/blog/enkai-kanji/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/blog/kagoshima-san/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/en/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/en/course/</loc></url>
+  <url><loc>https://sumiroan.netlify.app/en/private-room/</loc></url>
 </urlset>

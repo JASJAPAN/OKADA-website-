@@ -7,7 +7,7 @@ LANGS = ["ja", "en"]
 LANG_LABEL = {"ja": "日本語", "en": "English"}
 HTML_LANG = {"ja": "ja", "en": "en"}
 
-SITE_URL = "https://sumiroan.onrender.com"  # 独自ドメインを取ったら差し替える
+SITE_URL = "https://sumiroan.netlify.app"  # 独自ドメインを取ったら差し替える
 API_URL = ""  # 予約リクエストの受け口（全店共通）。空の間はフォームを出さず、電話の案内だけを出す
 STORE_ID = "sumiroan"
 TEL = "099-248-9242"
