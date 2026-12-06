@@ -137,6 +137,15 @@ SANCHI = [("枕崎", "かつお。藁の火で炙ります。"), ("知覧", "茶
           ("錦江湾", "冬の魚。お造りに。"), ("鹿児島", "黒豚、地鶏、黒毛和牛。")]
 
 
+def reviews():
+    name, link, score, count, asof = REVIEW_SRC
+    li = "".join(f'<li><blockquote>{e(t)}</blockquote><p>{who}｜{when}</p></li>' for t, who, when in REVIEWS)
+    return f'''<section class="sec" id="koe"><div class="wrap"><h2>お客様の声</h2>
+<p class="intro">{name}にいただいた口コミから。評価は{score}（口コミ{count}件、{asof}時点）です。</p>
+<ul class="koe">{li}</ul>
+<p class="more"><a class="btn" href="{link}" target="_blank" rel="noopener">口コミをすべて読む</a></p></div></section>'''
+
+
 def top():
     sara = "".join(f'<li><figure>{img(k)}</figure><h3>{n}</h3><p>{d}</p></li>' for k, n, d in SARA)
     rooms = "".join(f'<li><b>{n}</b><span>{d}</span></li>' for n, _, d in ROOMS)
@@ -172,12 +181,14 @@ def top():
 </div></section>
 
 <section class="sec paper" id="room"><div class="wrap duo">
-<figure>{img("room")}</figure>
-<div><h2>二人から、二百人まで。</h2>
+<figure>{img("hall")}</figure>
+<div><h2>二人から、二百三十人まで。</h2>
 <p class="intro">全席が、足を下ろして座れる掘りごたつの完全個室です。仕切りを外せば、人数に合わせた一部屋になります。</p>
 <ul class="rooms">{rooms}</ul>
-<p class="more"><a class="btn" href="{url("banquet")}">個室と宴会のご案内</a></p></div>
-</div></section>
+<p class="more btns"><a class="btn" href="{url("banquet")}">個室の写真を見る</a><a class="btn" href="{url("banquet", "layout")}">店内の見取り図を見る</a></p></div>
+</div>
+<div class="wrap"><ul class="heya"><li><figure>{img("room2")}</figure><b>2名様</b></li><li><figure>{img("room6")}</figure><b>6名様</b></li><li><figure>{img("room")}</figure><b>20名様</b></li></ul></div></section>
+{reviews()}
 
 <section class="sec night v" id="scene"><div class="wrap">
 <h2>こんな日に。</h2>
@@ -376,6 +387,7 @@ def banquet():
 <p class="intro">個室の仕切りを外して、人数に合わせた一部屋にします。色の付いた卓と太い枠が、その人数で使う範囲です。</p>
 <ul class="floor">{plans}</ul>
 <p class="note">卓の並びは店内のとおりです。人数は着席のめやすで、前後の人数にも合わせます。ここにない人数も、お電話でご相談ください。</p></div></section>
+{reviews()}
 <section class="sec" id="scene"><div class="wrap"><h2>こんな日に。</h2><div class="feat scene">{sc}</div>
 <p class="more"><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
 <section class="sec"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
@@ -609,7 +621,7 @@ def llms():
          f"- {SANDAI['price']:,}円　{SANDAI['name']}（全{SANDAI['count']}品）：{SANDAI['lead']}", "",
          "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in DIARY[:30]] + [
          f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)", "",
-         "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
+         "## 宴会の人数と席の取り方"] + [f"- {n}：{d}" for n, _, _, d in FLOOR_PLANS] + [f"- 見取り図：{SITE_URL}/banquet/#layout", "", "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
     return "\n".join(L)
 
 
