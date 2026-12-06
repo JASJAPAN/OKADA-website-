@@ -695,3 +695,22 @@ FAQ.append((("たばこは吸えますか。煙は気になりませんか。", 
   ("分煙を徹底しています。全席が壁と扉で仕切った個室なので、たばこの煙が気になりません。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。",
    "Smoking and non-smoking are kept strictly apart, and every seat is in a room with walls and a door, so smoke does not travel. Non-smokers are comfortable and smokers are welcome.")))
 T.update({"kan4_h": ("法人・当日のご予約", "Company parties, same day")})
+# 枕崎の行を強く（どれも献立にある品）
+SANCHI[0] = (("鹿児島県産", "Kagoshima"), ("黒豚", "Kurobuta pork"), ("しゃぶしゃぶ、角煮、つくねの鉄板焼き、ミルフィーユかつ、土鍋ご飯", "Shabu-shabu, braised belly, meatball, cutlet, clay-pot rice"))
+SANCHI[2] = (("枕崎", "Makurazaki"), ("かつお・きびなご", "Bonito & silver-stripe herring"), ("炭火で炙るかつおのたたき、枕崎直送 きびなごのお造り、出汁「かつお香る和風だし」", "Charcoal-seared bonito tataki, kibinago sashimi straight from Makurazaki, and a bonito dashi for shabu-shabu"))
+T.update({"san_p": ("黒豚、地鶏、かつお、きびなご、黒牛、茶。鹿児島で育ったものを、鹿児島の真ん中で。", "Pork, chicken, bonito, beef and tea raised in Kagoshima, served in the heart of the city.")})
+# 壁打ち8回目：鹿児島県産の段を三品の後ろへ、食材名を主役に
+SANCHI[1] = (("薩摩", "Satsuma"), ("地鶏", "Jidori chicken"), ("たたき、お造り、もも肉の溶岩焼き", "Tataki, sashimi, lava-stone grill"))
+SANCHI[2] = (("枕崎", "Makurazaki"), ("かつお・きびなご", "Bonito & kibinago"), ("炭火で炙る、枕崎のかつお。枕崎直送、きびなごのお造り。しゃぶしゃぶには、かつお香る和風だし。", "Charcoal-seared Makurazaki bonito; kibinago sashimi straight from the port; a bonito dashi for shabu-shabu."))
+SANCHI[3] = (("鹿児島", "Kagoshima"), ("黒牛・黒毛和牛", "Wagyu beef"), ("黒豚と食べ比べるしゃぶしゃぶ、溶岩焼き", "Shabu-shabu alongside kurobuta, lava-stone grill"))
+SANCHI[4] = (("鹿児島", "Kagoshima"), ("茶", "Green tea"), ("黒豚しゃぶしゃぶの、かごしま茶だし", "A Kagoshima green tea broth for kurobuta shabu-shabu"))
+T.update({
+ "san_p": ("山の幸、海の幸、薩摩の味。鹿児島で育ったものを、鹿児島の真ん中で。", "From the hills and the sea of Satsuma, served in the heart of Kagoshima."),
+ "kan3_p": ("たばこの煙が気にならないよう、分煙を徹底しています。吸わない方も安心。吸われる方も、お楽しみいただけます。", "We keep smoking strictly separated so smoke does not bother anyone. Non-smokers can relax and smokers are welcome too."),
+ "sc6_p": ("たばこの煙が気にならないよう、分煙を徹底しています。吸う方も、吸わない方も、安心してお過ごしいただけます。喫煙・禁煙のご希望は、ご予約の際にお知らせください。", "We keep smoking strictly separated. Tell us your preference when you book."),
+ "fact0_s": ("直近12か月", "Past 12 months"), "fact1": ("Googleクチコミ", "Google reviews"),
+ "alc_top": ("単品は税抜価格で、（　）内が税込価格です。", "All prices include tax."),
+ "lad_note": ("すべて税込・お一人様の料金です。飲み放題付き、二名様より。12月26日〜1月3日は各コースお一人様＋500円です。12月31日・1月1日は休業いたします。", "Per person, tax incl., with free-flow drinks, from two guests. +¥500 per person from 26 Dec to 3 Jan. Closed 31 Dec and 1 Jan."),
+})
+FAQ = [(q, (a[0].replace("分煙を徹底しています。全席が壁と扉で仕切った個室なので、たばこの煙が気になりません。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。", "たばこの煙が気にならないよう、分煙を徹底しています。全席が壁と扉で仕切った個室です。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。喫煙・禁煙のご希望は、ご予約の際にお知らせください。"), a[1])) for q, a in FAQ]
+T.update({"i_smoke_v": ("分煙を徹底しています。喫煙・禁煙のご希望は、ご予約の際にお知らせください。", "Smoking is strictly separated. Tell us your preference when you book.")})

@@ -583,3 +583,20 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .paper .feat p{color:#504b43;font-size:14.5px;line-height:1.9;margin-top:8px}
 @media(min-width:760px){.paper .feat{grid-template-columns:1fr 1fr;column-gap:48px}}
 .kanji dl div{grid-template-columns:13em 1fr}@media(max-width:560px){.kanji dl div{grid-template-columns:1fr}}
+/* 壁打ち8回目 */
+.sanchi{max-width:880px;margin:clamp(72px,9vw,104px) auto 0}
+.sanchi h3{font-size:clamp(26px,3.4vw,36px)}
+.sanchi .sp{font-size:15px;color:#d0c9be;margin:16px auto 0;max-width:30em;line-height:2}
+.sanchi dl div{grid-template-columns:35fr 65fr;gap:28px;padding:24px 6px;align-items:center}
+.sanchi dt{white-space:normal;font-size:inherit;letter-spacing:0}
+.sanchi dt small{display:block;min-width:0;margin:0 0 4px;font-size:13px}
+.sanchi dt b{font-weight:500;font-size:clamp(20px,2.6vw,27px);letter-spacing:.14em;color:#fff}
+.sanchi dd{font-size:15px;line-height:1.9}
+@media(max-width:560px){.sanchi dl div{grid-template-columns:1fr;gap:6px;padding:20px 4px}.sanchi dd{font-size:14px}}
+.facts.f4{max-width:960px}
+@media(min-width:760px){.facts.f4{grid-template-columns:repeat(4,1fr)}.facts.f4 div{padding:26px 18px}}
+.facts.f4 b{font-size:clamp(32px,4.4vw,46px)}
+.def{padding-bottom:clamp(56px,7vw,80px)}
+.zk{font-size:.82em;opacity:1}
+.alctop{text-align:center;font-size:13.5px;color:#d0c9be;margin:0 0 28px;font-family:var(--f-go,sans-serif)}
+@media(max-width:560px){.sanchi h3{font-size:22px;letter-spacing:.1em;white-space:nowrap}}
