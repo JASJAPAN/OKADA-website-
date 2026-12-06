@@ -742,3 +742,6 @@ T.update({
 })
 KAGO_STRIP = [("katsuo", ("炭火 カツオのたたき", "Bonito tataki"), "1,078"), ("torisashi", ("薩摩地鶏刺し", "Jidori chicken sashimi"), "1,078"),
               ("kakuni", ("黒豚の角煮", "Braised kurobuta belly"), "1,078"), ("gokai", ("地鶏の豪快焼き", "Grilled jidori chicken"), "1,628")]
+
+# 写真の地を墨にそろえた（cutout.py）。鍋の全景（set）は切り抜けないので使わない
+SANCHI_PH[0] = ("kakuni", SANCHI_PH[0][1], SANCHI_PH[0][2], ("しゃぶしゃぶ、角煮、つくね、ミルフィーユかつ", "Shabu-shabu, braised belly, meatball, cutlet"))

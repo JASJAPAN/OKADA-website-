@@ -655,3 +655,11 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 #winter .note{color:#b5ae9f}
 .hero .btns{margin-top:30px}
 .hero .lead{margin-top:22px}
+
+/* 切り抜いた写真は墨の地に置く。ブログの一覧も墨の地 */
+.sgrid .ph-wrap,.bcard .ph-wrap,.pfig,.pfig img{background:none}
+.jr .bcard time{color:var(--brass)}
+.jr .bcard h3{color:#fff}
+.jr .bcard p{color:#d0c9be}
+.jr .bcard .tl{color:#fff;border-bottom-color:var(--brass)}
+.post .sec.paper .pfig{background:var(--sumi)}

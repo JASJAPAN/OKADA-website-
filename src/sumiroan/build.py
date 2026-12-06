@@ -21,7 +21,7 @@ for _k, _p in POST.items():
     T["t_" + _k] = (f'{_p["title"]}｜炭炉庵 天文館店',) * 2
     T["d_" + _k] = (_p["desc"],) * 2
     T["nav_" + _k] = (_p["title"],) * 2
-IMGS = ["hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki", "katsuo", "kibinago", "torisashi", "satsumaage", "kakuni", "warayaki", "gokai"]
+IMGS = ["hero", "lift", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki", "katsuo", "kibinago", "torisashi", "satsumaage", "kakuni", "warayaki", "gokai"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -223,7 +223,7 @@ class R:
 <section class="sec" id="signature" style="padding-top:0"><div class="wrap">
 {self.head("sig_k", "sig_h", rule=True)}
 <div class="sig">
-{sig(1, "s1", f'<figure>{self.img("set", False, 1800, 1800)}</figure>')}
+{sig(1, "s1", f'<figure>{self.img("niku", False, 1800, 1800)}</figure>')}
 {sig(2, "s2", f'<div class="duo">{self.img("toro")}{self.img("steak")}</div>')}
 {sig(3, "s3", f'<div class="duo">{self.img("donabe")}{self.img("buta")}</div>')}
 </div>
@@ -402,7 +402,7 @@ class R:
     def blog_teaser(self):
         if self.lang != "ja":
             return ""
-        return f'''<section class="sec paper" id="journal"><div class="wrap">
+        return f'''<section class="sec jr" id="journal"><div class="wrap">
 <div class="head rv"><span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><p class="intro">{BLOG_LEAD}</p></div>
 <div class="blist rv">{self.blog_cards(3)}</div>
 <p class="more"><a class="btn" {self.href("blog")}>{self.t("blog_all")}</a></p></div></section>'''
@@ -411,7 +411,7 @@ class R:
         return f'''<section class="ph plain"><div class="wrap">
 <p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　{BLOG_NAME}</p>
 <p class="where">Journal</p><h1>{BLOG_NAME}</h1><p class="lead">{BLOG_LEAD}</p></div></section>
-<section class="sec paper"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
+<section class="sec jr"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
 {self.reserve()}'''
 
     def post(self):
@@ -448,7 +448,7 @@ class R:
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
             "name": STORE["name"][i], "alternateName": [STORE["full"], "炭炉庵", "すみろあん", "Sumiroan"],
             "description": T["def_p1"][i] + T["def_p2"][i], "url": self.canonical(page="top"), "telephone": TEL_INTL,
-            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "set", "toro", "donabe")],
+            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "niku", "toro", "donabe")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0842", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館 地下1階"},
             "areaServed": "天文館", "servesCuisine": ["居酒屋", "黒豚しゃぶしゃぶ", "まぐろ料理", "鹿児島郷土料理", "Izakaya", "Shabu-shabu"],
