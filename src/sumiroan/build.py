@@ -6,12 +6,22 @@
 """
 import base64, html, io, json, os, shutil
 from content import *
+from blog import POSTS, BLOG_NAME, BLOG_LEAD
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 PAGES = ["top", "course", "room"]
-PATH = {"top": "", "course": "course/", "room": "private-room/"}
-IMGS = ["hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki"]
+BLOG_PAGES = ["blog"] + ["post-" + p["slug"] for p in POSTS]
+PATH = {"top": "", "course": "course/", "room": "private-room/", "blog": "blog/"}
+PATH.update({"post-" + p["slug"]: "blog/" + p["slug"] + "/" for p in POSTS})
+POST = {"post-" + p["slug"]: p for p in POSTS}
+T["t_blog"] = (f"{BLOG_NAME}｜炭炉庵 天文館店【公式】",) * 2
+T["d_blog"] = (f"{BLOG_NAME}。{BLOG_LEAD}天文館の個室居酒屋 炭炉庵が、黒豚しゃぶしゃぶ、鹿児島県産の食材、宴会の幹事さま向けの話を書いています。",) * 2
+for _k, _p in POST.items():
+    T["t_" + _k] = (f'{_p["title"]}｜炭炉庵 天文館店',) * 2
+    T["d_" + _k] = (_p["desc"],) * 2
+    T["nav_" + _k] = (_p["title"],) * 2
+IMGS = ["hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki", "katsuo", "kibinago", "torisashi", "satsumaage", "kakuni", "warayaki", "gokai"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -66,12 +76,14 @@ class R:
         cur = lambda p: ' aria-current="page"' if p == self.page else ""
         other = "en" if self.lang == "ja" else "ja"
         nav = (f'<a {self.href("top")}{cur("top")}>{t("nav_top")}</a><a {self.href("course")}{cur("course")}>{t("nav_course")}</a>'
-               f'<a {self.href("room")}{cur("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a>')
+               f'<a {self.href("room")}{cur("room")}>{t("nav_room")}</a>'
+               + (f'<a {self.href("blog")}{cur("blog")}>{t("nav_blog")}</a>' if self.lang == "ja" else "")
+               + f'<a {self.href("top", "access")}>{t("nav_access")}</a>')
         return f'''<a class="skip" href="#main">{t("skip")}</a>
 <header class="hd"><div class="wrap">
 <a class="brand" {self.href("top")}><b>炭炉庵</b><span>Sumiroan</span></a>
 <nav class="nav" aria-label="main">{nav}</nav>
-<a class="lang" {self.href(lang=other)} hreflang="{other}" lang="{other}">{LANG_LABEL[other]}</a>
+<a class="lang" {self.href("top" if self.page in BLOG_PAGES else None, lang=other)} hreflang="{other}" lang="{other}">{LANG_LABEL[other]}</a>
 <a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net_s")}</a><a class="call" href="tel:{TEL_INTL}">{TEL}</a>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
@@ -216,8 +228,9 @@ class R:
 {sig(2, "s2", f'<div class="duo">{self.img("toro")}{self.img("steak")}</div>')}
 {sig(3, "s3", f'<div class="duo">{self.img("donabe")}{self.img("buta")}</div>')}
 </div>
-<div class="sanchi rv"><span class="kicker">{t("san_k")}</span><h3>{t("san_h")}</h3><p class="sp">{t("san_p")}</p>
-<dl>{"".join(f"<div><dt><small>{self.x(a)}</small><b>{self.x(b)}</b></dt><dd>{self.x(c)}</dd></div>" for a, b, c in SANCHI)}</dl></div>
+<div class="sanchi rv" id="kagoshima"><span class="kicker">{t("san_k")}</span><h3>{t("san_h")}</h3><p class="sp">{t("san_p")}</p>
+<div class="sgrid">{"".join(f'<figure><span class="ph-wrap">{self.img(k)}</span><figcaption><small>{self.x(a)}</small><b>{self.x(b)}</b><span>{self.x(c)}</span></figcaption></figure>' for k, a, b, c in SANCHI_PH)}</div>
+<p class="stea">{t("san_tea")}</p></div>
 {self.dashi()}
 </div></section>
 
@@ -251,6 +264,7 @@ class R:
 <a class="tel num" href="tel:{TEL_INTL}">{TEL}</a></div>
 </div></div></section>
 
+{self.blog_teaser()}
 <section class="sec" id="faq"><div class="wrap">
 {self.head("faq_k", "faq_h")}
 <div class="faq">{faq}</div>
@@ -298,6 +312,7 @@ class R:
 
 <section class="sec" id="alacarte"><div class="wrap">
 {self.head("alc_k", "alc_h")}
+<div class="kstrip rv">{"".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.nuki(p)}</span></figcaption></figure>' for k, n, p in KAGO_STRIP)}</div>
 <p class="alctop">{t("alc_top")}</p>
 {self.menu(["c_shabu", "c_maguro", "c_donabe", "c_winter", "c_sumi", "c_kago", "c_shime"])}
 <p class="note">{t("alc_note")}</p>
@@ -381,8 +396,48 @@ class R:
 </div></section>
 {self.reserve()}'''
 
+    def blog_cards(self, n=None):
+        d = lambda p: f'{int(p["date"][:4])}年{int(p["date"][5:7])}月{int(p["date"][8:])}日'
+        return "".join(f'<a class="bcard" {self.href("post-" + p["slug"])}><span class="ph-wrap">{self.img(p["img"])}</span><time datetime="{p["date"]}">{d(p)}</time><h3>{e(p["title"])}</h3><p>{e(p["answer"][0])}</p><span class="tl">{self.t("blog_more")}</span></a>' for p in POSTS[:n])
+
+    def blog_teaser(self):
+        if self.lang != "ja":
+            return ""
+        return f'''<section class="sec paper" id="journal"><div class="wrap">
+<div class="head rv"><span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><p class="intro">{BLOG_LEAD}</p></div>
+<div class="blist rv">{self.blog_cards(3)}</div>
+<p class="more"><a class="btn" {self.href("blog")}>{self.t("blog_all")}</a></p></div></section>'''
+
+    def blog(self):
+        return f'''<section class="ph plain"><div class="wrap">
+<p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　{BLOG_NAME}</p>
+<p class="where">Journal</p><h1>{BLOG_NAME}</h1><p class="lead">{BLOG_LEAD}</p></div></section>
+<section class="sec paper"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
+{self.reserve()}'''
+
+    def post(self):
+        p = POST[self.page]
+        d = f'{int(p["date"][:4])}年{int(p["date"][5:7])}月{int(p["date"][8:])}日'
+        body = "".join(f'<h2>{e(h)}</h2>' + "".join(f"<p>{e(x)}</p>" for x in ps) for h, ps in p["body"])
+        links = "".join(f'<a class="btn" {self.href(pg, an)}>{e(lb)}</a>' for pg, an, lb in p["links"])
+        others = "".join(f'<li><a {self.href("post-" + o["slug"])}>{e(o["title"])}</a></li>' for o in POSTS if o is not p)
+        return f'''<article class="post">
+<header class="ph plain"><div class="wrap">
+<p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　<a {self.href("blog")}>{BLOG_NAME}</a></p>
+<p class="where"><time datetime="{p["date"]}">{d}</time></p><h1>{e(p["title"])}</h1></div></header>
+<section class="sec paper"><div class="wrap pbody">
+<figure class="pfig">{self.img(p["img"], eager=True)}</figure>
+<div class="ans"><h2>{self.t("blog_ans")}</h2><ul>{"".join(f"<li>{e(a)}</li>" for a in p["answer"])}</ul></div>
+{body}
+<p class="plinks">{links}</p>
+<p class="pstore">{e(STORE["full"])}<br>〒892-0842 鹿児島県鹿児島市東千石町1-26 フォリス観光ビル天文館 地下1階<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00</p>
+<h2 class="oth">{BLOG_NAME}</h2><ul class="others">{others}</ul>
+</div></section></article>
+{self.reserve()}'''
+
     def body(self):
-        return f'{self.header()}\n<main id="main">\n{getattr(self, self.page)()}\n</main>\n{self.footer()}'
+        fn = self.post if self.page in POST else getattr(self, self.page)
+        return f'{self.header()}\n<main id="main">\n{fn()}\n</main>\n{self.footer()}'
 
     # ---------------------------------------------------------- head
     def canonical(self, lang=None, page=None):
@@ -421,6 +476,11 @@ class R:
                            c["price"], ("お造り：" if i == 0 else "Sashimi: ") + c["maguro"][i] + " ／ " + c["n1"][i] + " ／ " + c["n0"][i]) for c in COURSES]}]
             secs += [{"@type": "MenuSection", "name": T[k][i], "hasMenuItem": [item(n[i], p) for n, p in v]} for k, v in ALC.items()]
             out.append({"@context": "https://schema.org", "@type": "Menu", "name": T["nav_course"][i], "url": self.canonical(), "inLanguage": self.lang, "hasMenuSection": secs})
+        if self.page in POST:
+            p = POST[self.page]
+            out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p["date"],
+                        "image": SITE_URL + f'/assets/img/{p["img"]}.jpg', "mainEntityOfPage": self.canonical(), "inLanguage": "ja",
+                        "author": {"@type": "Organization", "name": STORE["name"][0], "@id": SITE_URL + "/#restaurant"}, "publisher": {"@id": SITE_URL + "/#restaurant"}})
         if self.page != "top":
             out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": T["nav_top"][i], "item": self.canonical(page="top")},
@@ -430,6 +490,8 @@ class R:
     def document(self):
         alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.canonical(lang=l)}">' for l in LANGS)
         alts += f'<link rel="alternate" hreflang="x-default" href="{self.canonical(lang="ja")}">'
+        if self.page in BLOG_PAGES:
+            alts = ""
         ti, de = self.t("t_" + self.page), self.t("d_" + self.page)
         return f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[self.lang]}">
@@ -478,7 +540,7 @@ def build_site():
         shutil.copy(os.path.join(ROOT, "img", k + ".jpg"), os.path.join(OUT, "assets", "img", k + ".jpg"))
     urls = []
     for lang in LANGS:
-        for page in PAGES:
+        for page in PAGES + (BLOG_PAGES if lang == "ja" else []):
             r = R(lang, page, "site")
             d = os.path.join(OUT, r.base().strip("/"), PATH[page])
             os.makedirs(d, exist_ok=True)
@@ -498,7 +560,7 @@ def build_preview():
         im = Image.open(os.path.join(ROOT, "img", k + ".jpg")); im.thumbnail((900, 900))
         b = io.BytesIO(); im.save(b, "JPEG", quality=68, optimize=True)
         imgs[k] = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-    views = "".join(f'<div class="view{"" if p == "top" else " sub"}" data-view="{l}-{p}" lang="{l}" hidden>{R(l, p, "preview").body()}</div>' for l in LANGS for p in PAGES)
+    views = "".join(f'<div class="view{"" if p == "top" else " sub"}" data-view="{l}-{p}" lang="{l}" hidden>{R(l, p, "preview").body()}</div>' for l in LANGS for p in PAGES + (BLOG_PAGES if l == "ja" else []))
     css = open(os.path.join(ROOT, "site.css"), encoding="utf-8").read()
     js = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
     doc = f'''<!DOCTYPE html>

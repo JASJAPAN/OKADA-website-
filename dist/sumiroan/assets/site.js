@@ -1,7 +1,7 @@
 /* 炭炉庵 天文館店 */
 (function () {
   var PREVIEW = !!window.SR_PREVIEW;
-  var LANGS = 'ja|en', PAGES = 'top|course|room';
+  var LANGS = 'ja|en', PAGES = '[a-z0-9-]+';
 
   /* プレビュー専用: 1ファイルの中で言語とページを切り替える */
   function show(lang, page, anchor) {

@@ -714,3 +714,31 @@ T.update({
 })
 FAQ = [(q, (a[0].replace("分煙を徹底しています。全席が壁と扉で仕切った個室なので、たばこの煙が気になりません。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。", "たばこの煙が気にならないよう、分煙を徹底しています。全席が壁と扉で仕切った個室です。吸わない方も安心してお過ごしいただけ、吸われる方もお楽しみいただけます。喫煙・禁煙のご希望は、ご予約の際にお知らせください。"), a[1])) for q, a in FAQ]
 T.update({"i_smoke_v": ("分煙を徹底しています。喫煙・禁煙のご希望は、ご予約の際にお知らせください。", "Smoking is strictly separated. Tell us your preference when you book.")})
+
+# ===== 2026-12-06 写真の追加（統一メニューの撮影分）とブログ =====
+ALT.update({
+ "katsuo": ("炭火で炙った枕崎のかつおのたたき", "Charcoal-seared Makurazaki bonito tataki"),
+ "kibinago": ("枕崎直送 きびなごのお造り", "Kibinago sashimi from Makurazaki"),
+ "torisashi": ("薩摩地鶏のたたき", "Satsuma jidori chicken tataki"),
+ "satsumaage": ("さつま揚げの盛り合わせ", "Assorted satsuma-age fish cakes"),
+ "kakuni": ("黒豚の角煮", "Braised kurobuta pork belly"),
+ "warayaki": ("鹿児島県産黒毛和牛の溶岩焼き", "Kagoshima wagyu grilled on lava stone"),
+ "gokai": ("地鶏の豪快焼き", "Charcoal-grilled jidori chicken"),
+})
+# 鹿児島県産の段：写真つきの六品（産地・食材・料理・写真）
+SANCHI_PH = [
+ ("niku", ("鹿児島県産", "Kagoshima"), ("黒豚", "Kurobuta pork"), ("しゃぶしゃぶ、角煮、つくね、ミルフィーユかつ", "Shabu-shabu, braised belly, meatball, cutlet")),
+ ("torisashi", ("薩摩", "Satsuma"), ("地鶏", "Jidori chicken"), ("たたき、お造り、もも肉の溶岩焼き", "Tataki, sashimi, lava-stone grill")),
+ ("katsuo", ("枕崎", "Makurazaki"), ("かつお", "Bonito"), ("炭火で炙る、枕崎のかつお", "Seared over charcoal")),
+ ("kibinago", ("枕崎直送", "From Makurazaki"), ("きびなご", "Kibinago"), ("銀色に光る、お造り", "Silver-striped sashimi")),
+ ("warayaki", ("鹿児島県産", "Kagoshima"), ("黒毛和牛", "Wagyu beef"), ("溶岩焼き。黒豚と食べ比べるしゃぶしゃぶ", "Lava-stone grill; shabu-shabu with kurobuta")),
+ ("satsumaage", ("薩摩", "Satsuma"), ("さつま揚げ", "Satsuma-age"), ("盛り合わせ", "Assorted")),
+]
+T.update({
+ "san_tea": ("出汁にも、鹿児島。黒豚しゃぶしゃぶには「かごしま茶だし」と「かつお香る和風だし」をご用意しています。", "Kagoshima in the broth, too: a Kagoshima green tea broth and a bonito dashi for kurobuta shabu-shabu."),
+ "kago_k": ("Kagoshima", "Kagoshima"), "kago_h": ("鹿児島の一品", "Kagoshima dishes"),
+ "nav_blog": ("炭炉庵だより", "Journal"), "blog_more": ("記事を読む", "Read"), "blog_all": ("炭炉庵だよりを見る", "All posts"),
+ "blog_ans": ("先に、答えを。", "In short"),
+})
+KAGO_STRIP = [("katsuo", ("炭火 カツオのたたき", "Bonito tataki"), "1,078"), ("torisashi", ("薩摩地鶏刺し", "Jidori chicken sashimi"), "1,078"),
+              ("kakuni", ("黒豚の角煮", "Braised kurobuta belly"), "1,078"), ("gokai", ("地鶏の豪快焼き", "Grilled jidori chicken"), "1,628")]
