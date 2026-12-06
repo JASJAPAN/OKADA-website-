@@ -10,6 +10,7 @@ HTML_LANG = {"ja": "ja", "en": "en"}
 SITE_URL = "https://sumiroan.jp"   # 独自ドメイン（XServerドメインで取得、Netlify で公開）
 INDEXNOW_KEY = "9247bf464a45dfb25dfc28ba1fe7a69d"   # IndexNow（Bing などへ更新を知らせる）の鍵
 VERIFY = {f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY,
+          "googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",   # Search Console の所有確認（消さない）
           }   # 仮のアドレス（netlify.app）を独自ドメインへ転送（2026-12-07 HTTPS 発行後に戻した）
 VERIFY["_redirects"] = "https://sumiroan.netlify.app/* https://sumiroan.jp/:splat 301!\n"
 API_URL = ""  # 予約リクエストの受け口（全店共通）。空の間はフォームを出さず、電話の案内だけを出す
