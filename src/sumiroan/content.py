@@ -742,3 +742,13 @@ T.update({
 })
 KAGO_STRIP = [("katsuo", ("炭火 カツオのたたき", "Bonito tataki"), "1,078"), ("torisashi", ("薩摩地鶏刺し", "Jidori chicken sashimi"), "1,078"),
               ("kakuni", ("黒豚の角煮", "Braised kurobuta belly"), "1,078"), ("gokai", ("地鶏の豪快焼き", "Grilled jidori chicken"), "1,628")]
+
+# 個室の写真（ホットペッパーグルメ掲載の自店写真。加工なし、縮小のみ）
+ALT.update({
+ "room6": ("掘りごたつの個室。黒い卓に取り皿が並び、行灯の明かりが灯る", "Sunken-seat private room with a long black table and paper lanterns"),
+ "room8": ("八名様の個室。木の卓に灯りと花をあしらった席", "Private room for eight with a wooden table and small lights"),
+ "room6b": ("六名様の個室。行灯に照らされた掘りごたつの席", "Private room for six, lit by paper lanterns"),
+ "room4": ("四名様の個室。間接照明の掘りごたつ席", "Private room for four with soft indirect lighting"),
+})
+ROOM_PH = [("room6", ("掘りごたつの個室", "Sunken-seat private room")), ("room8", ("八名様の個室", "Room for eight")),
+           ("room6b", ("六名様の個室", "Room for six")), ("room4", ("四名様の個室", "Room for four"))]

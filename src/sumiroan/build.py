@@ -21,7 +21,7 @@ for _k, _p in POST.items():
     T["t_" + _k] = (f'{_p["title"]}｜炭炉庵 天文館店',) * 2
     T["d_" + _k] = (_p["desc"],) * 2
     T["nav_" + _k] = (_p["title"],) * 2
-IMGS = ["hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki", "katsuo", "kibinago", "torisashi", "satsumaage", "kakuni", "warayaki", "gokai"]
+IMGS = ["room6", "room8", "room6b", "room4", "hero", "lift", "set", "niku", "toro", "steak", "donabe", "buta", "tsukune", "katsu", "nankotsu", "kaki", "katsuo", "kibinago", "torisashi", "satsumaage", "kakuni", "warayaki", "gokai"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -57,6 +57,10 @@ class R:
         if self.mode == "preview":
             return f'<img src="{PX}" data-img="{key}" alt="{a}" width="{w}" height="{h}">'
         return f'<img src="/assets/img/{key}.jpg" alt="{a}" width="{w}" height="{h}"{"" if eager else " loading=\"lazy\""} decoding="async">'
+
+    def room_gallery(self):
+        i = 0 if self.lang == "ja" else 1
+        return '<div class="rgal rv">' + "".join(f'<figure>{self.img(k, False, 800, 800)}<figcaption>{self.x(cap)}</figcaption></figure>' for k, cap in ROOM_PH) + '</div>'
 
     def yen(self, s):
         return f"{s}円" if self.lang == "ja" else f"¥{s}"
@@ -248,6 +252,7 @@ class R:
 
 <section class="sec" id="room"><div class="wrap">
 {self.head("room_k", "room_top_h", "room_sub", rule=True)}
+{self.room_gallery()}
 <div class="rooms rv">{f'<p class="total"><b class="num">{ROOM_TOTAL}</b>{t("room_unit")}<span>{t("room_total")}</span></p>' if SHOW_ROOM_TOTAL else ""}
 <ul>{rooms}</ul></div>
 <div class="kanji rv"><dl>{"".join(f"<div><dt>{t(k + '_h')}</dt><dd>{t(k + '_p')}</dd></div>" for k in ("kan1", "kan2", "kan3", "kan4"))}</dl>
@@ -363,6 +368,8 @@ class R:
         rows = "".join(f'<tr><th scope="row">{self.x(n)}</th><td class="c">{c}</td><td>{self.x(u)}</td></tr>' for n, c, u in ROOMS)
         feat = "".join(f"<article><h3>{t(k + '_h')}</h3><p>{t(k + '_p')}</p></article>" for k in ("sc1", "sc2", "sc3", "sc4", "sc5", "sc6"))
         return f'''{self.phead(None, "nav_room", "room_h", "room_p")}
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">{self.room_gallery()}</div></section>
 
 <section class="sec paper"><div class="wrap">
 {self.head("room_k", "rt_h")}

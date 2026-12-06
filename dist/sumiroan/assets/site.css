@@ -645,3 +645,10 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .others a{display:block;padding:16px 4px;text-decoration:none;color:var(--ink);font-size:15.5px;line-height:1.7}
 @media(max-width:560px){.pbody>p,.ans li{font-size:15px}}
 @media(max-width:560px){.post .ph.plain h1{white-space:normal;font-size:20px;line-height:1.8}}
+
+/* 個室の写真 */
+.rgal{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 12px;margin:36px 0 44px}
+.rgal figure{margin:0;min-width:0}
+.rgal img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.rgal figcaption{padding-top:10px;font-size:13.5px;letter-spacing:.16em;color:#d0c9be;text-align:center}
+@media(min-width:860px){.rgal{grid-template-columns:repeat(4,1fr);gap:16px}}
