@@ -555,6 +555,8 @@ def build_site():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    for name, body in VERIFY.items():   # 検索エンジンの所有確認・転送の設定（消すと確認が外れる）
+        open(os.path.join(OUT, name), "w", encoding="utf-8").write(body)
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     return urls
 

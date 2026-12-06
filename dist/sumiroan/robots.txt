@@ -7,4 +7,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://sumiroan.netlify.app/sitemap.xml
+Sitemap: https://sumiroan.jp/sitemap.xml
