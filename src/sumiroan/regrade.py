@@ -18,8 +18,8 @@ def fgmask(im):
     return ndi.binary_fill_holes(m)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai", "set", "kibinago"]
-WHITE = ["kibinago"]     # 白い皿が画面いっぱいの写真は、皿の白を墨へ
+WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai", "set"]
+WHITE = []               # 白い皿を墨へ落とす加工。きびなごで試したが不自然で不採用（皿は撮ったまま使う）
 # 木目と色が近い料理（出汁、えのき、白菜）を、形で守る。座標は画像の幅・高さに対する割合
 PROTECT = {"set": [("ellipse", (-.06, -.01, .47, .405)),
                    ("poly", [(.695, 0), (.73, 0), (1, .085), (1, .60), (.965, .665), (.395, .44), (.395, .34), (.365, .30), (.38, .19), (.46, .155), (.555, .15), (.59, .135)])]}
