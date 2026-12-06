@@ -212,7 +212,6 @@ class R:
 <div class="hero-copy"><p class="where">{t("hero_k")}</p><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
 <h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1>
 <p class="lead"><b>{t("hero_p")}</b><span>{t("hero_p2")}</span></p>
-<p class="price">{hp}</p>
 <div class="btns"><a class="btn solid" data-cta="hero" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="btn" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>
 <p class="hlink"><a {self.href("course")}>{t("cta_course_t")}</a></p></div>
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
@@ -241,7 +240,7 @@ class R:
 <p class="more"><a class="btn" {self.href("course")}>{t("cta_menu")}</a></p>
 </div></section>
 
-<section class="sec paper" id="winter" style="padding-top:0"><div class="wrap">
+<section class="sec" id="winter"><div class="wrap">
 {self.head("win_k", "win_h")}
 <div class="strip rv">{win}</div>
 <p class="note" style="text-align:center">{t("alc_note")}</p>
