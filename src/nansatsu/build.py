@@ -25,7 +25,7 @@ SIZE = _sizes()
 IMGS = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, "img")) if f.endswith(".jpg") and f != "og.jpg")
 ALT = {"kamameshi": "湯気の立つ黒毛和牛の釜飯", "spread": "鍋を囲む宴会コースの料理", "torisashi": "薩摩地鶏刺し", "kibinago": "きびなごのお造り", "katsuo": "藁焼きカツオのたたき",
        "kakuni": "黒豚の角煮", "satsumaage": "さつま揚げの盛り合わせ", "shabu": "黒豚のしゃぶしゃぶ", "tsukune": "黒豚つくねの鉄板焼き", "basashi": "熊本直送の赤身馬刺し",
-       "gokai": "地鶏の豪快焼き", "sake": "鮭といくらの釜飯", "sashimi": "鮮魚のお造り三種盛り", "room": "掘りごたつの個室", "wagyu": "黒毛和牛の釜飯", "warayaki": "熟成国産牛の藁焼き食べ比べ"}
+       "gokai": "地鶏の豪快焼き", "sake": "鮭といくらの釜飯", "sashimi": "鮮魚のお造り三種盛り", "room": "掘りごたつの個室", "room2": "2名様の掘りごたつ個室", "room4": "4名様の掘りごたつ個室", "room6": "6名様の掘りごたつ個室", "room10": "10名様の掘りごたつ個室", "hall": "通路の両側に掘りごたつの個室が並ぶ店内", "wagyu": "黒毛和牛の釜飯", "warayaki": "熟成国産牛の藁焼き食べ比べ"}
 FONTS = ''
 e = lambda s: html.escape(str(s), quote=True)
 yen = lambda n: f"{n:,}" if isinstance(n, int) else n
@@ -355,7 +355,8 @@ def floor_svg(on, box, label):
 
 
 def banquet():
-    rooms = "".join(f'<li>{seat_svg(k)}<h3>{n}</h3><p>{d}</p></li>' for n, k, d in ROOMS)
+    ph = {2: "room2", 4: "room4", 6: "room6", 10: "room10", 20: "room", 0: "hall"}
+    rooms = "".join(f'<li><figure>{img(ph[k], alt=n + "の個室" if k else None)}</figure><h3>{n}</h3><p>{d}</p></li>' for n, k, d in ROOMS)
     sc = scene_cards()
     plans = "".join(f'<li>{floor_svg(on, box, n)}<h3>{n}</h3><p>{d}</p></li>' for n, on, box, d in FLOOR_PLANS)
     flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
@@ -365,12 +366,12 @@ def banquet():
 <p>天文館で、人数に合わせた個室をご用意します。全230席、すべて掘りごたつです。</p>
 </div></section>
 <section class="sec night"><div class="wrap duo">
-<figure>{img("room", True)}</figure>
+<figure>{img("hall", True)}</figure>
 <div><h2>人数で選ぶ個室</h2>
 <p class="intro">2名様の個室から、仕切りを外してつなげる宴会場まで。全席が、足を下ろして座れる掘りごたつです。</p></div>
 </div>
 <div class="wrap"><ul class="zaseki">{rooms}</ul>
-<p class="note">図は席数のめやすです。人数とご予算はご相談ください。</p></div></section>
+<p class="note">人数とご予算はご相談ください。</p></div></section>
 <section class="sec paper" id="layout"><div class="wrap"><h2>店内の見取り図と、宴会の席の取り方</h2>
 <p class="intro">個室の仕切りを外して、人数に合わせた一部屋にします。色の付いた卓と太い枠が、その人数で使う範囲です。</p>
 <ul class="floor">{plans}</ul>

@@ -399,3 +399,10 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .floor p{font-size:13px;line-height:1.85;margin:6px 0 0;color:var(--cha)}
 .floor li:last-child{grid-column:1/-1}
 @media(min-width:900px){.floor{grid-template-columns:repeat(4,1fr);gap:48px 28px}.floor li:last-child{grid-column:auto}.floor h3{font-size:20px}}
+
+/* 個室の写真つき一覧 */
+.zaseki{grid-template-columns:1fr 1fr;gap:34px 16px}
+.zaseki li:nth-child(n+5){grid-column:auto}
+.zaseki figure{aspect-ratio:1/1;overflow:hidden}
+.zaseki figure img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.zaseki{grid-template-columns:repeat(3,1fr);gap:48px 32px}.zaseki li:nth-child(5),.zaseki li:nth-child(6){grid-column:auto}}
