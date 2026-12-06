@@ -385,8 +385,17 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 /* ---------- 2026-12-06 個室の種類：席数の図つきの一覧（個室・宴会ページ） */
 .zaseki{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:34px 22px;border-top:1px solid currentColor;padding-top:34px}
 .zaseki li{min-width:0}
-.zaseki .zs{display:block;height:52px;width:auto;max-width:100%;color:var(--kin)}
+.zaseki .zs{display:block;height:52px;width:auto;max-width:100%;color:var(--ki)}
 .zaseki h3{font-size:21px;letter-spacing:.1em;margin-top:16px}
 .zaseki p{font-size:13.5px;line-height:1.9;margin-top:6px;opacity:.85}
 .zaseki li:nth-child(n+5){grid-column:1/-1}
 @media(min-width:900px){.zaseki{grid-template-columns:repeat(4,1fr);gap:44px 36px}.zaseki .zs{height:60px}.zaseki li:nth-child(5){grid-column:span 2}.zaseki li:nth-child(6){grid-column:span 2}}
+
+/* 店内の見取り図と宴会の席の取り方 */
+.floor{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:36px 18px}
+.floor li{min-width:0}
+.floor .fm{display:block;width:100%;height:auto;background:var(--kinari);border:1px solid var(--line)}
+.floor h3{font-family:var(--f-min);font-size:18px;letter-spacing:.06em;margin:14px 0 0;line-height:1.5}
+.floor p{font-size:13px;line-height:1.85;margin:6px 0 0;color:var(--cha)}
+.floor li:last-child{grid-column:1/-1}
+@media(min-width:900px){.floor{grid-template-columns:repeat(4,1fr);gap:48px 28px}.floor li:last-child{grid-column:auto}.floor h3{font-size:20px}}

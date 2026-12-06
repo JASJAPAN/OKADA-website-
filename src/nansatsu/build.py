@@ -296,9 +296,66 @@ def seat_svg(n):
     return f'<svg class="zs" viewBox="0 0 345 72" role="img" aria-label="個室をつなげた宴会場の図">{"".join(parts)}</svg>'
 
 
+# 店内の卓の並び。ぐるなびに載せている席レイアウト図（店が確認したもの）と同じ並び。
+# 区画: L=左の列の個室8室, C1〜C4=中央上の個室（1段に2卓）, B=中央下の広間, R=右の列の個室5室
+FLOOR_PLANS = [
+    ("15名様前後", {"C1"}, (106, 16, 148, 46), "個室を2つつなげた一部屋。部署の飲み会、少人数の歓送迎会に。"),
+    ("30名様前後", {"C1", "C2"}, (106, 16, 148, 86), "個室を4つつなげます。課やチームの忘年会、同期会に。"),
+    ("50名様前後", {"B"}, (106, 196, 148, 128), "仕切りのない広間をそのまま一部屋で。同窓会、会社の宴会に。"),
+    ("70名様前後", {"C1", "C2", "C3", "C4"}, (106, 16, 148, 166), "中央の個室8つをすべてつなげます。支店や事業部の宴会に。"),
+    ("100名様前後", {"C1", "C2", "C3", "C4", "B"}, (106, 16, 148, 308), "中央の個室と広間をひと続きに。全社の忘年会、結婚式の二次会に。"),
+    ("100名様を超える宴会", {"L", "C1", "C2", "C3", "C4", "B"}, (4, 4, 250, 322), "左の列の個室まで広げます。人数に合わせて範囲を決めます。"),
+    ("貸切 200名様まで", {"L", "C1", "C2", "C3", "C4", "B", "R"}, (4, 4, 352, 322), "店内をまるごと貸切に。着席で200名様までご利用いただけます。"),
+]
+
+
+def floor_svg(on, box, label):
+    """店内の見取り図。on に入っている区画の卓に色を付け、box の範囲を枠で囲む。"""
+    o = []
+
+    def table(x, y, w, h, seats, zone):
+        hit = zone in on
+        fill = "#d5a51a" if hit else "#c9c1b3"
+        sc = "#1c1a17" if hit else "#b9b09d"
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>')
+        step = w / seats
+        for i in range(seats):
+            sx = x + step * i + step * .2
+            for sy in (y - 4.5, y + h + 2):
+                o.append(f'<rect x="{sx:.1f}" y="{sy}" width="{step * .6:.1f}" height="2.5" fill="{sc}"/>')
+
+    def cell(x, y, w, h):
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#b9b09d" stroke-width="1"/>')
+
+    for i in range(8):                       # 左の列
+        y = 10 + i * 38
+        cell(10, y, 70, 38)
+        if i == 0:
+            table(31, y + 10, 28, 18, 3, "L")
+        else:
+            table(21, y + 10, 48, 18, 4, "L")
+    for r in range(4):                       # 中央上
+        y = 20 + r * 40
+        for c in range(2):
+            x = 110 + c * 70
+            cell(x, y, 70, 40)
+            table(x + 11, y + 11, 48, 18, 4, f"C{r + 1}")
+    cell(110, 200, 140, 120)                 # 中央下（仕切りのない広間）
+    for r in range(3):
+        for c in range(2):
+            table(121 + c * 70, 211 + r * 40, 48, 18, 4, "B")
+    for i, y in enumerate((10, 60, 160, 210, 260)):   # 右の列
+        cell(285, y, 65, 50)
+        table(301, y + 15, 33, 20, 3, "R")
+    bx, by, bw, bh = box
+    o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3" fill="none" stroke="#1c1a17" stroke-width="2.5"/>')
+    return f'<svg class="fm" viewBox="0 0 360 330" role="img" aria-label="{label}の席の取り方を示した店内の見取り図">{"".join(o)}</svg>'
+
+
 def banquet():
     rooms = "".join(f'<li>{seat_svg(k)}<h3>{n}</h3><p>{d}</p></li>' for n, k, d in ROOMS)
     sc = scene_cards()
+    plans = "".join(f'<li>{floor_svg(on, box, n)}<h3>{n}</h3><p>{d}</p></li>' for n, on, box, d in FLOOR_PLANS)
     flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
@@ -311,10 +368,14 @@ def banquet():
 <p class="intro">2名様の個室から、仕切りを外してつなげる宴会場まで。全席が、足を下ろして座れる掘りごたつです。</p></div>
 </div>
 <div class="wrap"><ul class="zaseki">{rooms}</ul>
-<p class="note">図は席数のめやすです。実際の卓の並びは、人数に合わせてご用意します。貸切は200名様まで（着席）。人数とご予算はご相談ください。</p></div></section>
+<p class="note">図は席数のめやすです。人数とご予算はご相談ください。</p></div></section>
+<section class="sec paper" id="layout"><div class="wrap"><h2>店内の見取り図と、宴会の席の取り方</h2>
+<p class="intro">個室の仕切りを外して、人数に合わせた一部屋にします。色の付いた卓と太い枠が、その人数で使う範囲です。</p>
+<ul class="floor">{plans}</ul>
+<p class="note">卓の並びは店内のとおりです。人数は着席のめやすで、前後の人数にも合わせます。ここにない人数も、お電話でご相談ください。</p></div></section>
 <section class="sec" id="scene"><div class="wrap"><h2>こんな日に。</h2><div class="feat scene">{sc}</div>
 <p class="more"><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
-<section class="sec paper"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
+<section class="sec"><div class="wrap"><h2>ご予約から当日まで</h2><ol class="flow">{flow}</ol>
 <p class="note">キャンセル料：{CANCEL}</p></div></section>
 {reserve()}'''
 
