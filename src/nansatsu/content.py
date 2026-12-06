@@ -10,7 +10,7 @@ SITE_URL = "https://nansatsu-nojo.jp"
 # 検索エンジンの所有確認ファイル。サイトの直下に置く。消すと確認が外れる。
 VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",
           "42afddfd5e6bcbbed4267f86703937f5.txt": "42afddfd5e6bcbbed4267f86703937f5"}   # 2つ目は IndexNow（Bing などへ更新を知らせる）の鍵
-VERIFY["_redirects"] = "https://nansatsu-nojo.netlify.app/* https://nansatsu-nojo.jp/:splat 301!\n"   # Netlify：旧アドレスを独自ドメインへ転送
+VERIFY["_redirects"] = "https://nansatsu-nojo.netlify.app/* https://nansatsu-nojo.jp/:splat 301!\n/blog/hibi-20261205/ /blog/hibi-20261206/ 301\n"   # Netlify：旧アドレスを独自ドメインへ転送
 INDEXNOW_KEY = "42afddfd5e6bcbbed4267f86703937f5"
 API_URL = ""            # 予約リクエストの受け口（全店共通）。空の間は電話の案内だけ
 STORE_ID = "nansatsu"
@@ -193,7 +193,7 @@ SCENES = [
  ("同窓会・大人数の貸切", "最大230名様まで", "個室の仕切りを外してつなげ、人数に合わせた一部屋にします。同窓会、打ち上げ、結婚式の二次会まで。貸切は230名様まで承ります。", "banquet", "", "個室と宴会のご案内"),
 ]
 
-CANCEL = "前日まで50%、当日100%。10名様以上は7日前まで50%、当日100%。貸切は20日前まで60%、10日前以降100%。お席のみのご予約は、お一人様4,000円として計算します。"
+CANCEL = "コースをご予約の場合、ご来店の10日前の0時以降はコース料金の100%（お一人様あたり）。お席のみのご予約の場合、ご来店当日の0時以降はお一人様4,000円。"
 
 FAQ = [
  ("たばこは吸えますか。", "分煙です。全席が仕切りのある完全個室なので、たばこを吸わない方も周りを気にせずお過ごしいただけます。喫煙専用室はありません。"),

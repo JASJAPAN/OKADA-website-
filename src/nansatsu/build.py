@@ -7,7 +7,10 @@ import base64, html, json, os, re, shutil, sys
 from urllib.parse import quote
 from content import *
 from blog import POSTS
-from diary import DIARY
+from diary import DIARY as _DIARY_ALL
+import datetime as _dt
+_JST_TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date().isoformat()
+DIARY = [p for p in _DIARY_ALL if p["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
