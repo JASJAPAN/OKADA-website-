@@ -2,7 +2,7 @@
 皿・料理・影はそのまま残る。  python3 regrade.py [name ...]"""
 import sys, os
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw
 from scipy import ndimage as ndi
 from skimage import color
 from rembg import remove, new_session
@@ -18,7 +18,11 @@ def fgmask(im):
     return ndi.binary_fill_holes(m)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai"]
+WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai", "set", "kibinago"]
+WHITE = ["kibinago"]     # 白い皿が画面いっぱいの写真は、皿の白を墨へ
+# 木目と色が近い料理（出汁、えのき、白菜）を、形で守る。座標は画像の幅・高さに対する割合
+PROTECT = {"set": [("ellipse", (-.06, -.01, .47, .405)),
+                   ("poly", [(.695, 0), (.73, 0), (1, .085), (1, .60), (.965, .665), (.395, .44), (.395, .34), (.365, .30), (.38, .19), (.46, .155), (.555, .15), (.59, .135)])]}
 ALL_BG = ["donabe"]      # 布と木目が混ざる写真は、料理と器以外をすべて落とす
 SUMI_L = 5.0          # 墨の明るさ（Lab の L）
 
@@ -46,12 +50,34 @@ def regrade(name, out=None):
     sz = ndi.sum(cand, lab_, range(1, n + 1))
     bg = np.isin(lab_, [i for i in ids if sz[i - 1] > cand.size * .002])
     fg = fgmask(im)
+    if name in PROTECT:
+        pm = Image.new("L", im.size, 0); dr = ImageDraw.Draw(pm); W, H = im.size
+        for kind, c in PROTECT[name]:
+            if kind == "ellipse": dr.ellipse((c[0] * W, c[1] * H, c[2] * W, c[3] * H), fill=255)
+            else: dr.polygon([(x * W, y * H) for x, y in c], fill=255)
+        fg = fg | (np.asarray(pm) > 0)
+    if name in WHITE:
+        cand = (s < .13) & (v > .70)
+        cand = ndi.binary_closing(np.pad(cand, 4, mode="edge"), iterations=2)[4:-4, 4:-4]
+        lab_, n = ndi.label(cand)
+        ids = set(np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]]))) - {0}
+        white = np.isin(lab_, list(ids))
+        Lw = np.median(L[white & ~fg])
+        bg = ~ndi.binary_erosion(fg, iterations=2)            # 皿が画面いっぱいなので、料理以外はすべて皿
+        alpha = ndi.gaussian_filter(bg.astype(np.float32), 1.0)
+        rel = np.clip(L / Lw, 0, 1.03)
+        dark = np.stack([SUMI_L * (.5 + 2.2 * rel ** 4), A * 0, B * 0 + .6], -1)   # 皿の陰影は残す
+        outlab = lab * (1 - alpha[..., None]) + dark * alpha[..., None]
+        rgb = np.clip(color.lab2rgb(outlab), 0, 1)
+        Image.fromarray((rgb * 255).astype(np.uint8)).save(out or os.path.join(ROOT, "img", name + ".jpg"), quality=88)
+        return round(float(bg.mean()), 2)
     if name in ALL_BG: bg = ~ndi.binary_dilation(fg, iterations=1)
     else: bg = ndi.binary_opening(bg & ~ndi.binary_dilation(fg, iterations=3), iterations=2)
     if name not in ALL_BG:
         safe = ~ndi.binary_dilation(fg, iterations=3)
-        loose = (md < 5.5) & (L > Lw * .25) & safe            # 器のきわに残る木目の色
-        bg = bg | (ndi.binary_dilation(bg, iterations=7) & loose)
+        deep = name in PROTECT                                # 影の深い木目まで拾う
+        loose = (md < (8 if deep else 5.5)) & (L > Lw * (.12 if deep else .25)) & safe   # 器のきわに残る木目の色
+        bg = bg | (ndi.binary_dilation(bg, iterations=30 if deep else 7) & loose)
         inv, k = ndi.label(~bg)                               # 木目に囲まれた小さな残り
         small = np.isin(inv, 1 + np.flatnonzero(ndi.sum(~bg, inv, range(1, k + 1)) < bg.size * .0006))
         bg = bg | (small & safe)
