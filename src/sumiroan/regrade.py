@@ -18,11 +18,13 @@ def fgmask(im):
     return ndi.binary_fill_holes(m)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai", "set"]
+WOOD = ["niku", "donabe", "buta", "tsukune", "nankotsu", "kaki", "satsumaage", "warayaki", "gokai", "set", "katsu"]
 WHITE = []               # 白い皿を墨へ落とす加工。きびなごで試したが不自然で不採用（皿は撮ったまま使う）
 # 木目と色が近い料理（出汁、えのき、白菜）を、形で守る。座標は画像の幅・高さに対する割合
 PROTECT = {"set": [("ellipse", (-.06, -.01, .47, .405)),
                    ("poly", [(.695, 0), (.73, 0), (1, .085), (1, .60), (.965, .665), (.395, .44), (.395, .34), (.365, .30), (.38, .19), (.46, .155), (.555, .15), (.59, .135)])]}
+# 器の釉薬が木目と似た色の写真は、卓が写っている隅だけを対象にする
+ONLY = {"katsu": [[(0, 0), (.21, 0), (.12, .07), (0, .15)], [(.86, 0), (1, 0), (1, .11), (.93, .05)]]}
 ALL_BG = ["donabe"]      # 布と木目が混ざる写真は、料理と器以外をすべて落とす
 SUMI_L = 5.0          # 墨の明るさ（Lab の L）
 
@@ -73,8 +75,13 @@ def regrade(name, out=None):
         return round(float(bg.mean()), 2)
     if name in ALL_BG: bg = ~ndi.binary_dilation(fg, iterations=1)
     else: bg = ndi.binary_opening(bg & ~ndi.binary_dilation(fg, iterations=3), iterations=2)
+    only = np.ones(bg.shape, bool)
+    if name in ONLY:
+        om = Image.new("L", im.size, 0); dr = ImageDraw.Draw(om); W, H = im.size
+        for c in ONLY[name]: dr.polygon([(x * W, y * H) for x, y in c], fill=255)
+        only = np.asarray(om) > 0; bg = bg & only
     if name not in ALL_BG:
-        safe = ~ndi.binary_dilation(fg, iterations=3)
+        safe = ~ndi.binary_dilation(fg, iterations=3) & only
         deep = name in PROTECT                                # 影の深い木目まで拾う
         loose = (md < (8 if deep else 5.5)) & (L > Lw * (.12 if deep else .25)) & safe   # 器のきわに残る木目の色
         bg = bg | (ndi.binary_dilation(bg, iterations=30 if deep else 7) & loose)
