@@ -764,3 +764,6 @@ ALT.update({
 })
 ROOM_PH = [("room6", ("掘りごたつの個室", "Sunken-seat private room")), ("room8", ("八名様の個室", "Room for eight")),
            ("room6b", ("六名様の個室", "Room for six")), ("room4", ("四名様の個室", "Room for four"))]
+
+# 最初の画面で切り替わる写真（1枚目は hero）
+HERO_SLIDES = ["buta", "toro", "room6"]

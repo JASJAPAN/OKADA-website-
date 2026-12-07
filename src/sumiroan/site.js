@@ -154,3 +154,25 @@
     else if (h.indexOf('tel:') === 0) track('phone_click', { cta_position: a.closest('.bar') ? 'sticky' : a.closest('.hero') ? 'hero' : a.closest('#layout') ? 'floorplan' : 'other' });
   });
 })();
+
+/* 最初の画面の写真を切り替える */
+(function () {
+  var box = document.querySelector('.hero-media');
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sl = [].slice.call(box.querySelectorAll('img.sl'));
+  if (sl.length < 2) return;
+  function start() {
+    sl.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      var n = (i + 1) % sl.length;
+      if (!sl[n].complete) return;
+      sl[n].classList.remove('on'); void sl[n].offsetWidth; sl[n].classList.add('on');
+      var p = sl[i]; p.classList.add('out'); p.classList.remove('on');
+      setTimeout(function () { p.classList.remove('out'); }, 2000);
+      i = n;
+    }, 6500);
+  }
+  if (document.readyState === 'complete') setTimeout(start, 1200); else window.addEventListener('load', function () { setTimeout(start, 1200); });
+})();

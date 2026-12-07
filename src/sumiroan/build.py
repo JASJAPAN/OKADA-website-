@@ -73,6 +73,12 @@ class R:
             return f'<img src="{PX}" data-img="{key}" alt="{a}" width="{w}" height="{h}">'
         return f'<img src="/assets/img/{key}.jpg" alt="{a}" width="{w}" height="{h}"{"" if eager else " loading=\"lazy\""} decoding="async">'
 
+    def hero_slides(self):
+        """最初の画面で写真がゆっくり切り替わる（2枚目以降は読み込み後に取りに行く）"""
+        if self.mode == "preview":
+            return ""
+        return "".join(f'<img class="sl" data-src="/assets/img/{k}.jpg" alt="" aria-hidden="true" width="1400" height="1400" decoding="async">' for k in HERO_SLIDES)
+
     def room_gallery(self):
         i = 0 if self.lang == "ja" else 1
         return '<div class="rgal rv">' + "".join(f'<figure>{self.img(k, False, 800, 800)}<figcaption>{self.x(cap)}</figcaption></figure>' for k, cap in ROOM_PH) + '</div>'
@@ -227,7 +233,7 @@ class R:
             return f'<article class="rv"><div class="ph-wrap">{media}</div><div class="tx"><p class="no">No.{no}</p><h3>{t(k + "_n")}</h3><p>{t(k + "_d")}</p>{pr}{lk}</div></article>'
         win = "".join(f'<figure>{self.img(k)}<figcaption><span class="n">{self.x(n)}</span><span class="num">{self.nuki(p)}</span></figcaption></figure>' for k, n, p in WINTER)
         hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n").replace("&lt;br&gt;", "<br>")}</small>'
-        return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800)}</figure>
+        return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800).replace("<img ", "<img class=\"sl on\" ", 1)}{self.hero_slides()}</figure>
 <div class="wrap hero-in">
 <div class="hero-copy"><p class="where">{t("hero_k")}</p><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
 <h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").replace("、","、|").replace(" and "," and |").split("|"))}</h1>
