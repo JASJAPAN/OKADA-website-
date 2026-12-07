@@ -438,3 +438,10 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .sec h3.sub{font-size:20px;line-height:1.7}
 @media(max-width:600px){.sogaku{font-size:13px}.sogaku th,.sogaku td{padding:12px 3px}.sogaku tbody th{font-size:14.5px}}
 .tbl table.sogaku{min-width:0}
+
+/* 最終確認日・掲載ページ */
+.checked{font-size:12.5px!important;letter-spacing:.06em;opacity:.7;margin-top:14px}
+.ft-media{margin-top:18px;font-size:12.5px;line-height:2.2}
+.ft-media span{display:block;opacity:.6;letter-spacing:.08em}
+.ft-media a{margin-right:18px;text-decoration:underline;text-underline-offset:4px}
+.ft-media a{display:inline-block;white-space:nowrap}

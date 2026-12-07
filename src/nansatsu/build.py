@@ -78,11 +78,13 @@ def footer(lang="ja"):
 <p lang="ja">〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL_INTL}</a></p><p class="ft-note">{e(G["foot"][i])}</p></div></footer>
 <nav class="bar"><a href="{MAP_URL}" target="_blank" rel="noopener">{e(G["map"][i])}</a><a class="go" href="tel:{TEL_INTL}">{e(G["call"][i])} {TEL}</a></nav>'''
     links = "".join(f'<a href="{url(p)}">{t}</a>' for p, t in NAV) + f'<a href="{url("top", "access")}">アクセス</a>'
+    media = "".join(f'<a href="{u}" target="_blank" rel="noopener me">{n}</a>' for n, u in MEDIA) + f'<a href="{MAP_URL}" target="_blank" rel="noopener">Googleマップ</a>'
     return f'''<footer class="ft"><div class="wrap">
 <p class="ft-name"><span class="mon" aria-hidden="true"></span>南薩農場 <small>鹿児島天文館店</small></p>
 <p class="ft-copy">鹿児島を、個室で食べる。</p>
 <p>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00　無休</p>
 <p class="ft-links">{links}</p>
+<p class="ft-media"><span>同じ店の掲載ページ</span>{media}</p>
 <p class="ft-note">{FULL}<br>料理写真はイメージです。内容と価格は、仕入れや季節で変わることがあります。コースと飲み放題の価格は税込、単品は税抜（税込）で表示しています。</p>
 </div></footer>
 <nav class="bar" aria-label="予約"><a href="https://www.hotpepper.jp/strJ003985349/yoyaku/" target="_blank" rel="noopener">ネットで予約</a><a class="go" href="tel:{TEL_INTL}">電話で予約 {TEL}</a></nav>'''
@@ -239,6 +241,7 @@ def course():
 <p class="crumb"><a href="/">トップ</a> ／ コース</p>
 <h1>冬の宴。</h1>
 <p>飲み放題付きのコースを、3,500円から10,000円まで七つの価格でご用意しました。歓送迎会、忘年会・新年会、接待、ご旅行の食事に。</p>
+<p class="checked">献立と価格の最終確認：<time>{CHECKED["course"]}</time></p>
 </div></section>
 
 <section class="sec" id="kondate"><div class="wrap">
@@ -276,6 +279,7 @@ def menu():
 <p class="crumb"><a href="/">トップ</a> ／ メニュー</p>
 <h1>単品と飲み物</h1>
 <p>鹿児島の名物から、冬だけの釜飯、焼酎まで。単品の価格は税抜で、（　）内が税込です。</p>
+<p class="checked">品書きと価格の最終確認：<time>{CHECKED["menu"]}</time></p>
 <p class="anchors"><a href="#food">料理</a><a href="#drink">飲み物</a><a href="#nomihodai">飲み放題</a></p>
 </div></section>
 <section class="sec" id="food"><div class="wrap"><h2>料理</h2><div class="mgrid">{food}</div></div></section>
