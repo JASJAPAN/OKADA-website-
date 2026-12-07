@@ -22,7 +22,8 @@ MEDIA = [("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ003474
          ("ぐるなび", "https://r.gnavi.co.jp/1428n7px0000/"),
          ("食べログ", "https://tabelog.com/kagoshima/A4601/A460101/46017685/"),
          ("ヒトサラ", "https://hitosara.com/0020007868/"),
-         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001772233/")]
+         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001772233/"),
+         ("Instagram", "https://www.instagram.com/sumiroan317/")]
 SAME_AS = [u for _, u in MEDIA]
 
 STORE = {
