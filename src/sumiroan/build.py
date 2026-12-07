@@ -466,7 +466,7 @@ class R:
 <p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　<a {self.href("blog")}>{BLOG_NAME}</a>　／　{DIARY_NAME}</p>
 <p class="where"><time datetime="{p["date"]}">{d}</time></p><h1>{e(p["title"])}</h1></div></header>
 <section class="sec paper"><div class="wrap pbody">
-<figure class="pfig">{self.img(p["img"], eager=True)}</figure>
+{f'<figure class="pfig">{self.img(p["img"], eager=True)}</figure>' if p.get("img") else ""}
 {body}
 {f'<p class="plinks">{links}</p>' if links else ""}
 <p class="pstore">{e(STORE["full"])}<br>〒892-0842 鹿児島県鹿児島市東千石町1-26 フォリス観光ビル天文館 地下1階<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00</p>
@@ -519,7 +519,7 @@ class R:
         if self.page in POST:
             p = POST[self.page]
             out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p["date"],
-                        "image": SITE_URL + f'/assets/img/{p["img"]}.jpg', "mainEntityOfPage": self.canonical(), "inLanguage": "ja",
+                        "image": SITE_URL + f'/assets/img/{p.get("img") or "og"}.jpg', "mainEntityOfPage": self.canonical(), "inLanguage": "ja",
                         "author": {"@type": "Organization", "name": STORE["name"][0], "@id": SITE_URL + "/#restaurant"}, "publisher": {"@id": SITE_URL + "/#restaurant"}})
         if self.page != "top":
             out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

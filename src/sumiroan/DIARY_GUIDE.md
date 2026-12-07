@@ -41,4 +41,4 @@
 - 探される言葉を自然に1〜2回：天文館、個室、忘年会・新年会、黒豚しゃぶしゃぶ、薩摩地鶏、きびなご、かつお、芋焼酎、鹿児島県産。詰め込まない。
 - 本文中のリンクは [文字](/path/) の形で1つまで。links に関係するページを1〜2個（("course","","コースを見る")、("room","","個室と宴会")、("top","kagoshima","鹿児島県産へのこだわり") など）。
 - 文は短く、ですます。絵文字・「！」の連打はしない。
-- img は内容に合うものを img/ から（set, niku, donabe, buta, tsukune, katsu, nankotsu, kaki, toro, steak, katsuo, kibinago, torisashi, satsumaage, kakuni, warayaki, gokai, room6, room8, room6b, room4, hero, lift）。直近3本と同じ写真を使わない。
+- 写真は付けない（img は書かない。社長の指示 2026-12-07）。
