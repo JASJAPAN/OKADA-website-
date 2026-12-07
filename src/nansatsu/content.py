@@ -24,7 +24,8 @@ GEO = (31.5903322, 130.5536776)   # Google マップの位置
 MAP_URL = "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E8%96%A9%E8%BE%B2%E5%A0%B4+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97&query_place_id=ChIJqbjWNshhPjURob7Xyly4oOA"
 MEDIA = [("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ003985349/"), ("ぐるなび", "https://r.gnavi.co.jp/gfksd8260000/"),
          ("食べログ", "https://tabelog.com/kagoshima/A4601/A460101/46019222/"), ("ヒトサラ", "https://hitosara.com/0020003547/"),
-         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001738814/")]   # 同じ店の掲載ページ（ぐるなび担当の一覧、2026-11-18）
+         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001738814/"),
+         ("Instagram", "https://www.instagram.com/nansatsunoujyou/")]   # 同じ店の掲載ページ（ぐるなび担当の一覧、2026-11-18）
 SAME_AS = [u for _, u in MEDIA]
 CHECKED = {"course": "2026年12月5日", "menu": "2026年12月5日"}   # 品書きと価格を最後に確かめた日。中身を直した日にだけ書き換える
 PAY = "VISA／Mastercard／JCB／AMEX／Diners／Discover／銀聯、交通系IC／iD／QUICPay／楽天Edy／WAON／nanaco、au PAY／Alipay／WeChat Pay／Payどん"
