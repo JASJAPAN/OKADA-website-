@@ -18,7 +18,12 @@ STORE_ID = "sumiroan"
 TEL = "099-248-9242"
 TEL_INTL = "+81-99-248-9242"
 MAP_Q = "https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%82%89%E5%BA%B5+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA1-26"
-SAME_AS = ["https://www.hotpepper.jp/strJ003474520/", "https://r.gnavi.co.jp/1428n7px0000/"]
+MEDIA = [("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ003474520/"),
+         ("ぐるなび", "https://r.gnavi.co.jp/1428n7px0000/"),
+         ("食べログ", "https://tabelog.com/kagoshima/A4601/A460101/46017685/"),
+         ("ヒトサラ", "https://hitosara.com/0020007868/"),
+         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001772233/")]
+SAME_AS = [u for _, u in MEDIA]
 
 STORE = {
     "name": ("炭炉庵 天文館店", "Sumiroan Tenmonkan"),
@@ -535,7 +540,8 @@ GEO = (31.59033, 130.55368)   # Googleマップのピン位置（公開前にGBP
 UPDATED = ("2026年12月3日", "3 December 2026")
 T.update({
  "lad_link": ("献立を見る", "See the menu"),
- "updated_l": ("献立・料金の確認日", "Menu and prices checked on"),
+ "updated_l": ("コース・料理の最終更新日", "Courses and menu last updated"),
+ "media_h": ("炭炉庵の掲載ページ（グルメサイト・SNS）", "Sumiroan on restaurant sites and social media"),
  "room_ph_k": ("鹿児島・天文館", "Tenmonkan, Kagoshima"),
  "room_ph_sub": ("二人で語らう夜も、仲間と囲む宴も。", "For two, or for the whole team."),
 })

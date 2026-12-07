@@ -15,6 +15,16 @@ DIARY_NAME = "炭炉庵の毎日"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
+
+def _last_updated(*names):
+    """献立・料金のファイルを最後に変えた日（git の記録）。取れなければ今日。"""
+    import subprocess
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *names], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        d = ""
+    return d or _JST_TODAY[:10]
+MENU_UPD = _last_updated("content.py")
 PAGES = ["top", "course", "room"]
 BLOG_PAGES = ["blog"] + ["post-" + p["slug"] for p in POSTS + DIARY]
 PATH = {"top": "", "course": "course/", "room": "private-room/", "blog": "blog/"}
@@ -104,6 +114,7 @@ class R:
 <p class="name">炭炉庵</p><span class="lat">Sumiroan Tenmonkan</span>
 <p class="addr">{e(STORE["full"])}<br>{self.x(STORE["addr"])}<br>{TEL}</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
+<div class="media"><p class="media-h">{t("media_h")}</p><div class="media-l">{"".join(f'<a href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in MEDIA)}</div></div>
 <p style="margin-top:30px">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick"><a class="main" data-cta="sticky" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
@@ -293,6 +304,10 @@ class R:
 <h1>{t(h)}</h1><p class="lead">{t(lead)}</p>
 </div></section>'''
 
+    def upd_text(self):
+        y, m, d = (int(x) for x in MENU_UPD.split("-"))
+        return f"{y}年{m}月{d}日" if self.lang == "ja" else _dt.date(y, m, d).strftime("%-d %B %Y")
+
     def course(self):
         t = self.t
         def lad(k):
@@ -310,7 +325,7 @@ class R:
 {self.head("course_k", "clist_h", "course_p")}
 {self.course_table()}
 <p class="note">{t("course_note")}</p>
-<p class="note upd">{t("updated_l")}　<time datetime="2026-12-03">{self.x(UPDATED)}</time></p>
+<p class="note upd">{t("updated_l")}　<time datetime="{MENU_UPD}">{self.upd_text()}</time></p>
 <h3 class="subh">{t("plan_h")}</h3>
 <div class="plans">
 <article><h3>{t("p1_n")}</h3><p class="p num">{self.yen("2,000")}<small>{t("tax")}</small></p><p class="d">{t("p1_d")}</p></article>
@@ -515,7 +530,7 @@ class R:
                      [item(f'{c["name"][i]}（{c["count"]}品・飲み放題付）' if i == 0 else f'{c["name"][i]} ({c["count"]} dishes, free-flow drinks)',
                            c["price"], ("お造り：" if i == 0 else "Sashimi: ") + c["maguro"][i] + " ／ " + c["n1"][i] + " ／ " + c["n0"][i]) for c in COURSES]}]
             secs += [{"@type": "MenuSection", "name": T[k][i], "hasMenuItem": [item(n[i], p) for n, p in v]} for k, v in ALC.items()]
-            out.append({"@context": "https://schema.org", "@type": "Menu", "name": T["nav_course"][i], "url": self.canonical(), "inLanguage": self.lang, "hasMenuSection": secs})
+            out.append({"@context": "https://schema.org", "@type": "Menu", "name": T["nav_course"][i], "url": self.canonical(), "inLanguage": self.lang, "dateModified": MENU_UPD, "hasMenuSection": secs})
         if self.page in POST:
             p = POST[self.page]
             out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p["date"],
