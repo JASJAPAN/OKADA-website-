@@ -4,17 +4,22 @@
     → ../../dist/sumiroan/   本番用（言語ごとのURL、hreflang、構造化データ、サイトマップ）
     → preview.html           デザイン確認用の1ファイル（全言語・全ページ・写真を内蔵）
 """
-import base64, html, io, json, os, shutil
+import base64, html, io, json, os, re, shutil
 from content import *
 from blog import POSTS, BLOG_NAME, BLOG_LEAD
+from diary import DIARY as _DIARY_ALL
+import datetime as _dt
+_JST_TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime("%Y-%m-%d")
+DIARY = [p for p in _DIARY_ALL if p["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+DIARY_NAME = "炭炉庵の毎日"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 PAGES = ["top", "course", "room"]
-BLOG_PAGES = ["blog"] + ["post-" + p["slug"] for p in POSTS]
+BLOG_PAGES = ["blog"] + ["post-" + p["slug"] for p in POSTS + DIARY]
 PATH = {"top": "", "course": "course/", "room": "private-room/", "blog": "blog/"}
-PATH.update({"post-" + p["slug"]: "blog/" + p["slug"] + "/" for p in POSTS})
-POST = {"post-" + p["slug"]: p for p in POSTS}
+PATH.update({"post-" + p["slug"]: "blog/" + p["slug"] + "/" for p in POSTS + DIARY})
+POST = {"post-" + p["slug"]: p for p in POSTS + DIARY}
 T["t_blog"] = (f"{BLOG_NAME}｜炭炉庵 天文館店【公式】",) * 2
 T["d_blog"] = (f"{BLOG_NAME}。{BLOG_LEAD}天文館の個室居酒屋 炭炉庵が、黒豚しゃぶしゃぶ、鹿児島県産の食材、宴会の幹事さま向けの話を書いています。",) * 2
 for _k, _p in POST.items():
@@ -406,12 +411,17 @@ class R:
         d = lambda p: f'{int(p["date"][:4])}年{int(p["date"][5:7])}月{int(p["date"][8:])}日'
         return "".join(f'<a class="bcard" {self.href("post-" + p["slug"])}><span class="ph-wrap">{self.img(p["img"])}</span><time datetime="{p["date"]}">{d(p)}</time><h3>{e(p["title"])}</h3><p>{e(p["answer"][0])}</p><span class="tl">{self.t("blog_more")}</span></a>' for p in POSTS[:n])
 
+    def hibi_list(self, items):
+        d = lambda p: f'{int(p["date"][5:7])}月{int(p["date"][8:])}日'
+        return '<ul class="hibi">' + "".join(f'<li><a {self.href("post-" + p["slug"])}><time datetime="{p["date"]}">{d(p)}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></a></li>' for p in items) + "</ul>"
+
     def blog_teaser(self):
         if self.lang != "ja":
             return ""
         return f'''<section class="sec paper" id="journal"><div class="wrap">
 <div class="head rv"><span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><p class="intro">{BLOG_LEAD}</p></div>
 <div class="blist rv">{self.blog_cards(3)}</div>
+{(f'<h3 class="hibi-h">{DIARY_NAME}</h3>' + self.hibi_list(DIARY[:3])) if DIARY else ""}
 <p class="more"><a class="btn" {self.href("blog")}>{self.t("blog_all")}</a></p></div></section>'''
 
     def blog(self):
@@ -419,10 +429,14 @@ class R:
 <p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　{BLOG_NAME}</p>
 <p class="where">Journal</p><h1>{BLOG_NAME}</h1><p class="lead">{BLOG_LEAD}</p></div></section>
 <section class="sec paper"><div class="wrap"><div class="blist rv">{self.blog_cards()}</div></div></section>
+{f"""<section class="sec paper" id="hibi"><div class="wrap"><h2 class="hibi-h">{DIARY_NAME}</h2>
+<p class="hibi-lead">店のスタッフが、営業の日のことを一日一本書いています。</p>{self.hibi_list(DIARY)}</div></section>""" if DIARY else ""}
 {self.reserve()}'''
 
     def post(self):
         p = POST[self.page]
+        if "src" in p:
+            return self.hibi_post(p)
         d = f'{int(p["date"][:4])}年{int(p["date"][5:7])}月{int(p["date"][8:])}日'
         body = "".join(f'<h2>{e(h)}</h2>' + "".join(f"<p>{e(x)}</p>" for x in ps) for h, ps in p["body"])
         links = "".join(f'<a class="btn" {self.href(pg, an)}>{e(lb)}</a>' for pg, an, lb in p["links"])
@@ -438,6 +452,26 @@ class R:
 <p class="plinks">{links}</p>
 <p class="pstore">{e(STORE["full"])}<br>〒892-0842 鹿児島県鹿児島市東千石町1-26 フォリス観光ビル天文館 地下1階<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00</p>
 <h2 class="oth">{BLOG_NAME}</h2><ul class="others">{others}</ul>
+</div></section></article>
+{self.reserve()}'''
+
+    def hibi_post(self, p):
+        d = f'{int(p["date"][:4])}年{int(p["date"][5:7])}月{int(p["date"][8:])}日'
+        md = lambda s: re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', e(s))
+        body = "".join(f"<h2>{e(x)}</h2>" if k == "h2" else f"<p>{md(x)}</p>" for k, x in p["body"])
+        links = "".join(f'<a class="btn" {self.href(pg, an)}>{e(lb)}</a>' for pg, an, lb in p.get("links", []))
+        others = [q for q in DIARY if q is not p][:3]
+        return f'''<article class="post hibi-post">
+<header class="ph plain"><div class="wrap">
+<p class="crumb"><a {self.href("top")}>{self.t("nav_top")}</a>　／　<a {self.href("blog")}>{BLOG_NAME}</a>　／　{DIARY_NAME}</p>
+<p class="where"><time datetime="{p["date"]}">{d}</time></p><h1>{e(p["title"])}</h1></div></header>
+<section class="sec paper"><div class="wrap pbody">
+<figure class="pfig">{self.img(p["img"], eager=True)}</figure>
+{body}
+{f'<p class="plinks">{links}</p>' if links else ""}
+<p class="pstore">{e(STORE["full"])}<br>〒892-0842 鹿児島県鹿児島市東千石町1-26 フォリス観光ビル天文館 地下1階<br><a href="tel:{TEL_INTL}">{TEL}</a>　16:00〜24:00</p>
+{(f'<h2 class="oth">{DIARY_NAME}</h2>' + self.hibi_list(others)) if others else ""}
+<p class="more"><a class="btn" {self.href("blog")}>{BLOG_NAME}の一覧へ</a></p>
 </div></section></article>
 {self.reserve()}'''
 

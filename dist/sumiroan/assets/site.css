@@ -652,3 +652,16 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .rgal img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 .rgal figcaption{padding-top:10px;font-size:13.5px;letter-spacing:.16em;color:#d0c9be;text-align:center}
 @media(min-width:860px){.rgal{grid-template-columns:repeat(4,1fr);gap:16px}}
+
+/* 炭炉庵の毎日（スタッフの日記） */
+.hibi-h{font-family:var(--mincho, serif);font-weight:500;letter-spacing:.14em;font-size:20px;margin:56px 0 8px}
+.hibi-lead{color:#6b645b;font-size:14px;letter-spacing:.06em;margin:0 0 20px}
+.hibi{list-style:none;margin:0;padding:0;border-top:1px solid rgba(0,0,0,.12)}
+.hibi li{border-bottom:1px solid rgba(0,0,0,.12)}
+.hibi a{display:grid;grid-template-columns:5.5em 1fr;gap:4px 18px;padding:18px 4px;color:inherit;text-decoration:none}
+.hibi time{grid-row:1/3;color:var(--brass);font-size:13px;letter-spacing:.1em;padding-top:3px}
+.hibi h3{margin:0;font-size:16px;font-weight:500;line-height:1.7;letter-spacing:.04em}
+.hibi p{margin:0;font-size:13.5px;color:#6b645b;line-height:1.8}
+.hibi a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.hibi-post .pbody p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.hibi a{grid-template-columns:1fr}.hibi time{grid-row:auto}}
