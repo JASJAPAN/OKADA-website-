@@ -437,3 +437,6 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-end p+p{color:var(--wara)}
 .ji .kind{white-space:nowrap}
 @media(max-width:860px){.story-intro p{font-size:16px;letter-spacing:.08em}.story-intro .say{font-size:19px;letter-spacing:.08em}}
+
+.ji .bd p:not(.kind):not(.price):not(.more):not(.jitsu){font-family:var(--f-min);font-size:15.5px;line-height:2.3;color:var(--ink);letter-spacing:.08em}
+.ji .bd .jitsu{margin-top:18px;font-size:13.5px;line-height:2.1;color:#bdb4a5}
