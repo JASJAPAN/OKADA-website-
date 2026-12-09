@@ -130,8 +130,13 @@ def kondate(menu):
 
 
 # ------------------------------------------------------------ トップ
-def img(name, alt, eager=False):
-    return f'<img src="/assets/img/{name}.jpg" alt="{e(alt)}" width="1200" height="1200"{"" if eager else " loading=\"lazy\""} decoding="async">'
+def img(name, alt, eager=False, sizes="(max-width:860px) 100vw, 50vw"):
+    from PIL import Image
+    w, h = Image.open(os.path.join(ROOT, "img", name + ".jpg")).size
+    ss = ""
+    if os.path.exists(os.path.join(ROOT, "img", name + "-1000.jpg")):
+        ss = f' srcset="/assets/img/{name}-1000.jpg 1000w, /assets/img/{name}.jpg {w}w" sizes="{sizes}"'
+    return f'<img src="/assets/img/{name}.jpg"{ss} alt="{e(alt)}" width="{w}" height="{h}"{"" if eager else " loading=\"lazy\""} decoding="async">'
 
 
 def price_rows(link=True):
@@ -163,7 +168,7 @@ def top():
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
     body = f"""<section class="hero">
-{img("katsuo", "わらの火で焼いた枕崎産かつおのたたき", eager=True)}
+{img("katsuo", "わらの火で焼いた枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
 <div>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
@@ -176,6 +181,17 @@ def top():
 <section class="sec lead-sec"><div class="wrap">
 <div class="wara" aria-hidden="true"></div>
 <p class="summary">{SUMMARY}</p>
+</div></section>
+
+<section class="sec points-sec" id="points"><div class="wrap">
+<h2>三島畜産の五つのこと</h2>
+<ul class="points">
+<li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。新幹線の前後にも寄れます。</p></a></li>
+<li><a href="/private-room/"><p class="k">席</p><p class="v">全席個室</p><p class="t">全150席が掘りごたつの個室。2名様用から10名様用まで。</p></a></li>
+<li><a href="/private-room/"><p class="k">ご宴会</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">お二人の食事から、着席150名様のご宴会・貸切まで。</p></a></li>
+<li><a href="/warayaki/"><p class="k">料理</p><p class="v">藁焼きと郷土料理</p><p class="t">枕崎産かつお、30日熟成牛、薩摩地鶏、黒豚、きびなご。</p></a></li>
+<li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">2.5時間飲み放題付きで七つ。10,000円まで、税込です。</p></a></li>
+</ul>
 </div></section>
 
 <section class="sec" id="warabi"><div class="wrap">
@@ -217,8 +233,20 @@ def top():
 <p class="taxnote">価格はお一人様・税込です。どのコースも鍋なし・鍋ありを選べます。ご予約は2名様から。</p>
 </div></section>
 
+<section class="sec" id="drink"><div class="wrap">
+<h2>お飲み物</h2>
+<p class="intro">鹿児島の芋焼酎と、屋久島たんかん・桜島小みかんのご当地サワー。コースには2.5時間の飲み放題が付きます。</p>
+<dl class="dl2 block">
+<div><dt>焼酎</dt><dd>白露、黒伊佐錦、南之方。ロック・水割り・ソーダ割り・お湯割りで。</dd></div>
+<div><dt>ビール・ハイボール</dt><dd>ザ・プレミアム・モルツ、ジムビームハイボール、翠ジンソーダ。</dd></div>
+<div><dt>サワー・果実酒</dt><dd>レモンサワー、巨峰・ゆず酎ハイ、濃厚黒梅酒、パイン酒、桃酒など。</dd></div>
+<div><dt>ノンアルコール</dt><dd>ノンアルコールカクテル13種とソフトドリンク。</dd></div>
+</dl>
+<p class="more"><a class="link" href="/course/">飲み放題の内容を見る</a></p>
+</div></section>
+
 <section class="sec tone" id="room"><div class="wrap room">
-<figure>{img("room4", "掘りごたつの個室（4名様用）")}<figcaption>掘りごたつの個室（4名様用）</figcaption></figure>
+<div class="roomph"><figure>{img("room4", "掘りごたつの個室")}</figure><figure>{img("room2", "ご宴会用の掘りごたつ席")}</figure><p class="cap">掘りごたつの個室と、ご宴会の席</p></div>
 <div><h2>全席、掘りごたつの個室</h2>
 <p class="intro">足を伸ばして座れます。全150席、2名様から着席で最大150名様までお受けします。</p>
 <div class="rows block" style="margin-top:56px">
@@ -237,7 +265,14 @@ def top():
 <div><dt>電話</dt><dd><a class="num" href="tel:{TEL_INTL}">{TEL}</a></dd></div>
 <div><dt>営業時間</dt><dd><span class="num">{HOURS}</span>（毎日）<br>ラストオーダー {LO}</dd></div>
 <div><dt>行き方</dt><dd>JR鹿児島中央駅から徒歩約3分<br>市電 高見橋電停から徒歩約3分</dd></div>
+<div><dt>席</dt><dd>全150席（掘りごたつの個室）<br>ご宴会は2名様から着席150名様まで、貸切も承ります</dd></div>
+<div><dt>ご予算</dt><dd>コース <span class="num">3,500円〜10,000円</span>（税込・飲み放題付き）</dd></div>
+<div><dt>お支払い</dt><dd>現金、クレジットカード、交通系IC・電子マネー、QRコード決済</dd></div>
+<div><dt>喫煙</dt><dd>分煙（喫煙スペースあり）</dd></div>
+<div><dt>駐車場</dt><dd>なし（近くのコインパーキングをご利用ください）</dd></div>
+<div><dt>お子様</dt><dd>ご利用いただけます</dd></div>
 </dl>
+<iframe class="gmap" title="三島畜産 鹿児島中央駅店の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=ja&output=embed"></iframe>
 <p class="more links-row"><a class="link" href="/access/">アクセス・お支払い方法</a><a class="link" href="{MAP}" target="_blank" rel="noopener">Googleマップで開く</a></p></div>
 <div><h2>よくある質問</h2><div class="faq">{faq}</div>
 <p class="more"><a class="link" href="/faq/">質問をすべて見る</a></p></div>
