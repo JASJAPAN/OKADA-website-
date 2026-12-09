@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#efe3c6" stop-opacity=".9"/>
+      <stop offset=".35" stop-color="#e3cf9f" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e3cf9f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2c876" stop-opacity=".75"/>
+      <stop offset=".4" stop-color="#d9a24f" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#d9a24f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14110e"/>
+      <stop offset=".55" stop-color="#231d16"/>
+      <stop offset="1" stop-color="#171411"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2219"/>
+      <stop offset="1" stop-color="#15120f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- 星 -->
+  <g fill="#e9dcc0" opacity=".55">
+    <circle cx="140" cy="90" r="1.6"/><circle cx="310" cy="160" r="1.2"/><circle cx="470" cy="70" r="1.4"/>
+    <circle cx="620" cy="130" r="1"/><circle cx="830" cy="60" r="1.3"/><circle cx="980" cy="150" r="1.1"/>
+    <circle cx="1450" cy="90" r="1.5"/><circle cx="1530" cy="200" r="1"/><circle cx="1080" cy="40" r="1.2"/>
+    <circle cx="230" cy="260" r="1"/><circle cx="760" cy="230" r="1"/><circle cx="1370" cy="250" r="1.1"/>
+  </g>
+
+  <!-- 月 -->
+  <circle cx="1240" cy="170" r="150" fill="url(#moon)"/>
+  <circle cx="1240" cy="170" r="34" fill="#efe4c9" opacity=".85"/>
+
+  <!-- 遠くの桜島 -->
+  <path d="M0 610 L260 600 L520 560 L700 470 L760 438 L800 430 L842 440 L905 475 L1080 560 L1300 590 L1600 600 L1600 700 L0 700 Z" fill="#2b241c"/>
+  <path d="M776 434 C760 380 800 350 790 300 C784 270 812 250 806 220" fill="none" stroke="#4a3f33" stroke-width="18" stroke-linecap="round" opacity=".45"/>
+  <path d="M790 300 C800 260 840 250 836 210 C832 182 860 168 852 140" fill="none" stroke="#4a3f33" stroke-width="12" stroke-linecap="round" opacity=".3"/>
+
+  <!-- 手前の丘 -->
+  <path d="M0 700 C220 660 420 650 640 668 C860 686 1080 660 1300 640 C1440 628 1530 634 1600 640 L1600 1000 L0 1000 Z" fill="url(#field)"/>
+
+  <!-- 田んぼの畝（藁の線） -->
+  <g stroke="#6e5a3c" stroke-width="2" fill="none" opacity=".45">
+    <path d="M0 760 C300 730 600 728 900 742 C1150 754 1400 748 1600 736"/>
+    <path d="M0 800 C300 772 600 770 900 784 C1150 796 1400 790 1600 778"/>
+    <path d="M0 846 C300 820 600 818 900 832 C1150 844 1400 838 1600 826"/>
+    <path d="M0 898 C300 874 600 872 900 886 C1150 898 1400 892 1600 880"/>
+    <path d="M0 956 C300 934 600 932 900 946 C1150 958 1400 952 1600 940"/>
+  </g>
+  <!-- 稲木（干した藁） -->
+  <g fill="#5a4a34" opacity=".7">
+    <rect x="1080" y="700" width="4" height="70"/><rect x="1240" y="694" width="4" height="74"/>
+    <rect x="1084" y="712" width="156" height="5"/>
+    <path d="M1090 717 h140 l-6 34 h-128 Z" fill="#7a6544"/>
+  </g>
+  <g stroke="#8a7350" stroke-width="2" opacity=".5">
+    <path d="M1100 720 v28 M1112 720 v30 M1124 720 v29 M1136 720 v31 M1148 720 v29 M1160 720 v30 M1172 720 v28 M1184 720 v30 M1196 720 v29 M1208 720 v28 M1220 720 v27"/>
+  </g>
+
+  <!-- 柿の木 -->
+  <g>
+    <path d="M300 720 C304 660 296 620 310 580" stroke="#2f261c" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M308 600 C280 570 250 560 226 532 M312 590 C340 556 372 548 398 520 M306 620 C270 612 246 600 220 590" stroke="#2f261c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#b2653a" opacity=".8">
+      <circle cx="232" cy="536" r="6"/><circle cx="392" cy="524" r="6"/><circle cx="262" cy="560" r="5"/>
+      <circle cx="356" cy="546" r="5"/><circle cx="226" cy="592" r="5"/><circle cx="330" cy="560" r="4"/>
+    </g>
+  </g>
+
+  <!-- 灯りのにじみ -->
+  <circle cx="700" cy="690" r="240" fill="url(#lamp)"/>
+
+  <!-- 茅葺きの家 -->
+  <g>
+    <!-- 屋根 -->
+    <path d="M470 610 L700 470 L930 610 Z" fill="#3a2f22"/>
+    <path d="M470 610 L700 470 L930 610" fill="none" stroke="#5c4b35" stroke-width="3"/>
+    <g stroke="#57462f" stroke-width="2" opacity=".6">
+      <path d="M520 590 L700 482 M560 600 L700 500 M610 606 L700 520 M840 600 L700 500 M880 590 L700 482 M790 606 L700 520"/>
+    </g>
+    <path d="M650 500 L700 470 L750 500 Z" fill="#2c241a"/>
+    <!-- 壁 -->
+    <rect x="520" y="610" width="360" height="130" fill="#2a2219"/>
+    <rect x="520" y="610" width="360" height="10" fill="#3d3225"/>
+    <!-- 戸口（灯り） -->
+    <rect x="640" y="640" width="90" height="100" fill="#e0a95a" opacity=".85"/>
+    <rect x="640" y="640" width="90" height="100" fill="none" stroke="#3d3225" stroke-width="4"/>
+    <path d="M685 640 V740" stroke="#3d3225" stroke-width="3"/>
+    <!-- 障子窓 -->
+    <rect x="770" y="652" width="70" height="48" fill="#d39a4f" opacity=".6"/>
+    <g stroke="#3d3225" stroke-width="2"><path d="M793 652 V700 M817 652 V700 M770 676 H840"/></g>
+    <rect x="555" y="652" width="50" height="48" fill="#c98e48" opacity=".35"/>
+    <g stroke="#3d3225" stroke-width="2"><path d="M572 652 V700 M588 652 V700 M555 676 H605"/></g>
+    <!-- 縁側 -->
+    <rect x="500" y="738" width="400" height="10" fill="#3d3225"/>
+  </g>
+
+  <!-- 戸口のばあさま（影） -->
+  <g fill="#1a1510">
+    <circle cx="666" cy="672" r="10"/>
+    <path d="M652 670 C648 660 684 656 680 670 Z"/>
+    <path d="M654 684 C646 700 646 724 650 740 L684 740 C688 722 686 698 678 684 Z"/>
+    <path d="M678 694 C690 700 696 708 700 718" stroke="#1a1510" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 煙 -->
+  <path d="M760 492 C752 460 780 440 768 410 C758 384 784 366 776 340" fill="none" stroke="#5a4c3c" stroke-width="10" stroke-linecap="round" opacity=".25"/>
+</svg>

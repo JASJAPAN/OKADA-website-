@@ -38,7 +38,7 @@ SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から�
 
 def restaurant_ld(lang="ja"):
     d = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-         "name": FULL, "alternateName": [NAME, "三島畜産", "Mishima Chikusan", "미시마 치쿠산", "三島畜產", "三岛畜产"],
+         "name": FULL, "alternateName": [NAME, "三島畜産", "鹿児島素材 さつま郷土料理 三島畜産 鹿児島中央駅店", "Mishima Chikusan", "미시마 치쿠산", "三島畜產", "三岛畜产"],
          "url": SITE_URL + "/", "telephone": TEL_INTL,
          "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressRegion": "鹿児島県", "addressLocality": "鹿児島市",
                      "streetAddress": "中央町7-1 地下1階", "addressCountry": "JP"},
@@ -53,8 +53,8 @@ def restaurant_ld(lang="ja"):
          "priceRange": "¥3,000〜¥10,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
          "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
          "maximumAttendeeCapacity": 150,
-         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "掘りごたつ", "貸切", "飲み放題", "英語併記メニュー")],
-         "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("katsuo", "torisashi", "warayaki", "kakuni")],
+         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "個室確約", "掘りごたつ", "貸切", "宴会 最大150名", "飲み放題", "英語併記メニュー")],
+         "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("tataki", "torisashi", "shabu", "room")],
          "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES],
          "description": SUMMARY}
     if lang != "ja":
@@ -116,7 +116,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <meta property="og:locale" content="{og}">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#171411">
-<meta property="og:image" content="{SITE_URL}/assets/img/katsuo.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/img/tataki.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}<script>document.documentElement.className+=" js"</script>
@@ -221,6 +221,7 @@ def top():
 </div></section>
 
 <section class="jimono story" id="jimono">
+<h2 class="vh">鹿児島の郷土料理（薩摩地鶏・かごしま黒豚・きびなご・しろくま）</h2>
 {ji("l", "", "教え　その一", ["「まずは、だいやめ。」", "一日の疲れを、焼酎で止めるのじゃ。"],
     "畑から戻ったじいさまに、ばあさまは湯のみを渡して「おやっとさあ」と言うた。おつかれさま、という意味じゃ。だれ（疲れ）を、やめる（止める）。それで晩酌のことを「だいやめ」と呼ぶそうな。</p><p class='jitsu'>白露、黒伊佐錦、南之方を、お湯割りでも、ロックでも。",
     "", "飲み放題の内容を見る", "/course/", no="一")}
@@ -239,6 +240,7 @@ def top():
 </section>
 
 <section class="jimono heya story" id="room">
+<h2 class="vh">鹿児島中央駅の個室と宴会（全席個室・個室確約・最大150名）</h2>
 {ji("l", img("room", "掘りごたつの個室", sizes=sz), "教え　その六", ["「話は、ふすまを閉めてから。」", "それで、席はぜんぶ個室になった。"],
     "内緒の話も、大笑いも、ふすまの内側で。ばあさまの家では、だれもが気がねなく足を伸ばしたそうな。</p><p class='jitsu'>全150席、すべてが掘りごたつの個室です。個室しかない店なので、ご予約はどれも個室でのご案内（個室確約）。2名様用から10名様用まであります。",
     "", "個室について", "/private-room/", no="六")}
@@ -338,7 +340,7 @@ def top():
 </div></section>
 {closing()}"""
     return page("", f"鹿児島中央駅で個室の宴会なら｜{NAME}【全席個室・個室確約】",
-                "鹿児島中央駅で個室の宴会なら、JR鹿児島中央駅から徒歩約3分の三島畜産。全席が個室なので個室確約、2名様から着席150名様まで。薩摩地鶏の刺身、かごしま黒豚のしゃぶしゃぶと角煮、枕崎産かつお、きびなご、さつま揚げなど鹿児島の地のものと郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
+                "鹿児島中央駅で個室の宴会なら三島畜産。JR鹿児島中央駅から徒歩約3分、全150席が掘りごたつの個室で個室確約、2名様から150名様まで。薩摩地鶏の刺身、黒豚しゃぶしゃぶなど鹿児島の郷土料理。飲み放題付きコース3,500円〜。",
                 body, [restaurant_ld()], alt=ALT_ALL)
 
 
@@ -493,7 +495,7 @@ def course():
 {closing()}'''
     offers = [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES]
     ld = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": FULL, "url": SITE_URL + "/", "makesOffer": offers}
-    return page("course/", f"コース（2.5時間飲み放題付き 3,500円〜）｜{NAME}",
+    return page("course/", f"宴会コース（2.5時間飲み放題付き 3,500円〜）｜{NAME}",
                 "三島畜産 鹿児島中央駅店のコース。2.5時間飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・8,000円・10,000円（税込）。鍋なし・鍋ありを選べ、個室でご利用いただけます。献立と条件を掲載。",
                 body, [ld, crumbs_ld("course/")])
 
@@ -516,7 +518,7 @@ def menu():
     ld = {"@context": "https://schema.org", "@type": "Menu", "name": NAME + " お品書き", "url": SITE_URL + "/menu/", "inLanguage": "ja",
           "hasMenuSection": [{"@type": "MenuSection", "name": c, "hasMenuItem": [
               {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": int(p.replace(",", "")), "priceCurrency": "JPY"}} for n, p in items]} for c, _, items in MENU]}
-    return page("menu/", f"お品書き（単品メニューと価格）｜{NAME}",
+    return page("menu/", f"お品書き（鹿児島郷土料理の単品と価格）｜{NAME}",
                 "三島畜産 鹿児島中央駅店の単品メニューと価格（税抜・税込）。藁焼きカツオのたたき、薩摩地鶏刺し、黒豚のしゃぶしゃぶ、きびなご、さつま揚げ、溶岩焼き、釜飯、さつまうどん、しろくま。",
                 body, [ld, crumbs_ld("menu/")])
 
@@ -614,8 +616,8 @@ def access():
 <div><dt>請求書払い</dt><dd>会社のご宴会はご相談ください</dd></div></dl>
 </div></div></section>
 {closing()}'''
-    return page("access/", f"アクセス・営業時間・お支払い方法｜{NAME}",
-                "三島畜産 鹿児島中央駅店は鹿児島市中央町7-1 地下1階。JR鹿児島中央駅から徒歩約3分、市電 高見橋電停から徒歩約3分。営業時間16:00〜24:00、定休日なし。電話099-813-8722。使えるカード・電子マネー・QR決済を掲載。",
+    return page("access/", f"アクセス（鹿児島中央駅 徒歩3分）・営業時間・お支払い｜{NAME}",
+                "三島畜産 鹿児島中央駅店は鹿児島市中央町7-1 地下1階。JR鹿児島中央駅から徒歩約3分、市電 高見橋電停から徒歩約3分。営業時間16:00〜24:00、定休日は12月31日・1月1日。電話099-813-8722。使えるカード・電子マネー・QR決済を掲載。",
                 body, [restaurant_ld(), crumbs_ld("access/")])
 
 
@@ -654,7 +656,7 @@ def blog_index():
 </div></section>
 <section class="sec"><div class="wrap">{post_cards(blog.POSTS)}</div></section>
 {closing()}'''
-    return page("blog/", f"三島だより（ブログ）｜{NAME}", "三島畜産 鹿児島中央駅店のブログ。鹿児島の郷土料理、個室とご宴会、コースの選び方など、店からのお知らせと読みもの。", body, [crumbs_ld("blog/")])
+    return page("blog/", f"三島だより（ブログ）｜{NAME}", "鹿児島中央駅の個室居酒屋、三島畜産 鹿児島中央駅店のブログ「三島だより」。鹿児島の郷土料理、忘年会・新年会の個室とご宴会、飲み放題付きコースの選び方など、店からのお知らせと読みもの。", body, [crumbs_ld("blog/")])
 
 
 def blog_post(p):

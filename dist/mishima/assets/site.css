@@ -498,3 +498,11 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .ima .ouen .ouen-l{margin:20px 0 0;font-size:13px;line-height:1}
 @media(max-width:560px){.ima .ouen p br{display:inline}.ima .ouen .ouen-t{text-align:center}}
 @media(max-width:560px){.ima .ouen .ouen-t{font-size:15px;letter-spacing:.06em}.ouen{padding:34px 18px 30px}}
+
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* むかしむかしの背景（ばあさまの家・農家の絵） */
+.story-intro{position:relative;isolation:isolate;overflow:hidden;padding-bottom:120px}
+.story-intro::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/furusato.svg) center bottom/cover no-repeat;opacity:.55}
+.story-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.55) 22%,rgba(23,20,17,.35) 55%,rgba(23,20,17,.5) 80%,var(--bg) 100%)}
+.story-intro p{text-shadow:0 1px 14px rgba(0,0,0,.85)}
+@media(max-width:860px){.story-intro::before{background-position:44% bottom;opacity:.5}}

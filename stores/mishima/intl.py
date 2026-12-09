@@ -8,9 +8,9 @@ L = {}
 L["ko"] = dict(
  code="ko", path="ko/", label="한국어", og="ko_KR", store="미시마 치쿠산", store_sub="三島畜産 · 가고시마 중앙역점",
  title="가고시마 중앙역 도보 3분 개인실 이자카야 | 미시마 치쿠산(三島畜産) 흑돼지 샤브샤브·향토요리",
- desc="JR 가고시마 중앙역에서 도보 약 3분. 전 좌석 개인실(호리고타쓰)에서 짚불구이 가다랑어, 사쓰마 토종닭, 흑돼지 샤브샤브 등 가고시마 향토요리를 드실 수 있는 이자카야입니다. 매일 16:00~24:00, 메뉴와 가격·방문 방법 안내.",
- h1="가고시마 중앙역 개인실 이자카야", copy="짚불과 가고시마 향토요리", sub="가고시마 중앙역 도보 3분 · 전 좌석 개인실",
- summary="미시마 치쿠산(三島畜産)은 JR 가고시마 중앙역에서 걸어서 약 3분 거리에 있는 개인실 이자카야입니다. 볏짚 불로 겉만 구운 가쓰오 타타키(가다랑어), 사쓰마 토종닭 사시미, 흑돼지 샤브샤브와 가쿠니, 솥밥 등 가고시마의 향토요리를 냅니다. 150석 모두 바닥이 파인 좌식(호리고타쓰) 개인실이며 2명부터 이용할 수 있습니다. 영업시간은 매일 16:00~24:00입니다.",
+ desc="JR 가고시마 중앙역에서 도보 약 3분. 전 좌석 개인실(호리고타쓰)에서 짚불구이 가다랑어, 사쓰마 토종닭, 흑돼지 샤브샤브 등 가고시마 향토요리를 드실 수 있는 이자카야입니다. 개인실 확약. 16:00~24:00(12월 31일·1월 1일 휴무). 메뉴와 가격·방문 방법 안내.",
+ h1="가고시마 중앙역 개인실 이자카야", copy="사랑하는 가고시마의, 그 땅의 맛을.", sub="가고시마 중앙역 도보 3분 · 전 좌석 개인실",
+ summary="미시마 치쿠산(三島畜産)은 JR 가고시마 중앙역에서 걸어서 약 3분 거리에 있는 개인실 이자카야입니다. 볏짚 불로 겉만 구운 가쓰오 타타키(가다랑어), 사쓰마 토종닭 사시미, 흑돼지 샤브샤브와 가쿠니, 솥밥 등 가고시마의 향토요리를 냅니다. 150석 모두 바닥이 파인 좌식(호리고타쓰) 개인실이며 2명부터 이용할 수 있습니다. 모든 좌석이 개인실이라 예약하시면 반드시 개인실로 안내해 드립니다. 영업시간은 16:00~24:00이며, 12월 31일과 1월 1일은 휴무입니다.",
  nav=["대표 메뉴", "코스", "방문 방법", "매장 정보", "자주 묻는 질문"], tel_label="전화 (일본어)", tax="가격은 모두 세금 포함입니다.",
  h_dishes="대표 메뉴와 가격", dishes=[
   ("katsuo", "짚불 가쓰오 타타키 (가다랑어)", "藁焼きカツオのたたき", "마쿠라자키산 가다랑어를 볏짚 불로 겉만 빠르게 구워 썰어 냅니다. 속은 날것입니다.", "katsuo"),
@@ -48,9 +48,9 @@ L["ko"] = dict(
 L["en"] = dict(
  code="en", path="en/", label="English", og="en_US", store="Mishima Chikusan", store_sub="三島畜産 · Kagoshima-Chuo Station",
  title="Mishima Chikusan | Private-room izakaya 3 min from Kagoshima-Chuo Station · Kagoshima local cuisine",
- desc="Private-room izakaya about 3 minutes on foot from JR Kagoshima-Chuo Station. Straw-seared bonito, Satsuma chicken sashimi, Kurobuta pork shabu-shabu and other Kagoshima dishes. Open daily 16:00–24:00. Menu, prices and how to visit.",
- h1="Private-room izakaya at Kagoshima-Chuo Station", copy="Straw fire and the cooking of Kagoshima", sub="3 minutes from Kagoshima-Chuo Station · every table in a private room",
- summary="Mishima Chikusan (三島畜産) is a private-room izakaya about three minutes on foot from JR Kagoshima-Chuo Station. It serves Kagoshima local cuisine: bonito seared over burning rice straw, Satsuma chicken sashimi, Kurobuta black pork as shabu-shabu and braised kakuni, and rice cooked to order in a pot. All 150 seats are in private rooms with sunken (horigotatsu) seating, for two guests or more. It is open every day from 16:00 to 24:00.",
+ desc="Private-room izakaya 3 min from JR Kagoshima-Chuo Station. Every booking gets a private room. Satsuma chicken sashimi, Kurobuta shabu-shabu. 16:00–24:00.",
+ h1="Private-room izakaya at Kagoshima-Chuo Station", copy="Kagoshima's own food, served with love.", sub="3 minutes from Kagoshima-Chuo Station · every table in a private room",
+ summary="Mishima Chikusan (三島畜産) is a private-room izakaya about three minutes on foot from JR Kagoshima-Chuo Station. It serves Kagoshima local cuisine: bonito seared over burning rice straw, Satsuma chicken sashimi, Kurobuta black pork as shabu-shabu and braised kakuni, and rice cooked to order in a pot. All 150 seats are in private rooms with sunken (horigotatsu) seating, for two guests or more. Because every seat is in a private room, every reservation is seated in a private room. Open 16:00 to 24:00; closed December 31 and January 1.",
  nav=["Signature dishes", "Courses", "How to visit", "Hours & access", "FAQ"], tel_label="Phone (Japanese)", tax="All prices include tax.",
  h_dishes="Signature dishes and prices", dishes=[
   ("katsuo", "Straw-seared bonito tataki", "藁焼きカツオのたたき", "Bonito from Makurazaki, seared quickly over a rice-straw fire and sliced. The centre is raw.", "katsuo"),
@@ -88,9 +88,9 @@ L["en"] = dict(
 L["zh-Hant"] = dict(
  code="zh-Hant", path="zh-tw/", label="繁體中文", og="zh_TW", store="三島畜產", store_sub="三島畜産 · 鹿兒島中央站店",
  title="三島畜產｜鹿兒島中央站步行3分鐘的包廂居酒屋・黑豬涮涮鍋與鄉土料理",
- desc="距JR鹿兒島中央站步行約3分鐘。全店皆為下挖式座位的包廂，提供稻草炙燒鰹魚、薩摩土雞刺身、黑豬涮涮鍋等鹿兒島鄉土料理。每日16:00～24:00營業。刊載菜單、價格與來店方式。",
- h1="鹿兒島中央站的包廂居酒屋", copy="稻草之火，與鹿兒島鄉土料理", sub="鹿兒島中央站步行3分鐘・全席包廂",
- summary="三島畜產（三島畜産）是距JR鹿兒島中央站步行約3分鐘的包廂居酒屋，提供鹿兒島的鄉土料理：以稻草之火炙燒表面的鰹魚半敲燒、薩摩土雞刺身、黑豬涮涮鍋與角煮、現點現煮的釜飯。全店150席皆為下挖式座位（掘式暖桌）的包廂，2位起即可使用。每日16:00～24:00營業。",
+ desc="距JR鹿兒島中央站步行約3分鐘。全店皆為下挖式座位的包廂，提供稻草炙燒鰹魚、薩摩土雞刺身、黑豬涮涮鍋等鹿兒島鄉土料理。保證包廂。16:00～24:00營業（12月31日、1月1日公休）。刊載菜單、價格與來店方式。",
+ h1="鹿兒島中央站的包廂居酒屋", copy="獻給摯愛的鹿兒島，在地的好味道。", sub="鹿兒島中央站步行3分鐘・全席包廂",
+ summary="三島畜產（三島畜産）是距JR鹿兒島中央站步行約3分鐘的包廂居酒屋，提供鹿兒島的鄉土料理：以稻草之火炙燒表面的鰹魚半敲燒、薩摩土雞刺身、黑豬涮涮鍋與角煮、現點現煮的釜飯。全店150席皆為下挖式座位（掘式暖桌）的包廂，2位起即可使用。因為只有包廂，預約一定安排包廂。營業時間16:00～24:00，12月31日與1月1日公休。",
  nav=["招牌料理", "套餐", "來店方式", "店鋪資訊", "常見問題"], tel_label="電話（日語）", tax="價格皆含稅。",
  h_dishes="招牌料理與價格", dishes=[
   ("katsuo", "稻草炙燒鰹魚半敲燒", "藁焼きカツオのたたき", "枕崎產鰹魚以稻草之火快速炙燒表面後切片，內部為生食。", "katsuo"),
