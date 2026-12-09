@@ -114,7 +114,7 @@ NOMIHO = [
 ]
 PLATINUM = "屋久島たんかん・桜島小みかんのご当地サワー、角ハイボール、焼酎（富乃宝山・れんと・キンミヤ・青天桜島）、茉莉花、緑茶、ジャスミン茶など"
 
-# ------------------------------------------------------------ 単品（税込）
+# ------------------------------------------------------------ 単品（税込で持つ。表示は税抜（税込））
 MENU = [
  ("藁焼き", "わらの火で一気に焼き上げます。", [
   ("藁焼きカツオのたたき", "1,078"), ("30日熟成国産牛赤身肉の藁焼き", "2,728"), ("30日熟成国産牛ロースの藁焼き", "2,728"),
@@ -184,7 +184,7 @@ HP_URL = "https://www.hotpepper.jp/strJ003737213/"
 NET_URL = "https://www.hotpepper.jp/strJ003737213/yoyaku/"
 MEDIA = [("ホットペッパーグルメ", HP_URL), ("ぐるなび", "https://r.gnavi.co.jp/byx9g1730000/"),
          ("食べログ", "https://tabelog.com/kagoshima/A4601/A460101/46017478/"),
-         ("Retty", "https://retty.me/area/PRE46/ARE143/SUB14301/100001766304/")]   # Instagram は見つかっていない（2026-12-09）
-MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "食べログ": "tb", "Retty": "rt", "Instagram": "ig"}
+         ("Instagram", "https://www.instagram.com/misimatikusan/")]   # Instagram は OneDrive「インスタ2025」のアカウント名（2026-12-09 開けることを確認）
+MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "食べログ": "tb", "Instagram": "ig", "Googleマップ": "map"}
 COURSE_IMG = {"fuyuyoi": "tataki", "fuyukaze": "kibifry", "fuyuutage": "torisashi", "minori": "nikuzushi",
               "irodori": "warayaki", "kaori": "sashimi", "kiwami": "katsuo"}

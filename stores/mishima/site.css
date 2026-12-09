@@ -484,3 +484,6 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .prices.occs .pp{font-size:30px;text-align:left}
 .closing .netbtn{display:inline-block;margin-top:30px;padding:12px 34px;border:1px solid var(--wara);color:var(--wara);text-decoration:none;letter-spacing:.2em;font-size:14px}
 .closing .netbtn:hover,.closing .netbtn:focus-visible{background:var(--wara);color:#171411}
+/* 税込は小さく添える（南薩農場と同じ） */
+.zk{font-size:.74em;color:var(--soft);margin-left:3px;letter-spacing:.02em;font-family:var(--f-go);white-space:nowrap}
+.oshi .p .zk{display:block;text-align:right;margin-left:0;font-size:11.5px}

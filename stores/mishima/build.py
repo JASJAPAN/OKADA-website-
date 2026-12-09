@@ -7,6 +7,22 @@ import intl, blog
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 e = lambda s: html.escape(s, quote=True)
+def zei(p):
+    """税込の価格を「税抜円（税込円）」にする。単品だけに使う（コースと飲み放題は税込のまま）。南薩農場と同じ形。"""
+    n = int(str(p).replace(",", ""))
+    nuki = round(n / 1.1)
+    if int(nuki * 1.1 + 0.5) != n:
+        return f"{n:,}円"
+    return f'{nuki:,}円<small class="zk">（税込{n:,}円）</small>'
+
+
+def zei_t(p):
+    """文章の中で使う形（HTMLなし）。"""
+    n = int(str(p).replace(",", ""))
+    nuki = round(n / 1.1)
+    return f"{nuki:,}円（税込{n:,}円）" if int(nuki * 1.1 + 0.5) == n else f"{n:,}円"
+
+
 yen = lambda n: f'{n:,}<small>円（税込）</small>'
 NAV = [("", "トップ"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("warayaki/", "藁焼き"), ("blog/", "ブログ"), ("access/", "アクセス"), ("faq/", "よくある質問")]
 LANGS = [("ja", "", "日本語")] + [(v["code"], v["path"], v["label"]) for v in intl.L.values()]
@@ -78,11 +94,11 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
         home, brand = "/", "三島畜産<span>鹿児島中央駅店</span>"
         foot_name, foot_lines = NAME, f'〒{ZIP} {ADDR}<br>電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a>　営業 {HOURS}　定休日 {CLOSED}'
         foot_links = "".join(f'<a href="/{p}">{t}</a>' for p, t in NAV)
-        foot_small = f"{FULL}<br>料理写真はイメージです。価格はすべて税込です。内容は仕入れや季節で変わることがあります。"
+        foot_small = f"{FULL}<br>料理写真はイメージです。単品は税抜（税込）、コースと飲み放題は税込で表示しています。内容は仕入れや季節で変わることがあります。"
         bar = f'<a href="{NET_URL}" target="_blank" rel="noopener">ネットで予約</a><a class="main num" href="tel:{TEL_INTL}">電話で予約 {TEL}</a><a href="/access/">アクセス</a>'
     media_html = ('<p class="ft-media"><span>同じ店の掲載ページ</span>' + "".join(
         f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u in MEDIA)
-        + f'<a href="{MAP}" target="_blank" rel="noopener"><span>Googleマップ</span></a></p>')
+        + f'<a href="{MAP}" target="_blank" rel="noopener"><img src="/assets/media/map.png" alt="" width="28" height="28" loading="lazy"><span>Googleマップ</span></a></p>')
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -133,7 +149,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 
 
 def oshi(items):
-    return '<ul class="oshi">' + "".join(f'<li><span>{e(n)}</span><span class="p num">{p}<small>円</small></span></li>' for n, p in items) + "</ul>"
+    return '<ul class="oshi">' + "".join(f'<li><span>{e(n)}</span><span class="p num">{zei(p)}</span></li>' for n, p in items) + "</ul>"
 
 
 def kondate(menu):
@@ -209,13 +225,13 @@ def top():
     "", "飲み放題の内容を見る", "/course/", no="一")}
 {ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes=sz), "教え　その二", ["「鶏は、生がうんまか。」", "旅の者は、たまげたそうな。"],
     "旅の者が「鶏を、生で」と目を丸くすると、ばあさまは笑うて言うた。「焼くのは、明日でよか」。ひと切れ食べた旅の者は、それきり黙って、箸をのばし続けたそうな。</p><p class='jitsu'>朝引きの薩摩地鶏を、刺身と炭火のたたきで。甘い九州の醤油と生姜を添えてお出しします。",
-    '薩摩地鶏の刺身 <span class="num">1,078円</span>', "お品書きを見る", "/menu/", no="二")}
+    '薩摩地鶏の刺身 ' + zei('1,078') + '', "お品書きを見る", "/menu/", no="二")}
 {ji("r", img("shabu", "かごしま黒豚のしゃぶしゃぶ", sizes=sz), "教え　その三", ["「黒豚は、だしで泳がせ。」", "煮立てた者は、叱られた。"],
     "鍋をぐらぐら煮立てた若い者に、ばあさまの声が飛んだ。「泳がせるだけじゃ」。さっとくぐらせた黒豚は脂が甘く、だしまで飲み干されたそうな。</p><p class='jitsu'>かごしま黒豚を、鰹だしのしゃぶしゃぶで。じっくり煮込んだ角煮、軟骨の味噌煮、溶岩焼きもあります。",
-    '黒豚しゃぶしゃぶ <span class="num">2,178円</span>　黒豚の角煮 <span class="num">1,078円</span>', "お品書きを見る", "/menu/", no="三")}
+    '黒豚しゃぶしゃぶ ' + zei('2,178') + '　黒豚の角煮 ' + zei('1,078') + '', "お品書きを見る", "/menu/", no="三")}
 {ji("l", img("kibifry", "きびなごのフライ", sizes=sz), "教え　その四", ["「魚のことは、海に聞け。」", "海は、ちゃんと答えたそうな。"],
     "枕崎の海はかつおを、錦江湾は小さなきびなごをよこした。ばあさまは、きびなごを手で開くのが、村でいちばん速かったそうな。</p><p class='jitsu'>枕崎のかつおは、わらの火で焼いたたたきに。きびなごは、お造りとフライで。お造りはその日の魚を盛り合わせます。",
-    '藁焼きカツオのたたき <span class="num">1,078円</span>　きびなご <span class="num">1,078円</span>', "藁焼きについて", "/warayaki/", no="四")}
+    '藁焼きカツオのたたき ' + zei('1,078') + '　きびなご ' + zei('1,078') + '', "藁焼きについて", "/warayaki/", no="四")}
 {ji("r", img("shirokuma", "鹿児島のかき氷 しろくま", sizes=sz), "教え　その五", ["「甘かもんは、別腹じゃっど。」", "だれも、逆らえんかった。"],
     "「もう入らん」と言うた者の前に、白い氷の山が置かれた。しろくま、という名じゃ。気がつけば、器は空になっておったそうな。</p><p class='jitsu'>締めはさつまうどん、甘味は鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
     '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/", no="五")}
@@ -340,20 +356,20 @@ def warayaki():
 <article class="dish"><figure class="ph4">{img("katsuo", "藁焼きカツオのたたき")}</figure>
 <div><p class="no">かつお</p><h3>藁焼きカツオのたたき</h3>
 <p>かつおの町として知られる枕崎のかつおを使います。10,000円の極みコースにも「枕崎産かつおの藁焼きたたき 薬味添え」が入ります。</p>
-<p class="price">単品 <span class="num">1,078円</span></p></div></article>
+<p class="price">単品 <span class="num">{zei("1,078")}</span></p></div></article>
 <article class="dish"><figure class="ph4">{img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ")}</figure>
 <div><p class="no">熟成牛</p><h3>30日熟成国産牛の藁焼き</h3>
 <p>30日熟成させた国産牛を、赤身とロースの二つの部位でご用意しています。両方を盛り合わせた食べ比べもあります。</p>
-<p class="price">赤身 <span class="num">2,728円</span>　ロース <span class="num">2,728円</span>　食べ比べ <span class="num">3,960円</span></p></div></article>
+<p class="price">赤身 <span class="num">{zei("2,728")}</span>　ロース <span class="num">{zei("2,728")}</span>　食べ比べ <span class="num">{zei("3,960")}</span></p></div></article>
 </div>
 <p class="more links-row"><a class="link" href="/menu/">お品書きを見る</a><a class="link" href="/course/">コースを見る</a></p>
 </div></section>
 {closing()}'''
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": "藁焼きとは何ですか。", "acceptedAnswer": {"@type": "Answer", "text": "稲わらを燃やした火で食材の表面を焼く調理法です。わらは一気に燃え上がって高い温度になるため、中まで火を入れずに表面だけを焼け、煙の香ばしさが食材に残ります。"}},
-        {"@type": "Question", "name": "三島畜産 鹿児島中央駅店の藁焼きは何がありますか。", "acceptedAnswer": {"@type": "Answer", "text": "藁焼きカツオのたたき（1,078円）、30日熟成国産牛の赤身の藁焼き（2,728円）、ロースの藁焼き（2,728円）、赤身とロースの食べ比べ（3,960円）があります。価格は税込です。"}}]}
+        {"@type": "Question", "name": "三島畜産 鹿児島中央駅店の藁焼きは何がありますか。", "acceptedAnswer": {"@type": "Answer", "text": "藁焼きカツオのたたき（980円（税込1,078円））、30日熟成国産牛の赤身の藁焼き（2,480円（税込2,728円））、ロースの藁焼き（2,480円（税込2,728円））、赤身とロースの食べ比べ（3,600円（税込3,960円））があります。価格は税込です。"}}]}
     return page("warayaki/", f"藁焼き（かつおのたたき・30日熟成国産牛）｜{NAME}",
-                "藁焼きは稲わらの火で表面だけを焼く調理法。三島畜産 鹿児島中央駅店では枕崎産かつおのたたき（1,078円）と30日熟成国産牛の赤身・ロース（各2,728円、食べ比べ3,960円）を藁焼きでお出しします。",
+                "藁焼きは稲わらの火で表面だけを焼く調理法。三島畜産 鹿児島中央駅店では枕崎産かつおのたたき（980円（税込1,078円））と30日熟成国産牛の赤身・ロース（各2,480円（税込2,728円）、食べ比べ3,600円（税込3,960円））を藁焼きでお出しします。",
                 body, [ld, crumbs_ld("warayaki/")])
 
 
@@ -481,7 +497,7 @@ def menu():
     body = f'''<section class="ph">{img("satsumaage", "", eager=True)}<div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ お品書き</p>
 <h1>お品書き</h1>
-<p class="lead">単品の料理です。価格はすべて税込。黒豚、薩摩地鶏、きびなご、さつま揚げ、かつおの藁焼きなど、鹿児島の料理を中心に揃えています。</p>
+<p class="lead">単品の料理です。価格は税抜で、（　）内は税込です。黒豚、薩摩地鶏、きびなご、さつま揚げ、かつおの藁焼きなど、鹿児島の料理を中心に揃えています。</p>
 </div></section>
 <section class="sec" style="padding-top:0;border-top:0"><div class="wrap">
 <ul class="jump">{jump}</ul>
@@ -493,7 +509,7 @@ def menu():
           "hasMenuSection": [{"@type": "MenuSection", "name": c, "hasMenuItem": [
               {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": int(p.replace(",", "")), "priceCurrency": "JPY"}} for n, p in items]} for c, _, items in MENU]}
     return page("menu/", f"お品書き（単品メニューと価格）｜{NAME}",
-                "三島畜産 鹿児島中央駅店の単品メニューと税込価格。藁焼きカツオのたたき、薩摩地鶏刺し、黒豚のしゃぶしゃぶ、きびなご、さつま揚げ、溶岩焼き、釜飯、さつまうどん、しろくま。",
+                "三島畜産 鹿児島中央駅店の単品メニューと価格（税抜・税込）。藁焼きカツオのたたき、薩摩地鶏刺し、黒豚のしゃぶしゃぶ、きびなご、さつま揚げ、溶岩焼き、釜飯、さつまうどん、しろくま。",
                 body, [ld, crumbs_ld("menu/")])
 
 
