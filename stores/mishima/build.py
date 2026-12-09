@@ -100,7 +100,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <header class="hd"><div class="wrap">
 <a class="brand" href="{home}">{brand}</a>
 <nav class="nav" aria-label="メニュー">{nav}</nav>
-<a class="tel num" href="tel:{TEL_INTL}">{TEL}</a>
+<a class="tel num" href="tel:{TEL_INTL}"><span>ご予約</span>{TEL}</a>
 </div><div class="langs"><div class="wrap">{langsw}</div></div></header>
 <main id="main">
 {body}
@@ -167,15 +167,19 @@ def top():
         return (f'<li><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
-    body = f"""<section class="hero">
+    def mi(side, photo, lines, btn, href, text, price="", cls=""):
+        lab = "".join(f"<span>{l}</span>" for l in lines)
+        pr = f'<p class="price">{price}</p>' if price else ""
+        return (f'<article class="mi {side} {cls}"><div class="shot">{photo}<h3 class="lab">{lab}</h3>'
+                f'<a class="vbtn" href="{href}">{btn}</a></div>'
+                f'<div class="wrap"><p>{text}</p>{pr}</div></article>')
+    body = f"""<section class="hero tate">
 {img("katsuo", "わらの火で焼いた枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
-<div>
+<div class="tt"><p class="copy"><span>藁火と、</span><span>鹿児島の郷土料理。</span></p>
+<p class="sub2">鹿児島中央駅 徒歩三分<i></i>全席 掘りごたつの個室</p></div>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
-<p class="copy"><span>藁火と、</span><span>鹿児島の郷土料理。</span></p>
-<p class="sub2">鹿児島中央駅 徒歩3分<i></i>全席 掘りごたつの個室</p>
 <p class="herotel"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
-</div>
 </div></section>
 
 <section class="sec lead-sec"><div class="wrap">
@@ -183,44 +187,21 @@ def top():
 <p class="summary">{SUMMARY}</p>
 </div></section>
 
-<section class="sec points-sec" id="points"><div class="wrap">
-<h2>三島畜産の五つのこと</h2>
-<ul class="points">
-<li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。新幹線の前後にも寄れます。</p></a></li>
-<li><a href="/private-room/"><p class="k">席</p><p class="v">全席個室</p><p class="t">全150席が掘りごたつの個室。2名様用から10名様用まで。</p></a></li>
-<li><a href="/private-room/"><p class="k">ご宴会</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">お二人の食事から、着席150名様のご宴会・貸切まで。</p></a></li>
-<li><a href="/warayaki/"><p class="k">料理</p><p class="v">藁焼きと郷土料理</p><p class="t">枕崎産かつお、30日熟成牛、薩摩地鶏、黒豚、きびなご。</p></a></li>
-<li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">2.5時間飲み放題付きで七つ。10,000円まで、税込です。</p></a></li>
-</ul>
-</div></section>
-
-<section class="sec" id="warabi"><div class="wrap">
-<h2>藁火（わらび）</h2>
-<p class="intro">藁焼きは、燃え上がるわらの炎で食材の表面を焼き、わら特有の香ばしさをまとわせる調理法です。三島畜産では、枕崎産のかつおと、30日熟成の国産牛を藁焼きでお出ししています。</p>
-<div class="block">
-<article class="dish"><figure class="ph4">{img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ")}</figure>
-<div class="pair">
-<div><p class="no">かつお</p><h3>枕崎産かつおの、藁焼きたたき</h3>
-<p>表面は香ばしく、中は生のまま。薬味を添えてお出しします。</p>
-<p class="price">藁焼きカツオのたたき <span class="num">1,078円</span></p></div>
-<div><p class="no">熟成牛</p><h3>30日熟成の国産牛を、赤身とロースで</h3>
-<p>赤身とロースを藁焼きにして、ひと皿に盛り合わせます。</p>
-<p class="price">食べ比べ <span class="num">3,960円</span>　赤身・ロース 各 <span class="num">2,728円</span></p></div>
-</div></article>
-</div>
-<p class="more"><a class="link" href="/warayaki/">藁焼きについて</a></p>
-</div></section>
-
-<section class="sec tone" id="meibutsu"><div class="wrap">
-<h2>鹿児島の郷土料理</h2>
-<p class="intro">旅行や出張で鹿児島に来た方が、食べておきたいと思う料理を一軒で。</p>
-<div class="trio block">
-<article><figure class="ph4">{img("torisashi", "薩摩地鶏の刺身と炭火のたたき")}</figure><h3>薩摩地鶏の刺身</h3><p>朝引きの地鶏を刺身と炭火のたたきで。甘い九州の醤油と生姜を添えます。</p><p class="price num">1,078円</p></article>
-<article><figure class="ph4">{img("kakuni", "黒豚の角煮")}</figure><h3>黒豚の角煮としゃぶしゃぶ</h3><p>黒豚は角煮、しゃぶしゃぶ、軟骨の味噌煮、溶岩焼きで。</p><p class="price num">角煮 1,078円　しゃぶしゃぶ 2,178円</p></article>
-<article><figure class="ph4">{img("satsumaage", "さつま揚げの盛り合わせ")}</figure><h3>さつま揚げ、きびなご</h3><p>きびなごはお造りとフライで。締めはさつまうどん、甘味は「しろくま」。</p><p class="price num">各 1,078円</p></article>
-</div>
-<p class="more"><a class="link" href="/menu/">お品書きを見る</a></p>
-</div></section>
+<section class="miryoku" id="miryoku">
+<h2 class="tate-h">三島畜産の魅力</h2>
+{mi("l", img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ", sizes="100vw"), ["わらの火で焼く、", "枕崎のかつおと熟成牛"], "藁焼きについて", "/warayaki/",
+    "藁焼きは、燃え上がるわらの炎で表面を焼き、わらの香ばしさをまとわせる調理法です。枕崎産のかつおはたたきに、30日熟成の国産牛は赤身とロースの食べ比べで。",
+    '藁焼きカツオのたたき <span class="num">1,078円</span>　熟成牛の食べ比べ <span class="num">3,960円</span>')}
+{mi("r", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes="100vw"), ["薩摩地鶏、黒豚、きびなご。", "鹿児島の郷土料理を一軒で"], "お品書き", "/menu/",
+    "朝引きの薩摩地鶏は刺身と炭火のたたきで。黒豚は角煮としゃぶしゃぶ、きびなごはお造りとフライ。さつま揚げ、さつまうどん、甘味の「しろくま」まであります。",
+    '地鶏の刺身 <span class="num">1,078円</span>　黒豚の角煮 <span class="num">1,078円</span>　黒豚しゃぶしゃぶ <span class="num">2,178円</span>')}
+{mi("l", img("sashimi", "本日のお造り三種盛り", sizes="100vw"), ["飲み放題付き、七つのコース", "3,500円から10,000円"], "コースを見る", "/course/",
+    "どのコースにも2.5時間の飲み放題が付き、鍋なし・鍋ありを選べます。8,000円と10,000円のコースは、お一人ずつ盛り付けてお出しします。価格はすべて税込です。")}
+{mi("r", '<div class="duo">' + img("room4", "掘りごたつの個室") + img("room2", "ご宴会用の掘りごたつ席") + '</div>', ["全150席、掘りごたつの個室", "お二人から150名様まで"], "部屋を見る", "/private-room/",
+    "席はすべて掘りごたつの個室で、足を伸ばして座れます。2名・4名・6名・8名・10名用の部屋があり、着席で最大150名様のご宴会や貸切もお受けします。", cls="rooms")}
+{mi("l", '<div class="lines" aria-hidden="true"></div>', ["鹿児島中央駅から", "歩いて3分"], "アクセス", "/access/",
+    "JR鹿児島中央駅から徒歩約3分、市電の高見橋電停からも徒歩約3分。新幹線の前後や、駅周辺にお泊まりの夜にも寄れます。毎日16時から24時まで営業しています。", cls="plain")}
+</section>
 
 <section class="sec" id="course"><div class="wrap">
 <div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>
@@ -243,18 +224,6 @@ def top():
 <div><dt>ノンアルコール</dt><dd>ノンアルコールカクテル13種とソフトドリンク。</dd></div>
 </dl>
 <p class="more"><a class="link" href="/course/">飲み放題の内容を見る</a></p>
-</div></section>
-
-<section class="sec tone" id="room"><div class="wrap room">
-<div class="roomph"><figure>{img("room4", "掘りごたつの個室")}</figure><figure>{img("room2", "ご宴会用の掘りごたつ席")}</figure><p class="cap">掘りごたつの個室と、ご宴会の席</p></div>
-<div><h2>全席、掘りごたつの個室</h2>
-<p class="intro">足を伸ばして座れます。全150席、2名様から着席で最大150名様までお受けします。</p>
-<div class="rows block" style="margin-top:56px">
-<div><h3>2〜6名様</h3><p>接待や会食、ご家族でのお食事、旅行中の夕食に。</p></div>
-<div><h3>8名様・10名様</h3><p>部署の飲み会、歓送迎会、同窓会に。</p></div>
-<div><h3>それ以上・貸切</h3><p>着席で最大150名様まで。請求書払いもご相談いただけます。</p></div>
-</div>
-<p class="more"><a class="link" href="/private-room/">個室・宴会について</a></p></div>
 </div></section>
 
 <section class="sec" id="access"><div class="wrap two">
