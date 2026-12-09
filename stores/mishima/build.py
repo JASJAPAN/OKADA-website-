@@ -8,15 +8,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f'{n:,}<small>円（税込）</small>'
-NAV = [("", "トップ"), ("warayaki/", "藁焼き"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("access/", "アクセス"), ("faq/", "よくある質問")]
+NAV = [("", "トップ"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("warayaki/", "藁焼き"), ("access/", "アクセス"), ("faq/", "よくある質問")]
 LANGS = [("ja", "", "日本語")] + [(v["code"], v["path"], v["label"]) for v in intl.L.values()]
 HREF = {"ja": "ja", "ko": "ko", "en": "en", "zh-Hant": "zh-Hant", "zh-Hans": "zh-Hans"}
 ALT_ALL = [(HREF[c], p) for c, p, _ in LANGS] + [("x-default", "")]
 TITLES = dict(NAV)
 
 
-SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。わらの火で焼く枕崎産かつおのたたきと30日熟成の国産牛、薩摩地鶏の刺身、"
-           "黒豚のしゃぶしゃぶと角煮、釜飯など、鹿児島の郷土料理をお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。"
+SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。朝引きの薩摩地鶏、かごしま黒豚、枕崎産のかつお、錦江湾の魚、きびなご、さつま揚げ。"
+           "鹿児島の地のものを、刺身、たたき、しゃぶしゃぶ、角煮でお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。"
            "営業は毎日16時から24時、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
 
 
@@ -30,7 +30,7 @@ def restaurant_ld(lang="ja"):
          "hasMap": MAP,
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-         "servesCuisine": ["鹿児島郷土料理", "居酒屋", "藁焼き", "黒豚しゃぶしゃぶ", "地鶏料理", "釜飯"],
+         "servesCuisine": ["鹿児島郷土料理", "居酒屋", "地鶏料理", "黒豚しゃぶしゃぶ", "藁焼き", "釜飯"],
          "priceRange": "¥3,000〜¥10,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
          "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
          "maximumAttendeeCapacity": 150,
@@ -167,18 +167,17 @@ def top():
         return (f'<li><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
-    def mi(side, photo, lines, btn, href, text, price="", cls=""):
-        lab = "".join(f"<span>{l}</span>" for l in lines)
+    def ji(side, photo, kind, lines, text, price, btn, href):
+        th = "".join(f"<span>{l}</span>" for l in lines)
         pr = f'<p class="price">{price}</p>' if price else ""
-        return (f'<article class="mi {side} {cls}"><div class="shot">{photo}<h3 class="lab">{lab}</h3>'
-                f'<a class="vbtn" href="{href}">{btn}</a></div>'
-                f'<div class="wrap"><p>{text}</p>{pr}</div></article>')
+        return (f'<article class="ji {side}"><figure>{photo}</figure><div class="tx"><h3 class="th">{th}</h3>'
+                f'<div class="bd"><p class="kind">{kind}</p><p>{text}</p>{pr}<p class="more"><a class="link" href="{href}">{btn}</a></p></div></div></article>')
     body = f"""<section class="hero tate">
-{img("katsuo", "わらの火で焼いた枕崎産かつおのたたき", eager=True, sizes="100vw")}
+{img("katsuo", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
-<div class="tt"><p class="copy"><span>藁火と、</span><span>鹿児島の郷土料理。</span></p>
-<p class="sub2">鹿児島中央駅 徒歩三分<i></i>全席 掘りごたつの個室</p></div>
+<p class="copy"><span>愛する鹿児島の、</span><span>地のものを。</span></p>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
+<p class="facts"><span>鹿児島中央駅 徒歩3分</span><span>全席 掘りごたつの個室</span><span class="num">16:00〜24:00</span></p>
 <p class="herotel"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div></section>
 
@@ -187,20 +186,23 @@ def top():
 <p class="summary">{SUMMARY}</p>
 </div></section>
 
-<section class="miryoku" id="miryoku">
-<h2 class="tate-h">三島畜産の魅力</h2>
-{mi("l", img("warayaki", "30日熟成国産牛の藁焼き 赤身とロースの食べ比べ", sizes="100vw"), ["わらの火で焼く、", "枕崎のかつおと熟成牛"], "藁焼きについて", "/warayaki/",
-    "藁焼きは、燃え上がるわらの炎で表面を焼き、わらの香ばしさをまとわせる調理法です。枕崎産のかつおはたたきに、30日熟成の国産牛は赤身とロースの食べ比べで。",
-    '藁焼きカツオのたたき <span class="num">1,078円</span>　熟成牛の食べ比べ <span class="num">3,960円</span>')}
-{mi("r", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes="100vw"), ["薩摩地鶏、黒豚、きびなご。", "鹿児島の郷土料理を一軒で"], "お品書き", "/menu/",
-    "朝引きの薩摩地鶏は刺身と炭火のたたきで。黒豚は角煮としゃぶしゃぶ、きびなごはお造りとフライ。さつま揚げ、さつまうどん、甘味の「しろくま」まであります。",
-    '地鶏の刺身 <span class="num">1,078円</span>　黒豚の角煮 <span class="num">1,078円</span>　黒豚しゃぶしゃぶ <span class="num">2,178円</span>')}
-{mi("l", img("sashimi", "本日のお造り三種盛り", sizes="100vw"), ["飲み放題付き、七つのコース", "3,500円から10,000円"], "コースを見る", "/course/",
-    "どのコースにも2.5時間の飲み放題が付き、鍋なし・鍋ありを選べます。8,000円と10,000円のコースは、お一人ずつ盛り付けてお出しします。価格はすべて税込です。")}
-{mi("r", '<div class="duo">' + img("room4", "掘りごたつの個室") + img("room2", "ご宴会用の掘りごたつ席") + '</div>', ["全150席、掘りごたつの個室", "お二人から150名様まで"], "部屋を見る", "/private-room/",
-    "席はすべて掘りごたつの個室で、足を伸ばして座れます。2名・4名・6名・8名・10名用の部屋があり、着席で最大150名様のご宴会や貸切もお受けします。", cls="rooms")}
-{mi("l", '<div class="lines" aria-hidden="true"></div>', ["鹿児島中央駅から", "歩いて3分"], "アクセス", "/access/",
-    "JR鹿児島中央駅から徒歩約3分、市電の高見橋電停からも徒歩約3分。新幹線の前後や、駅周辺にお泊まりの夜にも寄れます。毎日16時から24時まで営業しています。", cls="plain")}
+<section class="jimono" id="jimono">
+<h2 class="tate-h">鹿児島の、地のもの。</h2>
+{ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes="(max-width:860px) 100vw, 58vw"), "薩摩地鶏", ["朝引きの薩摩地鶏を、", "刺身と炭火のたたきで。"],
+    "鹿児島で鶏の刺身は、ふだんの食卓にも上る郷土の味です。甘い九州の醤油と生姜を添えてお出しします。",
+    '薩摩地鶏の刺身 <span class="num">1,078円</span>', "お品書きを見る", "/menu/")}
+{ji("r", img("kakuni", "かごしま黒豚の角煮", sizes="(max-width:860px) 100vw, 58vw"), "かごしま黒豚", ["かごしま黒豚は、", "角煮としゃぶしゃぶで。"],
+    "黒豚は角煮、鰹だしのしゃぶしゃぶ、軟骨の味噌煮、溶岩焼きで。鍋ありのコースでも黒豚しゃぶしゃぶを選べます。",
+    '黒豚の角煮 <span class="num">1,078円</span>　黒豚しゃぶしゃぶ <span class="num">2,178円</span>', "お品書きを見る", "/menu/")}
+{ji("l", img("sashimi", "本日のお造り三種盛り", sizes="(max-width:860px) 100vw, 58vw"), "鹿児島の海", ["枕崎のかつお、", "錦江湾の魚、きびなご。"],
+    "かつおの町・枕崎のかつおは、わらの火で焼いたたたきに。きびなごはお造りとフライで。お造りはその日の魚を盛り合わせます。",
+    '藁焼きカツオのたたき <span class="num">1,078円</span>　きびなご <span class="num">1,078円</span>', "藁焼きについて", "/warayaki/")}
+{ji("r", img("satsumaage", "さつま揚げの盛り合わせ", sizes="(max-width:860px) 100vw, 58vw"), "締めと甘味", ["さつま揚げ、さつまうどん。", "甘味は、しろくま。"],
+    "揚げたてのさつま揚げ、締めのさつまうどん、鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
+    '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/")}
+{ji("l", '<div class="duo">' + img("room4", "掘りごたつの個室") + img("room2", "ご宴会用の掘りごたつ席") + '</div>', "席", ["掘りごたつの個室で、", "足を伸ばして。"],
+    "全150席、すべてが掘りごたつの個室です。お二人の食事から、着席150名様のご宴会・貸切まで。鹿児島中央駅から歩いて約3分です。",
+    "", "個室・宴会について", "/private-room/")}
 </section>
 
 <section class="sec" id="course"><div class="wrap">
@@ -215,7 +217,7 @@ def top():
 </div></section>
 
 <section class="sec" id="drink"><div class="wrap">
-<h2>お飲み物</h2>
+<h2>鹿児島の焼酎</h2>
 <p class="intro">鹿児島の芋焼酎と、屋久島たんかん・桜島小みかんのご当地サワー。コースには2.5時間の飲み放題が付きます。</p>
 <dl class="dl2 block">
 <div><dt>焼酎</dt><dd>白露、黒伊佐錦、南之方。ロック・水割り・ソーダ割り・お湯割りで。</dd></div>
@@ -247,8 +249,8 @@ def top():
 <p class="more"><a class="link" href="/faq/">質問をすべて見る</a></p></div>
 </div></section>
 {closing()}"""
-    return page("", f"鹿児島中央駅 徒歩3分の個室居酒屋｜{NAME}【藁焼き・鹿児島郷土料理】",
-                "JR鹿児島中央駅から徒歩約3分の個室居酒屋。わらの火で焼くかつおと熟成牛、薩摩地鶏の刺身、黒豚しゃぶしゃぶなど鹿児島の郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
+    return page("", f"鹿児島中央駅 徒歩3分の個室居酒屋｜{NAME}【薩摩地鶏・黒豚・鹿児島郷土料理】",
+                "JR鹿児島中央駅から徒歩約3分の個室居酒屋。薩摩地鶏の刺身、かごしま黒豚のしゃぶしゃぶと角煮、枕崎産かつお、きびなご、さつま揚げなど鹿児島の地のものと郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
                 body, [restaurant_ld()], alt=ALT_ALL)
 
 
