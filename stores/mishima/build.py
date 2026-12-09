@@ -173,7 +173,7 @@ def top():
         return (f'<article class="ji {side}"><figure>{photo}</figure><div class="tx"><h3 class="th">{th}</h3>'
                 f'<div class="bd"><p class="kind">{kind}</p><p>{text}</p>{pr}<p class="more"><a class="link" href="{href}">{btn}</a></p></div></div></article>')
     body = f"""<section class="hero tate">
-{img("katsuo", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
+{img("tataki", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
 <p class="copy"><span>愛する鹿児島の、</span><span>地のものを。</span></p>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
@@ -191,19 +191,27 @@ def top():
 {ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes="(max-width:860px) 100vw, 58vw"), "薩摩地鶏", ["朝引きの薩摩地鶏を、", "刺身と炭火のたたきで。"],
     "鹿児島で鶏の刺身は、ふだんの食卓にも上る郷土の味です。甘い九州の醤油と生姜を添えてお出しします。",
     '薩摩地鶏の刺身 <span class="num">1,078円</span>', "お品書きを見る", "/menu/")}
-{ji("r", img("kakuni", "かごしま黒豚の角煮", sizes="(max-width:860px) 100vw, 58vw"), "かごしま黒豚", ["かごしま黒豚は、", "角煮としゃぶしゃぶで。"],
-    "黒豚は角煮、鰹だしのしゃぶしゃぶ、軟骨の味噌煮、溶岩焼きで。鍋ありのコースでも黒豚しゃぶしゃぶを選べます。",
+{ji("r", img("gyoza", "黒豚焼き餃子", sizes="(max-width:860px) 100vw, 58vw"), "かごしま黒豚", ["かごしま黒豚は、", "角煮、しゃぶしゃぶ、餃子で。"],
+    "黒豚は角煮、鰹だしのしゃぶしゃぶ、軟骨の味噌煮、溶岩焼き、焼き餃子で。鍋ありのコースでも黒豚しゃぶしゃぶを選べます。",
     '黒豚の角煮 <span class="num">1,078円</span>　黒豚しゃぶしゃぶ <span class="num">2,178円</span>', "お品書きを見る", "/menu/")}
-{ji("l", img("sashimi", "本日のお造り三種盛り", sizes="(max-width:860px) 100vw, 58vw"), "鹿児島の海", ["枕崎のかつお、", "錦江湾の魚、きびなご。"],
+{ji("l", img("kibifry", "きびなごのフライ", sizes="(max-width:860px) 100vw, 58vw"), "鹿児島の海", ["枕崎のかつお、", "錦江湾の魚、きびなご。"],
     "かつおの町・枕崎のかつおは、わらの火で焼いたたたきに。きびなごはお造りとフライで。お造りはその日の魚を盛り合わせます。",
     '藁焼きカツオのたたき <span class="num">1,078円</span>　きびなご <span class="num">1,078円</span>', "藁焼きについて", "/warayaki/")}
-{ji("r", img("satsumaage", "さつま揚げの盛り合わせ", sizes="(max-width:860px) 100vw, 58vw"), "締めと甘味", ["さつま揚げ、さつまうどん。", "甘味は、しろくま。"],
+{ji("r", img("shirokuma", "鹿児島のかき氷 しろくま", sizes="(max-width:860px) 100vw, 58vw"), "締めと甘味", ["さつま揚げ、さつまうどん。", "甘味は、しろくま。"],
     "揚げたてのさつま揚げ、締めのさつまうどん、鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
     '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/")}
-{ji("l", '<div class="duo">' + img("room4", "掘りごたつの個室") + img("room2", "ご宴会用の掘りごたつ席") + '</div>', "席", ["掘りごたつの個室で、", "足を伸ばして。"],
-    "全150席、すべてが掘りごたつの個室です。お二人の食事から、着席150名様のご宴会・貸切まで。鹿児島中央駅から歩いて約3分です。",
-    "", "個室・宴会について", "/private-room/")}
 </section>
+
+<section class="sec tone seki" id="room"><div class="wrap">
+<h2 class="tate-h">掘りごたつの個室。</h2>
+<p class="big">全150席、すべてが個室です。<br>お二人の食事から、着席150名様のご宴会まで。</p>
+<div class="rows block">
+<div><h3>2〜6名様</h3><p>接待や会食、ご家族でのお食事、旅行中の夕食に。</p></div>
+<div><h3>8名様・10名様</h3><p>部署の飲み会、歓送迎会、同窓会に。</p></div>
+<div><h3>それ以上・貸切</h3><p>着席で最大150名様まで。請求書払いもご相談いただけます。</p></div>
+</div>
+<p class="more"><a class="link" href="/private-room/">個室・宴会について</a></p>
+</div></section>
 
 <section class="sec" id="course"><div class="wrap">
 <div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>

@@ -362,3 +362,8 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .ji .bd .price{margin-top:18px;font-size:13px;line-height:2;color:var(--soft)}
 .ji .bd .more{margin-top:30px}
 @media(max-width:860px){.jimono{padding:84px 0 20px}.tate-h{font-size:21px;margin-bottom:70px}.ji,.ji.r{grid-template-columns:1fr;margin-bottom:96px}.ji.r figure{order:0}.ji .tx{padding:40px 24px 0;gap:26px;justify-content:space-between}.ji .th{font-size:21px;letter-spacing:.2em;line-height:1.9}.ji .th span+span{margin-top:1.6em}.ji .bd{max-width:none;flex:1}}
+
+.seki .tate-h{margin-bottom:64px}
+.seki .big{text-align:center;font-family:var(--f-min);font-size:clamp(18px,2vw,24px);letter-spacing:.16em;line-height:2.2}
+.seki .rows{margin-top:72px}
+.seki .more{text-align:center}
