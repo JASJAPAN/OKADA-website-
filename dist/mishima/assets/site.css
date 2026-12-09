@@ -526,3 +526,8 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-intro .baa{margin:-1.2em auto 3.4em;width:300px;max-width:62vw;padding:10px 10px 12px;background:#fbf7ee;box-shadow:0 10px 30px rgba(60,40,20,.18);transform:rotate(-1.5deg)}
 .story-intro .baa img{display:block;width:100%;height:auto}
 @media(max-width:860px){.story-intro::before{background-image:url(img/inaka-1000.jpg);height:70vw}.story-intro{padding-bottom:62vw}}
+/* v13: ばあさまの写真は、ぼかして淡く背景に溶かす（目立たせない） */
+.story-intro .wrap{position:relative}
+.story-intro .baa{position:absolute;z-index:-1;left:50%;top:40px;width:460px;max-width:80vw;margin:0;padding:0;background:none;box-shadow:none;transform:translateX(-50%);pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
+.story-intro .baa img{filter:blur(3px) sepia(.6) saturate(.7);opacity:.2}
