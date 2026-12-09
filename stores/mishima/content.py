@@ -191,3 +191,7 @@ COURSE_IMG = {"fuyuyoi": "tataki", "fuyukaze": "kibifry", "fuyuutage": "torisash
               "irodori": "warayaki", "kaori": "sashimi", "kiwami": "katsuo"}
 
 WAGYU_URL = "https://www.pref.kagoshima.jp/ag07/ouen/561.html"   # 鹿児島県「和牛日本一鹿児島応援店」三島畜産 鹿児島中央駅店のページ
+
+VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",
+          "abc7e38352a30fa879e2e6afcb4e250c.txt": "abc7e38352a30fa879e2e6afcb4e250c"}   # Google の所有確認と IndexNow の鍵（消すと確認が外れる）
+INDEXNOW_KEY = "abc7e38352a30fa879e2e6afcb4e250c"

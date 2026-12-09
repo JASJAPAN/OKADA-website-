@@ -709,6 +709,8 @@ def main():
     lp = {p for _, p in ALT_ALL}
     sm = "".join(f"<url><loc>{SITE_URL}/{p}</loc><lastmod>{today}</lastmod>{xl if p in lp else ''}</url>" for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
+    for name, body in VERIFY.items():   # 検索エンジンの所有確認ファイル
+        open(os.path.join(OUT, name), "w", encoding="utf-8").write(body)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print("built", len(pages), "pages →", os.path.normpath(OUT))
 
