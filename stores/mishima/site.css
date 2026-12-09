@@ -452,3 +452,35 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .two .kataru+h2::before{display:none}
 @media(max-width:860px){.ima p:not(.kataru){font-size:15.5px;letter-spacing:.06em;line-height:2.3}}
 @media(max-width:560px){.ima p:not(.kataru) br{display:none}.ima p:not(.kataru){text-align:left;line-height:2.4}}
+
+/* v12: 掲載媒体、コースの写真、お知らせ */
+.ft-media{margin-top:26px;font-size:12.5px;line-height:2.2}
+.ft-media>span{display:block;opacity:.6;letter-spacing:.08em}
+.ft-media a{display:inline-flex;align-items:center;gap:8px;margin:6px 18px 6px 0;text-decoration:none;color:inherit;white-space:nowrap}
+.ft-media img{width:28px;height:28px;border-radius:6px;flex:none}
+.cimg{margin:0;overflow:hidden;background:#100e0c}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.occs li{grid-template-columns:200px 9em 1fr auto;align-items:center}
+.occs .cimg{aspect-ratio:4/3}
+.prices li{grid-template-columns:150px 8em 1fr;align-items:center}
+.prices .cimg{aspect-ratio:4/3}
+@media(max-width:860px){.occs li,.prices li{grid-template-columns:1fr}.occs .cimg,.prices .cimg{aspect-ratio:16/9;margin-bottom:14px}}
+.news{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:8em 4.5em 1fr;gap:10px 22px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-2)}
+.news time{font-size:13px;color:var(--soft);letter-spacing:.08em}
+.news .tag{font-size:11.5px;letter-spacing:.14em;color:var(--wara);border:1px solid rgba(194,163,107,.6);text-align:center;padding:1px 0}
+.news p{margin:0;font-size:14.5px;line-height:2}
+@media(max-width:700px){.news li{grid-template-columns:auto auto 1fr}.news p{grid-column:1/-1}}
+.bar a:first-child{font-size:12.5px}
+/* トップの用途別コースはカードに */
+.prices.occs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:0;margin-top:56px}
+.prices.occs li{display:flex;flex-direction:column;gap:0;padding:0;border:0;align-items:stretch}
+.prices.occs .cimg{aspect-ratio:4/3;margin-bottom:22px}
+.prices.occs .occ{font-size:12.5px;letter-spacing:.22em;color:var(--wara);margin:0 0 6px}
+.prices.occs h3{font-family:var(--f-min);font-weight:400;font-size:20px}
+.prices.occs p{margin-top:10px;font-size:14px;line-height:2}
+.prices.occs .pp{order:5;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+@media(max-width:860px){.prices.occs{grid-template-columns:1fr;gap:56px}}
+.prices.occs .pp{font-size:30px;text-align:left}
+.closing .netbtn{display:inline-block;margin-top:30px;padding:12px 34px;border:1px solid var(--wara);color:var(--wara);text-decoration:none;letter-spacing:.2em;font-size:14px}
+.closing .netbtn:hover,.closing .netbtn:focus-visible{background:var(--wara);color:#171411}

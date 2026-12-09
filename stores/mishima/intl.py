@@ -30,7 +30,7 @@ L["ko"] = dict(
   ("주문", "코스는 예약이 필요합니다. 예약 없이 오신 경우에는 단품으로 주문하시면 됩니다.")],
  h_card="직원에게 보여 주세요", card_intro="아래 일본어 문장을 직원에게 보여 주시면 됩니다.",
  h_raw="날것 요리 안내", raw="닭 사시미, 가다랑어 타타키, 말고기 사시미, 생선회는 날것 또는 겉만 익힌 요리입니다. 익힌 요리만 원하시면 직원에게 말씀해 주세요. 가쿠니, 사쓰마아게, 치킨난반, 샤브샤브, 솥밥은 익힌 요리입니다.",
- h_info="매장 정보", info=[("영업시간", "매일 16:00~24:00 (주문 마감: 요리 23:00, 음료 23:30)"), ("휴무", "정기 휴무 없음. 연말연시 영업은 전화로 확인해 주세요."),
+ h_info="매장 정보", info=[("영업시간", "16:00~24:00 (주문 마감: 요리 23:00, 음료 23:30)"), ("휴무", "12월 31일, 1월 1일 휴무. 그 외에는 매일 영업합니다."),
   ("주소", "鹿児島県鹿児島市中央町7-1 地下1階 (가고시마시 주오초 7-1, 지하 1층)"), ("찾아오시는 길", "JR 가고시마 중앙역에서 도보 약 3분. 노면전차 다카미바시 정류장에서 도보 약 3분."),
   ("좌석", "150석, 전 좌석 개인실(개별 룸). 호리고타쓰(바닥 일부가 낮게 파여 있어 다리를 편하게 내릴 수 있는 좌식 테이블)입니다. 2명부터."), ("결제", "현금, 신용카드(VISA, Mastercard, JCB, AMEX, Diners, Discover, UnionPay), Alipay, WeChat Pay, PayPay, 교통계 IC카드"),
   ("흡연", "분연 (흡연 공간 있음)"), ("어린이", "어린이 동반 가능"), ("주차", "전용 주차장 없음 (주변 코인 주차장 이용)")],
@@ -42,7 +42,7 @@ L["ko"] = dict(
   ("한국어 메뉴가 있나요?", "한국어 메뉴판은 없습니다. 영어가 함께 적힌 메뉴판이 있으며, 이 페이지에 대표 메뉴와 가격을 한국어로 적어 두었습니다."),
   ("카드나 간편결제를 쓸 수 있나요?", "신용카드, Alipay, WeChat Pay, PayPay, 교통계 IC카드를 사용할 수 있습니다."),
   ("닭 사시미는 날것인가요?", "네. 사시미는 날것이고 타타키는 겉만 익힌 요리입니다. 익힌 요리만 원하시면 가쿠니, 사쓰마아게, 치킨난반, 샤브샤브를 추천합니다."),
-  ("몇 시까지 영업하나요?", "매일 16:00부터 24:00까지입니다. 요리 주문은 23:00, 음료 주문은 23:30까지입니다.")],
+  ("몇 시까지 영업하나요?", "16:00부터 24:00까지입니다(12월 31일, 1월 1일 휴무). 요리 주문은 23:00, 음료 주문은 23:30까지입니다.")],
  map="Google 지도에서 열기", ja_site="일본어 사이트 (전체 메뉴)")
 
 L["en"] = dict(
@@ -70,7 +70,7 @@ L["en"] = dict(
   ("Ordering", "Courses need a reservation. If you walk in, please order à la carte.")],
  h_card="Show this to the staff", card_intro="You can show these Japanese sentences to the staff.",
  h_raw="About raw dishes", raw="Chicken sashimi, bonito tataki, horse sashimi and fish sashimi are raw or only lightly seared. If you prefer cooked dishes only, please tell the staff. Kakuni, satsuma-age, chicken nanban, shabu-shabu and pot rice are cooked.",
- h_info="Hours and access", info=[("Hours", "Daily 16:00–24:00 (last order: food 23:00, drinks 23:30)"), ("Closed", "No regular closing day. Please call about the New Year period."),
+ h_info="Hours and access", info=[("Hours", "16:00–24:00 (last order: food 23:00, drinks 23:30)"), ("Closed", "Closed December 31 and January 1. Open every other day."),
   ("Address", "B1F, 7-1 Chuo-cho, Kagoshima City, Kagoshima 890-0053 (鹿児島県鹿児島市中央町7-1 地下1階)"), ("Access", "About 3 minutes on foot from JR Kagoshima-Chuo Station (Shinkansen). About 3 minutes from Takamibashi tram stop."),
   ("Seats", "150, all in private rooms with sunken seating. From two guests."), ("Payment", "Cash; Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay; Alipay, WeChat Pay, PayPay; transit IC cards"),
   ("Smoking", "Separate smoking area"), ("Children", "Welcome"), ("Parking", "None. Coin-operated car parks are nearby.")],
@@ -82,7 +82,7 @@ L["en"] = dict(
   ("Is there an English menu?", "Yes. A menu book with English is available in the restaurant."),
   ("Can I pay by card?", "Yes. Major credit cards, Alipay, WeChat Pay, PayPay and transit IC cards are accepted."),
   ("Is the chicken sashimi raw?", "Yes. Sashimi is raw and tataki is seared on the outside only. For cooked dishes, try kakuni, satsuma-age, chicken nanban or shabu-shabu."),
-  ("What time do you close?", "We are open daily from 16:00 to 24:00. Last order is 23:00 for food and 23:30 for drinks.")],
+  ("What time do you close?", "We are open from 16:00 to 24:00 (closed December 31 and January 1). Last order is 23:00 for food and 23:30 for drinks.")],
  map="Open in Google Maps", ja_site="Japanese site (full menu)")
 
 L["zh-Hant"] = dict(
@@ -110,7 +110,7 @@ L["zh-Hant"] = dict(
   ("點餐", "套餐需事先預約。未預約來店時請單點。")],
  h_card="請出示給店員", card_intro="將下列日文出示給店員即可。",
  h_raw="關於生食料理", raw="雞肉刺身、鰹魚半敲燒、馬肉刺身、生魚片為生食或僅炙燒表面的料理。若只想吃熟食，請告知店員。角煮、薩摩炸魚餅、南蠻炸雞、涮涮鍋、釜飯為熟食。",
- h_info="店鋪資訊", info=[("營業時間", "每日16:00～24:00（最後點餐：料理23:00、飲料23:30）"), ("公休", "無固定公休。年底年初的營業請來電確認。"),
+ h_info="店鋪資訊", info=[("營業時間", "16:00～24:00（最後點餐：料理23:00、飲料23:30）"), ("公休", "12月31日、1月1日公休。其他日子每天營業。"),
   ("地址", "鹿児島県鹿児島市中央町7-1 地下1階（鹿兒島市中央町7-1 地下1樓）"), ("交通", "JR鹿兒島中央站步行約3分鐘。路面電車高見橋站步行約3分鐘。"),
   ("座位", "150席，全為下挖式座位的包廂。2位起。"), ("付款方式", "現金、信用卡（VISA、Mastercard、JCB、AMEX、Diners、Discover、銀聯）、支付寶、微信支付、PayPay、交通IC卡"),
   ("吸菸", "分菸（設有吸菸區）"), ("兒童", "可攜帶兒童"), ("停車場", "無專用停車場（請利用附近的投幣式停車場）")],
@@ -122,7 +122,7 @@ L["zh-Hant"] = dict(
   ("有中文菜單嗎？", "沒有中文菜單。店內有附英文的菜單，本頁以中文列出招牌料理與價格。"),
   ("可以刷卡或用行動支付嗎？", "可以使用信用卡、銀聯、支付寶、微信支付、PayPay、交通IC卡。"),
   ("雞肉刺身是生的嗎？", "是的。刺身為生食，半敲燒僅炙燒表面。想吃熟食的話，推薦角煮、薩摩炸魚餅、南蠻炸雞、涮涮鍋。"),
-  ("營業到幾點？", "每日16:00至24:00。料理最後點餐23:00，飲料23:30。")],
+  ("營業到幾點？", "16:00至24:00（12月31日、1月1日公休）。料理最後點餐23:00，飲料23:30。")],
  map="在Google地圖開啟", ja_site="日文網站（完整菜單）")
 
 # 簡体字は繁体字から変換して作る（ビルド時に opencc を使う。無ければ zh_cn_cache.json を読む）

@@ -17,7 +17,7 @@ TITLES = dict(NAV)
 
 SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。朝引きの薩摩地鶏、かごしま黒豚、枕崎産のかつお、錦江湾の魚、きびなご、さつま揚げ。"
            "鹿児島の地のものを、刺身、たたき、しゃぶしゃぶ、角煮でお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。個室しかない店なので、ご予約はすべて個室でのご案内（個室確約）です。"
-           "営業は毎日16時から24時、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
+           "営業は16時から24時（12月31日・1月1日休み）、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
 
 
 def restaurant_ld(lang="ja"):
@@ -28,8 +28,10 @@ def restaurant_ld(lang="ja"):
                      "streetAddress": "中央町7-1 地下1階", "addressCountry": "JP"},
          "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
          "hasMap": MAP,
+         "sameAs": [u for _, u in MEDIA],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
+        "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}],
          "servesCuisine": ["鹿児島郷土料理", "居酒屋", "地鶏料理", "黒豚しゃぶしゃぶ", "藁焼き", "釜飯"],
          "priceRange": "¥3,000〜¥10,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
          "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
@@ -74,10 +76,13 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
         bar = f'<a href="#dishes">{e(T["nav"][0])}</a><a class="main num" href="tel:{TEL_INTL}">{TEL}</a><a href="{MAP}" target="_blank" rel="noopener">Map</a>'
     else:
         home, brand = "/", "三島畜産<span>鹿児島中央駅店</span>"
-        foot_name, foot_lines = NAME, f'〒{ZIP} {ADDR}<br>電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a>　営業 {HOURS}（定休日なし）'
+        foot_name, foot_lines = NAME, f'〒{ZIP} {ADDR}<br>電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a>　営業 {HOURS}　定休日 {CLOSED}'
         foot_links = "".join(f'<a href="/{p}">{t}</a>' for p, t in NAV)
-        foot_small = f"正式な店名：{FULL}<br>運営：{OPERATOR}　価格はすべて税込です。内容は仕入れにより変わることがあります。"
-        bar = f'<a href="/course/">コース</a><a class="main num" href="tel:{TEL_INTL}">{TEL}</a><a href="/access/">アクセス</a>'
+        foot_small = f"{FULL}<br>料理写真はイメージです。価格はすべて税込です。内容は仕入れや季節で変わることがあります。"
+        bar = f'<a href="{NET_URL}" target="_blank" rel="noopener">ネットで予約</a><a class="main num" href="tel:{TEL_INTL}">電話で予約 {TEL}</a><a href="/access/">アクセス</a>'
+    media_html = ('<p class="ft-media"><span>同じ店の掲載ページ</span>' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u in MEDIA)
+        + f'<a href="{MAP}" target="_blank" rel="noopener"><span>Googleマップ</span></a></p>')
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -115,6 +120,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <p>{foot_lines}</p>
 <div class="links">{foot_links}</div>
 <div class="links langlinks">{langsw}</div>
+{media_html if not T else ""}
 <p><small>{foot_small}</small></p>
 </div></footer>
 <nav class="bar" aria-label="quick">
@@ -150,7 +156,7 @@ def price_rows(link=True):
         nm = f'<a href="/course/#{c["id"]}">{c["name"]}</a>' if link else c["name"]
         pop = ""
         note = "・" + c["note"] if c["note"] else ""
-        out += (f'<li><p class="pp num">{c["price"]:,}<small>円</small></p><div><h3>{nm}{pop}</h3>'
+        out += (f'<li><figure class="cimg">{img(COURSE_IMG[c["id"]], c["name"], sizes="(max-width:860px) 100vw, 20vw")}</figure><p class="pp num">{c["price"]:,}<small>円</small></p><div><h3>{nm}{pop}</h3>'
                 f'<p>{e(c["lead"])}</p><p class="sub">{c["count"]}・2.5時間飲み放題付き{note}</p></div></li>')
     return f'<ol class="prices">{out}</ol><p class="taxnote">価格はお一人様・税込です。どのコースも鍋なし・鍋ありを選べます。ご予約は2名様から。</p>'
 
@@ -160,8 +166,8 @@ def telbig(label="ご予約・お問い合わせ"):
 
 
 def closing():
-    return ('<section class="closing">' + img("warayaki", "") + '<div class="wrap"><h2>ご予約はお電話で</h2>'
-            '<p>毎日 16:00〜24:00　当日のご予約もお受けします</p>' + telbig("三島畜産 鹿児島中央駅店") + '</div></section>')
+    return ('<section class="closing">' + img("warayaki", "") + '<div class="wrap"><h2>ご予約</h2>'
+            '<p>16:00〜24:00（12月31日・1月1日休み）　当日のご予約もお受けします</p>' + telbig("三島畜産 鹿児島中央駅店") + f'<a class="netbtn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する（24時間受付）</a>' + '</div></section>')
 
 
 def top():
@@ -169,7 +175,7 @@ def top():
     pick = {c["price"]: c for c in COURSES}
     def occ(label, price, text):
         c = pick[price]
-        return (f'<li><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
+        return (f'<li><figure class="cimg">{img(COURSE_IMG[c["id"]], c["name"], sizes="(max-width:860px) 100vw, 30vw")}</figure><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
     def ji(side, photo, kind, lines, text, price, btn, href, no=""):
@@ -238,7 +244,7 @@ def top():
 <p>ばあさまの教えは、いまも残っておる。<br>ところは、JR鹿児島中央駅から歩いて約3分。<br>名を、三島畜産 鹿児島中央駅店という。</p>
 <p>朝引きの薩摩地鶏、かごしま黒豚、枕崎のかつお、<br>錦江湾の魚、きびなご、さつま揚げ。<br>鹿児島の地のものを、刺身、たたき、<br>しゃぶしゃぶ、角煮で出しておる。</p>
 <p>席は全部で150。<br>ひとつ残らず、掘りごたつの個室じゃ。<br>お二人から入れて、ご予約はどれも個室確約。</p>
-<p>店は毎日、16時から24時まで。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
+<p>店は16時から24時まで。<br>休みは12月31日と1月1日だけじゃ。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
 </div>
 <p class="herotel" style="margin-top:44px"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div></section>
@@ -268,6 +274,15 @@ def top():
 <p class="more"><a class="link" href="/course/">飲み放題の内容を見る</a></p>
 </div></section>
 
+<section class="sec" id="news"><div class="wrap">
+<p class="kataru">店からの、お知らせ。</p>
+<h2>お知らせ</h2>
+<ul class="news">
+<li><time datetime="2026-12-09" class="num">2026.12.09</time><span class="tag">休業</span><p>年末年始は、12月31日と1月1日をお休みします。12月26日から1月3日までは、コース料金がお一人様＋500円になります。</p></li>
+<li><time datetime="2026-12-09" class="num">2026.12.09</time><span class="tag">宴会</span><p>忘年会・新年会のご予約を承っています。全席個室で、2名様から着席150名様まで。お電話かネット予約でどうぞ。</p></li>
+</ul>
+</div></section>
+
 <section class="sec tone" id="blog"><div class="wrap">
 <p class="kataru">ばあさまの話の、あとがき。</p>
 <div class="head-row"><h2>三島だより</h2><a class="link" href="/blog/">記事をすべて見る</a></div>
@@ -281,7 +296,8 @@ def top():
 <div><dt>店名</dt><dd>{NAME}</dd></div>
 <div><dt>住所</dt><dd>〒{ZIP}<br>{ADDR}</dd></div>
 <div><dt>電話</dt><dd><a class="num" href="tel:{TEL_INTL}">{TEL}</a></dd></div>
-<div><dt>営業時間</dt><dd><span class="num">{HOURS}</span>（毎日）<br>ラストオーダー {LO}</dd></div>
+<div><dt>営業時間</dt><dd><span class="num">{HOURS}</span><br>ラストオーダー {LO}</dd></div>
+<div><dt>定休日</dt><dd>{CLOSED}</dd></div>
 <div><dt>行き方</dt><dd>JR鹿児島中央駅から徒歩約3分<br>市電 高見橋電停から徒歩約3分</dd></div>
 <div><dt>席</dt><dd>全150席（掘りごたつの個室）<br>ご宴会は2名様から着席150名様まで、貸切も承ります</dd></div>
 <div><dt>ご予算</dt><dd>コース <span class="num">3,500円〜10,000円</span>（税込・飲み放題付き）</dd></div>
@@ -554,8 +570,8 @@ def access():
 <div><dt>店名</dt><dd>{NAME}<br><span style="font-size:13.5px;color:var(--soft)">{FULL}</span></dd></div>
 <div><dt>住所</dt><dd>〒{ZIP}<br>{ADDR}</dd></div>
 <div><dt>電話</dt><dd><a class="num" href="tel:{TEL_INTL}">{TEL}</a></dd></div>
-<div><dt>営業時間</dt><dd><span class="num">{HOURS}</span>（毎日）<br>ラストオーダー {LO}</dd></div>
-<div><dt>定休日</dt><dd>なし<br>年末年始の営業はお電話でご確認ください。</dd></div>
+<div><dt>営業時間</dt><dd><span class="num">{HOURS}</span><br>ラストオーダー {LO}</dd></div>
+<div><dt>定休日</dt><dd>{CLOSED}（それ以外は毎日営業）</dd></div>
 <div><dt>席数</dt><dd>150席（掘りごたつ・個室）</dd></div>
 <div><dt>予算の目安</dt><dd>お一人様 3,000円〜4,000円</dd></div>
 <div><dt>喫煙</dt><dd>分煙（喫煙スペースあり）</dd></div>
@@ -657,6 +673,7 @@ def main():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "site.css"), os.path.join(OUT, "assets", "site.css"))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(OUT, "assets", "img"))
+    shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"))
     open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#171411"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#c2a36b" font-family="serif">三</text></svg>')
     import datetime
