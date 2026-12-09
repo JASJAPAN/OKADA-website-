@@ -510,3 +510,7 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-intro::before{opacity:.95}
 .story-intro::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.35) 16%,rgba(23,20,17,.12) 50%,rgba(23,20,17,.3) 82%,var(--bg) 100%)}
 .story-intro p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.85)}
+/* むかしむかしの背景を写真に（社長の写真：山のふもとの田んぼ） */
+.story-intro::before{background:url(img/inaka.jpg) center 70%/cover no-repeat;opacity:1}
+.story-intro::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.55) 14%,rgba(23,20,17,.4) 50%,rgba(23,20,17,.55) 84%,var(--bg) 100%)}
+@media(max-width:860px){.story-intro::before{background-image:url(img/inaka-1000.jpg);background-position:30% 70%}}
