@@ -45,6 +45,7 @@ def restaurant_ld(lang="ja"):
          "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
          "hasMap": MAP,
          "sameAs": [u for _, u in MEDIA],
+         "subjectOf": {"@type": "WebPage", "name": "和牛日本一鹿児島応援店 三島畜産 鹿児島中央駅店（鹿児島県）", "url": WAGYU_URL},
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
         "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}],
@@ -261,6 +262,12 @@ def top():
 <p>朝引きの薩摩地鶏、かごしま黒豚、枕崎のかつお、<br>錦江湾の魚、きびなご、さつま揚げ。<br>鹿児島の地のものを、刺身、たたき、<br>しゃぶしゃぶ、角煮で出しておる。</p>
 <p>席は全部で150。<br>ひとつ残らず、掘りごたつの個室じゃ。<br>お二人から入れて、ご予約はどれも個室確約。</p>
 <p>店は16時から24時まで。<br>休みは12月31日と1月1日だけじゃ。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
+<div class="ouen">
+<p class="ouen-k">鹿児島県　和牛日本一鹿児島応援店</p>
+<p class="ouen-t">鹿児島県からは、県産の和牛を<br>よう使う店として紹介されておる。<br>県産黒毛和牛は、溶岩焼きと肉寿司で。</p>
+<p class="ouen-p">鹿児島県産黒毛和牛の溶岩焼き <span class="num">{zei("2,398")}</span><br>黒毛和牛肉寿司 3貫 <span class="num">{zei("1,408")}</span></p>
+<p class="ouen-l"><a class="link" href="{WAGYU_URL}" target="_blank" rel="noopener">鹿児島県のページを見る</a></p>
+</div>
 </div>
 <p class="herotel" style="margin-top:44px"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div></section>
@@ -317,6 +324,7 @@ def top():
 <div><dt>行き方</dt><dd>JR鹿児島中央駅から徒歩約3分<br>市電 高見橋電停から徒歩約3分</dd></div>
 <div><dt>席</dt><dd>全150席（掘りごたつの個室）<br>ご宴会は2名様から着席150名様まで、貸切も承ります</dd></div>
 <div><dt>ご予算</dt><dd>コース <span class="num">3,500円〜10,000円</span>（税込・飲み放題付き）</dd></div>
+<div><dt>県の紹介</dt><dd><a href="{WAGYU_URL}" target="_blank" rel="noopener">和牛日本一鹿児島応援店</a>（鹿児島県）</dd></div>
 <div><dt>お支払い</dt><dd>現金、クレジットカード、交通系IC・電子マネー、QRコード決済</dd></div>
 <div><dt>喫煙</dt><dd>分煙（喫煙スペースあり）</dd></div>
 <div><dt>駐車場</dt><dd>なし（近くのコインパーキングをご利用ください）</dd></div>

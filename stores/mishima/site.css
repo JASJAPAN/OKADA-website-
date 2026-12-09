@@ -487,3 +487,14 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 /* 税込は小さく添える（南薩農場と同じ） */
 .zk{font-size:.74em;color:var(--soft);margin-left:3px;letter-spacing:.02em;font-family:var(--f-go);white-space:nowrap}
 .oshi .p .zk{display:block;text-align:right;margin-left:0;font-size:11.5px}
+
+/* 和牛日本一鹿児島応援店 */
+.ouen{max-width:560px;margin:10px auto 60px;padding:40px 28px 34px;border:1px solid rgba(194,163,107,.55);text-align:center;position:relative}
+.ouen::before,.ouen::after{content:"";position:absolute;left:50%;width:1px;height:26px;background:var(--wara);transform:translateX(-50%)}
+.ouen::before{top:-14px}.ouen::after{bottom:-14px}
+.ouen .ouen-k{font-family:var(--f-min);font-size:13px;letter-spacing:.3em;color:var(--wara);margin:0 0 22px}
+.ima .ouen .ouen-t{font-family:var(--f-min);font-size:clamp(16px,1.8vw,19px);letter-spacing:.14em;line-height:2.3;margin:0}
+.ima .ouen .ouen-p{font-family:var(--f-go);font-size:13px;letter-spacing:.04em;line-height:2;color:#bdb4a5;margin:18px 0 0}
+.ima .ouen .ouen-l{margin:20px 0 0;font-size:13px;line-height:1}
+@media(max-width:560px){.ima .ouen p br{display:inline}.ima .ouen .ouen-t{text-align:center}}
+@media(max-width:560px){.ima .ouen .ouen-t{font-size:15px;letter-spacing:.06em}.ouen{padding:34px 18px 30px}}
