@@ -25,6 +25,7 @@ def _last_updated(*names):
         d = ""
     return d or _JST_TODAY[:10]
 MENU_UPD = _last_updated("content.py")
+MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "食べログ": "tb", "ヒトサラ": "hs", "Retty": "rt", "Instagram": "ig"}
 PAGES = ["top", "course", "room"]
 BLOG_PAGES = ["blog"] + ["post-" + p["slug"] for p in POSTS + DIARY]
 PATH = {"top": "", "course": "course/", "room": "private-room/", "blog": "blog/"}
@@ -120,7 +121,7 @@ class R:
 <p class="name">炭炉庵</p><span class="lat">Sumiroan Tenmonkan</span>
 <p class="addr">{e(STORE["full"])}<br>{self.x(STORE["addr"])}<br>{TEL}</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
-<div class="media"><p class="media-h">{t("media_h")}</p><div class="media-l">{"".join(f'<a href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in MEDIA)}</div></div>
+<div class="media"><p class="media-h">{t("media_h")}</p><div class="media-l">{"".join(f'<a href="{u}" target="_blank" rel="noopener"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="30" height="30" loading="lazy"><span>{e(n)}</span></a>' for n, u in MEDIA)}</div></div>
 <p style="margin-top:30px">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick"><a class="main" data-cta="sticky" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
@@ -596,6 +597,7 @@ def build_site():
     os.makedirs(os.path.join(OUT, "assets", "img"))
     for f in ("site.css", "site.js"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
+    shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"), dirs_exist_ok=True)
     open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(FAVICON)
     for k in IMGS + ["og"]:
         shutil.copy(os.path.join(ROOT, "img", k + ".jpg"), os.path.join(OUT, "assets", "img", k + ".jpg"))

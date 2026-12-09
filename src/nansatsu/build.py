@@ -71,6 +71,8 @@ def header(page, lang="ja"):
 </div></header>'''
 
 
+MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "食べログ": "tb", "ヒトサラ": "hs", "Retty": "rt", "Instagram": "ig"}
+
 def footer(lang="ja"):
     if lang != "ja":
         i = GL.index(lang)
@@ -78,7 +80,7 @@ def footer(lang="ja"):
 <p lang="ja">〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL_INTL}</a></p><p class="ft-note">{e(G["foot"][i])}</p></div></footer>
 <nav class="bar"><a href="{MAP_URL}" target="_blank" rel="noopener">{e(G["map"][i])}</a><a class="go" href="tel:{TEL_INTL}">{e(G["call"][i])} {TEL}</a></nav>'''
     links = "".join(f'<a href="{url(p)}">{t}</a>' for p, t in NAV) + f'<a href="{url("top", "access")}">アクセス</a>'
-    media = "".join(f'<a href="{u}" target="_blank" rel="noopener me">{n}</a>' for n, u in MEDIA) + f'<a href="{MAP_URL}" target="_blank" rel="noopener">Googleマップ</a>'
+    media = "".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="30" height="30" loading="lazy"><span>{n}</span></a>' for n, u in MEDIA) + f'<a href="{MAP_URL}" target="_blank" rel="noopener">Googleマップ</a>'
     return f'''<footer class="ft"><div class="wrap">
 <p class="ft-name"><span class="mon" aria-hidden="true"></span>南薩農場 <small>鹿児島天文館店</small></p>
 <p class="ft-copy">鹿児島を、個室で食べる。</p>
@@ -654,6 +656,7 @@ def build():
     for f in ("site.css", "site.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
     shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(OUT, "assets", "fonts"))
+    shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"), dirs_exist_ok=True)
     pages = [("ja", p) for p in PATH] + [(l, "top") for l in GL]
     urls = []
     for lang, page in pages:

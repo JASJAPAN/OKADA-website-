@@ -445,3 +445,5 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .ft-media span{display:block;opacity:.6;letter-spacing:.08em}
 .ft-media a{margin-right:18px;text-decoration:underline;text-underline-offset:4px}
 .ft-media a{display:inline-block;white-space:nowrap}
+.ft-media a{display:inline-flex !important;align-items:center;gap:8px}.ft-media img{width:28px;height:28px;border-radius:6px;flex:none}
+.ft-media a span{display:inline;opacity:1;letter-spacing:.04em}.ft-media a{text-decoration:none;margin:6px 16px 6px 0;vertical-align:middle}

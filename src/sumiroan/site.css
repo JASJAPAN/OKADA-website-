@@ -676,3 +676,4 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .hero-copy>*:nth-child(1){animation-delay:.2s}.hero-copy>*:nth-child(2){animation-delay:.45s}.hero-copy>*:nth-child(3){animation-delay:.75s}.hero-copy>*:nth-child(4){animation-delay:1.05s}.hero-copy>*:nth-child(5){animation-delay:1.3s}.hero-copy>*:nth-child(6){animation-delay:1.5s}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero-media img.sl.on,.hero-media img.sl.out{animation:none}.hero-copy>*{opacity:1;transform:none;animation:none}}
+.ft .media-l a{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px}.ft .media-l img{width:30px;height:30px;border-radius:7px;flex:none}
