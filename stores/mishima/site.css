@@ -514,3 +514,15 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-intro::before{background:url(img/inaka.jpg) center 70%/cover no-repeat;opacity:1}
 .story-intro::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.55) 14%,rgba(23,20,17,.4) 50%,rgba(23,20,17,.55) 84%,var(--bg) 100%)}
 @media(max-width:860px){.story-intro::before{background-image:url(img/inaka-1000.jpg);background-position:30% 70%}}
+/* v12: 始まりを明るく。むかしむかしは昼の絵本のように（和紙色の地に墨の字、田んぼは自然な色） */
+.hero.tate::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(23,20,17,.1) 26%,rgba(23,20,17,0) 100%),rgba(18,15,12,.4)}
+.hero.tate .copy,.hero.tate .ai,.hero.tate h1{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 26px rgba(0,0,0,.55)}
+.story-intro{background:#efe6d3;color:#2b241c;padding-bottom:min(44vw,520px)}
+.story-intro::before{background:url(img/inaka.jpg) center 62%/100% auto no-repeat;background-position:center bottom;background-size:cover;inset:auto 0 0 0;height:min(56vw,680px);opacity:1;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%)}
+.story-intro::after{background:linear-gradient(180deg,var(--bg) 0,rgba(239,230,211,0) 140px),linear-gradient(0deg,var(--bg) 0,rgba(23,20,17,0) 90px)}
+.story-intro p{text-shadow:none;color:#2b241c}
+.story-intro .say{color:#8a3b1f}
+.story-intro .baa{margin:-1.2em auto 3.4em;width:300px;max-width:62vw;padding:10px 10px 12px;background:#fbf7ee;box-shadow:0 10px 30px rgba(60,40,20,.18);transform:rotate(-1.5deg)}
+.story-intro .baa img{display:block;width:100%;height:auto}
+@media(max-width:860px){.story-intro::before{background-image:url(img/inaka-1000.jpg);height:70vw}.story-intro{padding-bottom:62vw}}
