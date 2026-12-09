@@ -367,3 +367,36 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .seki .big{text-align:center;font-family:var(--f-min);font-size:clamp(18px,2vw,24px);letter-spacing:.16em;line-height:2.2}
 .seki .rows{margin-top:72px}
 .seki .more{text-align:center}
+
+/* v9: 個室・宴会の段、ブログ */
+.heya{padding-top:110px;background:var(--bg-2,#1d1a16)}
+.heya .ji{margin-bottom:110px}
+.heya .ji.r{grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+.heya .ji.r figure{max-width:560px;justify-self:end;width:100%}
+.heya .points{margin-top:0}
+.heya .points .v{min-height:2.4em}
+@media(max-width:860px){.heya{padding-top:76px}.heya .ji.r{grid-template-columns:1fr}.heya .ji.r figure{max-width:none}}
+.posts{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
+.posts a{display:block;text-decoration:none;color:inherit}
+.posts figure{margin:0 0 22px;aspect-ratio:3/2;overflow:hidden;background:#100e0c}
+.posts figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.posts a:hover figure img,.posts a:focus-visible figure img{transform:scale(1.03)}
+.posts .date{font-size:12.5px;letter-spacing:.16em;color:var(--wara)}
+.posts h3{font-family:var(--f-min);font-weight:400;font-size:18px;letter-spacing:.08em;line-height:1.8;margin-top:8px}
+.posts .lead2{font-size:13.5px;line-height:2;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.posts{grid-template-columns:1fr;gap:48px}}
+.art{padding:90px 0 110px}
+.art .wrap{max-width:760px}
+.art .date{font-size:13px;letter-spacing:.16em;color:var(--wara);margin-top:36px}
+.art h1{font-family:var(--f-min);font-weight:400;font-size:clamp(24px,3.2vw,34px);letter-spacing:.1em;line-height:1.8;margin-top:10px}
+.art .lead{margin-top:22px;color:#d8d0c2}
+.art figure{margin:48px 0;aspect-ratio:3/2;overflow:hidden}
+.art figure img{width:100%;height:100%;object-fit:cover}
+.art .txt p{margin-top:1.6em;line-height:2.25}
+.art .txt h2{font-family:var(--f-min);font-weight:400;font-size:21px;letter-spacing:.12em;margin-top:2.6em;padding-top:0}
+.art .txt h2::before{display:none}
+.art .back{margin-top:56px}
+.roomphotos{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:end;margin-bottom:90px}
+.roomphotos figure{margin:0}
+.roomphotos img{width:100%;height:auto;display:block}
+.roomphotos figcaption{font-size:12px;color:var(--soft);letter-spacing:.1em;margin-top:10px}

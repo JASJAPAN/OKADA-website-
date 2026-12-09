@@ -2,13 +2,13 @@
 """三島畜産 鹿児島中央駅店 サイトのビルド。  python3 build.py → ../../dist/mishima/"""
 import html, json, os, shutil
 from content import *
-import intl
+import intl, blog
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f'{n:,}<small>円（税込）</small>'
-NAV = [("", "トップ"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("warayaki/", "藁焼き"), ("access/", "アクセス"), ("faq/", "よくある質問")]
+NAV = [("", "トップ"), ("course/", "コース"), ("menu/", "お品書き"), ("private-room/", "個室・宴会"), ("warayaki/", "藁焼き"), ("blog/", "ブログ"), ("access/", "アクセス"), ("faq/", "よくある質問")]
 LANGS = [("ja", "", "日本語")] + [(v["code"], v["path"], v["label"]) for v in intl.L.values()]
 HREF = {"ja": "ja", "ko": "ko", "en": "en", "zh-Hant": "zh-Hant", "zh-Hans": "zh-Hans"}
 ALT_ALL = [(HREF[c], p) for c, p, _ in LANGS] + [("x-default", "")]
@@ -202,16 +202,22 @@ def top():
     '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/")}
 </section>
 
-<section class="sec tone seki" id="room"><div class="wrap">
-<h2 class="tate-h">掘りごたつの個室。</h2>
-<p class="big">全150席、すべてが個室です。<br>お二人の食事から、着席150名様のご宴会まで。</p>
-<div class="rows block">
-<div><h3>2〜6名様</h3><p>接待や会食、ご家族でのお食事、旅行中の夕食に。</p></div>
-<div><h3>8名様・10名様</h3><p>部署の飲み会、歓送迎会、同窓会に。</p></div>
-<div><h3>それ以上・貸切</h3><p>着席で最大150名様まで。請求書払いもご相談いただけます。</p></div>
-</div>
-<p class="more"><a class="link" href="/private-room/">個室・宴会について</a></p>
-</div></section>
+<section class="jimono heya" id="room">
+<h2 class="tate-h">個室と、ご宴会。</h2>
+{ji("l", img("room", "掘りごたつの個室", sizes="(max-width:860px) 100vw, 58vw"), "個室", ["全席、掘りごたつの個室。", "お二人から、足を伸ばして。"],
+    "全150席、すべてが掘りごたつの個室です。2名様用、4名様用、6名様用、8名様用、10名様用の部屋があり、人数に合わせてご案内します。",
+    "", "個室について", "/private-room/")}
+{ji("r", img("room-utage", "ご宴会の掘りごたつ席", sizes="(max-width:860px) 100vw, 40vw"), "ご宴会", ["着席で百五十名様まで。", "忘年会、歓送迎会、同窓会。"],
+    "部署の飲み会から会社全体の会、貸切まで。コースは2.5時間の飲み放題付きで3,500円から。会社のご宴会は請求書払いもご相談いただけます。鹿児島中央駅から歩いて約3分です。",
+    "", "ご宴会について", "/private-room/#utage")}
+<div class="wrap"><ul class="points five">
+<li><a href="/private-room/"><p class="k">人数</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">着席で最大150名様。貸切もご相談ください。</p></a></li>
+<li><a href="/private-room/"><p class="k">個室</p><p class="v">全席個室</p><p class="t">2・4・6・8・10名様用の掘りごたつ個室。</p></a></li>
+<li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">七つの価格。10,000円まで、税込です。</p></a></li>
+<li><a href="/course/"><p class="k">飲み放題</p><p class="v"><span class="num">2.5</span>時間</p><p class="t">金曜・土曜・祝前日は2時間。延長は30分500円。</p></a></li>
+<li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。</p></a></li>
+</ul></div>
+</section>
 
 <section class="sec" id="course"><div class="wrap">
 <div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>
@@ -234,6 +240,11 @@ def top():
 <div><dt>ノンアルコール</dt><dd>ノンアルコールカクテル13種とソフトドリンク。</dd></div>
 </dl>
 <p class="more"><a class="link" href="/course/">飲み放題の内容を見る</a></p>
+</div></section>
+
+<section class="sec tone" id="blog"><div class="wrap">
+<div class="head-row"><h2>三島だより</h2><a class="link" href="/blog/">記事をすべて見る</a></div>
+{post_cards(blog.POSTS[:3])}
 </div></section>
 
 <section class="sec" id="access"><div class="wrap two">
@@ -450,6 +461,7 @@ def room():
 {telbig("人数と日にちのご相談")}
 </div></section>
 <section class="sec"><div class="wrap">
+<div class="roomphotos"><figure>{img("room", "掘りごたつの個室")}<figcaption>掘りごたつの個室</figcaption></figure><figure>{img("room-utage", "ご宴会の掘りごたつ席")}<figcaption>ご宴会の席</figcaption></figure></div>
 <h2>人数に合わせた部屋</h2>
 <dl class="dl2">
 <div><dt>2名様</dt><dd>お二人用の個室。旅行中の夕食、記念日のお食事に。</dd></div>
@@ -468,7 +480,19 @@ def room():
 </div>
 <p class="more"><a class="link" href="/course/">コースを見る</a></p>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" id="utage"><div class="wrap">
+<h2>幹事さまへ</h2>
+<dl class="dl2 block">
+<div><dt>人数</dt><dd>2名様から、着席で最大150名様まで。貸切もご相談ください。</dd></div>
+<div><dt>コース</dt><dd>2.5時間飲み放題付きで <span class="num">3,500円〜10,000円</span>（税込）の七つ。鍋なし・鍋ありを選べます。</dd></div>
+<div><dt>時間</dt><dd>2時間30分。金曜・土曜・祝前日は2時間制。30分の延長は＋500円で承ります。</dd></div>
+<div><dt>料理のみ</dt><dd>飲み放題を付けない場合は、コース料金から1,000円引きです。</dd></div>
+<div><dt>年末年始</dt><dd>12月26日から1月3日までは、コース料金がお一人様＋500円になります。</dd></div>
+<div><dt>お支払い</dt><dd>現金、クレジットカード、電子マネー、QRコード決済。会社のご宴会は請求書払いもご相談ください。</dd></div>
+<div><dt>ご予約</dt><dd>お電話 <a class="num" href="tel:{TEL_INTL}">{TEL}</a> で承ります。人数と日にちが決まっていなくても、ご相談ください。</dd></div>
+</dl>
+</div></section>
+<section class="sec tone"><div class="wrap">
 <h2>ご宴会の前に</h2>
 <ul class="notes">
 <li>コースのご予約は2名様から承ります。</li>
@@ -543,10 +567,57 @@ def faq():
 
 
 # ------------------------------------------------------------ English
+def post_cards(posts):
+    out = ""
+    for p in posts:
+        y, m, d = p["date"].split("-")
+        out += (f'<li><a href="/blog/{p["slug"]}/"><figure>{img(p["img"], "", sizes="(max-width:860px) 100vw, 33vw")}</figure>'
+                f'<p class="date num">{y}.{m}.{d}</p><h3>{e(p["title"])}</h3><p class="lead2">{e(p["lead"])}</p></a></li>')
+    return f'<ul class="posts">{out}</ul>'
+
+
+def blog_index():
+    body = f'''<section class="ph">{img("torisashi", "", eager=True)}<div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ ブログ</p>
+<h1>三島だより</h1>
+<p class="lead">鹿児島の地のもの、個室とご宴会、コースのこと。店からのお知らせと読みものです。</p>
+</div></section>
+<section class="sec"><div class="wrap">{post_cards(blog.POSTS)}</div></section>
+{closing()}'''
+    return page("blog/", f"三島だより（ブログ）｜{NAME}", "三島畜産 鹿児島中央駅店のブログ。鹿児島の郷土料理、個室とご宴会、コースの選び方など、店からのお知らせと読みもの。", body, [crumbs_ld("blog/")])
+
+
+def blog_post(p):
+    parts = "".join(f"<h2>{e(t)}</h2>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in p["body"])
+    links = "".join(f'<a class="link" href="{h}">{e(t)}</a>' for h, t in p["links"])
+    y, m, d = p["date"].split("-")
+    path = f'blog/{p["slug"]}/'
+    body = f'''<article class="art"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">ブログ</a></p>
+<p class="date num">{y}.{m}.{d}</p>
+<h1>{e(p["title"])}</h1>
+<p class="lead">{e(p["lead"])}</p>
+<figure>{img(p["img"], "", eager=True, sizes="(max-width:860px) 100vw, 760px")}</figure>
+<div class="txt">{parts}</div>
+<p class="more links-row">{links}</p>
+<p class="back"><a class="link" href="/blog/">記事の一覧へ</a></p>
+</div></article>
+{closing()}'''
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p["date"],
+          "image": f'{SITE_URL}/assets/img/{p["img"]}.jpg', "mainEntityOfPage": SITE_URL + "/" + path,
+          "author": {"@type": "Restaurant", "name": FULL, "url": SITE_URL + "/"}, "publisher": {"@type": "Organization", "name": FULL}}
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(
+            [("トップ", SITE_URL + "/"), ("ブログ", SITE_URL + "/blog/"), (p["title"], SITE_URL + "/" + path)])]}
+    return page(path, f'{p["title"]}｜{NAME}', p["desc"], body, [ld, bc])
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
-    pages = {"": top(), "warayaki/": warayaki(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq()}
+    pages = {"": top(), "warayaki/": warayaki(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq(), "blog/": blog_index()}
+    for p in blog.POSTS:
+        pages[f'blog/{p["slug"]}/'] = blog_post(p)
     for code, T in intl.L.items():
         pages[T["path"]] = intl_page(code)
     for path, htm in pages.items():
