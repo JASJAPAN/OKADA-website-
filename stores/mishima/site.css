@@ -400,3 +400,6 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .roomphotos figure{margin:0}
 .roomphotos img{width:100%;height:auto;display:block}
 .roomphotos figcaption{font-size:12px;color:var(--soft);letter-spacing:.1em;margin-top:10px}
+
+.hero.tate .ai{margin:18px 0 0;font-family:var(--f-min);font-size:15px;letter-spacing:.3em;color:#ddd5c7}
+.heya+.jimono{padding-top:130px}

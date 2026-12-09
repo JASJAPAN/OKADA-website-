@@ -16,7 +16,7 @@ TITLES = dict(NAV)
 
 
 SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。朝引きの薩摩地鶏、かごしま黒豚、枕崎産のかつお、錦江湾の魚、きびなご、さつま揚げ。"
-           "鹿児島の地のものを、刺身、たたき、しゃぶしゃぶ、角煮でお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。"
+           "鹿児島の地のものを、刺身、たたき、しゃぶしゃぶ、角煮でお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。個室しかない店なので、ご予約はすべて個室でのご案内（個室確約）です。"
            "営業は毎日16時から24時、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
 
 
@@ -175,9 +175,10 @@ def top():
     body = f"""<section class="hero tate">
 {img("tataki", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
-<p class="copy"><span>愛する鹿児島の、</span><span>地のものを。</span></p>
+<p class="copy"><span>鹿児島中央駅で、</span><span>個室の宴会なら。</span></p>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
-<p class="facts"><span>鹿児島中央駅 徒歩3分</span><span>全席 掘りごたつの個室</span><span class="num">16:00〜24:00</span></p>
+<p class="ai">愛する鹿児島の、地のものを。</p>
+<p class="facts"><span>鹿児島中央駅 徒歩3分</span><span>全席個室・個室確約</span><span>2名様から150名様</span></p>
 <p class="herotel"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div></section>
 
@@ -185,6 +186,23 @@ def top():
 <div class="wara" aria-hidden="true"></div>
 <p class="summary">{SUMMARY}</p>
 </div></section>
+
+<section class="jimono heya" id="room">
+<h2 class="tate-h">個室の宴会なら。</h2>
+{ji("l", img("room", "掘りごたつの個室", sizes="(max-width:860px) 100vw, 58vw"), "個室確約", ["全席個室だから、個室確約。", "お二人から、足を伸ばして。"],
+    "全150席、すべてが掘りごたつの個室です。個室しかない店なので、ご予約はどれも個室でのご案内になります。2名様用、4名様用、6名様用、8名様用、10名様用の部屋があります。",
+    "", "個室について", "/private-room/")}
+{ji("r", img("room-utage", "ご宴会の掘りごたつ席", sizes="(max-width:860px) 100vw, 40vw"), "ご宴会", ["着席で百五十名様まで。", "忘年会、歓送迎会、同窓会。"],
+    "部署の飲み会から会社全体の会、貸切まで。コースは2.5時間の飲み放題付きで3,500円から。会社のご宴会は請求書払いもご相談いただけます。鹿児島中央駅から歩いて約3分です。",
+    "", "ご宴会について", "/private-room/#utage")}
+<div class="wrap"><ul class="points five">
+<li><a href="/private-room/"><p class="k">人数</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">着席で最大150名様。貸切もご相談ください。</p></a></li>
+<li><a href="/private-room/"><p class="k">個室</p><p class="v">個室確約</p><p class="t">全席が個室。ご予約はすべて個室でのご案内です。</p></a></li>
+<li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">七つの価格。10,000円まで、税込です。</p></a></li>
+<li><a href="/course/"><p class="k">飲み放題</p><p class="v"><span class="num">2.5</span>時間</p><p class="t">金曜・土曜・祝前日は2時間。延長は30分500円。</p></a></li>
+<li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。</p></a></li>
+</ul></div>
+</section>
 
 <section class="jimono" id="jimono">
 <h2 class="tate-h">鹿児島の、地のもの。</h2>
@@ -200,23 +218,6 @@ def top():
 {ji("r", img("shirokuma", "鹿児島のかき氷 しろくま", sizes="(max-width:860px) 100vw, 58vw"), "締めと甘味", ["さつま揚げ、さつまうどん。", "甘味は、しろくま。"],
     "揚げたてのさつま揚げ、締めのさつまうどん、鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
     '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/")}
-</section>
-
-<section class="jimono heya" id="room">
-<h2 class="tate-h">個室と、ご宴会。</h2>
-{ji("l", img("room", "掘りごたつの個室", sizes="(max-width:860px) 100vw, 58vw"), "個室", ["全席、掘りごたつの個室。", "お二人から、足を伸ばして。"],
-    "全150席、すべてが掘りごたつの個室です。2名様用、4名様用、6名様用、8名様用、10名様用の部屋があり、人数に合わせてご案内します。",
-    "", "個室について", "/private-room/")}
-{ji("r", img("room-utage", "ご宴会の掘りごたつ席", sizes="(max-width:860px) 100vw, 40vw"), "ご宴会", ["着席で百五十名様まで。", "忘年会、歓送迎会、同窓会。"],
-    "部署の飲み会から会社全体の会、貸切まで。コースは2.5時間の飲み放題付きで3,500円から。会社のご宴会は請求書払いもご相談いただけます。鹿児島中央駅から歩いて約3分です。",
-    "", "ご宴会について", "/private-room/#utage")}
-<div class="wrap"><ul class="points five">
-<li><a href="/private-room/"><p class="k">人数</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">着席で最大150名様。貸切もご相談ください。</p></a></li>
-<li><a href="/private-room/"><p class="k">個室</p><p class="v">全席個室</p><p class="t">2・4・6・8・10名様用の掘りごたつ個室。</p></a></li>
-<li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">七つの価格。10,000円まで、税込です。</p></a></li>
-<li><a href="/course/"><p class="k">飲み放題</p><p class="v"><span class="num">2.5</span>時間</p><p class="t">金曜・土曜・祝前日は2時間。延長は30分500円。</p></a></li>
-<li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。</p></a></li>
-</ul></div>
 </section>
 
 <section class="sec" id="course"><div class="wrap">
@@ -268,8 +269,8 @@ def top():
 <p class="more"><a class="link" href="/faq/">質問をすべて見る</a></p></div>
 </div></section>
 {closing()}"""
-    return page("", f"鹿児島中央駅 徒歩3分の個室居酒屋｜{NAME}【薩摩地鶏・黒豚・鹿児島郷土料理】",
-                "JR鹿児島中央駅から徒歩約3分の個室居酒屋。薩摩地鶏の刺身、かごしま黒豚のしゃぶしゃぶと角煮、枕崎産かつお、きびなご、さつま揚げなど鹿児島の地のものと郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
+    return page("", f"鹿児島中央駅で個室の宴会なら｜{NAME}【全席個室・個室確約】",
+                "鹿児島中央駅で個室の宴会なら、JR鹿児島中央駅から徒歩約3分の三島畜産。全席が個室なので個室確約、2名様から着席150名様まで。薩摩地鶏の刺身、かごしま黒豚のしゃぶしゃぶと角煮、枕崎産かつお、きびなご、さつま揚げなど鹿児島の地のものと郷土料理。全150席が掘りごたつの個室、2名様から。毎日16時〜24時。飲み放題付きコース3,500円〜10,000円（税込）。",
                 body, [restaurant_ld()], alt=ALT_ALL)
 
 
@@ -457,7 +458,7 @@ def room():
     body = f'''<section class="ph">{img("torisashi", "", eager=True)}<div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
 <h1>個室・宴会</h1>
-<p class="lead">席は掘りごたつの個室です。2名様から、着席で最大150名様までお受けできます。鹿児島中央駅から徒歩約3分なので、新幹線で来られる方との会食や、駅周辺に泊まる方のご宴会にも便利です。</p>
+<p class="lead">鹿児島中央駅で、個室の宴会なら。席は全150席すべてが掘りごたつの個室で、ご予約はどれも個室でのご案内（個室確約）です。2名様から、着席で最大150名様までお受けできます。鹿児島中央駅から徒歩約3分なので、新幹線で来られる方との会食や、駅周辺に泊まる方のご宴会にも便利です。</p>
 {telbig("人数と日にちのご相談")}
 </div></section>
 <section class="sec"><div class="wrap">
@@ -483,6 +484,7 @@ def room():
 <section class="sec" id="utage"><div class="wrap">
 <h2>幹事さまへ</h2>
 <dl class="dl2 block">
+<div><dt>個室確約</dt><dd>全席が個室です。人数にかかわらず、ご予約はすべて個室でご案内します。</dd></div>
 <div><dt>人数</dt><dd>2名様から、着席で最大150名様まで。貸切もご相談ください。</dd></div>
 <div><dt>コース</dt><dd>2.5時間飲み放題付きで <span class="num">3,500円〜10,000円</span>（税込）の七つ。鍋なし・鍋ありを選べます。</dd></div>
 <div><dt>時間</dt><dd>2時間30分。金曜・土曜・祝前日は2時間制。30分の延長は＋500円で承ります。</dd></div>
@@ -504,8 +506,8 @@ def room():
 </ul>
 </div></section>
 {closing()}'''
-    return page("private-room/", f"個室・宴会（2名〜最大150名）｜{NAME}",
-                "三島畜産 鹿児島中央駅店は掘りごたつの個室。2名・4名・6名・8名・10名用の部屋があり、着席で最大150名様の宴会、貸切に対応。鹿児島中央駅から徒歩約3分。忘年会、歓送迎会、接待、旅行の夕食に。",
+    return page("private-room/", f"鹿児島中央駅の個室・宴会（個室確約・2名〜150名）｜{NAME}",
+                "鹿児島中央駅で個室の宴会なら三島畜産 鹿児島中央駅店。全席が掘りごたつの個室で個室確約。2名・4名・6名・8名・10名用の部屋があり、着席で最大150名様の宴会、貸切に対応。鹿児島中央駅から徒歩約3分。忘年会、歓送迎会、接待、旅行の夕食に。",
                 body, [crumbs_ld("private-room/")])
 
 
