@@ -428,3 +428,12 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .js .ji.in,.js .story-intro p.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .ji,.js .story-intro p{opacity:1;transform:none;transition:none}.cue::after{animation:none}}
 @media(max-width:860px){.story-intro{padding:96px 0 10px}.story-intro p{letter-spacing:.14em;line-height:2.4}.story .ji::before{height:70px;margin-bottom:56px}.story .ji{margin-bottom:40px}.ji.solo .tx{padding-top:0}.heya.story .points{margin-top:70px}}
+
+.story-intro .say{font-size:clamp(20px,2.4vw,30px);color:var(--wara);letter-spacing:.2em;line-height:2.2}
+.ji .kind{letter-spacing:.2em}
+.story-end{text-align:center;padding:70px 24px 0}
+.story-end::before{content:"";display:block;width:1px;height:110px;margin:0 auto 70px;background:linear-gradient(transparent,var(--wara))}
+.story-end p{font-family:var(--f-min);font-size:clamp(18px,2.1vw,26px);letter-spacing:.26em;line-height:2.4;margin:0}
+.story-end p+p{color:var(--wara)}
+.ji .kind{white-space:nowrap}
+@media(max-width:860px){.story-intro p{font-size:16px;letter-spacing:.08em}.story-intro .say{font-size:19px;letter-spacing:.08em}}
