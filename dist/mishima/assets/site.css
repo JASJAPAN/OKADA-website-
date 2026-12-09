@@ -506,3 +506,7 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.55) 22%,rgba(23,20,17,.35) 55%,rgba(23,20,17,.5) 80%,var(--bg) 100%)}
 .story-intro p{text-shadow:0 1px 14px rgba(0,0,0,.85)}
 @media(max-width:860px){.story-intro::before{background-position:44% bottom;opacity:.5}}
+/* 農家の絵をはっきり見せる */
+.story-intro::before{opacity:.95}
+.story-intro::after{background:linear-gradient(180deg,var(--bg) 0%,rgba(23,20,17,.35) 16%,rgba(23,20,17,.12) 50%,rgba(23,20,17,.3) 82%,var(--bg) 100%)}
+.story-intro p{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.85)}
