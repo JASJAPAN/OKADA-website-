@@ -403,3 +403,28 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 
 .hero.tate .ai{margin:18px 0 0;font-family:var(--f-min);font-size:15px;letter-spacing:.3em;color:#ddd5c7}
 .heya+.jimono{padding-top:130px}
+
+/* v10: 一晩の話として読ませる */
+.hero.tate .ai{margin:34px 0 0;font-size:clamp(17px,1.9vw,22px);letter-spacing:.3em;color:var(--ink)}
+.hero.tate h1{margin-top:38px}
+.cue{display:block;margin:44px auto 0;text-decoration:none;color:var(--wara);font-size:12px;letter-spacing:.4em;writing-mode:vertical-rl}
+.cue::after{content:"";display:block;width:1px;height:64px;margin:14px auto 0;background:linear-gradient(var(--wara),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.story-intro{padding:150px 0 40px;text-align:center}
+.story-intro p{font-family:var(--f-min);font-size:clamp(17px,1.9vw,23px);letter-spacing:.22em;line-height:2.6;margin:0 0 3.2em}
+.jimono.story{padding-top:20px}
+.story .tate-h{display:none}
+.story .ji::before{content:"";grid-column:1/-1;justify-self:center;width:1px;height:110px;background:linear-gradient(transparent,var(--wara));margin-bottom:90px}
+.story .ji{margin-bottom:60px}
+.ji .th .n{font-family:var(--f-min);font-size:16px;letter-spacing:.2em;color:var(--wara);margin-left:1.4em;line-height:1.4}
+.ji .th .n::after{content:"";display:inline-block;inline-size:34px;block-size:1px;background:var(--wara);margin-block-start:0;margin-inline-start:14px;vertical-align:middle;opacity:.7}
+.ji .th .n+span{margin-top:0}
+.ji.solo{grid-template-columns:1fr}
+.ji.solo .tx{padding:20px 24px 40px}
+.ji.solo .th{font-size:clamp(24px,2.8vw,38px)}
+.heya.story{padding-top:40px;padding-bottom:110px}
+.heya.story .points{margin-top:110px}
+.js .ji,.js .story-intro p{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s ease}
+.js .ji.in,.js .story-intro p.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .ji,.js .story-intro p{opacity:1;transform:none;transition:none}.cue::after{animation:none}}
+@media(max-width:860px){.story-intro{padding:96px 0 10px}.story-intro p{letter-spacing:.14em;line-height:2.4}.story .ji::before{height:70px;margin-bottom:56px}.story .ji{margin-bottom:40px}.ji.solo .tx{padding-top:0}.heya.story .points{margin-top:70px}}

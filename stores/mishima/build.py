@@ -51,6 +51,9 @@ def crumbs_ld(path):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
+REVEAL = '<script>(function(){var els=document.querySelectorAll(".ji,.story-intro p");if(!("IntersectionObserver" in window)){els.forEach(function(x){x.classList.add("in")});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -12% 0px"});els.forEach(function(x){io.observe(x)})})();</script>'
+
+
 def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None):
     nav = "".join(f'<a href="/{p}"{" aria-current=\"page\"" if p == path else ""}>{t}</a>' for p, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
@@ -94,7 +97,8 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <meta property="og:image" content="{SITE_URL}/assets/img/katsuo.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
-{lds}</head>
+{lds}<script>document.documentElement.className+=" js"</script>
+</head>
 <body>
 <a class="skip" href="#main">{"Skip" if en else "本文へ"}</a>
 <header class="hd"><div class="wrap">
@@ -116,6 +120,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <nav class="bar" aria-label="quick">
 {bar}
 </nav>
+{REVEAL}
 </body>
 </html>
 '''
@@ -167,34 +172,54 @@ def top():
         return (f'<li><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
-    def ji(side, photo, kind, lines, text, price, btn, href):
-        th = "".join(f"<span>{l}</span>" for l in lines)
+    def ji(side, photo, kind, lines, text, price, btn, href, no=""):
+        th = (f'<span class="n">{no}</span>' if no else "") + "".join(f"<span>{l}</span>" for l in lines)
         pr = f'<p class="price">{price}</p>' if price else ""
-        return (f'<article class="ji {side}"><figure>{photo}</figure><div class="tx"><h3 class="th">{th}</h3>'
+        fig = f"<figure>{photo}</figure>" if photo else ""
+        return (f'<article class="ji {side}{"" if photo else " solo"}">{fig}<div class="tx"><h3 class="th">{th}</h3>'
                 f'<div class="bd"><p class="kind">{kind}</p><p>{text}</p>{pr}<p class="more"><a class="link" href="{href}">{btn}</a></p></div></div></article>')
+    sz = "(max-width:860px) 100vw, 58vw"
     body = f"""<section class="hero tate">
 {img("tataki", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
 <div class="wrap">
-<p class="copy"><span>鹿児島中央駅で、</span><span>個室の宴会なら。</span></p>
+<p class="copy"><span>愛する鹿児島の、</span><span>地のものを。</span></p>
+<p class="ai">鹿児島中央駅で、宴会するなら。</p>
 <h1>鹿児島中央駅の個室居酒屋<b>三島畜産</b></h1>
-<p class="ai">愛する鹿児島の、地のものを。</p>
 <p class="facts"><span>鹿児島中央駅 徒歩3分</span><span>全席個室・個室確約</span><span>2名様から150名様</span></p>
-<p class="herotel"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
+<a class="cue" href="#story"><span>一晩の話へ</span></a>
 </div></section>
 
-<section class="sec lead-sec"><div class="wrap">
-<div class="wara" aria-hidden="true"></div>
-<p class="summary">{SUMMARY}</p>
+<section class="story-intro" id="story"><div class="wrap">
+<p>鹿児島には、うまいものを<br>黙ってつくる人たちがいます。</p>
+<p>鶏をさばく人。黒豚を育てる人。<br>かつおを揚げる港。<br>芋を蒸して、焼酎にする蔵。</p>
+<p>これは、その仕事を、<br>駅から歩いて三分の個室で味わう、<br>一晩の話です。</p>
 </div></section>
 
-<section class="jimono heya" id="room">
-<h2 class="tate-h">個室の宴会なら。</h2>
-{ji("l", img("room", "掘りごたつの個室", sizes="(max-width:860px) 100vw, 58vw"), "個室確約", ["全席個室だから、個室確約。", "お二人から、足を伸ばして。"],
-    "全150席、すべてが掘りごたつの個室です。個室しかない店なので、ご予約はどれも個室でのご案内になります。2名様用、4名様用、6名様用、8名様用、10名様用の部屋があります。",
-    "", "個室について", "/private-room/")}
-{ji("r", img("room-utage", "ご宴会の掘りごたつ席", sizes="(max-width:860px) 100vw, 40vw"), "ご宴会", ["着席で百五十名様まで。", "忘年会、歓送迎会、同窓会。"],
-    "部署の飲み会から会社全体の会、貸切まで。コースは2.5時間の飲み放題付きで3,500円から。会社のご宴会は請求書払いもご相談いただけます。鹿児島中央駅から歩いて約3分です。",
-    "", "ご宴会について", "/private-room/#utage")}
+<section class="jimono story" id="jimono">
+{ji("l", "", "焼酎", ["一日の終わりは、", "だいやめから。"],
+    "鹿児島では、晩酌のことを「だいやめ」と言います。一日の疲れを、焼酎で止める。白露、黒伊佐錦、南之方を、お湯割りでも、ロックでも。席について最初の一杯から、鹿児島の夜が始まります。",
+    "", "飲み放題の内容を見る", "/course/", no="一")}
+{ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes=sz), "薩摩地鶏", ["鶏は、刺身で食べる。", "それが鹿児島のふつうです。"],
+    "鹿児島で鶏の刺身は、ふだんの食卓にも上る郷土の味です。朝引きの薩摩地鶏を、刺身と炭火のたたきで。甘い九州の醤油と生姜を添えてお出しします。",
+    '薩摩地鶏の刺身 <span class="num">1,078円</span>', "お品書きを見る", "/menu/", no="二")}
+{ji("r", img("shabu", "かごしま黒豚のしゃぶしゃぶ", sizes=sz), "かごしま黒豚", ["黒豚を、", "だしにくぐらせる。"],
+    "かごしま黒豚は、鰹だしのしゃぶしゃぶで。脂の甘みが、だしに溶けていきます。じっくり煮込んだ角煮、軟骨の味噌煮、溶岩焼きもあります。鍋ありのコースでも黒豚しゃぶしゃぶを選べます。",
+    '黒豚しゃぶしゃぶ <span class="num">2,178円</span>　黒豚の角煮 <span class="num">1,078円</span>', "お品書きを見る", "/menu/", no="三")}
+{ji("l", img("kibifry", "きびなごのフライ", sizes=sz), "鹿児島の海", ["海からは、", "かつおと、きびなご。"],
+    "かつおの町・枕崎のかつおは、わらの火で焼いたたたきに。錦江湾の小さな魚、きびなごは、お造りとフライで。お造りはその日の魚を盛り合わせます。",
+    '藁焼きカツオのたたき <span class="num">1,078円</span>　きびなご <span class="num">1,078円</span>', "藁焼きについて", "/warayaki/", no="四")}
+{ji("r", img("shirokuma", "鹿児島のかき氷 しろくま", sizes=sz), "締めと甘味", ["締めに、さつまうどん。", "甘いものは、しろくま。"],
+    "揚げたてのさつま揚げをつまんで、締めはさつまうどん。最後は、鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
+    '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/", no="五")}
+</section>
+
+<section class="jimono heya story" id="room">
+{ji("l", img("room", "掘りごたつの個室", sizes=sz), "個室確約", ["そして、席はぜんぶ個室。", "だから、個室確約です。"],
+    "全150席、すべてが掘りごたつの個室です。個室しかない店なので、ご予約はどれも個室でのご案内になります。2名様用、4名様用、6名様用、8名様用、10名様用の部屋があり、足を伸ばして座れます。",
+    "", "個室について", "/private-room/", no="六")}
+{ji("r", img("room-utage", "ご宴会の掘りごたつ席", sizes="(max-width:860px) 100vw, 40vw"), "ご宴会", ["鹿児島中央駅で、", "宴会するなら。"],
+    "着席で150名様まで。忘年会、歓送迎会、同窓会、会社全体の会、貸切。コースは2.5時間の飲み放題付きで3,500円から、会社のご宴会は請求書払いもご相談いただけます。駅から歩いて約3分です。",
+    "", "ご宴会について", "/private-room/#utage", no="七")}
 <div class="wrap"><ul class="points five">
 <li><a href="/private-room/"><p class="k">人数</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">着席で最大150名様。貸切もご相談ください。</p></a></li>
 <li><a href="/private-room/"><p class="k">個室</p><p class="v">個室確約</p><p class="t">全席が個室。ご予約はすべて個室でのご案内です。</p></a></li>
@@ -204,21 +229,11 @@ def top():
 </ul></div>
 </section>
 
-<section class="jimono" id="jimono">
-<h2 class="tate-h">鹿児島の、地のもの。</h2>
-{ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes="(max-width:860px) 100vw, 58vw"), "薩摩地鶏", ["朝引きの薩摩地鶏を、", "刺身と炭火のたたきで。"],
-    "鹿児島で鶏の刺身は、ふだんの食卓にも上る郷土の味です。甘い九州の醤油と生姜を添えてお出しします。",
-    '薩摩地鶏の刺身 <span class="num">1,078円</span>', "お品書きを見る", "/menu/")}
-{ji("r", img("gyoza", "黒豚焼き餃子", sizes="(max-width:860px) 100vw, 58vw"), "かごしま黒豚", ["かごしま黒豚は、", "角煮、しゃぶしゃぶ、餃子で。"],
-    "黒豚は角煮、鰹だしのしゃぶしゃぶ、軟骨の味噌煮、溶岩焼き、焼き餃子で。鍋ありのコースでも黒豚しゃぶしゃぶを選べます。",
-    '黒豚の角煮 <span class="num">1,078円</span>　黒豚しゃぶしゃぶ <span class="num">2,178円</span>', "お品書きを見る", "/menu/")}
-{ji("l", img("kibifry", "きびなごのフライ", sizes="(max-width:860px) 100vw, 58vw"), "鹿児島の海", ["枕崎のかつお、", "錦江湾の魚、きびなご。"],
-    "かつおの町・枕崎のかつおは、わらの火で焼いたたたきに。きびなごはお造りとフライで。お造りはその日の魚を盛り合わせます。",
-    '藁焼きカツオのたたき <span class="num">1,078円</span>　きびなご <span class="num">1,078円</span>', "藁焼きについて", "/warayaki/")}
-{ji("r", img("shirokuma", "鹿児島のかき氷 しろくま", sizes="(max-width:860px) 100vw, 58vw"), "締めと甘味", ["さつま揚げ、さつまうどん。", "甘味は、しろくま。"],
-    "揚げたてのさつま揚げ、締めのさつまうどん、鹿児島生まれのかき氷「しろくま」。旅行や出張の一晩で、鹿児島の名物をひと通り召し上がれます。",
-    '鹿児島三大名物堪能コース <span class="num">5,000円</span>（2.5時間飲み放題付き）', "コースを見る", "/course/")}
-</section>
+<section class="sec lead-sec"><div class="wrap">
+<div class="wara" aria-hidden="true"></div>
+<p class="summary">{SUMMARY}</p>
+<p class="herotel" style="margin-top:44px"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
+</div></section>
 
 <section class="sec" id="course"><div class="wrap">
 <div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>
