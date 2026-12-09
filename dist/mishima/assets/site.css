@@ -531,3 +531,5 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .story-intro .baa{position:absolute;z-index:-1;left:50%;top:40px;width:460px;max-width:80vw;margin:0;padding:0;background:none;box-shadow:none;transform:translateX(-50%);pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
 .story-intro .baa img{filter:blur(3px) sepia(.6) saturate(.7);opacity:.2}
+/* v15: トップの写真を黒毛和牛の肉寿司に（畜産を前に） */
+.hero.tate>img{object-position:50% 50%}

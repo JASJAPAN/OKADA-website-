@@ -54,7 +54,7 @@ def restaurant_ld(lang="ja"):
          "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
          "maximumAttendeeCapacity": 150,
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "個室確約", "掘りごたつ", "貸切", "宴会 最大150名", "飲み放題", "英語併記メニュー")],
-         "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("tataki", "torisashi", "shabu", "room")],
+         "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("nikuzushi", "torisashi", "shabu", "room")],
          "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES],
          "description": SUMMARY}
     if lang != "ja":
@@ -116,7 +116,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <meta property="og:locale" content="{og}">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#171411">
-<meta property="og:image" content="{SITE_URL}/assets/img/tataki.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/img/nikuzushi.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}<script>document.documentElement.className+=" js"</script>
@@ -203,7 +203,7 @@ def top():
                 f'<div class="bd"><p class="kind">{kind}</p><p>{text}</p>{pr}<p class="more"><a class="link" href="{href}">{btn}</a></p></div></div></article>')
     sz = "(max-width:860px) 100vw, 58vw"
     body = f"""<section class="hero tate">
-{img("tataki", "枕崎産かつおのたたき", eager=True, sizes="100vw")}
+{img("nikuzushi", "鹿児島県産黒毛和牛の肉寿司", eager=True, sizes="100vw")}
 <div class="wrap">
 <p class="copy"><span>愛する鹿児島の、</span><span>地のものを。</span></p>
 <p class="ai">鹿児島中央駅で、宴会するなら。</p>
