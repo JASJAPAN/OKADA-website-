@@ -233,12 +233,18 @@ def top():
 </section>
 
 <section class="sec lead-sec"><div class="wrap">
-<div class="wara" aria-hidden="true"></div>
-<p class="summary">{SUMMARY}</p>
+<div class="ima">
+<p class="kataru">さて、いまのお話。</p>
+<p>ばあさまの教えは、いまも残っておる。<br>ところは、JR鹿児島中央駅から歩いて約3分。<br>名を、三島畜産 鹿児島中央駅店という。</p>
+<p>朝引きの薩摩地鶏、かごしま黒豚、枕崎のかつお、<br>錦江湾の魚、きびなご、さつま揚げ。<br>鹿児島の地のものを、刺身、たたき、<br>しゃぶしゃぶ、角煮で出しておる。</p>
+<p>席は全部で150。<br>ひとつ残らず、掘りごたつの個室じゃ。<br>お二人から入れて、ご予約はどれも個室確約。</p>
+<p>店は毎日、16時から24時まで。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
+</div>
 <p class="herotel" style="margin-top:44px"><a class="link" href="/course/">コースを見る</a><span>ご予約 <a class="num" href="tel:{TEL_INTL}">{TEL}</a></span></p>
 </div></section>
 
 <section class="sec" id="course"><div class="wrap">
+<p class="kataru">さて、何を、どれだけ食べるか。</p>
 <div class="head-row"><h2>コース</h2><a class="link" href="/course/">七つのコースと献立を見る</a></div>
 <p class="intro">2.5時間の飲み放題付き、3,500円から10,000円まで七つのコースがあります。ここでは席の目的ごとに三つをご紹介します。</p>
 <ol class="prices occs block">
@@ -250,6 +256,7 @@ def top():
 </div></section>
 
 <section class="sec" id="drink"><div class="wrap">
+<p class="kataru">だいやめの、つづき。</p>
 <h2>鹿児島の焼酎</h2>
 <p class="intro">鹿児島の芋焼酎と、屋久島たんかん・桜島小みかんのご当地サワー。コースには2.5時間の飲み放題が付きます。</p>
 <dl class="dl2 block">
@@ -262,12 +269,14 @@ def top():
 </div></section>
 
 <section class="sec tone" id="blog"><div class="wrap">
+<p class="kataru">ばあさまの話の、あとがき。</p>
 <div class="head-row"><h2>三島だより</h2><a class="link" href="/blog/">記事をすべて見る</a></div>
 {post_cards(blog.POSTS[:3])}
 </div></section>
 
 <section class="sec" id="access"><div class="wrap two">
-<div><h2>店舗情報</h2>
+<div><p class="kataru">店への、道しるべ。</p>
+<h2>店舗情報</h2>
 <dl class="dl2">
 <div><dt>店名</dt><dd>{NAME}</dd></div>
 <div><dt>住所</dt><dd>〒{ZIP}<br>{ADDR}</dd></div>
@@ -283,7 +292,8 @@ def top():
 </dl>
 <iframe class="gmap" title="三島畜産 鹿児島中央駅店の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=ja&output=embed"></iframe>
 <p class="more links-row"><a class="link" href="/access/">アクセス・お支払い方法</a><a class="link" href="{MAP}" target="_blank" rel="noopener">Googleマップで開く</a></p></div>
-<div><h2>よくある質問</h2><div class="faq">{faq}</div>
+<div><p class="kataru">よう聞かれること。</p>
+<h2>よくある質問</h2><div class="faq">{faq}</div>
 <p class="more"><a class="link" href="/faq/">質問をすべて見る</a></p></div>
 </div></section>
 {closing()}"""
