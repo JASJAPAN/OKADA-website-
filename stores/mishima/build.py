@@ -226,7 +226,7 @@ def top():
 
 <section class="jimono story" id="jimono">
 <h2 class="vh">鹿児島の郷土料理と県産の肉（薩摩地鶏・かごしま黒豚・鹿児島県産黒毛和牛・きびなご・しろくま）</h2>
-{ji("l", "", "教え　その一", ["「まずは、だいやめ。」", "一日の疲れを、焼酎で止めるのじゃ。"],
+{ji("l", "", "教え　その一", ["「まずは、だいやめ。」", "疲れは、焼酎で止めるのじゃ。"],
     "畑から戻ったじいさまに、ばあさまは湯のみを渡して「おやっとさあ」と言うた。おつかれさま、という意味じゃ。だれ（疲れ）を、やめる（止める）。それで晩酌のことを「だいやめ」と呼ぶそうな。</p><p class='jitsu'>白露、黒伊佐錦、南之方を、お湯割りでも、ロックでも。",
     "", "飲み放題の内容を見る", "/course/", no="一")}
 {ji("l", img("torisashi", "薩摩地鶏の刺身と炭火のたたき", sizes=sz), "教え　その二", ["「鶏は、生がうんまか。」", "旅の者は、たまげたそうな。"],
@@ -254,7 +254,7 @@ def top():
 <div class="story-end"><p>めでたし、めでたし。</p><p>このつづきは、席で。</p></div>
 <div class="wrap"><ul class="points five">
 <li><a href="/private-room/"><p class="k">人数</p><p class="v"><span class="num">2〜150</span>名</p><p class="t">着席で最大150名様。貸切もご相談ください。</p></a></li>
-<li><a href="/private-room/"><p class="k">個室</p><p class="v">個室確約</p><p class="t">全席が個室。ご予約はすべて個室でのご案内です。</p></a></li>
+<li><a href="/private-room/"><p class="k">個室</p><p class="v"><span class="num kj">全席</span>個室</p><p class="t">ご予約はすべて個室確約。2名様からご案内します。</p></a></li>
 <li><a href="/course/"><p class="k">コース</p><p class="v"><span class="num">3,500</span>円から</p><p class="t">七つの価格。10,000円まで、税込です。</p></a></li>
 <li><a href="/course/"><p class="k">飲み放題</p><p class="v"><span class="num">2.5</span>時間</p><p class="t">金曜・土曜・祝前日は2時間。延長は30分500円。</p></a></li>
 <li><a href="/access/"><p class="k">駅から</p><p class="v"><span class="num">3</span>分</p><p class="t">JR鹿児島中央駅から徒歩約3分。</p></a></li>
