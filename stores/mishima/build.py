@@ -37,7 +37,7 @@ TITLES = dict(NAV)
 
 SUMMARY = ("三島畜産 鹿児島中央駅店は、JR鹿児島中央駅から徒歩約3分の個室居酒屋です。朝引きの薩摩地鶏、かごしま黒豚、枕崎産のかつお、錦江湾の魚、きびなご、さつま揚げ。"
            "鹿児島の地のものを、刺身、たたき、しゃぶしゃぶ、角煮でお出しします。席数は150席、すべてのお席が掘りごたつの個室で、個室は2名様からご利用いただけます。個室しかない店なので、ご予約はすべて個室でのご案内（個室確約）です。"
-           "営業は16時から24時（12月31日・1月1日休み）、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
+           "営業は16時から24時（定休日なし）、2.5時間飲み放題付きのコースは3,500円から10,000円（税込）です。")
 
 
 def restaurant_ld(lang="ja"):
@@ -52,7 +52,6 @@ def restaurant_ld(lang="ja"):
          "subjectOf": {"@type": "WebPage", "name": "和牛日本一鹿児島応援店 三島畜産 鹿児島中央駅店（鹿児島県）", "url": WAGYU_URL},
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}],
-        "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}],
          "servesCuisine": ["鹿児島郷土料理", "居酒屋", "地鶏料理", "黒豚しゃぶしゃぶ", "藁焼き", "釜飯"],
          "priceRange": "¥3,000〜¥10,000", "acceptsReservations": True, "hasMenu": SITE_URL + "/menu/",
          "paymentAccepted": "現金, クレジットカード, 銀聯, 電子マネー, PayPay, Alipay, WeChat Pay", "currenciesAccepted": "JPY",
@@ -191,7 +190,7 @@ def telbig(label="ご予約・お問い合わせ"):
 
 def closing():
     return ('<section class="closing">' + img("warayaki", "") + '<div class="wrap"><h2>ご予約</h2>'
-            '<p>16:00〜24:00（12月31日・1月1日休み）　当日のご予約もお受けします</p>' + telbig("三島畜産 鹿児島中央駅店") + f'<a class="netbtn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する（24時間受付）</a>' + '</div></section>')
+            '<p>16:00〜24:00（定休日なし）　当日のご予約もお受けします</p>' + telbig("三島畜産 鹿児島中央駅店") + f'<a class="netbtn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する（24時間受付）</a>' + '</div></section>')
 
 
 def top():
@@ -275,7 +274,7 @@ def top():
 <p>名のとおり、自慢は肉じゃ。<br>牛も、豚も、鶏も、いまは<br>鹿児島の生産者さんが育てたものを使うておる。</p>
 <p>県産の黒毛和牛、かごしま黒豚、朝引きの薩摩地鶏、<br>枕崎のかつお、錦江湾の魚、きびなご、さつま揚げ。<br>鹿児島の地のものを、刺身、たたき、<br>溶岩焼き、しゃぶしゃぶ、角煮で出しておる。</p>
 <p>席は全部で150。<br>ひとつ残らず、掘りごたつの個室じゃ。<br>お二人から入れて、ご予約はどれも個室確約。</p>
-<p>店は16時から24時まで。<br>休みは12月31日と1月1日だけじゃ。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
+<p>店は16時から24時まで。<br>休みの日はない。毎日あけておる。<br>2.5時間の飲み放題が付いたコースは、<br>3,500円から10,000円（税込）じゃそうな。</p>
 <div class="ouen">
 <p class="ouen-k">鹿児島県　和牛日本一鹿児島応援店</p>
 <p class="ouen-t">鹿児島県からは、県産の和牛を<br>よう使う店として紹介されておる。<br>県産黒毛和牛は、溶岩焼きと肉寿司で。</p>
@@ -315,7 +314,7 @@ def top():
 <p class="kataru">店からの、お知らせ。</p>
 <h2>お知らせ</h2>
 <ul class="news">
-<li><time datetime="2026-12-09" class="num">2026.12.09</time><span class="tag">休業</span><p>年末年始は、12月31日と1月1日をお休みします。12月26日から1月3日までは、コース料金がお一人様＋500円になります。</p></li>
+<li><time datetime="2026-12-09" class="num">2026.12.09</time><span class="tag">年末年始</span><p>年末年始も休まず営業します。12月26日から1月3日までは、コース料金がお一人様＋500円になります。</p></li>
 <li><time datetime="2026-12-09" class="num">2026.12.09</time><span class="tag">宴会</span><p>忘年会・新年会のご予約を承っています。全席個室で、2名様から着席150名様まで。お電話かネット予約でどうぞ。</p></li>
 </ul>
 </div></section>
@@ -618,7 +617,7 @@ def access():
 <div><dt>住所</dt><dd>〒{ZIP}<br>{ADDR}</dd></div>
 <div><dt>電話</dt><dd><a class="num" href="tel:{TEL_INTL}">{TEL}</a></dd></div>
 <div><dt>営業時間</dt><dd><span class="num">{HOURS}</span><br>ラストオーダー {LO}</dd></div>
-<div><dt>定休日</dt><dd>{CLOSED}（それ以外は毎日営業）</dd></div>
+<div><dt>定休日</dt><dd>{CLOSED}（年末年始も営業）</dd></div>
 <div><dt>席数</dt><dd>150席（掘りごたつ・個室）</dd></div>
 <div><dt>予算の目安</dt><dd>お一人様 3,000円〜4,000円</dd></div>
 <div><dt>喫煙</dt><dd>分煙（仕切りあり）。喫煙専用室はありません</dd></div>
@@ -638,7 +637,7 @@ def access():
 </div></div></section>
 {closing()}'''
     return page("access/", f"アクセス（鹿児島中央駅 徒歩3分）・営業時間・お支払い｜{NAME}",
-                "三島畜産 鹿児島中央駅店は鹿児島市中央町7-1 地下1階。JR鹿児島中央駅から徒歩約3分、市電 高見橋電停から徒歩約3分。営業時間16:00〜24:00、定休日は12月31日・1月1日。電話099-813-8722。使えるカード・電子マネー・QR決済を掲載。",
+                "三島畜産 鹿児島中央駅店は鹿児島市中央町7-1 地下1階。JR鹿児島中央駅から徒歩約3分、市電 高見橋電停から徒歩約3分。営業時間16:00〜24:00、定休日なし。電話099-813-8722。使えるカード・電子マネー・QR決済を掲載。",
                 body, [restaurant_ld(), crumbs_ld("access/")])
 
 
@@ -754,7 +753,7 @@ def llms():
          f"- 店名：{FULL}（略して「{NAME}」「三島畜産」）",
          f"- 住所：〒{ZIP} {ADDR}（JR鹿児島中央駅から徒歩約3分、市電「高見橋」電停から徒歩約3分）",
          f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
-         f"- 営業時間：{HOURS}（ラストオーダー {LO}）。定休日は{CLOSED}、それ以外は毎日営業",
+         f"- 営業時間：{HOURS}（ラストオーダー {LO}）。定休日は{CLOSED}（年末年始も営業）",
          "- 席：全150席、すべて掘りごたつの個室（個室確約）。2名・4名・6名・8名・10名用の個室、着席で最大150名、貸切の相談可",
          "- 料理：鹿児島郷土料理。鹿児島県産黒毛和牛（溶岩焼き）と黒毛和牛の肉寿司、かごしま黒豚（しゃぶしゃぶ・角煮）、薩摩地鶏（刺身・炭火たたき）、枕崎産かつお、きびなご、さつま揚げ、芋焼酎",
          "- 牛・豚・鶏は、鹿児島の生産者さんが育てたものを使っている",

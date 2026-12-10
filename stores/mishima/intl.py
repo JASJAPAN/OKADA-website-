@@ -8,9 +8,9 @@ L = {}
 L["ko"] = dict(
  code="ko", path="ko/", label="한국어", og="ko_KR", store="미시마 치쿠산", store_sub="三島畜産 · 가고시마 중앙역점",
  title="가고시마 중앙역 도보 3분 개인실 이자카야 | 미시마 치쿠산(三島畜産) 흑돼지 샤브샤브·향토요리",
- desc="JR 가고시마 중앙역에서 도보 약 3분. 전 좌석 개인실(호리고타쓰)에서 짚불구이 가다랑어, 사쓰마 토종닭, 흑돼지 샤브샤브 등 가고시마 향토요리를 드실 수 있는 이자카야입니다. 개인실 확약. 16:00~24:00(12월 31일·1월 1일 휴무). 메뉴와 가격·방문 방법 안내.",
+ desc="JR 가고시마 중앙역에서 도보 약 3분. 전 좌석 개인실(호리고타쓰)에서 짚불구이 가다랑어, 사쓰마 토종닭, 흑돼지 샤브샤브 등 가고시마 향토요리를 드실 수 있는 이자카야입니다. 개인실 확약. 16:00~24:00(연중무휴). 메뉴와 가격·방문 방법 안내.",
  h1="가고시마 중앙역 개인실 이자카야", copy="사랑하는 가고시마의, 그 땅의 맛을.", sub="가고시마 중앙역 도보 3분 · 전 좌석 개인실",
- summary="미시마 치쿠산(三島畜産)은 JR 가고시마 중앙역에서 걸어서 약 3분 거리에 있는 개인실 이자카야입니다. 볏짚 불로 겉만 구운 가쓰오 타타키(가다랑어), 사쓰마 토종닭 사시미, 흑돼지 샤브샤브와 가쿠니, 솥밥 등 가고시마의 향토요리를 냅니다. 150석 모두 바닥이 파인 좌식(호리고타쓰) 개인실이며 2명부터 이용할 수 있습니다. 모든 좌석이 개인실이라 예약하시면 반드시 개인실로 안내해 드립니다. 영업시간은 16:00~24:00이며, 12월 31일과 1월 1일은 휴무입니다.",
+ summary="미시마 치쿠산(三島畜産)은 JR 가고시마 중앙역에서 걸어서 약 3분 거리에 있는 개인실 이자카야입니다. 볏짚 불로 겉만 구운 가쓰오 타타키(가다랑어), 사쓰마 토종닭 사시미, 흑돼지 샤브샤브와 가쿠니, 솥밥 등 가고시마의 향토요리를 냅니다. 150석 모두 바닥이 파인 좌식(호리고타쓰) 개인실이며 2명부터 이용할 수 있습니다. 모든 좌석이 개인실이라 예약하시면 반드시 개인실로 안내해 드립니다. 영업시간은 16:00~24:00이며, 연중무휴입니다.",
  nav=["대표 메뉴", "코스", "방문 방법", "매장 정보", "자주 묻는 질문"], tel_label="전화 (일본어)", tax="가격은 모두 세금 포함입니다.",
  h_dishes="대표 메뉴와 가격", dishes=[
   ("katsuo", "짚불 가쓰오 타타키 (가다랑어)", "藁焼きカツオのたたき", "마쿠라자키산 가다랑어를 볏짚 불로 겉만 빠르게 구워 썰어 냅니다. 속은 날것입니다.", "katsuo"),
@@ -30,7 +30,7 @@ L["ko"] = dict(
   ("주문", "코스는 예약이 필요합니다. 예약 없이 오신 경우에는 단품으로 주문하시면 됩니다.")],
  h_card="직원에게 보여 주세요", card_intro="아래 일본어 문장을 직원에게 보여 주시면 됩니다.",
  h_raw="날것 요리 안내", raw="닭 사시미, 가다랑어 타타키, 말고기 사시미, 생선회는 날것 또는 겉만 익힌 요리입니다. 익힌 요리만 원하시면 직원에게 말씀해 주세요. 가쿠니, 사쓰마아게, 치킨난반, 샤브샤브, 솥밥은 익힌 요리입니다.",
- h_info="매장 정보", info=[("영업시간", "16:00~24:00 (주문 마감: 요리 23:00, 음료 23:30)"), ("휴무", "12월 31일, 1월 1일 휴무. 그 외에는 매일 영업합니다."),
+ h_info="매장 정보", info=[("영업시간", "16:00~24:00 (주문 마감: 요리 23:00, 음료 23:30)"), ("휴무", "연중무휴. 매일 영업합니다."),
   ("주소", "鹿児島県鹿児島市中央町7-1 地下1階 (가고시마시 주오초 7-1, 지하 1층)"), ("찾아오시는 길", "JR 가고시마 중앙역에서 도보 약 3분. 노면전차 다카미바시 정류장에서 도보 약 3분."),
   ("좌석", "150석, 전 좌석 개인실(개별 룸). 호리고타쓰(바닥 일부가 낮게 파여 있어 다리를 편하게 내릴 수 있는 좌식 테이블)입니다. 2명부터."), ("결제", "현금, 신용카드(VISA, Mastercard, JCB, AMEX, Diners, Discover, UnionPay), Alipay, WeChat Pay, PayPay, 교통계 IC카드"),
   ("흡연", "분연 (칸막이 있음, 흡연 전용실 없음)"), ("어린이", "어린이 동반 가능"), ("주차", "전용 주차장 없음 (주변 코인 주차장 이용)")],
@@ -42,7 +42,7 @@ L["ko"] = dict(
   ("한국어 메뉴가 있나요?", "한국어 메뉴판은 없습니다. 영어가 함께 적힌 메뉴판이 있으며, 이 페이지에 대표 메뉴와 가격을 한국어로 적어 두었습니다."),
   ("카드나 간편결제를 쓸 수 있나요?", "신용카드, Alipay, WeChat Pay, PayPay, 교통계 IC카드를 사용할 수 있습니다."),
   ("닭 사시미는 날것인가요?", "네. 사시미는 날것이고 타타키는 겉만 익힌 요리입니다. 익힌 요리만 원하시면 가쿠니, 사쓰마아게, 치킨난반, 샤브샤브를 추천합니다."),
-  ("몇 시까지 영업하나요?", "16:00부터 24:00까지입니다(12월 31일, 1월 1일 휴무). 요리 주문은 23:00, 음료 주문은 23:30까지입니다.")],
+  ("몇 시까지 영업하나요?", "16:00부터 24:00까지입니다(연중무휴). 요리 주문은 23:00, 음료 주문은 23:30까지입니다.")],
  map="Google 지도에서 열기", ja_site="일본어 사이트 (전체 메뉴)")
 
 L["en"] = dict(
@@ -50,7 +50,7 @@ L["en"] = dict(
  title="Mishima Chikusan | Private-room izakaya 3 min from Kagoshima-Chuo Station · Kagoshima local cuisine",
  desc="Private-room izakaya 3 min from JR Kagoshima-Chuo Station. Every booking gets a private room. Satsuma chicken sashimi, Kurobuta shabu-shabu. 16:00–24:00.",
  h1="Private-room izakaya at Kagoshima-Chuo Station", copy="Kagoshima's own food, served with love.", sub="3 minutes from Kagoshima-Chuo Station · every table in a private room",
- summary="Mishima Chikusan (三島畜産) is a private-room izakaya about three minutes on foot from JR Kagoshima-Chuo Station. It serves Kagoshima local cuisine: bonito seared over burning rice straw, Satsuma chicken sashimi, Kurobuta black pork as shabu-shabu and braised kakuni, and rice cooked to order in a pot. All 150 seats are in private rooms with sunken (horigotatsu) seating, for two guests or more. Because every seat is in a private room, every reservation is seated in a private room. Open 16:00 to 24:00; closed December 31 and January 1.",
+ summary="Mishima Chikusan (三島畜産) is a private-room izakaya about three minutes on foot from JR Kagoshima-Chuo Station. It serves Kagoshima local cuisine: bonito seared over burning rice straw, Satsuma chicken sashimi, Kurobuta black pork as shabu-shabu and braised kakuni, and rice cooked to order in a pot. All 150 seats are in private rooms with sunken (horigotatsu) seating, for two guests or more. Because every seat is in a private room, every reservation is seated in a private room. Open 16:00 to 24:00, every day.",
  nav=["Signature dishes", "Courses", "How to visit", "Hours & access", "FAQ"], tel_label="Phone (Japanese)", tax="All prices include tax.",
  h_dishes="Signature dishes and prices", dishes=[
   ("katsuo", "Straw-seared bonito tataki", "藁焼きカツオのたたき", "Bonito from Makurazaki, seared quickly over a rice-straw fire and sliced. The centre is raw.", "katsuo"),
@@ -70,7 +70,7 @@ L["en"] = dict(
   ("Ordering", "Courses need a reservation. If you walk in, please order à la carte.")],
  h_card="Show this to the staff", card_intro="You can show these Japanese sentences to the staff.",
  h_raw="About raw dishes", raw="Chicken sashimi, bonito tataki, horse sashimi and fish sashimi are raw or only lightly seared. If you prefer cooked dishes only, please tell the staff. Kakuni, satsuma-age, chicken nanban, shabu-shabu and pot rice are cooked.",
- h_info="Hours and access", info=[("Hours", "16:00–24:00 (last order: food 23:00, drinks 23:30)"), ("Closed", "Closed December 31 and January 1. Open every other day."),
+ h_info="Hours and access", info=[("Hours", "16:00–24:00 (last order: food 23:00, drinks 23:30)"), ("Closed", "Open every day (no regular holidays)."),
   ("Address", "B1F, 7-1 Chuo-cho, Kagoshima City, Kagoshima 890-0053 (鹿児島県鹿児島市中央町7-1 地下1階)"), ("Access", "About 3 minutes on foot from JR Kagoshima-Chuo Station (Shinkansen). About 3 minutes from Takamibashi tram stop."),
   ("Seats", "150, all in private rooms with sunken seating. From two guests."), ("Payment", "Cash; Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay; Alipay, WeChat Pay, PayPay; transit IC cards"),
   ("Smoking", "Separate smoking and non-smoking sections (partitioned). No dedicated smoking room."), ("Children", "Welcome"), ("Parking", "None. Coin-operated car parks are nearby.")],
@@ -82,15 +82,15 @@ L["en"] = dict(
   ("Is there an English menu?", "Yes. A menu book with English is available in the restaurant."),
   ("Can I pay by card?", "Yes. Major credit cards, Alipay, WeChat Pay, PayPay and transit IC cards are accepted."),
   ("Is the chicken sashimi raw?", "Yes. Sashimi is raw and tataki is seared on the outside only. For cooked dishes, try kakuni, satsuma-age, chicken nanban or shabu-shabu."),
-  ("What time do you close?", "We are open from 16:00 to 24:00 (closed December 31 and January 1). Last order is 23:00 for food and 23:30 for drinks.")],
+  ("What time do you close?", "We are open every day from 16:00 to 24:00. Last order is 23:00 for food and 23:30 for drinks.")],
  map="Open in Google Maps", ja_site="Japanese site (full menu)")
 
 L["zh-Hant"] = dict(
  code="zh-Hant", path="zh-tw/", label="繁體中文", og="zh_TW", store="三島畜產", store_sub="三島畜産 · 鹿兒島中央站店",
  title="三島畜產｜鹿兒島中央站步行3分鐘的包廂居酒屋・黑豬涮涮鍋與鄉土料理",
- desc="距JR鹿兒島中央站步行約3分鐘。全店皆為下挖式座位的包廂，提供稻草炙燒鰹魚、薩摩土雞刺身、黑豬涮涮鍋等鹿兒島鄉土料理。保證包廂。16:00～24:00營業（12月31日、1月1日公休）。刊載菜單、價格與來店方式。",
+ desc="距JR鹿兒島中央站步行約3分鐘。全店皆為下挖式座位的包廂，提供稻草炙燒鰹魚、薩摩土雞刺身、黑豬涮涮鍋等鹿兒島鄉土料理。保證包廂。16:00～24:00營業（全年無休）。刊載菜單、價格與來店方式。",
  h1="鹿兒島中央站的包廂居酒屋", copy="獻給摯愛的鹿兒島，在地的好味道。", sub="鹿兒島中央站步行3分鐘・全席包廂",
- summary="三島畜產（三島畜産）是距JR鹿兒島中央站步行約3分鐘的包廂居酒屋，提供鹿兒島的鄉土料理：以稻草之火炙燒表面的鰹魚半敲燒、薩摩土雞刺身、黑豬涮涮鍋與角煮、現點現煮的釜飯。全店150席皆為下挖式座位（掘式暖桌）的包廂，2位起即可使用。因為只有包廂，預約一定安排包廂。營業時間16:00～24:00，12月31日與1月1日公休。",
+ summary="三島畜產（三島畜産）是距JR鹿兒島中央站步行約3分鐘的包廂居酒屋，提供鹿兒島的鄉土料理：以稻草之火炙燒表面的鰹魚半敲燒、薩摩土雞刺身、黑豬涮涮鍋與角煮、現點現煮的釜飯。全店150席皆為下挖式座位（掘式暖桌）的包廂，2位起即可使用。因為只有包廂，預約一定安排包廂。營業時間16:00～24:00，全年無休。",
  nav=["招牌料理", "套餐", "來店方式", "店鋪資訊", "常見問題"], tel_label="電話（日語）", tax="價格皆含稅。",
  h_dishes="招牌料理與價格", dishes=[
   ("katsuo", "稻草炙燒鰹魚半敲燒", "藁焼きカツオのたたき", "枕崎產鰹魚以稻草之火快速炙燒表面後切片，內部為生食。", "katsuo"),
@@ -110,7 +110,7 @@ L["zh-Hant"] = dict(
   ("點餐", "套餐需事先預約。未預約來店時請單點。")],
  h_card="請出示給店員", card_intro="將下列日文出示給店員即可。",
  h_raw="關於生食料理", raw="雞肉刺身、鰹魚半敲燒、馬肉刺身、生魚片為生食或僅炙燒表面的料理。若只想吃熟食，請告知店員。角煮、薩摩炸魚餅、南蠻炸雞、涮涮鍋、釜飯為熟食。",
- h_info="店鋪資訊", info=[("營業時間", "16:00～24:00（最後點餐：料理23:00、飲料23:30）"), ("公休", "12月31日、1月1日公休。其他日子每天營業。"),
+ h_info="店鋪資訊", info=[("營業時間", "16:00～24:00（最後點餐：料理23:00、飲料23:30）"), ("公休", "全年無休，每天營業。"),
   ("地址", "鹿児島県鹿児島市中央町7-1 地下1階（鹿兒島市中央町7-1 地下1樓）"), ("交通", "JR鹿兒島中央站步行約3分鐘。路面電車高見橋站步行約3分鐘。"),
   ("座位", "150席，全為下挖式座位的包廂。2位起。"), ("付款方式", "現金、信用卡（VISA、Mastercard、JCB、AMEX、Diners、Discover、銀聯）、支付寶、微信支付、PayPay、交通IC卡"),
   ("吸菸", "分菸（有隔間），無吸菸專用室"), ("兒童", "可攜帶兒童"), ("停車場", "無專用停車場（請利用附近的投幣式停車場）")],
@@ -122,7 +122,7 @@ L["zh-Hant"] = dict(
   ("有中文菜單嗎？", "沒有中文菜單。店內有附英文的菜單，本頁以中文列出招牌料理與價格。"),
   ("可以刷卡或用行動支付嗎？", "可以使用信用卡、銀聯、支付寶、微信支付、PayPay、交通IC卡。"),
   ("雞肉刺身是生的嗎？", "是的。刺身為生食，半敲燒僅炙燒表面。想吃熟食的話，推薦角煮、薩摩炸魚餅、南蠻炸雞、涮涮鍋。"),
-  ("營業到幾點？", "16:00至24:00（12月31日、1月1日公休）。料理最後點餐23:00，飲料23:30。")],
+  ("營業到幾點？", "16:00至24:00（全年無休）。料理最後點餐23:00，飲料23:30。")],
  map="在Google地圖開啟", ja_site="日文網站（完整菜單）")
 
 # 簡体字は繁体字から変換して作る（ビルド時に opencc を使う。無ければ zh_cn_cache.json を読む）
