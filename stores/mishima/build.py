@@ -2,7 +2,11 @@
 """三島畜産 鹿児島中央駅店 サイトのビルド。  python3 build.py → ../../dist/mishima/"""
 import html, json, os, shutil
 from content import *
-import intl, blog
+import intl, blog, re, datetime
+from diary import DIARY as _DIARY_ALL
+_JST_TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+DIARY = [p for p in _DIARY_ALL if p["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+DIARY_NAME = "三島畜産の毎日"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "dist", STORE_ID)
@@ -317,6 +321,7 @@ def top():
 <p class="kataru">ばあさまの話の、あとがき。</p>
 <div class="head-row"><h2>三島だより</h2><a class="link" href="/blog/">記事をすべて見る</a></div>
 {post_cards(blog.POSTS[:3])}
+{(f'<h3 class="hibi-h">{DIARY_NAME}</h3>' + hibi_list(DIARY[:3])) if DIARY else ""}
 </div></section>
 
 <section class="sec" id="access"><div class="wrap two">
@@ -660,8 +665,45 @@ def blog_index():
 <p class="lead">鹿児島の地のもの、個室とご宴会、コースのこと。店からのお知らせと読みものです。</p>
 </div></section>
 <section class="sec"><div class="wrap">{post_cards(blog.POSTS)}</div></section>
+{f'''<section class="sec tone" id="hibi"><div class="wrap"><h2 class="hibi-h">{DIARY_NAME}</h2>
+<p class="hibi-lead">店のスタッフが、営業の日のことを一日一本書いています。</p>{hibi_list(DIARY)}</div></section>''' if DIARY else ""}
 {closing()}'''
     return page("blog/", f"三島だより（ブログ）｜{NAME}", "鹿児島中央駅の個室居酒屋、三島畜産 鹿児島中央駅店のブログ「三島だより」。鹿児島の郷土料理、忘年会・新年会の個室とご宴会、飲み放題付きコースの選び方など、店からのお知らせと読みもの。", body, [crumbs_ld("blog/")])
+
+
+def hibi_list(posts):
+    out = ""
+    for p in posts:
+        y, m, d = p["date"].split("-")
+        out += f'<li><a href="/blog/{p["slug"]}/"><time class="num" datetime="{p["date"]}">{y}.{m}.{d}</time><span class="t">{e(p["title"])}</span></a></li>'
+    return f'<ul class="hibi">{out}</ul>'
+
+
+def hibi_post(p):
+    md = lambda x: re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', e(x))
+    parts = "".join(f"<h2>{e(t)}</h2>" if k == "h2" else f"<p>{md(t)}</p>" for k, t in p["body"])
+    links = "".join(f'<a class="link" href="{h}">{e(t)}</a>' for h, t in p.get("links", []))
+    y, m, d = p["date"].split("-")
+    path = f'blog/{p["slug"]}/'
+    others = [q for q in DIARY if q is not p][:3]
+    body = f'''<article class="art hibi-art"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">ブログ</a> ／ {DIARY_NAME}</p>
+<p class="date num">{y}.{m}.{d}</p>
+<h1>{e(p["title"])}</h1>
+<div class="txt">{parts}</div>
+{f'<p class="more links-row">{links}</p>' if links else ""}
+<p class="pstore">{e(FULL)}<br>{e(ADDR)}（JR鹿児島中央駅から徒歩約3分）<br><a href="tel:{TEL_INTL}">{TEL}</a></p>
+{(f'<h2 class="hibi-h">{DIARY_NAME}</h2>' + hibi_list(others)) if others else ""}
+<p class="back"><a class="link" href="/blog/">記事の一覧へ</a></p>
+</div></article>
+{closing()}'''
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "dateModified": p["date"],
+          "mainEntityOfPage": SITE_URL + "/" + path, "inLanguage": "ja",
+          "author": {"@type": "Restaurant", "name": FULL, "url": SITE_URL + "/"}, "publisher": {"@type": "Organization", "name": FULL}}
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(
+            [("トップ", SITE_URL + "/"), ("ブログ", SITE_URL + "/blog/"), (p["title"], SITE_URL + "/" + path)])]}
+    return page(path, f'{p["title"]}｜{NAME}', p["desc"], body, [ld, bc])
 
 
 def blog_post(p):
@@ -695,6 +737,8 @@ def main():
     pages = {"": top(), "warayaki/": warayaki(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq(), "blog/": blog_index()}
     for p in blog.POSTS:
         pages[f'blog/{p["slug"]}/'] = blog_post(p)
+    for p in DIARY:
+        pages[f'blog/{p["slug"]}/'] = hibi_post(p)
     for code, T in intl.L.items():
         pages[T["path"]] = intl_page(code)
     for path, htm in pages.items():
@@ -707,8 +751,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"))
     open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#171411"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#c2a36b" font-family="serif">三</text></svg>')
-    import datetime
-    today = datetime.date.today().isoformat()
+    today = _JST_TODAY
     xl = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE_URL}/{p}"/>' for h, p in ALT_ALL)
     lp = {p for _, p in ALT_ALL}
     sm = "".join(f"<url><loc>{SITE_URL}/{p}</loc><lastmod>{today}</lastmod>{xl if p in lp else ''}</url>" for p in pages)

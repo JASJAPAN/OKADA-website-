@@ -538,3 +538,15 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 /* 数字の欄と高さをそろえる：「全席」は数字と同じ大きさ、字間を少し詰める */
 .points .v .num.kj{font-size:36px;letter-spacing:.04em}
 @media(max-width:980px){.points .v .num.kj{font-size:29px}}
+/* 三島畜産の毎日（スタッフの日記） */
+.hibi-h{font-family:var(--f-min);font-weight:400;font-size:20px;letter-spacing:.14em;margin-top:72px}
+.hibi-lead{font-size:14px;color:var(--soft);margin-top:12px}
+.hibi{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line-2)}
+.hibi li{border-bottom:1px solid var(--line-2)}
+.hibi a{display:flex;gap:28px;align-items:baseline;padding:18px 4px;text-decoration:none;color:inherit}
+.hibi a:hover .t,.hibi a:focus-visible .t{color:var(--wara)}
+.hibi time{font-size:12.5px;letter-spacing:.14em;color:var(--wara);flex:none}
+.hibi .t{font-family:var(--f-min);font-size:16px;letter-spacing:.06em;line-height:1.8;transition:color .2s}
+.hibi-art .pstore{font-size:13px;line-height:2;color:var(--soft);margin-top:48px;padding-top:24px;border-top:1px solid var(--line-2)}
+.hibi-art .txt a{color:var(--wara)}
+@media(max-width:860px){.hibi a{flex-direction:column;gap:4px}}
