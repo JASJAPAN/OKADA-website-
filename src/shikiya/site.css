@@ -292,3 +292,7 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .tale-end>p{font-family:var(--f-m);font-size:18px;letter-spacing:.24em;line-height:2.2}
 .tale-end>p+p{font-size:15px;color:var(--gold-d);margin-bottom:40px}
 .tale-end .go{margin-top:20px}.tale-end .go .link{margin:14px 10px 0}
+.tale-intro .say2{color:var(--gold-d);font-size:18px!important;letter-spacing:.2em!important;margin:36px 0!important}
+.tale-more{line-height:2.2}
+.tale-end>p:first-child{font-size:16px;letter-spacing:.12em;line-height:2.3;margin:0 var(--pad)}
+.tale-end>p.fin{font-size:18px;color:var(--gold-d);letter-spacing:.24em;margin:30px 0 40px}
