@@ -550,3 +550,7 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .hibi-art .pstore{font-size:13px;line-height:2;color:var(--soft);margin-top:48px;padding-top:24px;border-top:1px solid var(--line-2)}
 .hibi-art .txt a{color:var(--wara)}
 @media(max-width:860px){.hibi a{flex-direction:column;gap:4px}}
+/* 言語の切り替えは上ではなく、ページの一番下に置く（スマホで横に流れる帯が見にくいため） */
+.langlinks{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.langlinks .lg{font-size:11px;letter-spacing:.18em;color:var(--soft)}
+.langlinks a[aria-current]{color:var(--wara)}

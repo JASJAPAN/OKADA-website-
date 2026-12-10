@@ -131,7 +131,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <a class="brand" href="{home}">{brand}</a>
 <nav class="nav" aria-label="メニュー">{nav}</nav>
 <a class="tel num" href="tel:{TEL_INTL}"><span>ご予約</span>{TEL}</a>
-</div><div class="langs"><div class="wrap">{langsw}</div></div></header>
+</div></header>
 <main id="main">
 {body}
 </main>
@@ -140,7 +140,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <p class="name">{e(foot_name)}</p>
 <p>{foot_lines}</p>
 <div class="links">{foot_links}</div>
-<div class="links langlinks">{langsw}</div>
+<div class="links langlinks"><span class="lg">Language</span>{langsw}</div>
 {media_html if not T else ""}
 <p><small>{foot_small}</small></p>
 </div></footer>
@@ -408,7 +408,7 @@ def intl_page(code):
     info = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in T["info"])
     faq = "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in T["faq"])
     body = f'''<section class="hero intl">
-{img("katsuo", T["dishes"][0][1], eager=True)}
+{img("nikuzushi", "Kagoshima Kuroge Wagyu beef nigiri", eager=True)}
 <div class="wrap"><div>
 <h1>{e(T["h1"])}<b>{e(T["store"])}</b></h1>
 <p class="copy"><span>{e(T["copy"])}</span></p>
