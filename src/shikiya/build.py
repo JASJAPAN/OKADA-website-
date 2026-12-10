@@ -139,7 +139,7 @@ def top():
 <a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a></div>
 </section>
 
-<section class="strip"><div class="wrap"><p>{SEASON.replace("・", "も、")}も。</p>{ASSURE}<p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a></p></div></section>
+<section class="strip"><div class="wrap"><div class="scene"><span>女子会</span><span>誕生日・記念日</span><span>デート</span><span>{SEASON}</span></div>{ASSURE}<p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a></p></div></section>
 
 <section class="sec" id="yasaimaki"><div class="wrap">
 {head("名物", "黒豚の野菜巻き串", "鹿児島県産黒豚のバラ肉で、野菜を一本ずつ巻いて焼き上げます。トマト、レタス、えのきなど13種類。")}
@@ -148,13 +148,20 @@ def top():
 <a class="link" href="/yasaimaki/">野菜巻き串 13種類を見る</a>
 </div></section>
 
-<section class="sec dark"><div class="wrap split">
+<section class="sec dark" id="joshikai"><div class="wrap split rev">
+{fig("fondue")}
+<div>{head("女子会", "<span>野菜巻き串を、</span><span>チーズフォンデュで。</span>", "女子会コースは、とろけるチーズに野菜巻き串をくぐらせて。カルパッチョ、鶏のたたきなど全10品。お誕生日や記念日には、メッセージ入りのデザートプレートもご用意できます。")}
+<p class="price num">女子会コース 4,000円<small>税込・全10品</small></p>
+<a class="link" href="/course/#special">串しゃぶ・女子会のコース</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
 {fig("kushishabu")}
 <div>{head("鍋", "串しゃぶ", "野菜巻き串を、だしにさっとくぐらせて。ポン酢と胡麻だれでお召し上がりください。")}
 <p class="price num">1人前 2,178円<small>税込・2人前から</small></p></div>
 </div></section>
 
-<section class="sec" id="courses"><div class="wrap">
+<section class="sec dark" id="courses"><div class="wrap">
 {head("宴", "<span>飲み放題付き</span> <span>冬の品書き</span>", "コースは6種類。すべて飲み放題付きで、2名様から承ります。" + NOMI)}
 {fig("hero-table", cls="ph16 bleed")}
 <div class="narrow" style="margin-top:44px">{shinagaki()}
@@ -162,19 +169,19 @@ def top():
 <a class="link" href="/course/">献立と単品メニュー</a></div>
 </div></section>
 
-<section class="sec dark"><div class="wrap">
+<section class="sec"><div class="wrap">
 {head("締め", "<span>締めは、</span><span>せいろ蒸しご飯</span>", "鍋なしのコースは、卓上で蒸し上げるせいろで締めます。具はコースごとに替わります。")}
 <div class="row3 c3">{fig("seiro-kanpachi", "かんぱちといくら", "冬椿コース")}{fig("seiro-wagyu", "黒毛和牛といくら", "冬錦コース")}{fig("seiro-kani", "ズワイガニとうに", "冬銀コース")}</div>
 </div></section>
 
-<section class="sec" id="room"><div class="wrap">
-{head("個室", "全席、扉付きの個室", "掘りごたつとテーブルの個室があります。少人数のお食事から会社の忘年会まで、2名様から最大70名様。")}
+<section class="sec dark" id="room"><div class="wrap">
+{head("個室", "全席、扉付きの個室", "掘りごたつとテーブルの個室があります。おふたりの記念日から会社の宴会まで、2名様から最大70名様。")}
 <div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
 <div class="rooms"><figure>{img("room4")}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
 <a class="link" href="/private-room/">個室のご案内</a>
 </div></section>
 
-<section class="sec dark about" id="about"><div class="narrow">
+<section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
 </div></section>
@@ -392,7 +399,7 @@ def document(page):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#211F1C">
+<meta name="theme-color" content="#FCFAF6">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

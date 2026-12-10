@@ -1,11 +1,12 @@
-/* 四季家 天文館店 — ハイイメージ大衆（2026-12-03）
-   見た目は上質、価格は明瞭。墨茶と温かい白を交互に、差し色は燻した金茶だけ。
+/* 四季家 天文館店 — ハイイメージ大衆・明るい版（2026-12-10）
+   見た目は上質、価格は明瞭。温かい白と淡い桜鼠（さくらねず）を交互に。墨の面は使わない。
+   差し色は燻した金茶。灰桜は罫と小さな印だけに少し。若い女性にも手に取ってもらえる明るさで、品は明朝と余白で保つ。
    見出しと価格は明朝（Shippori Mincho）、本文は端末のゴシック。写真は横長と縦長（4:5）で大きく。
    順番は 写真 → 事実の一文 → 価格。箱・ラベル・影は使わず、細い罫と余白で区切る。 */
 :root{
-  --sumi:#211F1C; --sumi-2:#181614; --paper:#F3EFE6; --ink:#211F1C; --soft:#665B4D;
-  --gold:#A58A59; --gold-d:#7E6430; --on:#EDE7DA; --on-soft:#B9AF9C;
-  --rule:rgba(165,138,89,.5);
+  --sumi:#F4ECE5; --sumi-2:#EDE3DA; --paper:#FCFAF6; --ink:#2E2823; --soft:#76695D;
+  --gold:#A98B56; --gold-d:#86683A; --on:#2E2823; --on-soft:#76695D; --rose:#C29C95; --white:#fff;
+  --rule:rgba(169,139,86,.42);
   --f-m:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
   --f-g:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;
   --w:1120px; --pad:22px;
@@ -24,8 +25,8 @@ p{margin:0}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:99;background:#fff;color:#000;padding:8px 14px}
 @media(min-width:900px){:root{--pad:60px}body{padding-bottom:0}}
 
-/* ヘッダー（墨茶） */
-.hd{position:sticky;top:0;z-index:30;background:rgba(33,31,28,.96);color:var(--on);border-bottom:1px solid rgba(165,138,89,.35)}
+/* ヘッダー（白） */
+.hd{position:sticky;top:0;z-index:30;background:rgba(252,250,246,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid rgba(169,139,86,.28)}
 .hd .wrap{display:flex;align-items:center;gap:26px;min-height:62px}
 .brand{text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:12px}
 .brand b{font-family:var(--f-m);font-weight:600;font-size:23px;letter-spacing:.32em}
@@ -33,12 +34,12 @@ p{margin:0}
 .nav{display:none;gap:26px;font-size:13px;letter-spacing:.1em}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 .nav a:hover,.nav a[aria-current="page"]{border-color:var(--gold)}
-.hd .tel{display:none;text-decoration:none;font-family:var(--f-m);font-size:19px;letter-spacing:.06em;color:var(--gold)}
+.hd .tel{display:none;text-decoration:none;font-family:var(--f-m);font-size:19px;letter-spacing:.06em;color:var(--gold-d)}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:0;padding:0 10px;cursor:pointer}
 .burger i{display:block;height:1px;background:var(--on)}
-.drawer{background:var(--sumi);border-top:1px solid rgba(165,138,89,.35)}
+.drawer{background:var(--paper);border-top:1px solid rgba(169,139,86,.3)}
 .drawer a{display:block;padding:16px var(--pad);text-decoration:none;border-bottom:1px solid rgba(165,138,89,.2);font-family:var(--f-m);font-size:16px;letter-spacing:.12em}
-.drawer a.t{color:var(--gold)}
+.drawer a.t{color:var(--gold-d)}
 @media(min-width:960px){.nav{display:flex}.hd .tel{display:block}.brand span{display:inline}.burger,.drawer{display:none!important}}
 
 /* 面 */
@@ -49,8 +50,8 @@ p{margin:0}
 
 /* 見出し：金茶の縦書きラベル＋明朝 */
 .head{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:start;margin-bottom:34px}
-.tag{writing-mode:vertical-rl;font-family:var(--f-m);font-size:12px;letter-spacing:.5em;color:var(--gold-d);padding-top:6px;border-left:1px solid var(--rule);padding-left:10px;min-height:4.6em;white-space:nowrap}
-.dark .tag,.ph .tag{color:var(--gold)}
+.tag{writing-mode:vertical-rl;font-family:var(--f-m);font-size:12px;letter-spacing:.5em;color:var(--gold-d);padding-top:6px;border-left:1px solid var(--rose);padding-left:10px;min-height:4.6em;white-space:nowrap}
+.dark .tag,.ph .tag{color:var(--gold-d)}
 .head h2,.ph h1{font-size:clamp(22px,5.8vw,32px);letter-spacing:.08em}
 .lead{margin-top:14px;color:var(--soft);max-width:36em}
 .price{font-family:var(--f-m);font-size:22px;letter-spacing:.06em;margin-top:18px}
@@ -60,9 +61,9 @@ p{margin:0}
 .link::after{content:"　→"}
 
 /* 電話ボタン：金茶の塗り */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:3px;text-decoration:none;background:var(--gold);color:var(--sumi);font-family:var(--f-m);font-weight:600;font-size:17px;letter-spacing:.1em}
-.btn:hover{background:#b59a68}
-.btn.line{background:transparent;border:1px solid var(--gold);color:inherit;font-weight:500;font-size:15px;min-height:50px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:3px;text-decoration:none;background:var(--gold-d);color:var(--white);font-family:var(--f-m);font-weight:600;font-size:17px;letter-spacing:.1em;box-shadow:0 6px 18px -10px rgba(134,104,58,.7)}
+.btn:hover{background:#97773f}
+.btn.line{background:transparent;border:1px solid var(--gold);color:inherit;font-weight:500;font-size:15px;min-height:50px;box-shadow:none}
 
 /* 写真 */
 figure{margin:0}
@@ -77,14 +78,15 @@ figure{margin:0}
 @media(max-width:699px){.bleed{margin-inline:calc(var(--pad)*-1)}}
 
 /* ヒーロー */
-.hero{background:var(--sumi);color:var(--on)}
+.hero{background:var(--paper);color:var(--ink)}
 .hero figure img{width:100%;aspect-ratio:16/9;object-fit:cover;max-height:76vh}
 .hero .txt{text-align:center;padding:44px 0 64px}
-.hero h1{font-size:17px;font-weight:500;letter-spacing:.16em;color:var(--gold)}
+.hero h1{font-size:15px;font-weight:500;letter-spacing:.18em;color:var(--gold-d)}
+.hero h1::before,.hero h1::after{content:"";display:inline-block;width:22px;height:1px;background:var(--rose);vertical-align:middle;margin:0 12px}
 .hero .copy{font-family:var(--f-m);font-size:clamp(34px,9.4vw,46px);letter-spacing:.12em;line-height:1.55;margin-top:22px}
 .hero .copy span{display:inline-block}
 .hero .sub{margin-top:20px;font-size:14px;color:var(--on-soft)}
-.hero .sub b{font-family:var(--f-m);font-weight:500;font-size:19px;color:var(--on);margin:0 2px 0 10px;letter-spacing:.06em}
+.hero .sub b{font-family:var(--f-m);font-weight:500;font-size:19px;color:var(--ink);margin:0 2px 0 10px;letter-spacing:.06em}
 .hero .btn{margin-top:34px}
 @media(min-width:900px){.hero .txt{padding:64px 0 96px}}
 
@@ -119,7 +121,7 @@ figure{margin:0}
 
 /* 四季家について */
 .about{text-align:center}
-.about h2{font-size:20px;letter-spacing:.3em;color:var(--gold)}
+.about h2{font-size:20px;letter-spacing:.3em;color:var(--gold-d)}
 .about p{margin-top:26px;font-family:var(--f-m);font-size:15.5px;line-height:2.2;text-align:left}
 @media(min-width:760px){.about p{font-size:16px}}
 
@@ -155,7 +157,7 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .rows{margin:0;border-top:1px solid var(--rule)}
 .rows div{display:grid;grid-template-columns:6.5em 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .rows dt,.rows .k{font-family:var(--f-m);font-size:13px;letter-spacing:.14em;color:var(--gold-d);padding-top:2px}
-.dark .rows dt,.dark .rows .k{color:var(--gold)}
+.dark .rows dt,.dark .rows .k{color:var(--gold-d)}
 .rows dd{margin:0;font-size:14.5px}
 .rows small{color:var(--soft);font-size:12px}
 
@@ -180,29 +182,29 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 
 /* 予約 */
 .rsv{text-align:center}
-.rsv h2{font-size:15px;letter-spacing:.4em;color:var(--gold)}
+.rsv h2{font-size:15px;letter-spacing:.4em;color:var(--gold-d)}
 .rsv .big{display:block;margin-top:18px;font-family:var(--f-m);font-size:clamp(36px,10vw,54px);letter-spacing:.06em;text-decoration:none;line-height:1.3}
 .rsv p{font-size:12.5px;color:var(--on-soft);margin-top:10px}
 .rsv .btn{margin-top:30px}
 
 /* ページ見出し（下層） */
-.ph{background:var(--sumi);color:var(--on);padding:44px 0 50px}
+.ph{background:var(--sumi);color:var(--ink);padding:44px 0 50px}
 .crumb{font-size:11.5px;color:var(--on-soft);margin-bottom:26px;letter-spacing:.1em}.crumb a{color:inherit;text-decoration:none}
 .ph .head{margin-bottom:0}
 .ph .lead{color:var(--on-soft)}
-.ph .lead b{color:var(--on);font-weight:400;font-family:var(--f-m);font-size:17px}
+.ph .lead b{color:var(--ink);font-weight:400;font-family:var(--f-m);font-size:17px}
 .jump{display:flex;gap:22px;overflow-x:auto;margin-top:30px;padding-bottom:6px}
 .jump a{flex:none;font-family:var(--f-m);font-size:14px;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px;white-space:nowrap}
 
 /* フッター・下部バー */
-.ft{background:var(--sumi-2);color:var(--on-soft);padding:56px 0 46px;font-size:12.5px}
+.ft{background:var(--sumi-2);color:var(--soft);padding:56px 0 46px;font-size:12.5px;border-top:1px solid var(--rule)}
 .ft .name{font-family:var(--f-m);font-size:22px;color:var(--on);letter-spacing:.3em;margin-bottom:14px}
 .ft .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;letter-spacing:.1em}
 .ft .links a{text-decoration:none}
-.ft small{display:block;margin-top:26px;font-size:11px;color:#8b8172}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1.7fr;background:var(--sumi);border-top:1px solid rgba(165,138,89,.5)}
-.bar a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-family:var(--f-m);font-size:14px;letter-spacing:.12em;color:var(--on)}
-.bar a.main{background:var(--gold);color:var(--sumi);font-weight:600;font-size:15px}
+.ft small{display:block;margin-top:26px;font-size:11px;color:#94877a}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1.7fr;background:rgba(252,250,246,.97);border-top:1px solid var(--rule)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:58px;text-decoration:none;font-family:var(--f-m);font-size:14px;letter-spacing:.12em;color:var(--ink)}
+.bar a.main{background:var(--gold-d);color:var(--white);font-weight:600;font-size:15px}
 @media(min-width:900px){.bar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -213,3 +215,11 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 
 .head h2 span,.ph h1 span{display:inline-block}
 @media(max-width:699px){.row3.c3 .cap b{font-size:13.5px;letter-spacing:.02em}.row3.c3 .cap{font-size:11px;margin-top:8px}}
+
+/* 明るい版の追加（2026-12-10） */
+.sec.dark{background:var(--sumi)}
+.ph16 img,.ph32 img,.ph45 img,.rooms img{border-radius:2px}
+.scene{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:0 0 26px}
+.scene span{font-family:var(--f-m);font-size:13px;letter-spacing:.14em;padding:5px 14px;border:1px solid var(--rose);border-radius:999px;color:#8a6a64;background:rgba(255,255,255,.6)}
+.status.on i{background:var(--rose)}
+@media(max-width:520px){.hero h1::before,.hero h1::after{width:14px;margin:0 8px}.hero h1{font-size:13.5px;letter-spacing:.12em}}
