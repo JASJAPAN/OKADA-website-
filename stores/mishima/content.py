@@ -195,3 +195,15 @@ WAGYU_URL = "https://www.pref.kagoshima.jp/ag07/ouen/561.html"   # 鹿児島県�
 VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",
           "abc7e38352a30fa879e2e6afcb4e250c.txt": "abc7e38352a30fa879e2e6afcb4e250c"}   # Google の所有確認と IndexNow の鍵（消すと確認が外れる）
 INDEXNOW_KEY = "abc7e38352a30fa879e2e6afcb4e250c"
+
+# お品書きの写真（料理名 → img の名前）。写真のある品だけ、各分類の上に写真つきで並べる
+MENU_IMG = {
+ "藁焼きカツオのたたき": "katsuo", "30日熟成国産牛 赤身とロースの藁焼き食べ比べ": "warayaki",
+ "薩摩地鶏刺し": "torisashi", "きびなごのお造り": "kibisashi", "きびなごのフライ": "kibifry", "さつま揚げの盛り合わせ": "satsumaage",
+ "黒豚の角煮": "kakuni", "鹿児島県産鶏つくね3種盛り合わせ": "tsukune",
+ "黒豚のしゃぶしゃぶ": "shabu",
+ "黒毛和牛の贅沢釜飯": "wagyukama", "鮭といくらの贅沢釜飯": "ikurakama",
+ "鮮魚のお造り 刺身3種盛り": "sashimi",
+ "黒毛和牛肉寿司 3貫": "nikuzushi", "熊本直送 赤身馬刺し": "basashi", "薩摩赤鶏の豪快焼き（旨塩／タレ／黒胡椒＆バター）": "gokai",
+ "しろくま": "shirokuma",
+}

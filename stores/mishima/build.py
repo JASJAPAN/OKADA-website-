@@ -513,7 +513,13 @@ def course():
 # ------------------------------------------------------------ お品書き
 def menu():
     jump = "".join(f'<li><a href="#m{i}">{e(c)}</a></li>' for i, (c, _, _) in enumerate(MENU))
-    secs = "".join(f'<section class="menu-sec" id="m{i}"><h2>{e(c)}</h2>{f"<p class=cap>{e(cap)}</p>" if cap else ""}{oshi(items)}</section>' for i, (c, cap, items) in enumerate(MENU))
+    def mphotos(items):
+        ph = [(n, p) for n, p in items if n in MENU_IMG]
+        if not ph:
+            return ""
+        li = "".join(f'<li><figure>{img(MENU_IMG[n], n, sizes="(max-width:860px) 50vw, 280px")}</figure><p class="n">{e(n)}</p><p class="p num">{zei(p)}</p></li>' for n, p in ph)
+        return f'<ul class="mphoto">{li}</ul>'
+    secs = "".join(f'<section class="menu-sec" id="m{i}"><h2>{e(c)}</h2>{f"<p class=cap>{e(cap)}</p>" if cap else ""}{mphotos(items)}{oshi([x for x in items if x[0] not in MENU_IMG])}</section>' for i, (c, cap, items) in enumerate(MENU))
     body = f'''<section class="ph">{img("satsumaage", "", eager=True)}<div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ お品書き</p>
 <h1>お品書き</h1>
