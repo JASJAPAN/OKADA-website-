@@ -296,3 +296,6 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .tale-more{line-height:2.2}
 .tale-end>p:first-child{font-size:16px;letter-spacing:.12em;line-height:2.3;margin:0 var(--pad)}
 .tale-end>p.fin{font-size:18px;color:var(--gold-d);letter-spacing:.24em;margin:30px 0 40px}
+.tale-intro .say3{font-size:clamp(20px,5.6vw,24px)!important;letter-spacing:.14em!important;margin:36px 0!important;color:var(--ink)}
+.gift .fact{border-top:0;padding-top:0;margin-top:18px}
+@media(max-width:520px){.tale-intro p:not(.tale-k){font-size:15px;letter-spacing:.05em}.tale-intro .say2{font-size:16px!important;letter-spacing:.1em!important}}
