@@ -33,7 +33,7 @@ L["ko"] = dict(
  h_info="매장 정보", info=[("영업시간", "16:00~24:00 (주문 마감: 요리 23:00, 음료 23:30)"), ("휴무", "12월 31일, 1월 1일 휴무. 그 외에는 매일 영업합니다."),
   ("주소", "鹿児島県鹿児島市中央町7-1 地下1階 (가고시마시 주오초 7-1, 지하 1층)"), ("찾아오시는 길", "JR 가고시마 중앙역에서 도보 약 3분. 노면전차 다카미바시 정류장에서 도보 약 3분."),
   ("좌석", "150석, 전 좌석 개인실(개별 룸). 호리고타쓰(바닥 일부가 낮게 파여 있어 다리를 편하게 내릴 수 있는 좌식 테이블)입니다. 2명부터."), ("결제", "현금, 신용카드(VISA, Mastercard, JCB, AMEX, Diners, Discover, UnionPay), Alipay, WeChat Pay, PayPay, 교통계 IC카드"),
-  ("흡연", "분연 (흡연 공간 있음)"), ("어린이", "어린이 동반 가능"), ("주차", "전용 주차장 없음 (주변 코인 주차장 이용)")],
+  ("흡연", "분연 (칸막이 있음, 흡연 전용실 없음)"), ("어린이", "어린이 동반 가능"), ("주차", "전용 주차장 없음 (주변 코인 주차장 이용)")],
  h_faq="자주 묻는 질문", faq=[
   ("가고시마 중앙역에서 걸어갈 수 있나요?", "네. JR 가고시마 중앙역에서 도보 약 3분입니다. 매장은 건물 지하 1층에 있습니다."),
   ("예약 없이 가도 되나요?", "예약 없이 방문하셔도 됩니다. 단, 만석일 경우 입장이 어려울 수 있습니다. 예약은 전화(일본어)로만 가능합니다."),
@@ -73,7 +73,7 @@ L["en"] = dict(
  h_info="Hours and access", info=[("Hours", "16:00–24:00 (last order: food 23:00, drinks 23:30)"), ("Closed", "Closed December 31 and January 1. Open every other day."),
   ("Address", "B1F, 7-1 Chuo-cho, Kagoshima City, Kagoshima 890-0053 (鹿児島県鹿児島市中央町7-1 地下1階)"), ("Access", "About 3 minutes on foot from JR Kagoshima-Chuo Station (Shinkansen). About 3 minutes from Takamibashi tram stop."),
   ("Seats", "150, all in private rooms with sunken seating. From two guests."), ("Payment", "Cash; Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay; Alipay, WeChat Pay, PayPay; transit IC cards"),
-  ("Smoking", "Separate smoking area"), ("Children", "Welcome"), ("Parking", "None. Coin-operated car parks are nearby.")],
+  ("Smoking", "Separate smoking and non-smoking sections (partitioned). No dedicated smoking room."), ("Children", "Welcome"), ("Parking", "None. Coin-operated car parks are nearby.")],
  h_faq="Frequently asked questions", faq=[
   ("Can I walk from Kagoshima-Chuo Station?", "Yes. It is about 3 minutes on foot from JR Kagoshima-Chuo Station. The restaurant is on the first basement floor."),
   ("Do I need a reservation?", "If a room is free, we seat guests without one. Reservations are by phone only, in Japanese."),
@@ -113,7 +113,7 @@ L["zh-Hant"] = dict(
  h_info="店鋪資訊", info=[("營業時間", "16:00～24:00（最後點餐：料理23:00、飲料23:30）"), ("公休", "12月31日、1月1日公休。其他日子每天營業。"),
   ("地址", "鹿児島県鹿児島市中央町7-1 地下1階（鹿兒島市中央町7-1 地下1樓）"), ("交通", "JR鹿兒島中央站步行約3分鐘。路面電車高見橋站步行約3分鐘。"),
   ("座位", "150席，全為下挖式座位的包廂。2位起。"), ("付款方式", "現金、信用卡（VISA、Mastercard、JCB、AMEX、Diners、Discover、銀聯）、支付寶、微信支付、PayPay、交通IC卡"),
-  ("吸菸", "分菸（設有吸菸區）"), ("兒童", "可攜帶兒童"), ("停車場", "無專用停車場（請利用附近的投幣式停車場）")],
+  ("吸菸", "分菸（有隔間），無吸菸專用室"), ("兒童", "可攜帶兒童"), ("停車場", "無專用停車場（請利用附近的投幣式停車場）")],
  h_faq="常見問題", faq=[
   ("從鹿兒島中央站可以走路到嗎？", "可以。距JR鹿兒島中央站步行約3分鐘，店鋪位於大樓地下1樓。"),
   ("沒有預約可以去嗎？", "有空位時可以入座。預約僅接受電話（日語）。"),
