@@ -60,6 +60,9 @@ def restaurant_ld(lang="ja"):
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "個室確約", "掘りごたつ", "貸切", "宴会 最大150名", "飲み放題", "英語併記メニュー")],
          "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("nikuzushi", "torisashi", "shabu", "room")],
          "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES],
+         "keywords": "鹿児島中央駅 個室, 鹿児島中央駅 居酒屋, 鹿児島中央駅 宴会, 個室確約, 忘年会, 新年会, 歓送迎会, 接待, 鹿児島県産黒毛和牛, 肉寿司, かごしま黒豚, 黒豚しゃぶしゃぶ, 薩摩地鶏, 鹿児島郷土料理, 芋焼酎, 飲み放題",
+         "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": NET_URL, "inLanguage": "ja", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]},
+                             "result": {"@type": "FoodEstablishmentReservation", "name": "三島畜産 鹿児島中央駅店のご予約"}},
          "description": SUMMARY}
     if lang != "ja":
         t = intl.L[lang]
@@ -351,7 +354,8 @@ def top():
 {closing()}"""
     return page("", f"鹿児島中央駅で個室の宴会なら｜{NAME}【全席個室・個室確約】",
                 "鹿児島中央駅で個室の宴会なら三島畜産。JR鹿児島中央駅から徒歩約3分、全150席が掘りごたつの個室で個室確約、2名様から150名様まで。薩摩地鶏の刺身、黒豚しゃぶしゃぶなど鹿児島の郷土料理。飲み放題付きコース3,500円〜。",
-                body, [restaurant_ld()], alt=ALT_ALL)
+                body, [restaurant_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "alternateName": FULL, "url": SITE_URL + "/", "inLanguage": ["ja", "ko", "en", "zh-Hant", "zh-Hans"],
+                             "publisher": {"@id": SITE_URL + "/#restaurant"}}], alt=ALT_ALL)
 
 
 # ------------------------------------------------------------ 藁焼き
@@ -534,8 +538,8 @@ def menu():
     ld = {"@context": "https://schema.org", "@type": "Menu", "name": NAME + " お品書き", "url": SITE_URL + "/menu/", "inLanguage": "ja",
           "hasMenuSection": [{"@type": "MenuSection", "name": c, "hasMenuItem": [
               {"@type": "MenuItem", "name": n, "offers": {"@type": "Offer", "price": int(p.replace(",", "")), "priceCurrency": "JPY"}} for n, p in items]} for c, _, items in MENU]}
-    return page("menu/", f"お品書き（鹿児島郷土料理の単品と価格）｜{NAME}",
-                "三島畜産 鹿児島中央駅店の単品メニューと価格（税抜・税込）。藁焼きカツオのたたき、薩摩地鶏刺し、黒豚のしゃぶしゃぶ、きびなご、さつま揚げ、溶岩焼き、釜飯、さつまうどん、しろくま。",
+    return page("menu/", f"お品書き｜黒毛和牛の肉寿司・黒豚しゃぶしゃぶ・薩摩地鶏刺し｜{NAME}",
+                "三島畜産 鹿児島中央駅店の単品メニューと価格（税抜・税込）。黒毛和牛の肉寿司、鹿児島県産黒毛和牛の溶岩焼き、黒豚のしゃぶしゃぶと角煮、薩摩地鶏刺し、きびなご、さつま揚げ、藁焼きカツオのたたき、釜飯、さつまうどん、しろくま。",
                 body, [ld, crumbs_ld("menu/")])
 
 
@@ -594,7 +598,7 @@ def room():
 {closing()}'''
     return page("private-room/", f"鹿児島中央駅の個室・宴会（個室確約・2名〜150名）｜{NAME}",
                 "鹿児島中央駅で個室の宴会なら三島畜産 鹿児島中央駅店。全席が掘りごたつの個室で個室確約。2名・4名・6名・8名・10名用の部屋があり、着席で最大150名様の宴会、貸切に対応。鹿児島中央駅から徒歩約3分。忘年会、歓送迎会、接待、旅行の夕食に。",
-                body, [crumbs_ld("private-room/")])
+                body, [restaurant_ld(), crumbs_ld("private-room/")])
 
 
 # ------------------------------------------------------------ アクセス
@@ -674,7 +678,10 @@ def blog_index():
 {f'''<section class="sec tone" id="hibi"><div class="wrap"><h2 class="hibi-h">{DIARY_NAME}</h2>
 <p class="hibi-lead">店のスタッフが、営業の日のことを一日一本書いています。</p>{hibi_list(DIARY)}</div></section>''' if DIARY else ""}
 {closing()}'''
-    return page("blog/", f"三島だより（ブログ）｜{NAME}", "鹿児島中央駅の個室居酒屋、三島畜産 鹿児島中央駅店のブログ「三島だより」。鹿児島の郷土料理、忘年会・新年会の個室とご宴会、飲み放題付きコースの選び方など、店からのお知らせと読みもの。", body, [crumbs_ld("blog/")])
+    bl = {"@context": "https://schema.org", "@type": "Blog", "name": "三島だより", "url": SITE_URL + "/blog/", "inLanguage": "ja",
+          "publisher": {"@type": "Organization", "name": FULL, "url": SITE_URL + "/"},
+          "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f'{SITE_URL}/blog/{p["slug"]}/', "datePublished": p["date"]} for p in list(blog.POSTS) + list(DIARY)]}
+    return page("blog/", f"三島だより（ブログ）｜{NAME}", "鹿児島中央駅の個室居酒屋、三島畜産 鹿児島中央駅店のブログ「三島だより」。鹿児島の郷土料理、忘年会・新年会の個室とご宴会、飲み放題付きコースの選び方など、店からのお知らせと読みもの。", body, [bl, crumbs_ld("blog/")])
 
 
 def hibi_list(posts):
@@ -737,6 +744,34 @@ def blog_post(p):
     return page(path, f'{p["title"]}｜{NAME}', p["desc"], body, [ld, bc])
 
 
+def llms():
+    """AI向けの案内（llms.txt）。content.py の事実だけを、短い文と一覧でまとめる。build のたびに作り直す。"""
+    pick = dict(n for _, _, items in MENU for n in items)
+    dishes = ["黒毛和牛肉寿司 3貫", "鹿児島県産黒毛和牛の溶岩焼き", "黒豚のしゃぶしゃぶ", "黒豚の角煮", "薩摩地鶏刺し", "きびなごのお造り", "さつま揚げの盛り合わせ", "藁焼きカツオのたたき", "さつまうどん", "しろくま"]
+    L = [f"# {FULL}", "", f"> {SUMMARY}", "",
+         "## 基本情報",
+         f"- 店名：{FULL}（略して「{NAME}」「三島畜産」）",
+         f"- 住所：〒{ZIP} {ADDR}（JR鹿児島中央駅から徒歩約3分、市電「高見橋」電停から徒歩約3分）",
+         f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
+         f"- 営業時間：{HOURS}（ラストオーダー {LO}）。定休日は{CLOSED}、それ以外は毎日営業",
+         "- 席：全150席、すべて掘りごたつの個室（個室確約）。2名・4名・6名・8名・10名用の個室、着席で最大150名、貸切の相談可",
+         "- 料理：鹿児島郷土料理。鹿児島県産黒毛和牛（溶岩焼き）と黒毛和牛の肉寿司、かごしま黒豚（しゃぶしゃぶ・角煮）、薩摩地鶏（刺身・炭火たたき）、枕崎産かつお、きびなご、さつま揚げ、芋焼酎",
+         "- 牛・豚・鶏は、鹿児島の生産者さんが育てたものを使っている",
+         "- 鹿児島県の「和牛日本一鹿児島応援店」に掲載：" + WAGYU_URL,
+         "- 支払い：現金、クレジットカード、電子マネー、QRコード決済（PayPay・Alipay・WeChat Pay など）。会社の宴会は請求書払いの相談可",
+         "- 外国語のページ：英語 /en/、韓国語 /ko/、繁体字 /zh-tw/、簡体字 /zh-cn/（英語併記のメニューブックあり）",
+         "", "## コース（お一人様・税込・2.5時間飲み放題付き。金・土・祝前日は2時間制）"]
+    for c in COURSES:
+        L.append(f"- {c['price']:,}円 {c['name']}（{c['count']}）：{c['lead']}" + (f"　※{c['note']}" if c["note"] else ""))
+    L.append(f"- {SANDAI['price']:,}円 {SANDAI['name']}：{SANDAI['lead']}")
+    L += ["- 料理のみはコース料金から1,000円引き。12月26日〜1月3日はお一人様＋500円", "", "## 主な単品（税抜／税込）"]
+    L += [f"- {n}：{zei_t(pick[n])}" for n in dishes if n in pick]
+    L += ["", "## ページ"] + [f"- [{t}]({SITE_URL}/{p})" for p, t in NAV]
+    L += ["", "## 記事（三島だより）"] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)" for p in blog.POSTS]
+    L += ["", "## よくある質問"] + [f"- Q. {q}\n  A. {a}" for q, a in FAQ]
+    return "\n".join(L) + "\n"
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -762,6 +797,7 @@ def main():
     lp = {p for _, p in ALT_ALL}
     sm = "".join(f"<url><loc>{SITE_URL}/{p}</loc><lastmod>{today}</lastmod>{xl if p in lp else ''}</url>" for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(llms())
     for name, body in VERIFY.items():   # 検索エンジンの所有確認ファイル
         open(os.path.join(OUT, name), "w", encoding="utf-8").write(body)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
