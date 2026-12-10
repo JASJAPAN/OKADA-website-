@@ -11,6 +11,9 @@ NAV = [("maki", "野菜巻き串"), ("course", "コース・メニュー"), ("en
 LABEL = dict(NAV, top="トップ")
 SEASON = "忘年会・新年会"  # 宴会ページの見出しに入れる季節の言葉。3月は「歓送迎会」などに替える
 ALT = {
+    "plate": "「お誕生日おめでとう」とチョコレートで書いた、四季家のメッセージ入りデザートプレート",
+    "room-hp": "白い壁とあたたかい灯りの、四季家 天文館店の個室。卓に焼酎の瓶と器が並ぶ",
+    "drink": "四季家の飲み放題のサワーとカクテル",
     "course": "四季家 天文館店の冬コース。せいろ蒸しご飯、お造り、炭火焼き、天ぷらが並ぶ卓",
     "maki": "鹿児島県産黒豚で野菜を巻いた、四季家の野菜巻き串の盛り合わせ",
     "makibox": "トマト・レタス・オクラ・にらなどの野菜巻き串を並べた木箱",
@@ -36,7 +39,7 @@ ALT = {
 for _g, _items in MAKI:
     for _k, _n, _p in _items:
         ALT["maki-" + _k] = f"四季家の鹿児島県産黒豚の{_n}串（焼く前）"
-SMALL = {"room4": 238, "room10": 198}
+SMALL = {"room4": 238, "room10": 198, "plate": 480, "room-hp": 480, "drink": 480}
 WIDE = {"hero-maki": (1200, 750), "hero-table": (1400, 875)}
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f"{n:,}円"
@@ -56,6 +59,7 @@ def header(page):
 <a class="brand" href="/"><b>四季家</b><span>{TAG}　天文館店</span></a>
 <nav class="nav" aria-label="メニュー">{nav}</nav>
 <a class="tel num" href="tel:{TEL_INTL}">{TEL}</a>
+<a class="ig" href="{INSTAGRAM}" target="_blank" rel="noopener me" aria-label="四季家 天文館店のInstagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
 <button class="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
 </div>
 <nav class="drawer" id="drawer" aria-label="メニュー" hidden><a href="/">トップ</a>{nav}<a class="t num" href="tel:{TEL_INTL}">電話で予約　{TEL}</a></nav>
@@ -68,17 +72,18 @@ def footer():
 <p class="name">四季家</p>
 <p>{FULL}<br>〒{ZIP} {ADDR}<br><span class="num">{TEL}</span>　{ACCESS}</p>
 <div class="links">{links}</div>
+<p class="ft-media"><span>同じ店の掲載ページ</span>{"".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{k}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u, k in MEDIA)}<a href="{MAP_URL}" target="_blank" rel="noopener"><img src="/assets/media/map.png" alt="" width="28" height="28" loading="lazy"><span>Googleマップ</span></a></p>
 <small>料理写真はイメージです。内容・価格は仕入れにより変わることがあります。価格はすべて税込です。</small>
 </div></footer>
-<nav class="bar" aria-label="予約"><a href="/course/">品書き</a><a class="main" href="tel:{TEL_INTL}">電話で予約　{TEL}</a></nav>"""
+<nav class="bar" aria-label="予約"><a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a><a class="main" href="tel:{TEL_INTL}">電話で予約　{TEL}</a></nav>"""
 
 
 def reserve():
     return f"""<section class="sec dark rsv" id="reserve"><div class="wrap">
 <h2>ご予約</h2>
 <a class="big num" href="tel:{TEL_INTL}">{TEL}</a>
-<p>お電話で承ります。営業時間 16:00〜／年中無休</p>
-<a class="btn" href="tel:{TEL_INTL}">電話で予約する</a>
+<p>お電話（営業時間 16:00〜／年中無休）か、ホットペッパーグルメのネット予約で承ります。</p>
+<div class="rsv-btns"><a class="btn" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn line" href="{NET_URL}" target="_blank" rel="noopener">ネット予約（ホットペッパー）</a></div>
 </div></section>"""
 
 
@@ -93,6 +98,18 @@ def head(tag, h2, lead="", level="h2"):
 def fig(k, name="", sub="", cls="ph45", eager=False):
     cap = f'<figcaption class="cap">{f"<b>{name}</b>" if name else ""}{sub}</figcaption>' if (name or sub) else ""
     return f'<figure class="{cls}">{img(k, eager)}{cap}</figure>'
+
+
+def story():
+    """トップの物語「冬の名前を、六つ。」。名前を大きく、一行を小さく、価格は明確に。"""
+    kan = "一二三四五六七八"
+    li = ""
+    for i, c in enumerate(COURSES):
+        nm = c["name"].replace("コース", "")
+        lim = f'<em>{c["limit"]}</em>' if c.get("limit") else ""
+        li += (f'<li><a href="/course/#{c["id"]}"><span class="no">{kan[i]}</span><span class="nm">{nm}</span>'
+               f'<span class="ln">{e(SEASON_STORY["lines"][c["id"]])}</span><span class="pr num">{yen(c["price"])}{lim}</span></a></li>')
+    return f'<ol class="names">{li}</ol>'
 
 
 def shinagaki():
@@ -148,25 +165,30 @@ def top():
 <a class="link" href="/yasaimaki/">野菜巻き串 13種類を見る</a>
 </div></section>
 
-<section class="sec dark" id="joshikai"><div class="wrap split rev">
-{fig("fondue")}
-<div>{head("女子会", "<span>野菜巻き串を、</span><span>チーズフォンデュで。</span>", "女子会コースは、とろけるチーズに野菜巻き串をくぐらせて。カルパッチョ、鶏のたたきなど全10品。お誕生日や記念日には、メッセージ入りのデザートプレートもご用意できます。")}
-<p class="price num">女子会コース 4,000円<small>税込・全10品</small></p>
-<a class="link" href="/course/#special">串しゃぶ・女子会のコース</a></div>
+<section class="sec dark story" id="courses"><div class="wrap">
+<div class="story-hd"><p class="kicker">四季家の品書き</p><h2>{SEASON_STORY["title"]}</h2><p class="lead">{SEASON_STORY["lead"]}</p></div>
+{fig("hero-table", cls="ph16 bleed")}
+{story()}
+<p class="story-close">{SEASON_STORY["close"]}</p>
+<p class="fine" style="text-align:center">価格はお一人様・税込。{NOMI}どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。</p>
+<p style="text-align:center"><a class="link" href="/course/">献立と単品メニュー</a></p>
 </div></section>
 
-<section class="sec"><div class="wrap split">
+<section class="sec" id="joshikai"><div class="wrap">
+{head("女子会", "<span>女子会と、</span><span>お誕生日に。</span>", "扉を閉めれば、気兼ねのいらない個室です。")}
+<div class="duo">
+<div>{fig("fondue", "女子会コース", "4,000円（税込）・全10品・飲み放題付き", cls="ph45")}
+<p class="duo-t">黒豚の野菜巻き串5種を、のび〜るチーズフォンデュで。藁焼きかつおのカルパッチョ、地鶏の炭火たたき、締めはチーズリゾット、最後に女子会のご褒美デザート。日曜〜木曜は飲み放題が時間無制限です。</p></div>
+<div>{fig("plate", "メッセージ入りのデザートプレート", "1枚1,000円／ホットペッパーのクーポンで1組1枚無料", cls="ph45")}
+<p class="duo-t">お好きなメッセージを添えて、お祝いの席にお出しします。ご予約の際にお申し付けください。クーポンは他のクーポンと併用できません。</p></div>
+</div>
+<p style="margin-top:8px"><a class="link" href="/course/#special">女子会コース・串しゃぶのコース</a></p>
+</div></section>
+
+<section class="sec dark"><div class="wrap split">
 {fig("kushishabu")}
 <div>{head("鍋", "串しゃぶ", "野菜巻き串を、だしにさっとくぐらせて。ポン酢と胡麻だれでお召し上がりください。")}
 <p class="price num">1人前 2,178円<small>税込・2人前から</small></p></div>
-</div></section>
-
-<section class="sec dark" id="courses"><div class="wrap">
-{head("宴", "<span>飲み放題付き</span> <span>冬の品書き</span>", "コースは6種類。すべて飲み放題付きで、2名様から承ります。" + NOMI)}
-{fig("hero-table", cls="ph16 bleed")}
-<div class="narrow" style="margin-top:44px">{shinagaki()}
-<p class="fine">価格はお一人様・税込。どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。</p>
-<a class="link" href="/course/">献立と単品メニュー</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -177,7 +199,7 @@ def top():
 <section class="sec dark" id="room"><div class="wrap">
 {head("個室", "全席、扉付きの個室", "掘りごたつとテーブルの個室があります。おふたりの記念日から会社の宴会まで、2名様から最大70名様。")}
 <div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
-<div class="rooms"><figure>{img("room4")}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
+<div class="rooms"><figure>{img("room-hp")}<figcaption class="cap">白を基調にした個室</figcaption></figure><figure>{img("room4")}<figcaption class="cap">掘りごたつの個室</figcaption></figure></div>
 <a class="link" href="/private-room/">個室のご案内</a>
 </div></section>
 
@@ -359,9 +381,15 @@ def jsonld(page):
         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "全席扉付き完全個室", "value": True},
                            {"@type": "LocationFeatureSpecification", "name": "飲み放題付きコース", "value": True}],
         "hasMenu": SITE_URL + PATH["course"],
-        "sameAs": ["https://www.hotpepper.jp/strJ003582117/", "https://r.gnavi.co.jp/fbxc601/"],
+        "sameAs": [u for _, u, _ in MEDIA],
+        "hasMap": MAP_URL,
+        "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": NET_URL, "inLanguage": "ja",
+                            "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]},
+                            "result": {"@type": "FoodEstablishmentReservation", "name": "四季家 天文館店のご予約"}},
     }
     out = [rest]
+    if page == "top":
+        out.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "alternateName": [FULL, "四季家", "しきや"], "url": SITE_URL + "/", "inLanguage": "ja"})
     if page != "top":
         out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
@@ -420,11 +448,35 @@ def document(page):
 '''
 
 
+def llms():
+    """AI向けの案内（llms.txt）。content.py の事実だけ。build のたびに作り直す。"""
+    L = [f"# {FULL}", "", f"> {DEFINITION}", "", "## 基本情報",
+         f"- 店名：{FULL}（略して「{NAME}」「四季家」）",
+         f"- 住所：〒{ZIP} {ADDR}（{ACCESS}）",
+         f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
+         "- 営業時間：" + "／".join(f"{d} {h}（{lo}）" for d, h, lo in HOURS) + "。定休日なし",
+         "- 席：全席扉付きの完全個室。4名・6名・8名様用の個室から最大70名様まで。掘りごたつとテーブルの個室あり",
+         "- 名物：鹿児島県産黒豚のバラ肉で野菜を巻いた野菜巻き串13種（トマト・レタス・えのき・にんじん・水菜は1本418円・税込）、野菜巻き串の串しゃぶ（1人前2,178円・2人前から）",
+         "- 女子会：女子会コース4,000円・全10品・飲み放題付き（野菜巻き串のチーズフォンデュ、締めはチーズリゾット）",
+         "- 誕生日・記念日：" + PLATE,
+         f"- 支払い：{PAY}",
+         f"- Instagram：{INSTAGRAM}",
+         "", "## 冬のコース（お一人様・税込・飲み放題付き・2名様から）"]
+    L += [f"- {yen(c['price'])} {c['name']}" + (f"（{c['limit']}）" if c.get("limit") else "") + f"：{c['lead']}" for c in COURSES]
+    L += ["- " + NOMI, "- 12月26日〜1月3日はお一人様500円を加算", "", "## ページ"]
+    L += [f"- [{LABEL[p]}]({SITE_URL}{PATH[p]})" for p in PATH]
+    L += ["", "## よくある質問"] + [f"- Q. {q}\n  A. {a}" for q, a in FAQ + FAQ_FOOD]
+    return "\n".join(L) + "\n"
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, "assets", "img"))
     for f in os.listdir(os.path.join(ROOT, "img")):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets", "img", f))
+    shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"))
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as fh:
+        fh.write(llms())
     for f in ("site.css", "site.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
     for page, path in PATH.items():
