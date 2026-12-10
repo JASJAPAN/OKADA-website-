@@ -187,7 +187,7 @@ MEDIA = [("ホットペッパーグルメ", HP_URL), ("ぐるなび", "https://r
          ("食べログ", "https://tabelog.com/kagoshima/A4601/A460101/46017478/"),
          ("Instagram", "https://www.instagram.com/misimatikusan/")]   # Instagram は OneDrive「インスタ2025」のアカウント名（2026-12-09 開けることを確認）
 MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "食べログ": "tb", "Instagram": "ig", "Googleマップ": "map"}
-COURSE_IMG = {"fuyuyoi": "tataki", "fuyukaze": "kibifry", "fuyuutage": "torisashi", "minori": "nikuzushi",
+COURSE_IMG = {"fuyuyoi": "tataki", "fuyukaze": "kibifry", "fuyuutage": "utage", "minori": "nikuzushi",
               "irodori": "warayaki", "kaori": "sashimi", "kiwami": "katsuo"}
 
 WAGYU_URL = "https://www.pref.kagoshima.jp/ag07/ouen/561.html"   # 鹿児島県「和牛日本一鹿児島応援店」三島畜産 鹿児島中央駅店のページ
