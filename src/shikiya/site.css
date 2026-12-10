@@ -262,3 +262,33 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .rsv-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .rsv-btns .btn{margin-top:0}
 @media(min-width:860px){.duo{max-width:900px}}
+
+/* 物語「ある日のこと」（2026-12-11） */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:16px;font-size:12px;letter-spacing:.08em;color:var(--soft)}
+.hero .cue{display:block;width:max-content;margin:30px auto 0;font-family:var(--f-m);font-size:14px;letter-spacing:.3em;color:var(--gold-d);text-decoration:none}
+.hero .cue::after{content:"";display:block;width:1px;height:36px;background:var(--rose);margin:12px auto 0}
+.tale-intro{padding:72px 0 64px;text-align:center;background:linear-gradient(#FCFAF6,#fff 40%,#FCFAF6)}
+.tale-k{font-family:var(--f-m);font-size:13px;letter-spacing:.4em;color:var(--gold-d);margin-bottom:34px}
+.tale-k::before,.tale-k::after{content:"";display:inline-block;width:22px;height:1px;background:var(--rose);vertical-align:middle;margin:0 12px}
+.tale-intro p:not(.tale-k){font-family:var(--f-m);font-size:16px;line-height:2.25;letter-spacing:.1em;margin-top:28px}
+.tale-intro .say{font-size:clamp(26px,7vw,34px)!important;letter-spacing:.3em!important;margin:40px 0!important}
+.tale-intro .tale-to{color:var(--gold-d);margin-top:44px!important}
+@media(min-width:760px){.tale-intro{padding:110px 0 96px}.tale-intro p:not(.tale-k){font-size:17px}}
+.gifts{padding:20px 0 70px}
+.gift{display:grid;gap:26px;width:min(1120px,100% - var(--pad)*2);margin:0 auto 76px;align-items:center}
+.gift figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.gk{font-family:var(--f-m);font-size:13px;letter-spacing:.24em;color:var(--gold-d)}
+.gk b{font-weight:500;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--rose);border-radius:50%;margin-right:10px;color:#8a6a64;letter-spacing:0;font-size:15px}
+.gift h3{font-size:clamp(24px,6.6vw,32px);letter-spacing:.12em;margin-top:16px;line-height:1.6}
+.gift h3 span{display:inline-block}
+.gift .tale{font-family:var(--f-m);font-size:15px;line-height:2.1;margin-top:18px}
+.gift .fact{font-size:13.5px;color:var(--soft);margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.gift .price{font-size:15px;margin-top:10px}
+.gift .link{margin-top:18px}
+@media(min-width:860px){.gift{grid-template-columns:1fr 1fr;gap:72px;margin-bottom:120px}.gift.l figure{order:2}.gift figure{max-width:500px}.gift.r figure{justify-self:end}}
+.tale-more{text-align:center;font-family:var(--f-m);font-size:17px;letter-spacing:.2em;color:var(--gold-d);margin:0 var(--pad)}
+.tale-end{text-align:center;padding:76px 0 70px;border-top:1px solid var(--rule)}
+.tale-end>p{font-family:var(--f-m);font-size:18px;letter-spacing:.24em;line-height:2.2}
+.tale-end>p+p{font-size:15px;color:var(--gold-d);margin-bottom:40px}
+.tale-end .go{margin-top:20px}.tale-end .go .link{margin:14px 10px 0}

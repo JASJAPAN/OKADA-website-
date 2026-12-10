@@ -100,6 +100,15 @@ def fig(k, name="", sub="", cls="ph45", eager=False):
     return f'<figure class="{cls}">{img(k, eager)}{cap}</figure>'
 
 
+def gift(side, k, season, word, lines, tale, fact, price, btn, href):
+    """物語の四つのおくりもの。写真と、お話（絵本の調子）と、実際の店のこと。"""
+    th = "".join(f"<span>{l}</span>" for l in lines)
+    pr = f'<p class="price">{price}</p>' if price else ""
+    return (f'<article class="gift {side}"><figure>{img(k)}</figure><div class="tx">'
+            f'<p class="gk"><b>{season}</b>のおくりもの　{word}</p><h3>{th}</h3><p class="tale">{tale}</p>'
+            f'<p class="fact">{fact}</p>{pr}<p><a class="link" href="{href}">{btn}</a></p></div></article>')
+
+
 def story():
     """トップの物語「冬の名前を、六つ。」。名前を大きく、一行を小さく、価格は明確に。"""
     kan = "一二三四五六七八"
@@ -153,20 +162,46 @@ def top():
 <div class="txt wrap"><h1>天文館の完全個室居酒屋 四季家</h1>
 <p class="copy"><span>黒豚で巻く、</span><span>十三の野菜。</span></p>
 <p class="sub">鹿児島県産黒豚の野菜巻き串<b class="num">1本418円〜</b>税込</p>
-<a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a></div>
+<p class="facts"><span>全席扉付き個室 2〜70名</span><span>天文館通電停 徒歩2分</span><span>飲み放題付きコース 3,500円〜</span></p>
+<a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a>
+<a class="cue" href="#story">ある日のこと</a></div>
 </section>
 
-<section class="strip"><div class="wrap"><div class="scene"><span>女子会</span><span>誕生日・記念日</span><span>デート</span><span>{SEASON}</span></div>{ASSURE}<p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a></p></div></section>
-
-<section class="sec" id="yasaimaki"><div class="wrap">
-{head("名物", "黒豚の野菜巻き串", "鹿児島県産黒豚のバラ肉で、野菜を一本ずつ巻いて焼き上げます。トマト、レタス、えのきなど13種類。")}
-{fig("makibox", cls="ph32 bleed")}
-<div class="row4">{fig("maki-tomato", "トマト巻き", "418円")}{fig("maki-lettuce", "レタス巻き", "418円")}{fig("maki-enoki", "えのき巻き", "418円")}{fig("maki-shiso-cheese", "しそチーズ巻き")}</div>
-<a class="link" href="/yasaimaki/">野菜巻き串 13種類を見る</a>
+<section class="tale-intro" id="story"><div class="narrow">
+<p class="tale-k">ある日のこと</p>
+<h2 class="vh">四季家の白い店内のお話 ― 天文館7階の完全個室居酒屋</h2>
+<p>ある日のことです。<br>春と、夏と、秋と、冬が、<br>天文館の七階に、<br>一軒の家をつくることになりました。</p>
+<p>「壁は、桜いろがいいわ」と春。<br>「いいや、海の青だ」と夏。<br>「紅葉の赤に、決まっている」と秋。<br>三人は、夜がふけるまで言い合いました。</p>
+<p>それまで黙っていた冬が、<br>ぽつりと言いました。</p>
+<p class="say">「白にしよう。」</p>
+<p>「白い壁なら、<br>春の桜いろも、夏の青も、秋の赤も、<br>いちばんきれいに見えるから。」</p>
+<p>こうして、その家は白くなりました。<br>四つの季節が、いっしょに暮らす家。<br>人はそこを、<br>四季家と呼ぶようになりました。</p>
+<p class="tale-to">これは、四つの季節が<br>白い家にのこしていった、<br>おくりもののお話です。</p>
 </div></section>
 
+<section class="gifts" id="yasaimaki">
+<h2 class="vh">四季家の名物と個室（黒豚の野菜巻き串・炭火と溶岩焼き・せいろ蒸しご飯・全席扉付き個室）</h2>
+{gift("r", "makibox", "春", "いろどり", ["十三の色を、", "黒豚で巻いて。"],
+  "春は、野原の色をいくつも抱えてきて、ひとつずつ、黒豚でくるりと巻きました。白いお皿にならべると、まるで小さな花束のようでした。",
+  "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。四季家の看板料理です。",
+  "トマト巻き・レタス巻き・えのき巻きほか　1本 418円（税込）", "野菜巻き串 13種を見る", "/yasaimaki/")}
+{gift("l", "yogan-jidori", "夏", "火", ["夏がのこした、", "まっ赤な火。"],
+  "夏は、いちばん熱いものを置いていきました。まっ赤な炭の火です。串はぱちぱちと歌いながら、こんがり焼けていきました。",
+  "野菜巻き串も焼き鳥も、炭火で焼き上げます。藁で焼くかつおのたたき、熱い石で焼く地鶏や黒豚タンの溶岩焼きも。",
+  "藁焼きカツオのたたき 1,078円　鹿児島県産地鶏の溶岩焼き 1,518円（税込）", "コース・メニューを見る", "/course/#alacarte")}
+{gift("r", "seiro-kabocha", "秋", "実り", ["せいろいっぱいの、", "実りを。"],
+  "秋は、たわわな実りをせいろに詰めて、湯気といっしょに蒸しあげました。ふたを開けると、みんな、わあっと声をあげました。",
+  "鍋なしのコースは、卓上で蒸し上げるせいろ蒸しご飯で締めます。かぼちゃと地鶏そぼろ、かんぱちといくら、ズワイガニとうに。具はコースごとに替わります。",
+  "", "せいろのあるコースを見る", "/course/")}
+{gift("l", "room-hp", "冬", "扉", ["扉をしめれば、", "白い部屋。"],
+  "冬は、寒い夜にも心がほどけるように、どの部屋にも扉をつけました。扉をしめると、そこはもう、あなたたちだけの白い部屋です。",
+  "全席が扉付きの完全個室。白を基調にした和モダンな部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。",
+  "", "個室のご案内", "/private-room/")}
+<p class="tale-more">冬は、もうひとつ、<br>置いていきました。</p>
+</section>
+
 <section class="sec dark story" id="courses"><div class="wrap">
-<div class="story-hd"><p class="kicker">四季家の品書き</p><h2>{SEASON_STORY["title"]}</h2><p class="lead">{SEASON_STORY["lead"]}</p></div>
+<div class="story-hd"><p class="kicker">冬のおくりもの　もうひとつ</p><h2>{SEASON_STORY["title"]}</h2><p class="lead">{SEASON_STORY["lead"]}</p></div>
 {fig("hero-table", cls="ph16 bleed")}
 {story()}
 <p class="story-close">{SEASON_STORY["close"]}</p>
@@ -180,7 +215,7 @@ def top():
 <div>{fig("fondue", "女子会コース", "4,000円（税込）・全10品・飲み放題付き", cls="ph45")}
 <p class="duo-t">黒豚の野菜巻き串5種を、のび〜るチーズフォンデュで。藁焼きかつおのカルパッチョ、地鶏の炭火たたき、締めはチーズリゾット、最後に女子会のご褒美デザート。日曜〜木曜は飲み放題が時間無制限です。</p></div>
 <div>{fig("plate", "メッセージ入りのデザートプレート", "1枚1,000円／ホットペッパーのクーポンで1組1枚無料", cls="ph45")}
-<p class="duo-t">お好きなメッセージを添えて、お祝いの席にお出しします。ご予約の際にお申し付けください。クーポンは他のクーポンと併用できません。</p></div>
+<p class="duo-t">白いお皿に、チョコレートでお祝いの言葉を。お好きなメッセージを添えて、お席にお出しします。ご予約の際にお申し付けください。クーポンは他のクーポンと併用できません。</p></div>
 </div>
 <p style="margin-top:8px"><a class="link" href="/course/#special">女子会コース・串しゃぶのコース</a></p>
 </div></section>
@@ -191,17 +226,8 @@ def top():
 <p class="price num">1人前 2,178円<small>税込・2人前から</small></p></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-{head("締め", "<span>締めは、</span><span>せいろ蒸しご飯</span>", "鍋なしのコースは、卓上で蒸し上げるせいろで締めます。具はコースごとに替わります。")}
-<div class="row3 c3">{fig("seiro-kanpachi", "かんぱちといくら", "冬椿コース")}{fig("seiro-wagyu", "黒毛和牛といくら", "冬錦コース")}{fig("seiro-kani", "ズワイガニとうに", "冬銀コース")}</div>
-</div></section>
-
-<section class="sec dark" id="room"><div class="wrap">
-{head("個室", "全席、扉付きの個室", "掘りごたつとテーブルの個室があります。おふたりの記念日から会社の宴会まで、2名様から最大70名様。")}
-<div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
-<div class="rooms"><figure>{img("room-hp")}<figcaption class="cap">白を基調にした個室</figcaption></figure><figure>{img("room4")}<figcaption class="cap">掘りごたつの個室</figcaption></figure></div>
-<a class="link" href="/private-room/">個室のご案内</a>
-</div></section>
+<section class="tale-end"><p>おしまい。</p><p>このお話のつづきは、白い部屋で。</p>
+<div class="wrap">{ASSURE}<div class="scene" style="margin-top:28px"><span>女子会</span><span>誕生日・記念日</span><span>デート</span><span>{SEASON}</span></div><p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a>　<a class="link" href="/private-room/">個室のご案内</a></p></div></section>
 
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
