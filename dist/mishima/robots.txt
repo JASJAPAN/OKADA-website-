@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mishima-chikusan.onrender.com/sitemap.xml
+Sitemap: https://mishima-chikusan.jp/sitemap.xml

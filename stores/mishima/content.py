@@ -3,7 +3,7 @@
 事実はホットペッパー（2026-11時点）・ぐるなびで確認できたものだけを載せる。出どころは README を参照。"""
 
 STORE_ID = "mishima"
-SITE_URL = "https://mishima-chikusan.onrender.com"   # 独自ドメイン（mishima-chikusan.jp）を取ったら差し替える
+SITE_URL = "https://mishima-chikusan.jp"   # 2026-12-10 独自ドメイン取得（XServer）、Render に接続
 NAME = "三島畜産 鹿児島中央駅店"
 FULL = "個室さつま郷土料理 鹿児島素材 三島畜産 鹿児島中央駅店"   # Googleビジネスプロフィール・各媒体と同じ表記
 KANA = "みしまちくさん かごしまちゅうおうえきてん"
