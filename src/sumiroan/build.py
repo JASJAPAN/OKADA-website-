@@ -8,6 +8,10 @@ import base64, html, io, json, os, re, shutil
 from content import *
 from blog import POSTS, BLOG_NAME, BLOG_LEAD
 from diary import DIARY as _DIARY_ALL
+from intl import STORY, INTL, DISH_PRICE, COURSE_PRICES, CARD_JA
+INTL_LANGS = list(INTL)
+INTL_HREF = {c: "/" + INTL[c]["path"] for c in INTL}
+ALL_LABEL = [("ja", "日本語", "/"), ("en", "English", "/en/")] + [(c, INTL[c]["label"], INTL_HREF[c]) for c in INTL]
 import datetime as _dt
 _JST_TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime("%Y-%m-%d")
 DIARY = [p for p in _DIARY_ALL if p["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
@@ -80,6 +84,14 @@ class R:
             return ""
         return "".join(f'<img class="sl" data-src="/assets/img/{k}.jpg" alt="" aria-hidden="true" width="1400" height="1400" decoding="async">' for k in HERO_SLIDES)
 
+    def story(self):
+        return story_html(self.lang, self.img, f'<a class="btn solid" data-cta="story" href="{NET_URL}" target="_blank" rel="noopener">{self.t("cta_net")}</a>')
+
+    def langs_html(self):
+        if self.mode == "preview":
+            return ""
+        return langs_html(self.lang)
+
     def room_gallery(self):
         i = 0 if self.lang == "ja" else 1
         return '<div class="rgal rv">' + "".join(f'<figure>{self.img(k, False, 800, 800)}<figcaption>{self.x(cap)}</figcaption></figure>' for k, cap in ROOM_PH) + '</div>'
@@ -113,7 +125,7 @@ class R:
 <a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net_s")}</a><a class="call" href="tel:{TEL_INTL}">{TEL}</a>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
-<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>'''
+<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a>{self.langs_html()}</div>'''
 
     def footer(self):
         t = self.t
@@ -122,6 +134,7 @@ class R:
 <p class="addr">{e(STORE["full"])}<br>{self.x(STORE["addr"])}<br>{TEL}</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("room")}>{t("nav_room")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
 <div class="media"><p class="media-h">{t("media_h")}</p><div class="media-l">{"".join(f'<a href="{u}" target="_blank" rel="noopener"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="30" height="30" loading="lazy"><span>{e(n)}</span></a>' for n, u in MEDIA)}</div></div>
+{self.langs_html()}
 <p style="margin-top:30px">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick"><a class="main" data-cta="sticky" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></nav>'''
@@ -242,6 +255,7 @@ class R:
 <div class="btns"><a class="btn solid" data-cta="hero" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="btn" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>
 <p class="hlink"><a {self.href("course")}>{t("cta_course_t")}</a></p></div>
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
+{self.story()}
 
 <section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
 <dl class="facts f4 rv"><div><dt>{t("fact0")}</dt><dd><b class="num">{VISITS[0]}</b>{t("fact0_u")}<small>{t("fact0_s")}</small></dd></div><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[2]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
@@ -552,6 +566,8 @@ class R:
     def document(self):
         alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.canonical(lang=l)}">' for l in LANGS)
         alts += f'<link rel="alternate" hreflang="x-default" href="{self.canonical(lang="ja")}">'
+        if self.page == "top":
+            alts += "".join(f'<link rel="alternate" hreflang="{INTL[c]["html"]}" href="{SITE_URL}{INTL_HREF[c]}">' for c in INTL)
         if self.page in BLOG_PAGES:
             alts = ""
         ti, de = self.t("t_" + self.page), self.t("d_" + self.page)
@@ -587,6 +603,113 @@ class R:
 '''
 
 
+def langs_html(cur):
+    return '<p class="langs" aria-label="language">' + "".join(
+        f'<a href="{h}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == cur else "") + f'>{e(n)}</a>' for l, n, h in ALL_LABEL) + "</p>"
+
+
+def story_html(lang, img, cta):
+    """物語の節。lang は ja / en / ko / zh-tw / zh-cn"""
+    S = STORY[lang]
+    nums = ["一", "二", "三", "四"] if lang in ("ja", "zh-tw", "zh-cn") else ["I", "II", "III", "IV"]
+    out = []
+    for n, (h, lines, ph) in enumerate(S["ch"]):
+        body = "".join(f"<p>{e(x)}</p>" for x in lines)
+        fig = f'<figure class="st-ph">{img(ph)}</figure>' if ph else ""
+        out.append(f'<div class="st-ch rv{" has-ph" if ph else ""}"><div class="st-tx"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div>{fig}</div>')
+    return (f'<section class="story paper" id="story"><div class="wrap"><div class="st-head rv"><span class="kicker">{e(S["k"])}</span><h2>{e(S["h"])}</h2></div>'
+            + "".join(out) + f'<div class="st-end rv"><p>{e(S["end"])}</p>{cta}</div></div></section>')
+
+
+def intl_document(c):
+    L = INTL[c]
+    url = SITE_URL + INTL_HREF[c]
+    def img(k, eager=False):
+        return f'<img src="/assets/img/{k}.jpg" alt="" width="1200" height="1200"{"" if eager else " loading=\"lazy\""} decoding="async">'
+    net = f'<a class="btn solid" data-cta="intl" href="{NET_URL}" target="_blank" rel="noopener">{e(L["cta_net"])}</a>'
+    tel = f'<a class="btn" href="tel:{TEL_INTL}">{e(L["cta_tel"])}　{TEL_INTL}</a>'
+    dishes = "".join(f'<figure class="i-dish">{img(k)}<figcaption><b>{e(n)}</b><span class="ja" lang="ja">{e(j)}</span><span class="pr">{DISH_PRICE[pk]}{e(L["yen"])}</span><small>{e(d)}</small></figcaption></figure>' for k, pk, n, j, d in L["dishes"])
+    courses = "".join(f'<li><b class="num">{p:,}</b><span class="u">{e(L["yen"])}</span><span>{e(n)}</span></li>' for p, n in zip(COURSE_PRICES, L["courses"]))
+    book = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in L["book"])
+    card = "".join(f'<li><span class="ja" lang="ja">{e(j)}</span><small>{e(x)}</small></li>' for j, x in zip(CARD_JA, L["card"]))
+    info = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in L["info"])
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L["faq"])
+    alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE_URL}/{"" if l == "ja" else l + "/"}">' for l in LANGS)
+    alts += "".join(f'<link rel="alternate" hreflang="{INTL[x]["html"]}" href="{SITE_URL}{INTL_HREF[x]}">' for x in INTL)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">'
+    ld = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": L["name"], "alternateName": ["炭炉庵 天文館店", "Sumiroan"],
+          "description": L["summary"], "url": url, "telephone": TEL_INTL, "image": [SITE_URL + "/assets/img/hero.jpg"],
+          "address": {"@type": "PostalAddress", "postalCode": "892-0842", "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": "東千石町1-26 フォリス観光ビル天文館 地下1階"},
+          "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]}, "priceRange": "¥3,500〜¥9,000", "acceptsReservations": NET_URL, "sameAs": SAME_AS,
+          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:00", "closes": "24:00"}]}
+    fq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": L["html"], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]}
+    h1 = "".join("<span>" + e(x) + "</span>" for x in L["copy"].split("|"))
+    return f'''<!DOCTYPE html>
+<html lang="{L["html"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(L["title"])}</title>
+<meta name="description" content="{e(L["desc"])}">
+<link rel="canonical" href="{url}">
+{alts}
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="{L["og"]}">
+<meta property="og:site_name" content="{e(L["name"])}">
+<meta property="og:title" content="{e(L["title"])}">
+<meta property="og:description" content="{e(L["desc"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0d">
+<meta name="format-detection" content="telephone=no">
+{FONTS}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(fq, ensure_ascii=False)}</script>
+</head>
+<body class="intl">
+<a class="skip" href="#main">Skip</a>
+<header class="hd"><div class="wrap">
+<a class="brand" href="{INTL_HREF[c]}"><b>炭炉庵</b><span>Sumiroan</span></a>
+<a class="lang" href="/" hreflang="ja" lang="ja">日本語</a>
+<a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{e(L["cta_net"])}</a>
+</div></header>
+<main id="main">
+<section class="hero"><figure class="hero-media">{img("hero", True).replace("<img ", "<img class=\"sl on\" ", 1)}</figure>
+<div class="wrap hero-in"><div class="hero-copy"><p class="where">{e(L["where"])}</p><p class="yago">炭炉庵 <small>{e(L["name"])}</small></p>
+<h1>{h1}</h1><p class="lead"><span>{e(L["sub"])}</span></p>
+<div class="btns">{net}{tel}</div></div></div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
+<section class="i-sum"><div class="wrap rv"><p>{e(L["summary"])}</p></div></section>
+{story_html(c, lambda k: img(k), net)}
+<section class="sec i-sec"><div class="wrap">
+<h2 class="i-h">{e(L["h_dish"])}</h2><p class="i-note">{e(L["dish_note"])}</p>
+<div class="i-dishes">{dishes}</div>
+<h2 class="i-h">{e(L["h_course"])}</h2><p class="i-note">{e(L["course_intro"])}</p>
+<ul class="i-courses">{courses}</ul>
+<ul class="i-notes">{"".join(f"<li>{e(x)}</li>" for x in L["course_notes"])}</ul>
+<h2 class="i-h">{e(L["h_book"])}</h2><dl class="i-dl">{book}</dl><div class="btns">{net}{tel}</div>
+<h2 class="i-h">{e(L["h_card"])}</h2><p class="i-note">{e(L["card_intro"])}</p><ul class="i-card">{card}</ul>
+<h2 class="i-h" id="access">{e(L["h_info"])}</h2><dl class="i-dl">{info}</dl>
+<p class="i-map"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query={GEO[0]},{GEO[1]}" target="_blank" rel="noopener">{e(L["map"])}</a></p>
+<h2 class="i-h">{e(L["h_faq"])}</h2><div class="i-faq">{faq}</div>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<p class="name">炭炉庵</p><span class="lat">Sumiroan Tenmonkan</span>
+<p class="addr">{e(STORE["full"])}<br><span lang="ja">{STORE["addr_ja"]}</span><br>{TEL_INTL}</p>
+{langs_html(c)}
+<div class="media"><div class="media-l">{"".join(f'<a href="{u}" target="_blank" rel="noopener"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="30" height="30" loading="lazy"><span>{e(n)}</span></a>' for n, u in MEDIA)}</div></div>
+</div></footer>
+<nav class="bar" aria-label="quick"><a class="main" data-cta="sticky" href="{NET_URL}" target="_blank" rel="noopener">{e(L["cta_net"])}</a><a href="tel:{TEL_INTL}">{e(L["cta_tel"])}</a></nav>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0e0e0d"/>'
            '<text x="32" y="46" font-size="40" text-anchor="middle" fill="#fff" font-family="serif">炭</text></svg>')
 
@@ -609,6 +732,11 @@ def build_site():
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(r.document())
             urls.append(r.canonical())
+    for c in INTL:
+        d = os.path.join(OUT, INTL[c]["path"])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(intl_document(c))
+        urls.append(SITE_URL + INTL_HREF[c])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)

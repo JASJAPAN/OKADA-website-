@@ -679,3 +679,55 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 .ft .media-l a{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px}.ft .media-l img{width:30px;height:30px;border-radius:7px;flex:none}
 .rules ul.cancel{margin:10px 0 6px;padding-left:1.2em}.rules ul.cancel li{margin:4px 0;line-height:1.8}
 @media(min-width:900px){.hero h1{font-size:clamp(24px,2.3vw,34px);letter-spacing:.12em}}
+
+/* ---------- 物語 ---------- */
+.story{background:var(--paper);color:var(--ink);padding:clamp(80px,11vw,150px) 0}
+.story .kicker{color:var(--brass-dk)}
+.st-head{text-align:center;margin-bottom:clamp(48px,7vw,90px)}
+.st-head h2{font-size:clamp(22px,3.2vw,32px);margin-top:10px}
+.st-ch{max-width:980px;margin:0 auto clamp(56px,8vw,96px);display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+.st-ch:not(.has-ph) .st-tx{max-width:560px;margin:0 auto}
+.st-tx p{margin:0 0 .4em;font-size:16px;line-height:2.25;color:var(--ink)}
+.st-tx h3{font-size:clamp(18px,2.2vw,22px);margin:4px 0 18px}
+.st-no{display:block;font-family:var(--f-lat);font-size:14px;letter-spacing:.3em;color:var(--brass-dk)}
+.st-ph{margin:0}.st-ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+@media(min-width:820px){.st-ch.has-ph{grid-template-columns:1fr 1fr}.st-ch.has-ph:nth-of-type(odd) .st-ph{order:-1}}
+.st-end{text-align:center}.st-end p{font-size:clamp(17px,2vw,20px);letter-spacing:.16em;margin:0 0 26px}
+.story .btn.solid{display:inline-block}
+/* ---------- 言語リンク ---------- */
+.langs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:22px 0 0;font-size:13px;font-family:var(--f-got)}
+.langs a{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px solid transparent}
+.langs a:hover,.langs a[aria-current]{opacity:1;border-color:var(--brass)}
+.drawer .langs{justify-content:center;margin-top:28px}
+/* ---------- 外国語ページ ---------- */
+html[lang=ko] body{font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Batang",serif}
+html[lang=zh-Hant] body{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+html[lang=zh-Hans] body{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{font-family:inherit}
+html[lang^=zh] h1,html[lang^=zh] h2,html[lang^=zh] h3{font-family:inherit}
+html[lang=ko] .story p,html[lang=ko] .st-tx p{word-break:keep-all}
+.intl .ja{font-family:var(--f-min)}
+.intl .hero .yago small{display:block;font-size:13px;letter-spacing:.12em;opacity:.8}
+.i-sum{background:var(--sumi);padding:clamp(48px,7vw,80px) 0}.i-sum p{max-width:720px;margin:0 auto;line-height:2.1}
+.i-sec .wrap{max-width:960px}
+.i-h{font-size:clamp(19px,2.4vw,24px);margin:clamp(56px,8vw,88px) 0 10px;padding-bottom:10px;border-bottom:1px solid rgba(176,145,90,.4)}
+.i-h:first-child{margin-top:0}
+.i-note{font-size:14px;opacity:.8;margin:0 0 22px}
+.i-dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.i-dish{margin:0}.i-dish img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.i-dish figcaption{display:flex;flex-direction:column;gap:2px;padding-top:12px;line-height:1.7}
+.i-dish .ja{font-size:13px;color:var(--brass)}.i-dish .pr{font-family:var(--f-lat);font-size:18px}
+.i-dish small{font-size:13.5px;opacity:.85}
+.i-courses{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.i-courses li{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 10px;padding:12px 0;border-bottom:1px solid rgba(217,212,200,.15)}
+.i-courses .num{font-family:var(--f-lat);font-size:24px;color:var(--brass)}.i-courses .u{font-size:12px}
+.i-notes{font-size:14px;opacity:.85;padding-left:1.2em;margin:18px 0 0}
+.i-dl{margin:0;display:grid;gap:0}.i-dl div{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:14px;padding:14px 0;border-bottom:1px solid rgba(217,212,200,.15)}
+.i-dl dt{color:var(--brass);font-size:14px}.i-dl dd{margin:0;font-size:14.5px;line-height:1.9}
+@media(max-width:600px){.i-dl div{grid-template-columns:1fr;gap:4px}}
+.i-sec .btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.i-card{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.i-card li{background:var(--paper);color:var(--ink);padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.i-card .ja{font-size:18px;line-height:1.8}.i-card small{font-size:13px;color:var(--ink-soft)}
+.i-map{margin-top:22px}
+.i-faq details{border-bottom:1px solid rgba(217,212,200,.15);padding:14px 0}.i-faq summary{cursor:pointer}.i-faq p{margin:10px 0 0;opacity:.9}
