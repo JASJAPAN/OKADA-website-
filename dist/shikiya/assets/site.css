@@ -299,3 +299,19 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .tale-intro .say3{font-size:clamp(20px,5.6vw,24px)!important;letter-spacing:.14em!important;margin:36px 0!important;color:var(--ink)}
 .gift .fact{border-top:0;padding-top:0;margin-top:18px}
 @media(max-width:520px){.tale-intro p:not(.tale-k){font-size:15px;letter-spacing:.05em}.tale-intro .say2{font-size:16px!important;letter-spacing:.1em!important}}
+
+/* 物語の背景とさし絵（2026-12-11）：はじめは色のない灰白、包みがひらくたびに色が戻る */
+.tale-intro{position:relative;overflow:hidden;background:
+ radial-gradient(circle at 12% 6%,#fff 0 2px,transparent 3px) 0 0/90px 90px,
+ radial-gradient(circle at 70% 40%,#fff 0 1.6px,transparent 2.6px) 0 0/120px 120px,
+ linear-gradient(#ECEBE8 0,#F2F1EE 26%,#FBF9F5 55%,#FFF9F2 82%,#FCFAF6 100%)}
+.tale-intro::before,.tale-intro::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);opacity:.0;pointer-events:none}
+.tale-intro::after{bottom:-120px;right:-140px;background:radial-gradient(#F5D2D3,transparent 70%);opacity:.55}
+.tale-intro::before{bottom:8%;left:-160px;background:radial-gradient(#F6DDB6,transparent 70%);opacity:.5}
+.tale-intro .narrow{position:relative}
+.ill-house{display:block;width:min(260px,70vw);height:auto;margin:-6px auto 6px}
+.mo{display:flex;justify-content:center;gap:14px;margin:44px 0 -12px}
+.mo .motif{width:34px;height:34px}
+.mo.row .motif{width:30px;height:30px}
+.mo.empty span{display:block;width:30px;height:30px;border:1.4px dashed #C9C3BA;border-radius:4px}
+.hero-links{margin-top:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}

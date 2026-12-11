@@ -100,6 +100,24 @@ def fig(k, name="", sub="", cls="ph45", eager=False):
     return f'<figure class="{cls}">{img(k, eager)}{cap}</figure>'
 
 
+ILL_HOUSE = '''<svg class="ill-house" viewBox="0 0 260 190" role="img" aria-label="雪の夜、灯りのともる白い家の絵">
+<defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7D9A3" stop-opacity=".95"/><stop offset="1" stop-color="#F7D9A3" stop-opacity="0"/></radialGradient></defs>
+<g fill="#C9C3BA"><circle cx="22" cy="30" r="2"/><circle cx="60" cy="14" r="1.6"/><circle cx="96" cy="40" r="1.4"/><circle cx="170" cy="18" r="1.8"/><circle cx="214" cy="44" r="1.5"/><circle cx="238" cy="20" r="2"/><circle cx="40" cy="76" r="1.4"/><circle cx="226" cy="88" r="1.6"/><circle cx="12" cy="120" r="1.5"/><circle cx="248" cy="132" r="1.4"/></g>
+<path d="M206 30a14 14 0 1 0 14 18a11 11 0 1 1-14-18z" fill="#E9E2D3"/>
+<circle cx="130" cy="122" r="44" fill="url(#glow)"/>
+<g fill="#fff" stroke="#86683A" stroke-width="1.3" stroke-linejoin="round">
+<rect x="160" y="62" width="14" height="26"/>
+<path d="M74 104 L130 58 L186 104 Z"/>
+<rect x="84" y="104" width="92" height="62"/>
+</g>
+<path d="M72 106 Q100 96 130 60 Q160 96 188 106" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<rect x="112" y="116" width="36" height="26" rx="1" fill="#F6D59A" stroke="#86683A" stroke-width="1.2"/>
+<path d="M130 116v26M112 129h36" stroke="#86683A" stroke-width="1"/>
+<path d="M20 168 Q130 156 240 168" fill="none" stroke="#C29C95" stroke-width="1.2"/>
+</svg>'''
+MOTIF = {'spring': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)" fill="#E9AEB5"><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(0)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(72)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(144)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(216)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(288)"/><circle r="2.6" fill="#D98A93"/></g></svg>', 'summer': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C24 12 31 16 31 25a11 11 0 0 1-22 0c0-6 4-9 6-14c1 4 3 6 5 6c0-5-1-9 0-13z" fill="#D9653F"/><path d="M20 20c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#F3B25F"/></svg>', 'autumn': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l3 8 6-4-1 8 8-1-5 6 5 4-8 1 2 7-7-4-3 8-3-8-7 4 2-7-8-1 5-4-5-6 8 1-1-8 6 4z" fill="#C9692F"/><path d="M20 22v15" stroke="#9B4E22" stroke-width="1.4"/></svg>', 'winter': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#9DB3C4" stroke-width="1.6" stroke-linecap="round" transform="translate(20 20)"><g transform="rotate(0)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(60)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(120)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(180)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(240)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(300)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g></g></svg>'}
+
+
 def gift(side, k, season, word, lines, tale, fact, price, btn, href):
     """物語の四つのおくりもの。写真と、お話（絵本の調子）と、実際の店のこと。"""
     th = "".join(f"<span>{l}</span>" for l in lines)
@@ -159,17 +177,19 @@ def ph(page, tag, h1, lead, jump=""):
 # ------------------------------------------------------------------ トップ
 def top():
     return f"""<section class="hero">
-<figure>{img("hero-maki", eager=True)}</figure>
+<figure>{img("hero-table", eager=True)}</figure>
 <div class="txt wrap"><h1>天文館の完全個室居酒屋 四季家</h1>
-<p class="copy"><span>黒豚で巻く、</span><span>十三の野菜。</span></p>
-<p class="sub">鹿児島県産黒豚の野菜巻き串<b class="num">1本418円〜</b>税込</p>
-<p class="facts"><span>全席扉付き個室・貸切 最大230名</span><span>天文館通電停 徒歩2分</span><span>飲み放題付きコース 3,500円〜</span></p>
+<p class="copy"><span>季節を囲む、</span><span>宴会コース。</span></p>
+<p class="sub">飲み放題付き<b class="num">3,500円〜8,000円</b>税込</p>
+<p class="facts"><span>個室 2〜70名・店内貸切 最大230名</span><span>日〜木は飲み放題 時間無制限</span><span>天文館通電停 徒歩2分</span></p>
 <a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a>
+<p class="hero-links"><a class="link" href="#courses">宴会コースを見る</a><a class="link" href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a></p>
 <a class="cue" href="#story">むかしむかし</a></div>
 </section>
 
 <section class="tale-intro" id="story"><div class="narrow">
 <p class="tale-k">むかしむかし</p>
+{ILL_HOUSE}
 <h2 class="vh">四季家の白いお部屋のお話 ― 天文館の完全個室居酒屋</h2>
 <p>むかしむかし、あるところに、<br>ひとりのおばあさんがいました。</p>
 <p>おばあさんの家は、むかし、<br>色であふれていました。<br>窓辺の花、赤いじゅうたん、<br>台所の色とりどりの野菜。<br>毎晩だれかがたずねてきて、<br>笑い声がたえませんでした。</p>
@@ -177,13 +197,14 @@ def top():
 <p>すると、ふしぎなことが起こりました。<br>家の色が、ひとつ、またひとつ、<br>消えていったのです。<br>花の赤も、じゅうたんも、壁の色も。<br>最後には、<br>家はまっ白になってしまいました。</p>
 <p>ある雪の夜のことです。<br>トン、トン。<br>扉をあけると、<br>ひとりの少女が立っていました。<br>手には、小さな包みが四つ。</p>
 <p class="say2">「春と、夏と、秋と、冬から、<br>おくりものを、<br>あずかってきました。」</p>
-<p>春の包みには、色とりどりの野菜。<br>少女は、ひとつずつ、<br>黒豚でくるりと巻いて、<br>白いお皿にならべました。<br>トマトの赤、レタスの緑、<br>にんじんのだいだい。<br>おばあさんの目に、ひさしぶりに、<br>色がうつりました。</p>
-<p>夏の包みには、まっ赤な炭の火。<br>串がぱちぱちと歌い、<br>香ばしい匂いが広がると、<br>おばあさんのおなかが、<br>ぐう、と鳴りました。</p>
-<p>秋の包みには、たわわな実り。<br>せいろで蒸しあげて、ふたをあけると、<br>ふわりと湯気。<br>おばあさんは思わず、<br>「まあ」と声をもらしました。</p>
-<p>最後に、冬の包みをあけました。<br>中には、<br>何も入っていませんでした。<br>ただ、まっ白でした。</p>
+<div class="mo">{MOTIF["spring"]}</div><p>春の包みには、色とりどりの野菜。<br>少女は、ひとつずつ、<br>黒豚でくるりと巻いて、<br>白いお皿にならべました。<br>トマトの赤、レタスの緑、<br>にんじんのだいだい。<br>おばあさんの目に、ひさしぶりに、<br>色がうつりました。</p>
+<div class="mo">{MOTIF["summer"]}</div><p>夏の包みには、まっ赤な炭の火。<br>串がぱちぱちと歌い、<br>香ばしい匂いが広がると、<br>おばあさんのおなかが、<br>ぐう、と鳴りました。</p>
+<div class="mo">{MOTIF["autumn"]}</div><p>秋の包みには、たわわな実り。<br>せいろで蒸しあげて、ふたをあけると、<br>ふわりと湯気。<br>おばあさんは思わず、<br>「まあ」と声をもらしました。</p>
+<div class="mo empty"><span></span></div><p>最後に、冬の包みをあけました。<br>中には、<br>何も入っていませんでした。<br>ただ、まっ白でした。</p>
 <p>「冬のおくりものは、なあに？」</p>
 <p>少女は、白い壁を指さしました。</p>
 <p class="say">「これです。」</p>
+<div class="mo row">{MOTIF["spring"]}{MOTIF["summer"]}{MOTIF["autumn"]}{MOTIF["winter"]}</div>
 <p>「白いから、<br>春の色も、夏の火も、秋の実りも、<br>いちばんきれいに光るんです。」</p>
 <p>おばあさんは、<br>白いお皿の上の色を見つめて、<br>ぽろりと涙をこぼしました。<br>そして、ずいぶんひさしぶりに、<br>笑いました。<br>なくした心が、もどってきたのです。</p>
 <p>おばあさんは、<br>家を白いままにしておくことにしました。<br>そして、もう一度、扉をあけました。</p>
@@ -212,7 +233,7 @@ def top():
 
 <section class="sec dark story" id="courses"><div class="wrap">
 <div class="story-hd"><p class="kicker">四季家の品書き</p><h2>{SEASON_STORY["title"]}</h2><p class="lead">{SEASON_STORY["lead"]}</p></div>
-{fig("hero-table", cls="ph16 bleed")}
+{fig("course", cls="ph16 bleed")}
 {story()}
 <p class="story-close">{SEASON_STORY["close"]}</p>
 <p class="fine" style="text-align:center">価格はお一人様・税込。{NOMI}どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。</p>
