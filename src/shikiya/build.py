@@ -242,7 +242,7 @@ def top():
 <h2 class="vh">四季家の白いお部屋のお話 ― 天文館の完全個室居酒屋</h2>
 <header class="tale-hd"><p class="tale-k">四季家のおはなし</p><p class="tale-title">白い家と、<br>四つの包み</p></header>
 
-<div class="scene r">
+<div class="sc r">
 <figure class="sc-img">{img("tale-lonely")}</figure>
 <div class="sc-txt"><p class="sc-no"><span>一</span>色をなくした家</p>
 <p class="lead-in">むかしむかし、あるところに、ひとりのおばあさんがいました。</p>
@@ -251,14 +251,14 @@ def top():
 <p>すると、家の色が、ひとつ、またひとつ、消えていきました。花の赤も、じゅうたんも、壁の色も。最後には、家はまっ白になってしまいました。</p></div>
 </div>
 
-<div class="scene l">
+<div class="sc l">
 <figure class="sc-img">{img("tale-door")}</figure>
 <div class="sc-txt"><p class="sc-no"><span>二</span>雪の夜の、トン、トン。</p>
 <p>ある雪の夜のことです。トン、トン。扉をあけると、ひとりの少女が立っていました。手には、小さな包みが四つ。</p>
 <p class="voice">「春と、夏と、秋と、冬から、<br>おくりものを、あずかってきました。」</p></div>
 </div>
 
-<div class="scene c">
+<div class="sc c">
 <div class="sc-txt"><p class="sc-no"><span>三</span>四つの包み</p></div>
 <ol class="parcels">
 <li class="p-spring">{MOTIF["spring"]}<b>春</b><em>色とりどりの野菜</em><p>少女は、ひとつずつ黒豚でくるりと巻いて、白いお皿にならべました。おばあさんの目に、ひさしぶりに色がうつりました。</p></li>
@@ -268,7 +268,7 @@ def top():
 </ol>
 </div>
 
-<div class="scene reveal">
+<div class="sc reveal">
 <p class="sc-no"><span>四</span>白いわけ</p>
 <p class="q">「冬のおくりものは、なあに？」</p>
 <p>少女は、白い壁を指さしました。</p>
@@ -278,7 +278,7 @@ def top():
 <p>おばあさんは、白いお皿の上の色を見つめて、ぽろりと涙をこぼしました。そして、ずいぶんひさしぶりに、笑いました。なくした心が、もどってきたのです。</p>
 </div>
 
-<div class="scene r last">
+<div class="sc r last">
 <figure class="sc-img">{img("tale-table")}</figure>
 <div class="sc-txt"><p class="sc-no"><span>五</span>白いお部屋で</p>
 <p>おばあさんは、家を白いままにしておくことにしました。そして、もう一度、扉をあけました。</p>
