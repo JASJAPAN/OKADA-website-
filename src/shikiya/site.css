@@ -470,3 +470,17 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;opacity:.85;white-space:nowrap}
 .assure small.tx{display:block;font-family:var(--f-g);font-size:12px;margin:6px 0 0;letter-spacing:.06em;opacity:.8}
 @media(max-width:899px){.tale-end.big-band .assure b{font-size:24px;white-space:nowrap}.tale-end.big-band>p.fin{font-size:15px;letter-spacing:.1em;margin-left:var(--pad);margin-right:var(--pad)}}
+/* 日記 */
+.hibi{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.hibi li{border-bottom:1px solid var(--rule)}
+.hibi a{display:block;padding:20px 4px;text-decoration:none;color:inherit}
+.hibi time{font-size:12px;letter-spacing:.1em;color:var(--gold-d)}
+.hibi b{display:block;font-family:var(--f-m);font-weight:500;font-size:18px;line-height:1.6;margin-top:6px}
+.hibi span{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.8}
+.post time{font-size:13px;letter-spacing:.1em;color:var(--gold-d)}
+.post h1{font-family:var(--f-m);font-weight:500;font-size:clamp(24px,3.4vw,34px);line-height:1.55;letter-spacing:.06em;margin:12px 0 0}
+.post-lead{font-family:var(--f-m);font-size:16px;line-height:2;color:var(--gold-d);margin-top:20px}
+.post-body p{font-size:15.5px;line-height:2.1;margin-top:1.3em}
+.post-body h2{font-family:var(--f-m);font-weight:500;font-size:20px;margin-top:2.2em;padding-left:12px;border-left:2px solid var(--rose)}
+.post-links{margin-top:32px;display:flex;gap:22px;flex-wrap:wrap}
+.post .oth{font-family:var(--f-m);font-weight:500;font-size:18px;margin-top:56px;margin-bottom:12px}

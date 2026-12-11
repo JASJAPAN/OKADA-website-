@@ -102,7 +102,7 @@ def header(page):
 
 
 def footer():
-    links = '<a href="/">トップ</a>' + "".join(f'<a href="{PATH[p]}">{t}</a>' for p, t in NAV)
+    links = '<a href="/">トップ</a>' + "".join(f'<a href="{PATH[p]}">{t}</a>' for p, t in NAV) + '<a href="/blog/">日記「白いお部屋から」</a>'
     return f"""<footer class="ft"><div class="wrap">
 <p class="name">四季家</p>
 <p>{FULL}<br>〒{ZIP} {ADDR}<br><span class="num">{TEL}</span>　{ACCESS}</p>
@@ -376,6 +376,7 @@ def top():
 <section class="tale-end big-band"><p class="fin">「いらっしゃい。<br>白いお部屋で、季節がお待ちかねですよ。」</p>
 <div class="wrap">{ASSURE}<div class="scene" style="margin-top:28px"><span>女子会</span><span>誕生日・記念日</span><span>デート</span><span>{SEASON}</span></div><p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a>　<a class="link" href="/private-room/">個室のご案内</a></p></div></section>
 
+{blog_teaser()}
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
@@ -533,6 +534,75 @@ def access():
 
 
 PAGES = {"top": top, "maki": maki, "course": course, "enkai": enkai, "room": room, "access": access}
+
+# ------------------------------------------------------------------ スタッフ日記「白いお部屋から」
+import datetime as _dt
+from diary import DIARY as _DIARY_ALL
+_JST_TODAY = (_dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9)))).strftime("%Y-%m-%d")
+DIARY = [d for d in _DIARY_ALL if d["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+BLOG_NAME = "白いお部屋から"
+BLOG_LEAD = "四季家のスタッフが、営業の日のことを一日一本書いています。"
+
+
+def _jdate(d):
+    y, m, dd = d.split("-")
+    return f"{int(y)}年{int(m)}月{int(dd)}日"
+
+
+def hibi_list(items):
+    return '<ul class="hibi">' + "".join(
+        f'<li><a href="/blog/{d["slug"]}/"><time datetime="{d["date"]}">{_jdate(d["date"])}</time><b>{e(d["title"])}</b><span>{e(d["lead"])}</span></a></li>'
+        for d in items) + "</ul>"
+
+
+def blog_teaser():
+    if not DIARY:
+        return ""
+    return f"""<section class="sec blog-teaser"><div class="narrow">
+{head("日記", BLOG_NAME, BLOG_LEAD)}
+{hibi_list(DIARY[:3])}
+<p style="text-align:center;margin-top:24px"><a class="link" href="/blog/">日記の一覧</a></p>
+</div></section>"""
+
+
+def blog():
+    return ph("blog", "日記", BLOG_NAME, BLOG_LEAD) + f"""
+<section class="sec" style="padding-top:20px"><div class="narrow">{hibi_list(DIARY) if DIARY else "<p>準備中です。</p>"}</div></section>
+{reserve()}"""
+
+
+def _post_page(d):
+    def render():
+        body = "".join(f"<h2>{e(x)}</h2>" if k == "h2" else f"<p>{e(x)}</p>" for k, x in d["body"])
+        links = "".join(f'<a class="link" href="{u}">{e(t)}</a>' for u, t in d.get("links", []))
+        others = [q for q in DIARY if q is not d][:3]
+        return f"""<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">四季家 天文館店</a>　／　<a href="/blog/">{BLOG_NAME}</a></p></div></section>
+<article class="sec post"><div class="narrow">
+<time datetime="{d["date"]}">{_jdate(d["date"])}</time>
+<h1>{e(d["title"])}</h1>
+<p class="post-lead">{e(d["lead"])}</p>
+<div class="post-body">{body}</div>
+<p class="post-links">{links}</p>
+{(f'<h2 class="oth">{BLOG_NAME}</h2>' + hibi_list(others)) if others else ""}
+<p style="margin-top:28px"><a class="link" href="/blog/">日記の一覧へ</a></p>
+</div></article>
+{reserve()}"""
+    return render
+
+
+PATH["blog"] = "/blog/"
+LABEL["blog"] = BLOG_NAME
+META["blog"] = (f"{BLOG_NAME}｜四季家 天文館店【公式】スタッフ日記",
+                f"天文館の完全個室居酒屋「四季家（しきや）天文館店」のスタッフ日記「{BLOG_NAME}」。忘年会・新年会の宴会、黒豚の野菜巻き串、鹿児島の冬のことを、営業の日ごとに書いています。")
+PAGES["blog"] = blog
+for _d in DIARY:
+    _k = "post-" + _d["slug"]
+    PATH[_k] = f"/blog/{_d['slug']}/"
+    LABEL[_k] = _d["title"]
+    META[_k] = (f"{_d['title']}｜{BLOG_NAME}", _d["desc"])
+    PAGES[_k] = _post_page(_d)
+
 PAGE_FAQ = {"top": FAQ, "maki": FAQ_MAKI, "enkai": FAQ_ENKAI, "room": FAQ_ROOM, "access": FAQ_ACCESS}
 
 
@@ -566,7 +636,8 @@ def jsonld(page):
     if page != "top":
         out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
-            {"@type": "ListItem", "position": 2, "name": LABEL[page], "item": url}]})
+            *([{"@type": "ListItem", "position": 2, "name": BLOG_NAME, "item": SITE_URL + "/blog/"}] if page.startswith("post-") else []),
+            {"@type": "ListItem", "position": 3 if page.startswith("post-") else 2, "name": LABEL[page], "item": url}]})
     if page == "course":
         out.append({"@context": "https://schema.org", "@type": "Menu", "name": "四季家 天文館店 コース・メニュー", "url": url, "inLanguage": "ja", "hasMenuSection": [
             {"@type": "MenuSection", "name": "冬コース（飲み放題付き）", "hasMenuItem": [
@@ -576,6 +647,12 @@ def jsonld(page):
         out.append({"@context": "https://schema.org", "@type": "Menu", "name": "四季家 天文館店 黒豚の野菜巻き串", "url": url, "inLanguage": "ja", "hasMenuSection": [
             {"@type": "MenuSection", "name": g, "hasMenuItem": [dict({"@type": "MenuItem", "name": "黒豚の" + n, "image": SITE_URL + f"/assets/img/maki-{k}.jpg"},
                                                                   **({"offers": {"@type": "Offer", "price": 418, "priceCurrency": "JPY"}} if p else {})) for k, n, p in items]} for g, items in MAKI]})
+    if page.startswith("post-"):
+        d = next(x for x in DIARY if "post-" + x["slug"] == page)
+        out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": d["title"], "description": d["desc"],
+                    "datePublished": d["date"], "inLanguage": "ja", "url": url, "mainEntityOfPage": url,
+                    "author": {"@type": "Organization", "name": NAME}, "publisher": {"@id": SITE_URL + "/#restaurant"},
+                    "about": {"@id": SITE_URL + "/#restaurant"}})
     if page in PAGE_FAQ:
         out.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja",
                     "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PAGE_FAQ[page]]})
@@ -593,7 +670,7 @@ def document(page):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="restaurant">
+<meta property="og:type" content="{"article" if page.startswith("post-") else "restaurant"}">
 <meta property="og:site_name" content="四季家 天文館店">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
