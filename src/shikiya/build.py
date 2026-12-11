@@ -177,6 +177,7 @@ def gift(side, k, season, word, lines, tale, fact, price, btn, href):
     tl = f'<p class="tale">{tale}</p>' if tale else ""
     return (f'<article class="gift {side}"><figure>{img(k)}</figure><div class="tx">'
             f'<p class="gk"><b>{season}</b>の包み　{word}</p><h3>{th}</h3>{tl}'
+            + ('<p class="stat"><b class="num">95<small>%</small></b><span>ご来店のお客さまの95%以上が<br>注文する、いちばんの人気料理</span></p>' if side == "feature" else "") +
             f'<p class="fact">{fact}</p>{pr}<p><a class="link" href="{href}">{btn}</a></p></div></article>')
 
 
@@ -297,18 +298,20 @@ def top():
 
 <section class="gifts" id="yasaimaki">
 <h2 class="vh">四季家の名物と個室（黒豚の野菜巻き串・炭火と溶岩焼き・せいろ蒸しご飯・全席扉付きの白い個室）</h2>
-{gift("r", "makibox", "春", "色とりどりの野菜", ["十三の色を、", "黒豚で巻いて。"], "",
-  "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。ご来店のお客さまの95%以上が注文する、四季家の看板料理です。",
+{gift("feature", "makibox", "春", "色とりどりの野菜", ["十三の色を、", "黒豚で巻いて。"], "",
+  "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。四季家の看板料理です。",
   "トマト巻き・レタス巻き・えのき巻きほか　1本 418円（税込）", "野菜巻き串 13種を見る", "/yasaimaki/")}
-{gift("l", "yogan-jidori", "夏", "まっ赤な炭の火", ["ぱちぱちと、", "炭の火で。"], "",
+<div class="gift-row">
+{gift("s", "yogan-jidori", "夏", "まっ赤な炭の火", ["ぱちぱちと、", "炭の火で。"], "",
   "野菜巻き串も焼き鳥も、炭火で焼き上げます。藁で焼くかつおのたたき、熱い石で焼く地鶏や黒豚タンの溶岩焼きも。",
   "藁焼きカツオのたたき 1,078円　鹿児島県産地鶏の溶岩焼き 1,518円（税込）", "コース・メニューを見る", "/course/#alacarte")}
-{gift("r", "seiro-kabocha", "秋", "たわわな実り", ["ふたをあけると、", "ふわりと湯気。"], "",
+{gift("s", "seiro-kabocha", "秋", "たわわな実り", ["ふたをあけると、", "ふわりと湯気。"], "",
   "鍋なしのコースは、卓上で蒸し上げるせいろ蒸しご飯で締めます。かぼちゃと地鶏そぼろ、かんぱちといくら、ズワイガニとうに。具はコースごとに替わります。",
   "", "せいろのあるコースを見る", "/course/")}
-{gift("l", "room-hp", "冬", "まっ白", ["白いから、", "色がいちばん光る。"], "",
+{gift("s", "room-hp", "冬", "まっ白", ["白いから、", "色がいちばん光る。"], "",
   "全席が扉付きの完全個室。白を基調にした和モダンなお部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。店内貸切なら、最大230名様まで。",
   "", "個室のご案内", "/private-room/")}
+</div>
 <p class="tale-more">白い家のごちそうには、<br>季節ごとに、名前がつきます。</p>
 </section>
 
@@ -338,7 +341,7 @@ def top():
 <p class="price num">1人前 2,178円<small>税込・2人前から</small></p></div>
 </div></section>
 
-<section class="tale-end"><p class="fin">「いらっしゃい。<br>白いお部屋で、季節がお待ちかねですよ。」</p>
+<section class="tale-end big-band"><p class="fin">「いらっしゃい。<br>白いお部屋で、季節がお待ちかねですよ。」</p>
 <div class="wrap">{ASSURE}<div class="scene" style="margin-top:28px"><span>女子会</span><span>誕生日・記念日</span><span>デート</span><span>{SEASON}</span></div><p class="go"><a class="link" href="/enkai/">忘年会・宴会のご案内</a>　<a class="link" href="/private-room/">個室のご案内</a></p></div></section>
 
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">

@@ -413,3 +413,57 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .hero3 .kanji{font-family:var(--f-m);font-size:15px;line-height:1.9;letter-spacing:.08em;color:#f3e7d2;margin-top:16px}
 @media(max-width:899px){.hero3 .hot{font-size:12px}.hero3 .kanji{font-size:13.5px}}
 @media(max-width:899px){.hero3 .k2{display:none}.hero3 .copy{font-size:26px}.hero3 .txt{gap:16px;padding-top:70px}.hero3 .line{margin-top:14px}}
+
+/* ===== 抑揚 ===== */
+/* 春：大きく、全幅で */
+.gift.feature{position:relative;width:100%;max-width:none;margin:30px 0 90px;display:block;color:#fff}
+.gift.feature figure{margin:0}
+.gift.feature figure img{aspect-ratio:auto;height:min(86vh,760px);width:100%;border-radius:0;object-fit:cover}
+.gift.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,22,18,0) 30%,rgba(28,22,18,.78) 70%);pointer-events:none}
+.gift.feature .tx{position:absolute;z-index:1;right:max(var(--pad),calc((100% - 1120px)/2));top:50%;transform:translateY(-50%);width:min(440px,90%)}
+.gift.feature h3{font-size:clamp(30px,4vw,48px);color:#fff}
+.gift.feature .gk,.gift.feature .gk b{color:#e9d6b4;border-color:#e9d6b4}
+.gift.feature .fact,.gift.feature .price{color:#f1e6d4}
+.gift.feature .link{color:#fff}
+.gift .stat{display:flex;align-items:center;gap:16px;margin-top:22px}
+.gift .stat b{font-family:var(--f-m);font-weight:500;font-size:clamp(56px,7vw,86px);line-height:1;color:#fff}
+.gift .stat small{font-size:.42em;margin-left:2px}
+.gift .stat span{font-size:12.5px;line-height:1.8;letter-spacing:.06em;color:#e9d6b4}
+/* 夏・秋・冬：小さく三つ並び */
+.gift-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;width:min(1120px,100% - var(--pad)*2);margin:0 auto}
+.gift.s{display:block;width:auto;margin:0}
+.gift.s figure img{aspect-ratio:1/1}
+.gift.s .tx{padding:0}
+.gift.s h3{font-size:21px;margin-top:14px}
+.gift.s .fact{font-size:12.5px}
+.gift.s .price{font-size:12.5px}
+/* 冬の名前：濃い色で山場に */
+.sec.story{--ink:#f6efe5;--on:#f6efe5;--soft:#cbbba6;--on-soft:#cbbba6;--rule:rgba(233,214,180,.28);--gold-d:#dcc08e;--rose:#c9a39a;background:#2a211b;color:#f6efe5;padding-top:110px;padding-bottom:110px}
+.sec.story .story-hd h2{font-size:clamp(34px,5vw,60px)}
+.sec.story .names .nm{font-size:clamp(30px,3.4vw,44px)}
+.sec.story .link{color:#f6efe5}
+/* 女子会：ほんのりピンク */
+#joshikai{background:#f6e7e3}
+#joshikai .head h2,#joshikai h2{font-size:clamp(30px,4vw,46px)}
+/* 宴会の数字：写真の上で大きく */
+.tale-end.big-band{position:relative;color:#fff;border-top:0;padding:120px 0 110px;background:#2a211b url(img/table.jpg) center/cover no-repeat}
+.tale-end.big-band::before{content:"";position:absolute;inset:0;background:rgba(28,22,18,.72)}
+.tale-end.big-band>*{position:relative}
+.tale-end.big-band .fin{color:#e9d6b4}
+.tale-end.big-band .assure b{font-size:clamp(34px,5.4vw,68px);color:#fff}
+.tale-end.big-band .assure span{color:#e9d6b4;font-size:13px}
+.tale-end.big-band .assure div+div{border-color:rgba(233,214,180,.35)}
+.tale-end.big-band .scene span{color:#fff;border-color:rgba(255,255,255,.5)}
+.tale-end.big-band .link{color:#fff}
+@media(max-width:899px){
+ .gift.feature::after{background:linear-gradient(180deg,rgba(28,22,18,0) 25%,rgba(28,22,18,.85) 62%)}
+ .gift.feature figure img{height:92svh}
+ .gift.feature .tx{top:auto;bottom:34px;transform:none;left:var(--pad);right:var(--pad);width:auto}
+ .gift-row{grid-template-columns:1fr;gap:56px}
+ .gift.s figure img{aspect-ratio:4/3}
+ .sec.story{padding-top:80px;padding-bottom:80px}
+ .tale-end.big-band{padding:90px 0 80px}
+}
+.gift.feature figure,.gift.s figure{max-width:none}@media(min-width:860px){.gift.feature,.gift.s{display:block;margin-bottom:0}.gift.feature{margin-bottom:110px}}
+.gift.feature::after{background:linear-gradient(90deg,rgba(28,22,18,0) 20%,rgba(28,22,18,.6) 48%,rgba(28,22,18,.88) 68%)}@media(max-width:899px){.gift.feature::after{background:linear-gradient(180deg,rgba(28,22,18,0) 15%,rgba(28,22,18,.75) 45%,rgba(28,22,18,.92) 70%)}}
+@media(max-width:899px){.gift.feature figure img{object-position:30% 85%}.gift.feature .tx{bottom:86px}}
