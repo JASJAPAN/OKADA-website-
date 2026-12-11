@@ -84,6 +84,7 @@ def footer():
 def reserve():
     return f"""<section class="sec dark rsv" id="reserve"><div class="wrap">
 <h2>ご予約</h2>
+<p class="rsv-note">金曜・土曜と年末は、早めに埋まります。団体のご予約はお早めに。</p>
 <a class="big num" href="tel:{TEL_INTL}">{TEL}</a>
 <p>お電話（営業時間 16:00〜／年中無休）か、ホットペッパーグルメのネット予約で承ります。</p>
 <div class="rsv-btns"><a class="btn" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn line" href="{NET_URL}" target="_blank" rel="noopener">ネット予約（ホットペッパー）</a></div>
@@ -186,6 +187,8 @@ def story():
     for i, c in enumerate(COURSES):
         nm = c["name"].replace("コース", "")
         lim = f'<em>{c["limit"]}</em>' if c.get("limit") else ""
+        if c.get("badge") == "一番人気":
+            lim += f'<em class="pop">{c["badge"]}</em>'
         li += (f'<li><a href="/course/#{c["id"]}"><span class="no">{kan[i]}</span><span class="nm">{nm}</span>'
                f'<span class="ln">{e(SEASON_STORY["lines"][c["id"]])}</span><span class="pr num">{yen(c["price"])}{lim}</span></a></li>')
     return f'<ol class="names">{li}</ol>'
@@ -285,6 +288,7 @@ def top():
 <p>それからというもの、扉をあけてやってくる人に、おばあさんは、いつもこう言うのでした。</p>
 <p class="voice"><span>「いらっしゃい。</span><br><span>白いお部屋で、</span><span>季節がお待ちかねですよ。」</span></p>
 <p>人びとはその白い家を、四季家と呼ぶようになりました。</p>
+<p>白い扉の前には、今夜も、季節を待つ人が並んでいます。</p>
 <p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p></div>
 </div>
 </section>
@@ -292,7 +296,7 @@ def top():
 <section class="gifts" id="yasaimaki">
 <h2 class="vh">四季家の名物と個室（黒豚の野菜巻き串・炭火と溶岩焼き・せいろ蒸しご飯・全席扉付きの白い個室）</h2>
 {gift("r", "makibox", "春", "色とりどりの野菜", ["十三の色を、", "黒豚で巻いて。"], "",
-  "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。四季家の看板料理です。",
+  "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。ご来店のお客さまの95%以上が注文する、四季家の看板料理です。",
   "トマト巻き・レタス巻き・えのき巻きほか　1本 418円（税込）", "野菜巻き串 13種を見る", "/yasaimaki/")}
 {gift("l", "yogan-jidori", "夏", "まっ赤な炭の火", ["ぱちぱちと、", "炭の火で。"], "",
   "野菜巻き串も焼き鳥も、炭火で焼き上げます。藁で焼くかつおのたたき、熱い石で焼く地鶏や黒豚タンの溶岩焼きも。",
@@ -320,7 +324,7 @@ def top():
 <div class="duo">
 <div>{fig("fondue", "女子会コース", "4,000円（税込）・全10品・飲み放題付き", cls="ph45")}
 <p class="duo-t">黒豚の野菜巻き串5種を、のび〜るチーズフォンデュで。藁焼きかつおのカルパッチョ、地鶏の炭火たたき、締めはチーズリゾット、最後に女子会のご褒美デザート。日曜〜木曜は飲み放題が時間無制限です。</p></div>
-<div>{fig("plate", "メッセージ入りのデザートプレート", "1枚1,000円／ホットペッパーのクーポンで1組1枚無料", cls="ph45")}
+<div>{fig("plate", "メッセージ入りのデザートプレート", "1枚1,000円／事前予約限定・クーポンで1組1枚無料", cls="ph45")}
 <p class="duo-t">白いお皿に、チョコレートでお祝いの言葉を。お好きなメッセージを添えて、お席にお出しします。ご予約の際にお申し付けください。クーポンは他のクーポンと併用できません。</p></div>
 </div>
 <p style="margin-top:8px"><a class="link" href="/course/#special">女子会コース・串しゃぶのコース</a></p>
@@ -338,6 +342,7 @@ def top():
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
+<p class="trust">ホットペッパーグルメの口コミ 200件以上</p>
 </div></section>
 
 <section class="sec" id="access"><div class="wrap">
