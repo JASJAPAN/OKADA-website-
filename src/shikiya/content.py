@@ -3,7 +3,7 @@
 事実の出どころ：ホットペッパー・ぐるなび（2026-11時点）、OneDrive「四季家_冬コース_◯◯円.png」（2026-11-22）。
 媒体どうしで食い違うもの（席数・喫煙）は載せていない。"""
 
-SITE_URL = "https://shikiya-tenmonkan.onrender.com"  # 独自ドメインを取ったら差し替える
+SITE_URL = "https://shikiya-kagoshima.jp"  # 独自ドメイン（XServerドメインで取得 2026-12-11）。公開は社長の指示待ち
 STORE_ID = "shikiya"
 TEL = "099-208-5020"
 TEL_INTL = "+81-99-208-5020"
