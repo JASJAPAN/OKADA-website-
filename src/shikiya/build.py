@@ -721,6 +721,8 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(tax_display(document(page)))
+    for name, body in VERIFY.items():   # 検索エンジンの所有確認（消すと確認が外れる）
+        open(os.path.join(OUT, name), "w", encoding="utf-8").write(body)
     with open(os.path.join(OUT, "robots.txt"), "w") as fh:
         fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:

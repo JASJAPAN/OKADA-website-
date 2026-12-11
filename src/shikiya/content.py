@@ -4,6 +4,10 @@
 媒体どうしで食い違うもの（席数・喫煙）は載せていない。"""
 
 SITE_URL = "https://shikiya-kagoshima.jp"  # 独自ドメイン（XServerドメインで取得 2026-12-11）。公開は社長の指示待ち
+INDEXNOW_KEY = "5c8e28d981c46adfb5876cd3d1f55db4"   # IndexNow（Bing などへ更新を知らせる）の鍵
+VERIFY = {f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY,
+          "googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",   # Search Console の所有確認（消さない）
+          }
 STORE_ID = "shikiya"
 TEL = "099-208-5020"
 TEL_INTL = "+81-99-208-5020"
