@@ -489,3 +489,14 @@ small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;op
 
 .hero3 .hot{display:block;background:none;padding:0;margin-top:18px;font-family:var(--f-m);font-size:14px;letter-spacing:.1em;color:#e9d6b4}
 .about .year{font-size:15px;color:var(--soft)}
+
+/* 出だし：マーク */
+.hero3 .marks{list-style:none;display:flex;gap:34px;margin:26px 0 0;padding:0}
+.hero3 .marks li{display:flex;flex-direction:column;align-items:flex-start}
+.hero3 .marks svg{width:30px;height:30px;fill:none;stroke:#e9d6b4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.hero3 .marks b{font-family:var(--f-m);font-weight:500;font-size:28px;line-height:1;margin-top:12px;letter-spacing:.03em}
+.hero3 .marks small{font-size:.48em;margin-left:2px}
+.hero3 .marks small.tx{display:none}
+.hero3 .marks span{font-size:11.5px;letter-spacing:.14em;color:#e9d6b4;margin-top:8px}
+.hero3 .act{margin-top:34px}
+@media(max-width:899px){.hero3 .marks{gap:0;justify-content:space-between;width:100%}.hero3 .marks b{font-size:22px}.hero3 .marks span{font-size:10.5px;letter-spacing:.06em}}

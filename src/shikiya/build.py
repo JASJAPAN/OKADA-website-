@@ -271,9 +271,7 @@ def top():
 <div class="txt wrap">
 <p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
 <div class="side"><h1>天文館の完全個室居酒屋 四季家</h1>
-<p class="line"><span>個室 最大70名</span><i></i><span>貸切 最大230名</span><i></i><span>飲み放題付き 3,500円〜</span></p>
-<p class="hot">忘年会・新年会のご予約を、たくさんいただいています。</p>
-<p class="kanji">幹事さま、お任せください。<span class="k2"><br>人数もご予算もお部屋の組み方も、お電話ひとつで。</span></p>
+<ul class="marks"><li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="25" rx="1"/><circle cx="20" cy="17" r="1.2"/><path d="M4 29h24"/></svg><b class="num">70<small>名</small></b><span>扉付き個室</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3.4"/><path d="M3 27c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M18 19.5c1-.6 2.4-1 4-1 4 0 7 3 7 7.5"/></svg><b class="num">230<small>名</small></b><span>店内貸切</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16l-2 22H10z"/><path d="M9 11h14"/><path d="M6 29h20"/></svg><b class="num">3,500<small>円〜</small></b><span>飲み放題付き・税込</span></li></ul>
 <p class="act"><a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><a class="link" href="#courses">宴会コースを見る</a></p></div>
 <a class="cue" href="#story">むかしむかし</a>
 </div>
@@ -464,7 +462,7 @@ def enkai():
     return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="strip"><div class="wrap">{ASSURE}<p class="rush">大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
+<section class="strip"><div class="wrap">{ASSURE}<p class="rush">幹事さま、お任せください。人数もご予算もお部屋の組み方も、お電話ひとつで。</p></div></section>
 
 <section class="sec" id="courses"><div class="narrow">
 {head("品書き", "飲み放題付きコース 6種類", "どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。")}
