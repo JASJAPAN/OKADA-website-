@@ -432,8 +432,8 @@ ALT.update({
 T.update({
  "hero_k": ("鹿児島 天文館", "Tenmonkan, Kagoshima"),
  "hero_name": ("炭炉庵 天文館店", "Sumiroan"),
- "hero_h": ("黒豚しゃぶしゃぶと、生本まぐろ。", "Kurobuta shabu-shabu and fresh bluefin tuna."),
- "hero_p": ("全席、掘りごたつの個室。天文館通電停のすぐそば。", "Private rooms with sunken-floor seating, by Tenmonkan-dori tram stop."),
+ "hero_h": ("鹿児島の、|いちばん|おいしいところだけ。", "Only the very best|of Kagoshima."),
+ "hero_p": ("黒豚しゃぶしゃぶと、生本まぐろ。全席、掘りごたつの個室。天文館通電停のすぐそば。", "Kurobuta shabu-shabu and fresh bluefin tuna, in private rooms with sunken-floor seating, by Tenmonkan-dori tram stop."),
  "hero_price": ("飲み放題付きの宴会コース", "Party courses with free-flow drinks"), "hero_price_v": ("3,500", "¥3,500"),
  "hero_price_n": ("金・土・祝前日は4,000円より（税込・お一人様）", "¥4,000 on Fri, Sat & holiday eves (per person, tax incl.)"),
  "cta_call": ("ご予約", "Reserve"), "cta_course": ("お品書き", "Menu"),
@@ -484,7 +484,7 @@ T.update({"def_h": ("鹿児島の贅を、日常に。", "Kagoshima's finest, fo
            "Sumiroan Tenmonkan is an izakaya on the basement floor of Foris Kanko Bldg. Tenmonkan in Kagoshima City, known for Kagoshima kurobuta pork shabu-shabu and fresh bluefin tuna. Every seat is in a private room with sunken-floor seating, for dinners with friends and company parties alike. Party courses with free-flow drinks start at ¥3,500 per person including tax (¥4,000 on Fridays, Saturdays and the eve of holidays), from two guests. By Tenmonkan-dori tram stop; open 16:00 to 24:00 every day.")})
 # 壁打ち2回目
 T.update({
- "hero_k": ("鹿児島・天文館", "Tenmonkan, Kagoshima"),
+ "hero_k": ("天文館 ｜ 黒豚しゃぶしゃぶと生本まぐろ", "Tenmonkan ｜ Kurobuta shabu-shabu & fresh bluefin tuna"),
  "hero_p": ("全席 掘りごたつ個室", "All private rooms, sunken-floor seating"),
  "hero_p2": ("天文館通電停のすぐそば", "By Tenmonkan-dori tram stop"),
  "hero_price": ("飲み放題付き宴会コース", "Party courses with free-flow drinks"),
