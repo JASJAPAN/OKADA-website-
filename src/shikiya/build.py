@@ -269,7 +269,7 @@ def top():
 <p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
 <div class="side"><h1>天文館の完全個室居酒屋 四季家</h1>
 <p class="line"><span>個室 最大70名</span><i></i><span>貸切 最大230名</span><i></i><span>飲み放題付き 3,500円〜</span></p>
-<p class="hot"><span>忘年会・新年会のご予約、殺到中。</span><span>金曜・土曜はお早めに。</span></p>
+<p class="hot"><span>忘年会のご予約、殺到中。</span><span>12月の金曜・土曜は、ご予約だけで200名様を超える日も。</span></p>
 <p class="kanji">幹事さま、お任せください。<span class="k2"><br>人数もご予算もお部屋の組み方も、お電話ひとつで。</span></p>
 <p class="act"><a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><a class="link" href="#courses">宴会コースを見る</a></p></div>
 <a class="cue" href="#story">むかしむかし</a>
@@ -460,7 +460,7 @@ def enkai():
     return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="strip"><div class="wrap">{ASSURE}</div></section>
+<section class="strip"><div class="wrap">{ASSURE}<p class="rush">12月の金曜・土曜は、ご予約だけで200名様を超える日が続いています。大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
 
 <section class="sec" id="courses"><div class="narrow">
 {head("品書き", "飲み放題付きコース 6種類", "どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。")}

@@ -484,3 +484,4 @@ small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;op
 .post-body h2{font-family:var(--f-m);font-weight:500;font-size:20px;margin-top:2.2em;padding-left:12px;border-left:2px solid var(--rose)}
 .post-links{margin-top:32px;display:flex;gap:22px;flex-wrap:wrap}
 .post .oth{font-family:var(--f-m);font-weight:500;font-size:18px;margin-top:56px;margin-bottom:12px}
+.strip .rush{text-align:center;margin-top:22px;font-size:13.5px;letter-spacing:.06em;color:var(--gold-d)}
