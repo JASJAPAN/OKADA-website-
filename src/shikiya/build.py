@@ -132,7 +132,7 @@ def shinagaki():
     return f'<ul class="shina">{li}</ul>'
 
 
-ASSURE = '<div class="assure"><div><b class="num">3,500円〜</b><span>飲み放題付き</span></div><div><b class="num">2〜70名</b><span>扉付きの個室</span></div><div><b>徒歩2分</b><span>天文館通電停</span></div></div>'
+ASSURE = '<div class="assure"><div><b class="num">3,500円〜</b><span>飲み放題付き</span></div><div><b class="num">最大230名</b><span>個室・店内貸切</span></div><div><b>徒歩2分</b><span>天文館通電停</span></div></div>'
 NOMI = "飲み放題は日曜〜木曜が時間無制限、金曜・土曜・祝前日は2時間制です。"
 
 
@@ -140,7 +140,7 @@ def info_block():
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
         ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a class="num" href="tel:{TEL_INTL}">{TEL}</a>'),
         ("営業時間", "<br>".join(f"{d}　{h}<br><small>{lo}</small>" for d, h, lo in HOURS)), ("定休日", "なし（年中無休）"),
-        ("アクセス", ACCESS + "。駐車場はありません"), ("個室", "全席扉付きの完全個室。2名様〜最大70名様"),
+        ("アクセス", ACCESS + "。駐車場はありません"), ("個室", "全席扉付きの完全個室。2名様〜最大70名様。店内貸切は最大230名様"),
         ("ご予算", "飲み放題付きコース 3,500円〜8,000円（税込）"),
         ("お支払い", "現金・クレジットカード（銀聯含む）・交通系IC・iD・QUICPay・PayPay・楽天ペイ・au PAY・Alipay・WeChat Pay")))
     mapq = "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%AD%A3%E5%AE%B6+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA1-26"
@@ -163,7 +163,7 @@ def top():
 <div class="txt wrap"><h1>天文館の完全個室居酒屋 四季家</h1>
 <p class="copy"><span>黒豚で巻く、</span><span>十三の野菜。</span></p>
 <p class="sub">鹿児島県産黒豚の野菜巻き串<b class="num">1本418円〜</b>税込</p>
-<p class="facts"><span>全席扉付き個室 2〜70名</span><span>天文館通電停 徒歩2分</span><span>飲み放題付きコース 3,500円〜</span></p>
+<p class="facts"><span>全席扉付き個室・貸切 最大230名</span><span>天文館通電停 徒歩2分</span><span>飲み放題付きコース 3,500円〜</span></p>
 <a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a>
 <a class="cue" href="#story">むかしむかし</a></div>
 </section>
@@ -190,7 +190,7 @@ def top():
 <p>それからというもの、<br>扉をあけてやってくる人に、<br>おばあさんは、<br>いつもこう言うのでした。</p>
 <p class="say3">「いらっしゃい。<br>白いお部屋で、<br>季節がお待ちかねですよ。」</p>
 <p>人びとはその白い家を、<br>四季家と呼ぶようになりました。</p>
-<p class="tale-to">白いお部屋で、季節の色は、<br>いまも、いちばんきれいに光っています。</p>
+<p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p>
 </div></section>
 
 <section class="gifts" id="yasaimaki">
@@ -205,7 +205,7 @@ def top():
   "鍋なしのコースは、卓上で蒸し上げるせいろ蒸しご飯で締めます。かぼちゃと地鶏そぼろ、かんぱちといくら、ズワイガニとうに。具はコースごとに替わります。",
   "", "せいろのあるコースを見る", "/course/")}
 {gift("l", "room-hp", "冬", "まっ白", ["白いから、", "色がいちばん光る。"], "",
-  "全席が扉付きの完全個室。白を基調にした和モダンなお部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。",
+  "全席が扉付きの完全個室。白を基調にした和モダンなお部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。店内貸切なら、最大230名様まで。",
   "", "個室のご案内", "/private-room/")}
 <p class="tale-more">白い家のごちそうには、<br>季節ごとに、名前がつきます。</p>
 </section>
@@ -319,7 +319,7 @@ def course():
 
 # ------------------------------------------------------------------ 宴会・忘年会
 def enkai():
-    return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から最大70名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
+    return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
 <section class="strip"><div class="wrap">{ASSURE}</div></section>
@@ -339,7 +339,7 @@ def enkai():
 {head("幹事様へ", "ご予約について")}
 <dl class="rows">
 <div><dt>ご予約</dt><dd>お電話（<a class="num" href="tel:{TEL_INTL}">{TEL}</a>）で承ります。日時・人数・コース・鍋のあり／なしをお伝えください。</dd></div>
-<div><dt>人数</dt><dd>2名様から最大70名様まで。お部屋の組み方は人数に合わせてご案内します。</dd></div>
+<div><dt>人数</dt><dd>個室は2名様から最大70名様まで、店内貸切なら最大230名様まで。お部屋の組み方は人数に合わせてご案内します。</dd></div>
 <div><dt>お支払い</dt><dd>現金、クレジットカード、電子マネー、QRコード決済。請求書払いにも対応しています。</dd></div>
 <div><dt>お祝い</dt><dd>メッセージ入りのデザートプレートをご用意できます。</dd></div>
 <div><dt>キャンセル</dt><dd><small>{CANCEL}</small></dd></div>
@@ -356,9 +356,9 @@ def enkai():
 # ------------------------------------------------------------------ 個室
 def room():
     rows = "".join(f"<div><dt>{a}</dt><dd>{e(c)}</dd></div>" for a, b, c in ROOMS)
-    return ph("room", "個室", "個室のご案内", "四季家 天文館店は、全席が扉付きの完全個室です。掘りごたつとテーブルの個室があり、2名様から最大70名様までご利用いただけます。") + f"""
+    return ph("room", "個室", "個室のご案内", "四季家 天文館店は、全席が扉付きの完全個室です。掘りごたつとテーブルの個室があり、2名様から最大70名様までご利用いただけます。店内貸切なら最大230名様まで承ります。") + f"""
 <section class="sec"><div class="narrow">
-<div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>10〜30名</b><span>宴会</span></div><div><b>最大70名</b><span>大人数の宴会</span></div></div>
+<div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>最大70名</b><span>大人数の個室</span></div><div><b>最大230名</b><span>店内貸切</span></div></div>
 <div class="rooms"><figure>{img("room4", eager=True)}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
 <dl class="rows" style="margin-top:44px">{rows}</dl>
 <a class="link" href="/enkai/">忘年会・宴会のご案内</a>
@@ -491,7 +491,7 @@ def llms():
          f"- 住所：〒{ZIP} {ADDR}（{ACCESS}）",
          f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
          "- 営業時間：" + "／".join(f"{d} {h}（{lo}）" for d, h, lo in HOURS) + "。定休日なし",
-         "- 席：全席扉付きの完全個室。4名・6名・8名様用の個室から最大70名様まで。掘りごたつとテーブルの個室あり",
+         "- 席：全席扉付きの完全個室。4名・6名・8名様用の個室から最大70名様まで、店内貸切なら最大230名様まで。掘りごたつとテーブルの個室あり",
          "- 名物：鹿児島県産黒豚のバラ肉で野菜を巻いた野菜巻き串13種（トマト・レタス・えのき・にんじん・水菜は1本418円・税込）、野菜巻き串の串しゃぶ（1人前2,178円・2人前から）",
          "- 女子会：女子会コース4,000円・全10品・飲み放題付き（野菜巻き串のチーズフォンデュ、締めはチーズリゾット）",
          "- 誕生日・記念日：" + PLATE,
