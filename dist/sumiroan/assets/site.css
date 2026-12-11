@@ -677,3 +677,4 @@ html[lang="en"] .sig h3{white-space:normal!important;letter-spacing:.06em}html[l
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero-media img.sl.on,.hero-media img.sl.out{animation:none}.hero-copy>*{opacity:1;transform:none;animation:none}}
 .ft .media-l a{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px}.ft .media-l img{width:30px;height:30px;border-radius:7px;flex:none}
+.rules ul.cancel{margin:10px 0 6px;padding-left:1.2em}.rules ul.cancel li{margin:4px 0;line-height:1.8}

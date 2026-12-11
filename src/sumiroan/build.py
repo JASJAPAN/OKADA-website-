@@ -156,7 +156,7 @@ class R:
 <p>{self.x(k["maguro"])}。{self.x(k["n0"])}。{self.x(k["n1"])}。</p></div>'''
         return f'''<p class="tcap">{t("lad_h")}</p><div class="ctable"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 {kaki}<div class="rules"><h3>{t("rules_h")}</h3><ul>{rules}</ul></div>
-<div class="rules"><h3>{t("cancel_h")}</h3><p>{t("cancel_p")}</p></div>'''
+<div class="rules"><h3>{t("cancel_h")}</h3><ul class="cancel">{"".join(f"<li>{e(r[0] if self.lang == chr(106)+chr(97) else r[1])}</li>" for r in CANCEL_RULES)}</ul><p class="note">{t("cancel_p")}</p></div>'''
 
     def menu(self, keys):
         out = []

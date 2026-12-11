@@ -337,8 +337,7 @@ T.update({
  "rules_h": ("すべてのコースに共通", "For every course"),
  "kaki_h": ("冬限定　牡蠣づくしコース", "Winter oyster course"),
  "cancel_h": ("キャンセル・人数変更", "Cancellations and changes"),
- "cancel_p": ("キャンセル料と人数変更の扱いは、人数やご利用の内容によって異なります。ご予約の際に、お店からご案内します。",
-              "Cancellation fees and changes in numbers depend on group size and booking type. We explain them when you book."),
+ "cancel_p": ("ご人数の変更は、お早めにお電話でお知らせください。", "Please call us as early as possible if your numbers change."),
  "course_note": ("料理は仕入れにより変わることがあります。お通し・席料の有無は、ご予約の際にお問い合わせください。", "Dishes may change with supply. Please ask about any table charge when you book."),
  "room_p": ("2名様から8名様までの個室があります。9名様以上の宴会は、全員が同じ部屋で過ごせるか、部屋割りがどうなるかを確かめてご案内します。足を下ろして座れる掘りごたつです。",
             "Rooms seat 2 to 8 guests. For 9 or more, we check whether everyone can be in one room and how the rooms will be arranged. All rooms have sunken-floor seating."),
@@ -395,8 +394,7 @@ T.update({
  "lad_note": ("税込・お一人様・2名様から。12月26日〜1月3日は各コースお一人様＋500円です。", "Per person, tax incl., from two guests. +¥500 per person from 26 Dec to 3 Jan."),
  "def_p": ("炭炉庵（すみろあん）天文館店は、鹿児島市・天文館のフォリス観光ビル天文館 地下1階にある居酒屋です。名物は鹿児島県産黒豚のしゃぶしゃぶと生本まぐろで、全席が掘りごたつの個室です。黒豚しゃぶしゃぶは、六種の出汁から二つを選ぶ二色鍋です。飲み放題付きの宴会コースは2名様から、3,500円（税込・お一人様、金・土・祝前日は4,000円）からあります。大人数の宴会は、同じ部屋でのご利用ができるかと部屋割りを確かめてご案内します。市電「天文館通」電停のすぐそばで、営業時間は16時から24時、定休日はありません。",
            "Sumiroan Tenmonkan is an izakaya on the basement floor of Foris Kanko Bldg. Tenmonkan in Kagoshima City. It is known for Kagoshima kurobuta pork shabu-shabu and fresh bluefin tuna, and every seat is in a private room with sunken-floor seating. The shabu-shabu comes in a split pot with two broths chosen from six. Party courses with free-flow drinks are available from two guests, from ¥3,500 per person including tax (¥4,000 on Fridays, Saturdays and the eve of holidays). For large groups we check whether one room is possible and how rooms will be arranged. By Tenmonkan-dori tram stop; open 16:00 to 24:00 with no closing day."),
- "cancel_p": ("キャンセル料と人数変更の扱いは、人数やご利用の内容によって異なります。ご予約の確定前に、お店からご案内します。",
-              "Cancellation fees and changes in numbers depend on group size and booking type. We explain them before your booking is confirmed."),
+ "cancel_p": ("ご人数の変更は、お早めにお電話でお知らせください。", "Please call us as early as possible if your numbers change."),
 })
 COURSE_RULES[1] = ("コースのお席の時間は、日〜木・祝日が3時間、金・土・祝前日が2時間です。飲み放題のラストオーダーは、お席の終了30分前です。",
                    "Course table time is 3 hours Sunday to Thursday and on holidays, 2 hours on Friday, Saturday and the eve of a holiday. Last drink order 30 minutes before your table time ends.")
@@ -767,3 +765,19 @@ ROOM_PH = [("room6", ("掘りごたつの個室", "Sunken-seat private room")), 
 
 # 最初の画面で切り替わる写真（1枚目は hero）
 HERO_SLIDES = ["buta", "toro", "room6"]
+
+# キャンセル規定（ホットペッパー掲載の文言どおり、2026-12-11 確認）
+CANCEL_RULES = [
+    ("コースのご予約：ご来店の10日前の0時から、コース料金の100%（お一人様あたり）がかかります。",
+     "Course bookings: from 00:00 ten days before your visit, 100% of the course price per person."),
+    ("席のみのご予約：ご来店当日の0時から、お一人様4,000円がかかります。",
+     "Table-only bookings: from 00:00 on the day of your visit, ¥4,000 per person."),
+    ("貸切：20日前まではコース料金の60%、10日前からはコース料金の100%。",
+     "Private hire: 60% of the course price up to 20 days before, 100% from 10 days before."),
+    ("10名様以上：7日前まではコース料金の50%、当日はコース料金の100%。",
+     "10 or more guests: 50% of the course price up to 7 days before, 100% on the day."),
+    ("それ以外：前日まではコース料金の50%、当日はコース料金の100%。",
+     "Other bookings: 50% of the course price up to the day before, 100% on the day."),
+    ("席のみのご予約は、お一人様4,000円として計算します。キャンセル料は、ご予約の時間を基準に計算します。",
+     "Table-only bookings are calculated at ¥4,000 per person. Fees are counted from your booking time."),
+]
