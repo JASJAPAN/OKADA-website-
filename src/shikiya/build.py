@@ -46,6 +46,38 @@ SMALL = {"room4": 238, "room10": 198, "plate": 480, "room-hp": 480, "drink": 480
 WIDE = {"hero-maki": (1200, 750), "hero-table": (1400, 875), "tale-lonely": (1400, 933), "tale-door": (1400, 933), "tale-table": (1400, 933)}
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f"{n:,}円"
+
+# ------------------------------------------------------------------ 価格表示：税抜を大きく、税込を小さく
+import re as _re
+_SKIP = ("加算", "計算", "＋", "+", "クオカード")
+_PRICE = _re.compile(r"(\d{1,3}(?:,\d{3})*)円(〜)?")
+
+
+def _tax_text(t):
+    def one(m):
+        tail = t[m.end():m.end() + 8]
+        if any(k in tail for k in _SKIP) or t[max(0, m.start() - 1):m.start()] in ("＋", "+"):
+            return m.group(0)
+        n = int(m.group(1).replace(",", ""))
+        ex = round(n / 1.1)
+        wave = m.group(2) or ""
+        return f'{ex:,}円{wave}<small class="tx">（税込{n:,}円）</small>'
+    t = _PRICE.sub(one, t)
+    for a, b in (("</small>（税込）", "</small>"), ("</small>（税込・", "</small>（"), ("（税込）", ""), ("・税込）", "）"),
+                 ("税込・飲み放題付き", "飲み放題付き"), ("（税込・", "（"), ("税込・", ""), ("価格は税込、抜粋です", "抜粋です"),
+                 ("価格はすべてお一人様・税込です", "価格はすべてお一人様です"), ("価格はお一人様・税込。", "価格はお一人様。"), ("価格はお一人様・税込、", "価格はお一人様、"), ("価格はすべて税込です。", "価格は税抜で、（　）内に税込価格を表示しています。")):
+        t = t.replace(a, b)
+    return t
+
+
+def tax_display(html):
+    """本文だけを書き換える（head・script・属性は触らない）。"""
+    i, j = html.find("<body"), html.rfind("</body>")
+    body = html[i:j]
+    parts = _re.split(r"(<script[\s\S]*?</script>|<[^>]+>)", body)
+    body = "".join(x if (x.startswith("<") or not x.strip()) else _tax_text(x) for x in parts)
+    return html[:i] + body + html[j:]
+
 tel_btn = f'<a class="btn solid" href="tel:{TEL_INTL}">電話で予約 <span class="num">&nbsp;{TEL}</span></a>'
 
 
@@ -624,7 +656,7 @@ def main():
         d = os.path.join(OUT, path.strip("/"))
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
-            fh.write(document(page))
+            fh.write(tax_display(document(page)))
     with open(os.path.join(OUT, "robots.txt"), "w") as fh:
         fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
