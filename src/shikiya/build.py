@@ -284,48 +284,30 @@ def top():
 <div class="sc r">
 <figure class="sc-img">{img("tale-lonely")}</figure>
 <div class="sc-txt"><p class="sc-no"><span>一</span>色をなくした家</p>
-<p class="lead-in">むかしむかし、あるところに、ひとりのおばあさんがいました。</p>
-<p>おばあさんの家は、むかし、色であふれていました。窓辺の花、赤いじゅうたん、台所の色とりどりの野菜。毎晩だれかがたずねてきて、笑い声がたえませんでした。</p>
-<p>けれど、ひとり、またひとりと、だれも来なくなりました。おばあさんは笑わなくなり、いつしか、心をなくしてしまいました。</p>
-<p>すると、家の色が、ひとつ、またひとつ、消えていきました。花の赤も、じゅうたんも、壁の色も。最後には、家はまっ白になってしまいました。</p></div>
+<p class="lead-in">むかしむかし、色であふれた家に、ひとりのおばあさんが住んでいました。</p>
+<p>けれど、だれも来なくなって、おばあさんは心をなくしました。家の色もひとつずつ消えて、とうとう、まっ白になってしまいました。</p></div>
 </div>
 
 <div class="sc l">
 <figure class="sc-img">{img("tale-door")}</figure>
-<div class="sc-txt"><p class="sc-no"><span>二</span>雪の夜の、トン、トン。</p>
-<p>ある雪の夜のことです。トン、トン。扉をあけると、ひとりの少女が立っていました。手には、小さな包みが四つ。</p>
-<p class="voice">「春と、夏と、秋と、冬から、<br>おくりものを、あずかってきました。」</p></div>
-</div>
-
-<div class="sc c">
-<div class="sc-txt"><p class="sc-no"><span>三</span>四つの包み</p></div>
-<ol class="parcels">
-<li class="p-spring">{MOTIF["spring"]}<b>春</b><em>色とりどりの野菜</em><p>少女は、ひとつずつ黒豚でくるりと巻いて、白いお皿にならべました。おばあさんの目に、ひさしぶりに色がうつりました。</p></li>
-<li class="p-summer">{MOTIF["summer"]}<b>夏</b><em>まっ赤な炭の火</em><p>串がぱちぱちと歌い、香ばしい匂いが広がると、おばあさんのおなかが、ぐう、と鳴りました。</p></li>
-<li class="p-autumn">{MOTIF["autumn"]}<b>秋</b><em>たわわな実り</em><p>せいろで蒸しあげて、ふたをあけると、ふわりと湯気。おばあさんは思わず「まあ」と声をもらしました。</p></li>
-<li class="p-winter"><span class="empty"></span><b>冬</b><em>？</em><p>最後の包みをあけると、中には、何も入っていませんでした。ただ、まっ白でした。</p></li>
-</ol>
+<div class="sc-txt"><p class="sc-no"><span>二</span>四つの包み</p>
+<p>ある雪の夜、トン、トン。扉の前に、四つの包みを持った少女が立っていました。</p>
+<p>春は花の色、夏は炭の火、秋は実り。けれど、冬の包みだけは、からっぽでした。</p></div>
 </div>
 
 <div class="sc reveal">
-<p class="sc-no"><span>四</span>白いわけ</p>
-<p class="q">「冬のおくりものは、なあに？」</p>
+<p class="q">「冬のおくりものは？」</p>
 <p>少女は、白い壁を指さしました。</p>
 <p class="big">「これです。」</p>
-<p class="voice"><span>「白いから、</span><span>春の色も、夏の火も、秋の実りも、</span><span>いちばんきれいに光るんです。」</span></p>
-<div class="mo row">{MOTIF["spring"]}{MOTIF["summer"]}{MOTIF["autumn"]}{MOTIF["winter"]}</div>
-<p>おばあさんは、白いお皿の上の色を見つめて、ぽろりと涙をこぼしました。そして、ずいぶんひさしぶりに、笑いました。なくした心が、もどってきたのです。</p>
+<p class="voice"><span>「白いから、どの季節も、</span><span>いちばんきれいに光るんです。」</span></p>
 </div>
 
 <div class="sc r last">
 <figure class="sc-img">{img("tale-table")}</figure>
-<div class="sc-txt"><p class="sc-no"><span>五</span>白いお部屋で</p>
-<p>おばあさんは、家を白いままにしておくことにしました。そして、もう一度、扉をあけました。</p>
-<p>それからというもの、扉をあけてやってくる人に、おばあさんは、いつもこう言うのでした。</p>
+<div class="sc-txt"><p class="sc-no"><span>三</span>白いお部屋で</p>
+<p>おばあさんは、ひさしぶりに笑いました。そして、家を白いままにして、扉をあけて言いました。</p>
 <p class="voice"><span>「いらっしゃい。</span><br><span>白いお部屋で、</span><span>季節がお待ちかねですよ。」</span></p>
-<p>人びとはその白い家を、四季家と呼ぶようになりました。</p>
-<p>白い扉の前には、今夜も、季節を待つ人が並んでいます。</p>
-<p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p></div>
+<p>人びとはその家を、四季家と呼ぶようになりました。</p></div>
 </div>
 </section>
 
