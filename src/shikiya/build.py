@@ -240,13 +240,13 @@ def top():
 
 <section class="tale-intro" id="story"><div class="narrow">
 <p class="tale-k">むかしむかし</p>
+<div class="chap c1">
 <h2 class="vh">四季家の白いお部屋のお話 ― 天文館の完全個室居酒屋</h2>
 <p>むかしむかし、あるところに、<br>ひとりのおばあさんがいました。</p>
 <p>おばあさんの家は、むかし、<br>色であふれていました。<br>窓辺の花、赤いじゅうたん、<br>台所の色とりどりの野菜。<br>毎晩だれかがたずねてきて、<br>笑い声がたえませんでした。</p>
 <p>けれど、ひとり、またひとりと、<br>だれも来なくなりました。<br>おばあさんは笑わなくなり、<br>いつしか、心をなくしてしまいました。</p>
-<figure class="tale-img">{img("tale-lonely")}</figure>
 <p>すると、ふしぎなことが起こりました。<br>家の色が、ひとつ、またひとつ、<br>消えていったのです。<br>花の赤も、じゅうたんも、壁の色も。<br>最後には、<br>家はまっ白になってしまいました。</p>
-<figure class="tale-img">{img("tale-door")}</figure>
+</div><div class="chap c2">
 <p>ある雪の夜のことです。<br>トン、トン。<br>扉をあけると、<br>ひとりの少女が立っていました。<br>手には、小さな包みが四つ。</p>
 <p class="say2">「春と、夏と、秋と、冬から、<br>おくりものを、<br>あずかってきました。」</p>
 <div class="mo">{MOTIF["spring"]}</div><p>春の包みには、色とりどりの野菜。<br>少女は、ひとつずつ、<br>黒豚でくるりと巻いて、<br>白いお皿にならべました。<br>トマトの赤、レタスの緑、<br>にんじんのだいだい。<br>おばあさんの目に、ひさしぶりに、<br>色がうつりました。</p>
@@ -263,8 +263,9 @@ def top():
 <p>それからというもの、<br>扉をあけてやってくる人に、<br>おばあさんは、<br>いつもこう言うのでした。</p>
 <p class="say3">「いらっしゃい。<br>白いお部屋で、<br>季節がお待ちかねですよ。」</p>
 <p>人びとはその白い家を、<br>四季家と呼ぶようになりました。</p>
-<figure class="tale-img">{img("tale-table")}</figure>
+</div><div class="chap c3">
 <p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p>
+</div>
 </div></section>
 
 <section class="gifts" id="yasaimaki">

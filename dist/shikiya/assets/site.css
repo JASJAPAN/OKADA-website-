@@ -317,7 +317,15 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .hero-links{margin-top:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 .ill-house{width:min(380px,88vw)}
 .ill-table{display:block;width:min(300px,78vw);height:auto;margin:40px auto 0}
-/* 物語の水彩さし絵（2026-12-11）：ふちを背景に溶かす */
-.tale-img{margin:44px calc(50% - min(380px,50vw)) 8px;width:min(760px,100vw)}
-.tale-img img{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%)}
-@media(max-width:520px){.tale-img{margin:36px -22px 4px;width:calc(100% + 44px)}}
+/* 物語の水彩さし絵（2026-12-11）：文字の後ろに、さりげなく敷く */
+.chap{position:relative;padding:10px 0 30px}
+.chap::before{content:"";position:absolute;z-index:0;pointer-events:none;top:0;bottom:0;left:50%;width:min(1100px,100vw);transform:translateX(-50%);
+ background:center/contain no-repeat;opacity:.2;
+ -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent),radial-gradient(ellipse at center,#000 45%,transparent 75%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent),radial-gradient(ellipse at center,#000 45%,transparent 75%);mask-composite:intersect}
+.chap>*{position:relative;z-index:1}
+.chap.c1::before{background-image:url(img/tale-lonely.jpg);opacity:.24}
+.chap.c2::before{background-image:url(img/tale-door.jpg);opacity:.2}
+.chap.c3::before{background-image:url(img/tale-table.jpg);opacity:.22}
+@media(max-width:700px){.chap::before{background-size:170% auto;opacity:.17}.chap.c1::before{opacity:.22}}
+.chap.c3{padding-top:40px;min-height:520px}
