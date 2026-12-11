@@ -248,7 +248,7 @@ def info_block():
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
         ("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("電話", f'<a class="num" href="tel:{TEL_INTL}">{TEL}</a>'),
         ("営業時間", "<br>".join(f"{d}　{h}<br><small>{lo}</small>" for d, h, lo in HOURS)), ("定休日", "なし（年中無休）"),
-        ("アクセス", ACCESS + "。駐車場はありません"), ("個室", "全席扉付きの完全個室。2名様〜最大70名様。店内貸切は最大230名様"),
+        ("アクセス", ACCESS + "。駐車場はありません"), ("個室", "全席完全個室。2名様〜最大70名様。店内貸切は最大230名様"),
         ("ご予算", "飲み放題付きコース 3,500円〜8,000円（税込）"),
         ("お支払い", "現金・クレジットカード（銀聯含む）・交通系IC・iD・QUICPay・PayPay・楽天ペイ・au PAY・Alipay・WeChat Pay")))
     mapq = "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%AD%A3%E5%AE%B6+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA1-26"
@@ -269,9 +269,9 @@ def top():
     return f"""<section class="hero hero3">
 <figure>{img("hero-table", eager=True)}</figure>
 <div class="txt wrap">
-<p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
+<p class="copy"><span>宴会は、</span><span>白い個室で。</span></p>
 <div class="side"><h1>天文館の完全個室居酒屋 四季家</h1>
-<ul class="marks"><li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="25" rx="1"/><circle cx="20" cy="17" r="1.2"/><path d="M4 29h24"/></svg><b class="num">70<small>名</small></b><span>扉付き個室</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3.4"/><path d="M3 27c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M18 19.5c1-.6 2.4-1 4-1 4 0 7 3 7 7.5"/></svg><b class="num">230<small>名</small></b><span>店内貸切</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16l-2 22H10z"/><path d="M9 11h14"/><path d="M6 29h20"/></svg><b class="num">3,500<small>円〜</small></b><span>飲み放題付き・税込</span></li></ul>
+<ul class="marks"><li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="25" rx="1"/><circle cx="20" cy="17" r="1.2"/><path d="M4 29h24"/></svg><b class="num">70<small>名</small></b><span>個室</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3.4"/><path d="M3 27c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M18 19.5c1-.6 2.4-1 4-1 4 0 7 3 7 7.5"/></svg><b class="num">230<small>名</small></b><span>店内貸切</span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h16l-2 22H10z"/><path d="M9 11h14"/><path d="M6 29h20"/></svg><b class="num">3,500<small>円〜</small></b><span>飲み放題付き・税込</span></li></ul>
 <p class="act"><a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><a class="link" href="#courses">宴会コースを見る</a></p></div>
 <a class="cue" href="#story">むかしむかし</a>
 </div>
@@ -330,7 +330,7 @@ def top():
 </section>
 
 <section class="gifts" id="yasaimaki">
-<h2 class="vh">四季家の名物と個室（黒豚の野菜巻き串・炭火と溶岩焼き・せいろ蒸しご飯・全席扉付きの白い個室）</h2>
+<h2 class="vh">四季家の名物と個室（黒豚の野菜巻き串・炭火と溶岩焼き・せいろ蒸しご飯・全席完全個室の白いお部屋）</h2>
 {gift("feature", "makibox", "春", "色とりどりの野菜", ["十三の色を、", "黒豚で巻いて。"], "",
   "鹿児島県産黒豚のバラ肉で、トマト、レタス、えのきなど13種の野菜を一本ずつ巻いた野菜巻き串。四季家の看板料理です。",
   "トマト巻き・レタス巻き・えのき巻きほか　1本 418円（税込）", "野菜巻き串 13種を見る", "/yasaimaki/")}
@@ -342,7 +342,7 @@ def top():
   "鍋なしのコースは、卓上で蒸し上げるせいろ蒸しご飯で締めます。かぼちゃと地鶏そぼろ、かんぱちといくら、ズワイガニとうに。具はコースごとに替わります。",
   "", "せいろのあるコースを見る", "/course/")}
 {gift("s", "room-hp", "冬", "まっ白", ["白いから、", "色がいちばん光る。"], "",
-  "全席が扉付きの完全個室。白を基調にした和モダンなお部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。店内貸切なら、最大230名様まで。",
+  "全席が完全個室。白を基調にした和モダンなお部屋で、掘りごたつとテーブルがあります。4名様用の個室から、最大70名様まで。店内貸切なら、最大230名様まで。",
   "", "個室のご案内", "/private-room/")}
 </div>
 <p class="tale-more">白い家のごちそうには、<br>季節ごとに、名前がつきます。</p>
@@ -358,7 +358,7 @@ def top():
 </div></section>
 
 <section class="sec" id="joshikai"><div class="wrap">
-{head("女子会", "<span>女子会と、</span><span>お誕生日に。</span>", "扉を閉めれば、気兼ねのいらない個室です。")}
+{head("女子会", "<span>女子会と、</span><span>お誕生日に。</span>", "個室だから、気兼ねなく。")}
 <div class="duo">
 <div>{fig("fondue", "女子会コース", "4,000円（税込）・全10品・飲み放題付き", cls="ph45")}
 <p class="duo-t">黒豚の野菜巻き串5種を、のび〜るチーズフォンデュで。藁焼きかつおのカルパッチョ、地鶏の炭火たたき、締めはチーズリゾット、最後に女子会のご褒美デザート。日曜〜木曜は飲み放題が時間無制限です。</p></div>
@@ -459,7 +459,7 @@ def course():
 
 # ------------------------------------------------------------------ 宴会・忘年会
 def enkai():
-    return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
+    return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席完全個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
 <section class="strip"><div class="wrap">{ASSURE}<p class="rush">幹事さま、お任せください。人数もご予算もお部屋の組み方も、お電話ひとつで。</p></div></section>
@@ -496,7 +496,7 @@ def enkai():
 # ------------------------------------------------------------------ 個室
 def room():
     rows = "".join(f"<div><dt>{a}</dt><dd>{e(c)}</dd></div>" for a, b, c in ROOMS)
-    return ph("room", "個室", "個室のご案内", "四季家 天文館店は、全席が扉付きの完全個室です。掘りごたつとテーブルの個室があり、2名様から最大70名様までご利用いただけます。店内貸切なら最大230名様まで承ります。") + f"""
+    return ph("room", "個室", "個室のご案内", "四季家 天文館店は、全席が完全個室です。掘りごたつとテーブルの個室があり、2名様から最大70名様までご利用いただけます。店内貸切なら最大230名様まで承ります。") + f"""
 <section class="sec"><div class="narrow">
 <div class="assure"><div><b>4・6・8名</b><span>少人数の個室</span></div><div><b>最大70名</b><span>大人数の個室</span></div><div><b>最大230名</b><span>店内貸切</span></div></div>
 <div class="rooms"><figure>{img("room4", eager=True)}<figcaption class="cap">掘りごたつの個室</figcaption></figure><figure>{img("room10")}<figcaption class="cap">10名様前後の個室</figcaption></figure></div>
@@ -623,7 +623,7 @@ def jsonld(page):
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "16:00", "closes": "24:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "16:00", "closes": "02:00"}],
-        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "全席扉付き完全個室", "value": True},
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "全席完全個室", "value": True},
                            {"@type": "LocationFeatureSpecification", "name": "飲み放題付きコース", "value": True}],
         "hasMenu": SITE_URL + PATH["course"],
         "sameAs": [u for _, u, _ in MEDIA],
@@ -707,7 +707,7 @@ def llms():
          f"- 住所：〒{ZIP} {ADDR}（{ACCESS}）",
          f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
          "- 営業時間：" + "／".join(f"{d} {h}（{lo}）" for d, h, lo in HOURS) + "。定休日なし",
-         "- 席：全席扉付きの完全個室。4名・6名・8名様用の個室から最大70名様まで、店内貸切なら最大230名様まで。掘りごたつとテーブルの個室あり",
+         "- 席：全席完全個室。4名・6名・8名様用の個室から最大70名様まで、店内貸切なら最大230名様まで。掘りごたつとテーブルの個室あり",
          "- 名物：鹿児島県産黒豚のバラ肉で野菜を巻いた野菜巻き串13種（トマト・レタス・えのき・にんじん・水菜は1本418円・税込）、野菜巻き串の串しゃぶ（1人前2,178円・2人前から）",
          "- 女子会：女子会コース4,000円・全10品・飲み放題付き（野菜巻き串のチーズフォンデュ、締めはチーズリゾット）",
          "- 誕生日・記念日：" + PLATE,
