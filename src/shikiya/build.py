@@ -119,7 +119,7 @@ def footer():
 def reserve():
     return f"""<section class="sec dark rsv" id="reserve"><div class="wrap">
 <h2>ご予約</h2>
-<p class="rsv-note">金曜・土曜と年末は、早めに埋まります。団体のご予約はお早めに。</p>
+<p class="rsv-note">団体のご予約は、お部屋の組み方からご相談ください。</p>
 <a class="big num" href="tel:{TEL_INTL}">{TEL}</a>
 <p>お電話（営業時間 16:00〜／年中無休）か、ホットペッパーグルメのネット予約で承ります。</p>
 <div class="rsv-btns"><a class="btn" href="tel:{TEL_INTL}">電話で予約する</a><a class="btn line" href="{NET_URL}" target="_blank" rel="noopener">ネット予約（ホットペッパー）</a></div>
@@ -272,7 +272,7 @@ def top():
 <p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
 <div class="side"><h1>天文館の完全個室居酒屋 四季家</h1>
 <p class="line"><span>個室 最大70名</span><i></i><span>貸切 最大230名</span><i></i><span>飲み放題付き 3,500円〜</span></p>
-<p class="hot"><span>忘年会のご予約、殺到中。</span><span>12月の金曜・土曜は、ご予約だけで200名様を超える日も。</span></p>
+<p class="hot">忘年会・新年会のご予約を、たくさんいただいています。</p>
 <p class="kanji">幹事さま、お任せください。<span class="k2"><br>人数もご予算もお部屋の組み方も、お電話ひとつで。</span></p>
 <p class="act"><a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><a class="link" href="#courses">宴会コースを見る</a></p></div>
 <a class="cue" href="#story">むかしむかし</a>
@@ -383,7 +383,7 @@ def top():
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
-<p class="year">この1年で、<b>17,000名様</b>を超えるお客様をお迎えしました。<br>20名様以上の宴会は<b>100件</b>を超え、2名様のご予約も<b>1,000組</b>を超えています。</p>
+<p class="year">この一年で、一万七千を超えるお客様が、白いお部屋の扉をあけてくださいました。<br>大きな宴会の夜も、二人だけの夜も、同じ白いお部屋で。</p>
 </div></section>
 
 <section class="sec" id="access"><div class="wrap">
@@ -464,7 +464,7 @@ def enkai():
     return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="strip"><div class="wrap">{ASSURE}<p class="rush">この1年で、20名様以上の宴会は100件を超えました。12月の金曜・土曜は、ご予約だけで200名様を超える日が続いています。大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
+<section class="strip"><div class="wrap">{ASSURE}<p class="rush">大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
 
 <section class="sec" id="courses"><div class="narrow">
 {head("品書き", "飲み放題付きコース 6種類", "どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。")}

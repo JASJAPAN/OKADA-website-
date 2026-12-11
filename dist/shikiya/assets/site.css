@@ -486,3 +486,6 @@ small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;op
 .post .oth{font-family:var(--f-m);font-weight:500;font-size:18px;margin-top:56px;margin-bottom:12px}
 .strip .rush{text-align:center;margin-top:22px;font-size:13.5px;letter-spacing:.06em;color:var(--gold-d)}
 .about .year{margin-top:26px;text-align:center;font-family:var(--f-m);font-size:16px;line-height:2.1;letter-spacing:.06em}.about .year b{font-weight:500;font-size:1.5em;color:var(--gold-d);margin:0 2px}
+
+.hero3 .hot{display:block;background:none;padding:0;margin-top:18px;font-family:var(--f-m);font-size:14px;letter-spacing:.1em;color:#e9d6b4}
+.about .year{font-size:15px;color:var(--soft)}
