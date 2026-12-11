@@ -300,32 +300,51 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
 .gift .fact{border-top:0;padding-top:0;margin-top:18px}
 @media(max-width:520px){.tale-intro p:not(.tale-k){font-size:15px;letter-spacing:.05em}.tale-intro .say2{font-size:16px!important;letter-spacing:.1em!important}}
 
-/* 物語の背景とさし絵（2026-12-11）：はじめは色のない灰白、包みがひらくたびに色が戻る */
-.tale-intro{position:relative;overflow:hidden;background:
- radial-gradient(circle at 12% 6%,#fff 0 2px,transparent 3px) 0 0/90px 90px,
- radial-gradient(circle at 70% 40%,#fff 0 1.6px,transparent 2.6px) 0 0/120px 120px,
- linear-gradient(#ECEBE8 0,#F2F1EE 26%,#FBF9F5 55%,#FFF9F2 82%,#FCFAF6 100%)}
-.tale-intro::before,.tale-intro::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(60px);opacity:.0;pointer-events:none}
-.tale-intro::after{bottom:-120px;right:-140px;background:radial-gradient(#F5D2D3,transparent 70%);opacity:.55}
-.tale-intro::before{bottom:8%;left:-160px;background:radial-gradient(#F6DDB6,transparent 70%);opacity:.5}
-.tale-intro .narrow{position:relative}
-.ill-house{display:block;width:min(260px,70vw);height:auto;margin:-6px auto 6px}
-.mo{display:flex;justify-content:center;gap:14px;margin:44px 0 -12px}
-.mo .motif{width:34px;height:34px}
-.mo.row .motif{width:30px;height:30px}
-.mo.empty span{display:block;width:30px;height:30px;border:1.4px dashed #C9C3BA;border-radius:4px}
+/* 物語「白い家と、四つの包み」（2026-12-11 組み直し）
+   絵本の見開き：水彩のさし絵と、明朝の文を左右に。章番号は漢数字。包みは4枚の札、白いわけは大きな一言で */
+.hero .cue{display:block;width:max-content;margin:30px auto 0;font-family:var(--f-m);font-size:14px;letter-spacing:.3em;color:var(--gold-d);text-decoration:none}
+.hero .cue::after{content:"";display:block;width:1px;height:36px;background:var(--rose);margin:12px auto 0}
 .hero-links{margin-top:22px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
-.ill-house{width:min(380px,88vw)}
-.ill-table{display:block;width:min(300px,78vw);height:auto;margin:40px auto 0}
-/* 物語の水彩さし絵（2026-12-11）：文字の後ろに、さりげなく敷く */
-.chap{position:relative;padding:10px 0 30px}
-.chap::before{content:"";position:absolute;z-index:0;pointer-events:none;top:0;bottom:0;left:50%;width:min(1100px,100vw);transform:translateX(-50%);
- background:center/contain no-repeat;opacity:.2;
- -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent),radial-gradient(ellipse at center,#000 45%,transparent 75%);-webkit-mask-composite:source-in;
- mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent),radial-gradient(ellipse at center,#000 45%,transparent 75%);mask-composite:intersect}
-.chap>*{position:relative;z-index:1}
-.chap.c1::before{background-image:url(img/tale-lonely.jpg);opacity:.24}
-.chap.c2::before{background-image:url(img/tale-door.jpg);opacity:.2}
-.chap.c3::before{background-image:url(img/tale-table.jpg);opacity:.22}
-@media(max-width:700px){.chap::before{background-size:170% auto;opacity:.17}.chap.c1::before{opacity:.22}}
-.chap.c3{padding-top:40px;min-height:520px}
+.tale{background:linear-gradient(#EFEEEB,#F6F4F0 18%,#FCFAF6 45%,#FFF8F1 85%,#FCFAF6);padding:84px 0 40px;overflow:hidden}
+.tale-hd{text-align:center;margin-bottom:56px}
+.tale-k{font-family:var(--f-m);font-size:13px;letter-spacing:.4em;color:var(--gold-d)}
+.tale-k::before,.tale-k::after{content:"";display:inline-block;width:22px;height:1px;background:var(--rose);vertical-align:middle;margin:0 12px}
+.tale-title{font-family:var(--f-m);font-size:clamp(28px,7.4vw,44px);letter-spacing:.2em;line-height:1.7;margin-top:18px}
+.scene{width:min(1160px,100%);margin:0 auto 64px;display:grid;gap:0;align-items:center}
+.sc-img{margin:0}
+.sc-img img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.sc-txt{padding:0 var(--pad);max-width:34em;margin:0 auto}
+.sc-no{font-family:var(--f-m);font-size:14px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.sc-no span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--rose);border-radius:50%;color:#8a6a64;letter-spacing:0;font-size:15px}
+.scene p:not(.sc-no){font-family:var(--f-m);font-size:15.5px;line-height:2.15;letter-spacing:.06em;margin-top:16px}
+.scene .lead-in{font-size:18px!important;letter-spacing:.1em!important}
+.scene .voice{color:var(--gold-d);font-size:16.5px!important;line-height:2!important;margin:28px 0 8px!important;padding-left:18px;border-left:1px solid var(--rose)}
+@media(min-width:900px){
+ .scene.r,.scene.l{grid-template-columns:1.15fr 1fr;gap:0 10px;margin-bottom:96px}
+ .scene.r .sc-img{order:2}
+ .scene.r .sc-img img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ .scene.l .sc-img img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
+ .scene.r .sc-txt,.scene.l .sc-txt{padding:0 40px}
+}
+.scene.c .sc-txt{text-align:center;max-width:none}.scene.c .sc-no{justify-content:center}
+.parcels{list-style:none;margin:8px auto 0;padding:0 var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1040px}
+@media(min-width:900px){.parcels{grid-template-columns:repeat(4,1fr);gap:20px}}
+.parcels li{background:rgba(255,255,255,.75);border:1px solid rgba(169,139,86,.22);padding:22px 16px 18px;text-align:center}
+.parcels .motif,.parcels .empty{display:block;width:34px;height:34px;margin:0 auto 10px}
+.parcels .empty{border:1.4px dashed #C9C3BA;border-radius:4px;width:30px;height:30px}
+.parcels b{display:block;font-family:var(--f-m);font-weight:500;font-size:26px;letter-spacing:.1em}
+.parcels em{display:block;font-style:normal;font-family:var(--f-m);font-size:13px;letter-spacing:.1em;color:var(--gold-d);margin-top:4px}
+.parcels p{font-size:12.5px!important;line-height:1.95!important;letter-spacing:.02em!important;margin-top:10px!important;text-align:left;color:var(--soft)}
+.parcels .p-spring{border-top:3px solid #E9AEB5}.parcels .p-summer{border-top:3px solid #D9653F}.parcels .p-autumn{border-top:3px solid #C9692F}.parcels .p-winter{border-top:3px solid #fff;background:#fff}
+.scene.reveal{max-width:40em;padding:40px var(--pad) 20px;text-align:center;display:block}
+.scene.reveal .sc-no{justify-content:center}
+.scene.reveal .q{font-size:17px!important}
+.scene.reveal .big{font-size:clamp(40px,11vw,64px)!important;letter-spacing:.3em!important;line-height:1.4!important;margin:30px 0 20px!important}
+.scene.reveal .voice{border:0;padding:0;font-size:18px!important}
+.mo{display:flex;justify-content:center;gap:14px;margin:22px 0 6px}
+.mo .motif{width:30px;height:30px}
+.tale-to{color:var(--gold-d);font-size:17px!important;letter-spacing:.14em!important;margin-top:36px!important}
+.scene.last{margin-bottom:20px}
+.scene .voice span{display:inline-block}
+.scene.reveal .big{white-space:nowrap}
+.scene.reveal .voice span{display:block}
