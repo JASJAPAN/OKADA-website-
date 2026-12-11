@@ -236,7 +236,8 @@ def top():
 <p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
 <div class="side"><h1>天文館の完全個室居酒屋 四季家</h1>
 <p class="line"><span>個室 最大70名</span><i></i><span>貸切 最大230名</span><i></i><span>飲み放題付き 3,500円〜</span></p>
-<p class="voice2"><span>口コミ200件以上。</span><span>いちばん人気は、冬灯りコース。</span></p>
+<p class="hot"><span>忘年会・新年会のご予約、殺到中。</span><span>金曜・土曜はお早めに。</span></p>
+<p class="kanji">幹事さま、お任せください。<span class="k2"><br>人数もご予算もお部屋の組み方も、お電話ひとつで。</span></p>
 <p class="act"><a class="tel num" href="tel:{TEL_INTL}">{TEL}</a><a class="link" href="#courses">宴会コースを見る</a></p></div>
 <a class="cue" href="#story">むかしむかし</a>
 </div>
@@ -343,7 +344,6 @@ def top():
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
-<p class="trust">ホットペッパーグルメの口コミ 200件以上</p>
 </div></section>
 
 <section class="sec" id="access"><div class="wrap">

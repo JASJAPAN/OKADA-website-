@@ -407,3 +407,9 @@ details.menu .nabe{padding:12px 0 16px;font-size:12.5px;color:var(--soft);border
  .hero3 .cue{display:none}
 }
 @media(max-width:899px){.hero3 .txt{padding-bottom:120px}}
+
+.hero3 .hot{display:inline-flex;flex-wrap:wrap;gap:0 10px;margin-top:20px;padding:7px 14px;background:rgba(194,156,149,.92);color:#fff;font-size:13px;letter-spacing:.1em}
+.hero3 .hot span{white-space:nowrap}
+.hero3 .kanji{font-family:var(--f-m);font-size:15px;line-height:1.9;letter-spacing:.08em;color:#f3e7d2;margin-top:16px}
+@media(max-width:899px){.hero3 .hot{font-size:12px}.hero3 .kanji{font-size:13.5px}}
+@media(max-width:899px){.hero3 .k2{display:none}.hero3 .copy{font-size:26px}.hero3 .txt{gap:16px;padding-top:70px}.hero3 .line{margin-top:14px}}
