@@ -485,3 +485,4 @@ small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;op
 .post-links{margin-top:32px;display:flex;gap:22px;flex-wrap:wrap}
 .post .oth{font-family:var(--f-m);font-weight:500;font-size:18px;margin-top:56px;margin-bottom:12px}
 .strip .rush{text-align:center;margin-top:22px;font-size:13.5px;letter-spacing:.06em;color:var(--gold-d)}
+.about .year{margin-top:26px;text-align:center;font-family:var(--f-m);font-size:16px;line-height:2.1;letter-spacing:.06em}.about .year b{font-weight:500;font-size:1.5em;color:var(--gold-d);margin:0 2px}

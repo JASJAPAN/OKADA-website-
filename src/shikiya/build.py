@@ -380,6 +380,7 @@ def top():
 <section class="sec about" id="about" style="border-bottom:1px solid var(--rule)"><div class="narrow">
 <h2>四季家について</h2>
 <p>{DEFINITION}</p>
+<p class="year">この1年で、<b>17,000名様</b>を超えるお客様をお迎えしました。<br>20名様以上の宴会は<b>100件</b>を超え、2名様のご予約も<b>1,000組</b>を超えています。</p>
 </div></section>
 
 <section class="sec" id="access"><div class="wrap">
@@ -460,7 +461,7 @@ def enkai():
     return ph("enkai", "宴", f"<span>天文館の</span><span>{SEASON}・宴会</span>", "全席扉付きの個室で、2名様から70名様まで。店内貸切なら最大230名様まで。飲み放題付きコースは<b class=num>3,500円〜</b>（税込）") + f"""
 <section class="dark" style="padding-bottom:76px"><div class="wrap">{fig("hero-table", cls="ph16 bleed", eager=True)}</div></section>
 
-<section class="strip"><div class="wrap">{ASSURE}<p class="rush">12月の金曜・土曜は、ご予約だけで200名様を超える日が続いています。大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
+<section class="strip"><div class="wrap">{ASSURE}<p class="rush">この1年で、20名様以上の宴会は100件を超えました。12月の金曜・土曜は、ご予約だけで200名様を超える日が続いています。大人数の会は、お部屋の組み方からご相談ください。</p></div></section>
 
 <section class="sec" id="courses"><div class="narrow">
 {head("品書き", "飲み放題付きコース 6種類", "どのコースも、締めがせいろ蒸しご飯の「鍋なし」と、和牛もつ鍋か黒豚しゃぶしゃぶの「鍋あり」を選べます。")}
