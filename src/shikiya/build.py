@@ -230,16 +230,21 @@ def ph(page, tag, h1, lead, jump=""):
 
 # ------------------------------------------------------------------ トップ
 def top():
-    return f"""<section class="hero">
+    return f"""<section class="hero hero2">
 <figure>{img("hero-table", eager=True)}</figure>
 <div class="txt wrap"><h1>天文館の完全個室居酒屋 四季家</h1>
-<p class="copy"><span>季節を囲む、</span><span>宴会コース。</span></p>
-<p class="sub">飲み放題付き<b class="num">3,500円〜8,000円</b>税込</p>
-<p class="facts"><span>個室 2〜70名・店内貸切 最大230名</span><span>日〜木は飲み放題 時間無制限</span><span>天文館通電停 徒歩2分</span></p>
-<a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a>
-<p class="hero-links"><a class="link" href="#courses">宴会コースを見る</a><a class="link" href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a></p>
-<a class="cue" href="#story">むかしむかし</a></div>
+<p class="copy"><span>宴会は、</span><span>扉付きの個室で。</span></p>
+<ul class="nums"><li><b class="num">最大70<small>名</small></b><span>扉付き個室</span></li><li><b class="num">最大230<small>名</small></b><span>店内貸切</span></li><li><b class="num">3,500<small>円〜</small></b><span>飲み放題付き・税込</span></li></ul>
+<p class="pop"><span>ホットペッパーグルメ 口コミ200件以上</span><span>一番人気は 冬灯りコース 4,000円</span></p>
+<div class="hero-cta"><a class="btn" href="tel:{TEL_INTL}">電話で予約　<span class="num">{TEL}</span></a><a class="btn line" href="#courses">宴会コースを見る</a></div>
+</div>
 </section>
+<section class="rooms-strip"><div class="wrap">
+<figure>{img("room4")}<figcaption>掘りごたつの個室</figcaption></figure>
+<figure>{img("room10")}<figcaption>10名様前後の個室</figcaption></figure>
+<figure>{img("room-hp")}<figcaption>白い灯りの個室</figcaption></figure>
+</div><p class="rs-note">日〜木は飲み放題が時間無制限。金曜・土曜と年末は早めに埋まります。</p>
+<a class="cue" href="#story">むかしむかし</a></section>
 
 <section class="tale" id="story">
 <h2 class="vh">四季家の白いお部屋のお話 ― 天文館の完全個室居酒屋</h2>
