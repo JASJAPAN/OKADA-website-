@@ -11,6 +11,9 @@ NAV = [("maki", "野菜巻き串"), ("course", "コース・メニュー"), ("en
 LABEL = dict(NAV, top="トップ")
 SEASON = "忘年会・新年会"  # 宴会ページの見出しに入れる季節の言葉。3月は「歓送迎会」などに替える
 ALT = {
+    "tale-lonely": "色をなくした白い家で、窓辺にひとり座るおばあさんの絵",
+    "tale-door": "雪の夜、白い家の扉をあけるおばあさんと、四つの包みを抱えた少女の絵",
+    "tale-table": "白い部屋で、色とりどりの串とせいろを囲んで笑うおばあさんと少女の絵",
     "plate": "「お誕生日おめでとう」とチョコレートで書いた、四季家のメッセージ入りデザートプレート",
     "room-hp": "白い壁とあたたかい灯りの、四季家 天文館店の個室。卓に焼酎の瓶と器が並ぶ",
     "drink": "四季家の飲み放題のサワーとカクテル",
@@ -40,7 +43,7 @@ for _g, _items in MAKI:
     for _k, _n, _p in _items:
         ALT["maki-" + _k] = f"四季家の鹿児島県産黒豚の{_n}串（焼く前）"
 SMALL = {"room4": 238, "room10": 198, "plate": 480, "room-hp": 480, "drink": 480}
-WIDE = {"hero-maki": (1200, 750), "hero-table": (1400, 875)}
+WIDE = {"hero-maki": (1200, 750), "hero-table": (1400, 875), "tale-lonely": (1400, 933), "tale-door": (1400, 933), "tale-table": (1400, 933)}
 e = lambda s: html.escape(s, quote=True)
 yen = lambda n: f"{n:,}円"
 tel_btn = f'<a class="btn solid" href="tel:{TEL_INTL}">電話で予約 <span class="num">&nbsp;{TEL}</span></a>'
@@ -237,12 +240,13 @@ def top():
 
 <section class="tale-intro" id="story"><div class="narrow">
 <p class="tale-k">むかしむかし</p>
-{ILL_HOUSE}
 <h2 class="vh">四季家の白いお部屋のお話 ― 天文館の完全個室居酒屋</h2>
 <p>むかしむかし、あるところに、<br>ひとりのおばあさんがいました。</p>
 <p>おばあさんの家は、むかし、<br>色であふれていました。<br>窓辺の花、赤いじゅうたん、<br>台所の色とりどりの野菜。<br>毎晩だれかがたずねてきて、<br>笑い声がたえませんでした。</p>
 <p>けれど、ひとり、またひとりと、<br>だれも来なくなりました。<br>おばあさんは笑わなくなり、<br>いつしか、心をなくしてしまいました。</p>
+<figure class="tale-img">{img("tale-lonely")}</figure>
 <p>すると、ふしぎなことが起こりました。<br>家の色が、ひとつ、またひとつ、<br>消えていったのです。<br>花の赤も、じゅうたんも、壁の色も。<br>最後には、<br>家はまっ白になってしまいました。</p>
+<figure class="tale-img">{img("tale-door")}</figure>
 <p>ある雪の夜のことです。<br>トン、トン。<br>扉をあけると、<br>ひとりの少女が立っていました。<br>手には、小さな包みが四つ。</p>
 <p class="say2">「春と、夏と、秋と、冬から、<br>おくりものを、<br>あずかってきました。」</p>
 <div class="mo">{MOTIF["spring"]}</div><p>春の包みには、色とりどりの野菜。<br>少女は、ひとつずつ、<br>黒豚でくるりと巻いて、<br>白いお皿にならべました。<br>トマトの赤、レタスの緑、<br>にんじんのだいだい。<br>おばあさんの目に、ひさしぶりに、<br>色がうつりました。</p>
@@ -259,7 +263,7 @@ def top():
 <p>それからというもの、<br>扉をあけてやってくる人に、<br>おばあさんは、<br>いつもこう言うのでした。</p>
 <p class="say3">「いらっしゃい。<br>白いお部屋で、<br>季節がお待ちかねですよ。」</p>
 <p>人びとはその白い家を、<br>四季家と呼ぶようになりました。</p>
-{ILL_TABLE}
+<figure class="tale-img">{img("tale-table")}</figure>
 <p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p>
 </div></section>
 
