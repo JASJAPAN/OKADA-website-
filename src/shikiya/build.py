@@ -100,20 +100,68 @@ def fig(k, name="", sub="", cls="ph45", eager=False):
     return f'<figure class="{cls}">{img(k, eager)}{cap}</figure>'
 
 
-ILL_HOUSE = '''<svg class="ill-house" viewBox="0 0 260 190" role="img" aria-label="雪の夜、灯りのともる白い家の絵">
-<defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7D9A3" stop-opacity=".95"/><stop offset="1" stop-color="#F7D9A3" stop-opacity="0"/></radialGradient></defs>
-<g fill="#C9C3BA"><circle cx="22" cy="30" r="2"/><circle cx="60" cy="14" r="1.6"/><circle cx="96" cy="40" r="1.4"/><circle cx="170" cy="18" r="1.8"/><circle cx="214" cy="44" r="1.5"/><circle cx="238" cy="20" r="2"/><circle cx="40" cy="76" r="1.4"/><circle cx="226" cy="88" r="1.6"/><circle cx="12" cy="120" r="1.5"/><circle cx="248" cy="132" r="1.4"/></g>
-<path d="M206 30a14 14 0 1 0 14 18a11 11 0 1 1-14-18z" fill="#E9E2D3"/>
-<circle cx="130" cy="122" r="44" fill="url(#glow)"/>
+ILL_HOUSE = '''<svg class="ill-house" viewBox="0 0 360 240" role="img" aria-label="雪の夜、白い家の扉をあけるおばあさんと、四つの包みを抱えた少女の絵">
+<defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7D9A3" stop-opacity=".9"/><stop offset="1" stop-color="#F7D9A3" stop-opacity="0"/></radialGradient></defs>
+<g fill="#C9C3BA"><circle cx="20" cy="28" r="2"/><circle cx="58" cy="12" r="1.6"/><circle cx="96" cy="44" r="1.4"/><circle cx="124" cy="18" r="1.8"/><circle cx="330" cy="40" r="1.5"/><circle cx="346" cy="98" r="2"/><circle cx="30" cy="92" r="1.4"/><circle cx="74" cy="132" r="1.6"/><circle cx="12" cy="170" r="1.5"/><circle cx="350" cy="160" r="1.4"/><circle cx="104" cy="88" r="1.2"/></g>
+<path d="M300 22a13 13 0 1 0 13 17a10 10 0 1 1-13-17z" fill="#E9E2D3"/>
+<circle cx="222" cy="168" r="62" fill="url(#glow)"/>
 <g fill="#fff" stroke="#86683A" stroke-width="1.3" stroke-linejoin="round">
-<rect x="160" y="62" width="14" height="26"/>
-<path d="M74 104 L130 58 L186 104 Z"/>
-<rect x="84" y="104" width="92" height="62"/>
+<rect x="268" y="44" width="16" height="30"/>
+<path d="M146 92 L226 34 L306 92 Z"/>
+<rect x="158" y="92" width="136" height="120"/>
 </g>
-<path d="M72 106 Q100 96 130 60 Q160 96 188 106" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<rect x="112" y="116" width="36" height="26" rx="1" fill="#F6D59A" stroke="#86683A" stroke-width="1.2"/>
-<path d="M130 116v26M112 129h36" stroke="#86683A" stroke-width="1"/>
-<path d="M20 168 Q130 156 240 168" fill="none" stroke="#C29C95" stroke-width="1.2"/>
+<path d="M144 94 Q186 80 226 36 Q266 80 308 94" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="252" y="112" width="28" height="24" fill="#EDE9E2" stroke="#86683A" stroke-width="1"/>
+<rect x="200" y="128" width="44" height="84" fill="#F6D59A" stroke="#86683A" stroke-width="1.2"/>
+<path d="M244 128 L262 136 L262 206 L244 212 Z" fill="#fff" stroke="#86683A" stroke-width="1.1"/>
+<!-- おばあさん -->
+<g stroke="#6F5A3C" stroke-width="1.1" stroke-linejoin="round">
+<circle cx="228" cy="140" r="4.2" fill="#E8E4DE"/>
+<circle cx="222" cy="150" r="8.5" fill="#F5E9DC"/>
+<path d="M213.5 147c1-7 16-8 17 0" fill="#E8E4DE"/>
+<path d="M208 162 Q222 156 236 162 L242 210 L202 210 Z" fill="#D9D6D1"/>
+<path d="M206 166 Q222 176 238 166" fill="none"/>
+</g>
+<path d="M218 151.5q1.2 1 2.4 0M224 151.5q1.2 1 2.4 0" stroke="#6F5A3C" stroke-width=".9" fill="none"/>
+<!-- 少女 -->
+<g stroke="#6F5A3C" stroke-width="1.1" stroke-linejoin="round">
+<path d="M150 210 v-12 M158 210 v-12" fill="none"/>
+<path d="M141 198 Q154 166 167 198 Z" fill="#F3EFE8"/>
+<path d="M144.5 168c-1-12 3-17 9.5-17s10.5 5 9.5 17z" fill="#5B4636"/>
+<circle cx="154" cy="160" r="7.5" fill="#F5E6D8"/>
+<path d="M146.5 158c1-6 14-6 15 0c-3-2-12-2-15 0z" fill="#5B4636"/>
+<path d="M146 168 Q154 173 162 168 L163 172 Q154 177 145 172 Z" fill="#C9584A"/>
+<path d="M158 172 l3 14" fill="none" stroke="#C9584A" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g stroke="#6F5A3C" stroke-width=".9">
+<rect x="160" y="190" width="15" height="7" rx="2" fill="#fff"/>
+<rect x="161" y="184" width="13" height="7" rx="2" fill="#E59A5A"/>
+<rect x="160" y="178" width="14" height="7" rx="2" fill="#D9603B"/>
+<rect x="161" y="172" width="13" height="7" rx="2" fill="#EDB3B8"/>
+</g>
+<path d="M156 168 Q162 176 164 186" stroke="#6F5A3C" stroke-width="1.1" fill="none"/>
+<path d="M10 214 Q180 202 350 214" fill="none" stroke="#C29C95" stroke-width="1.2"/>
+<g fill="#E3DED6"><ellipse cx="144" cy="214" rx="5" ry="1.6"/><ellipse cx="122" cy="216" rx="5" ry="1.6"/><ellipse cx="100" cy="215" rx="5" ry="1.6"/></g>
+</svg>'''
+ILL_TABLE = '''<svg class="ill-table" viewBox="0 0 300 150" role="img" aria-label="白い部屋で、色とりどりの串を囲んで笑うおばあさんと少女の絵">
+<ellipse cx="150" cy="80" rx="120" ry="60" fill="#FBEFE6" opacity=".7"/>
+<g stroke="#6F5A3C" stroke-width="1.1" stroke-linejoin="round">
+<circle cx="88" cy="40" r="4" fill="#E8E4DE"/><circle cx="84" cy="52" r="9" fill="#F5E9DC"/>
+<path d="M75 49c1-7 17-8 18 0" fill="#E8E4DE"/>
+<path d="M70 66 Q84 60 98 66 L104 104 L64 104 Z" fill="#E7C9C6"/>
+<path d="M206.5 70c-1-12 3-17 9.5-17s10.5 5 9.5 17z" fill="#5B4636"/>
+<circle cx="216" cy="62" r="7.5" fill="#F5E6D8"/>
+<path d="M208.5 60c1-6 14-6 15 0c-3-2-12-2-15 0z" fill="#5B4636"/>
+<path d="M204 74 Q216 68 228 74 L232 104 L200 104 Z" fill="#F3EFE8"/>
+<path d="M207 70 Q216 75 225 70 L226 74 Q216 79 206 74 Z" fill="#C9584A"/>
+</g>
+<path d="M80 53q1.2 1 2.4 0M86 53q1.2 1 2.4 0M212 63q1 1.2 2 0M218 63q1 1.2 2 0" stroke="#6F5A3C" stroke-width=".9" fill="none"/>
+<path d="M82 58q2 2 4 0M214 67q2 2 4 0" stroke="#B5655B" stroke-width="1" fill="none"/>
+<rect x="40" y="104" width="220" height="8" rx="2" fill="#fff" stroke="#86683A" stroke-width="1.1"/>
+<ellipse cx="150" cy="102" rx="44" ry="6" fill="#fff" stroke="#86683A" stroke-width="1"/>
+<g stroke-width="5.5" stroke-linecap="round"><path d="M122 98h10" stroke="#D9603B"/><path d="M136 96h10" stroke="#7DAA5A"/><path d="M150 98h10" stroke="#E59A5A"/><path d="M164 96h10" stroke="#EDB3B8"/></g>
+<g stroke="#C9A97A" stroke-width="1"><path d="M120 98h-6M134 96h-6M148 98h-6M162 96h-6"/></g>
+<g fill="#C29C95"><circle cx="116" cy="34" r="1.6"/><circle cx="186" cy="28" r="1.6"/><circle cx="150" cy="20" r="2"/></g>
 </svg>'''
 MOTIF = {'spring': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)" fill="#E9AEB5"><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(0)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(72)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(144)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(216)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(288)"/><circle r="2.6" fill="#D98A93"/></g></svg>', 'summer': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C24 12 31 16 31 25a11 11 0 0 1-22 0c0-6 4-9 6-14c1 4 3 6 5 6c0-5-1-9 0-13z" fill="#D9653F"/><path d="M20 20c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#F3B25F"/></svg>', 'autumn': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l3 8 6-4-1 8 8-1-5 6 5 4-8 1 2 7-7-4-3 8-3-8-7 4 2-7-8-1 5-4-5-6 8 1-1-8 6 4z" fill="#C9692F"/><path d="M20 22v15" stroke="#9B4E22" stroke-width="1.4"/></svg>', 'winter': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#9DB3C4" stroke-width="1.6" stroke-linecap="round" transform="translate(20 20)"><g transform="rotate(0)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(60)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(120)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(180)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(240)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(300)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g></g></svg>'}
 
@@ -211,6 +259,7 @@ def top():
 <p>それからというもの、<br>扉をあけてやってくる人に、<br>おばあさんは、<br>いつもこう言うのでした。</p>
 <p class="say3">「いらっしゃい。<br>白いお部屋で、<br>季節がお待ちかねですよ。」</p>
 <p>人びとはその白い家を、<br>四季家と呼ぶようになりました。</p>
+{ILL_TABLE}
 <p class="tale-to">季節の色は、いまも、<br>いちばんきれいに光っています。</p>
 </div></section>
 
