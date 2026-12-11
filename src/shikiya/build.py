@@ -111,6 +111,7 @@ def footer():
 <p>{FULL}<br>〒{ZIP} {ADDR}<br><span class="num">{TEL}</span>　{ACCESS}</p>
 <div class="links">{links}</div>
 <p class="ft-media"><span>同じ店の掲載ページ</span>{"".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{k}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u, k in MEDIA)}<a href="{MAP_URL}" target="_blank" rel="noopener"><img src="/assets/media/map.png" alt="" width="28" height="28" loading="lazy"><span>Googleマップ</span></a></p>
+<p class="updated">最終更新：<time datetime="{UPDATED}">{_jdate(UPDATED)}</time></p>
 <small>料理写真はイメージです。内容・価格は仕入れにより変わることがあります。価格はすべて税込です。</small>
 </div></footer>
 <nav class="bar" aria-label="予約"><a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a><a class="main" href="tel:{TEL_INTL}">電話で予約　{TEL}</a></nav>"""
@@ -523,7 +524,8 @@ PAGES = {"top": top, "maki": maki, "course": course, "enkai": enkai, "room": roo
 import datetime as _dt
 from diary import DIARY as _DIARY_ALL
 _JST_TODAY = (_dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9)))).strftime("%Y-%m-%d")
-DIARY = [d for d in _DIARY_ALL if d["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+DIARY = [d for d in _DIARY_ALL if os.environ.get("SHOW_FUTURE") or d["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+UPDATED = _JST_TODAY   # 最終更新日（build した日、日本時間）
 BLOG_NAME = "白いお部屋から"
 BLOG_LEAD = "四季家のスタッフが、営業の日のことを一日一本書いています。"
 
@@ -614,7 +616,7 @@ def jsonld(page):
                             "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]},
                             "result": {"@type": "FoodEstablishmentReservation", "name": "四季家 天文館店のご予約"}},
     }
-    out = [rest]
+    out = [rest, {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": META[page][0], "inLanguage": "ja", "dateModified": UPDATED, "isPartOf": {"@type": "WebSite", "url": SITE_URL + "/"}, "about": {"@id": SITE_URL + "/#restaurant"}}]
     if page == "top":
         out.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "alternateName": [FULL, "四季家", "しきや"], "url": SITE_URL + "/", "inLanguage": "ja"})
     if page != "top":
@@ -634,7 +636,7 @@ def jsonld(page):
     if page.startswith("post-"):
         d = next(x for x in DIARY if "post-" + x["slug"] == page)
         out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": d["title"], "description": d["desc"],
-                    "datePublished": d["date"], "inLanguage": "ja", "url": url, "mainEntityOfPage": url,
+                    "datePublished": d["date"], "dateModified": d["date"], "inLanguage": "ja", "url": url, "mainEntityOfPage": url,
                     "author": {"@type": "Organization", "name": NAME}, "publisher": {"@id": SITE_URL + "/#restaurant"},
                     "about": {"@id": SITE_URL + "/#restaurant"}})
     if page in PAGE_FAQ:
@@ -660,6 +662,7 @@ def document(page):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
+<meta property="og:updated_time" content="{UPDATED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FCFAF6">
 <meta name="format-detection" content="telephone=no">
@@ -684,7 +687,7 @@ def document(page):
 
 def llms():
     """AI向けの案内（llms.txt）。content.py の事実だけ。build のたびに作り直す。"""
-    L = [f"# {FULL}", "", f"> {DEFINITION}", "", "## 基本情報",
+    L = [f"# {FULL}", "", f"> {DEFINITION}", "", f"最終更新：{_jdate(UPDATED)}", "", "## 基本情報",
          f"- 店名：{FULL}（略して「{NAME}」「四季家」）",
          f"- 住所：〒{ZIP} {ADDR}（{ACCESS}）",
          f"- 電話：{TEL}（ご予約は電話、またはホットペッパーグルメのネット予約 {NET_URL}）",
@@ -722,7 +725,7 @@ def main():
         fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                 + "".join(f"<url><loc>{SITE_URL}{p}</loc></url>\n" for p in PATH.values()) + "</urlset>\n")
+                 + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in PATH.values()) + "</urlset>\n")
     print("built", OUT)
 
 

@@ -500,3 +500,4 @@ small.tx{font-size:.62em;font-weight:400;letter-spacing:.02em;margin-left:3px;op
 .hero3 .marks span{font-size:11.5px;letter-spacing:.14em;color:#e9d6b4;margin-top:8px}
 .hero3 .act{margin-top:34px}
 @media(max-width:899px){.hero3 .marks{gap:0;justify-content:space-between;width:100%}.hero3 .marks b{font-size:22px}.hero3 .marks span{font-size:10.5px;letter-spacing:.06em}}
+.ft .updated{font-size:11.5px;letter-spacing:.08em;opacity:.75;margin:18px 0 6px}
