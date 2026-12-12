@@ -3,13 +3,23 @@
   python3 build.py  →  dist/   本番用（言語ごとのURL、hreflang、構造化データ、Netlify設定）
                        preview.html  デザイン確認用の1ファイル（全言語・全ページを内蔵）
 """
-import base64, html, json, os, shutil, sys
+import base64, datetime, html, json, os, re, shutil, sys
 from content import *
+from blog import POSTS
+
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+BLOG_NAME = "牧場だより"
+POST = {"b-" + p["slug"]: p for p in POSTS}
+jdate = lambda d: "{}年{}月{}日".format(*(int(x) for x in d.split("-")))
+inline = lambda t: re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', html.escape(t, quote=True))
+UPD = {"ja": "最終更新", "en": "Last updated", "zh-cn": "最后更新", "zh-tw": "最後更新", "ko": "최종 업데이트"}
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "dist", STORE_ID)
 PAGES = ["top", "course", "anniv"]
-PATH = {"top": "", "course": "course/", "anniv": "celebrations/"}
+PATH = {"top": "", "course": "course/", "anniv": "celebrations/", "blog": "blog/"}
+PATH.update({k: "blog/" + p["slug"] + "/" for k, p in POST.items()})
+BLOG_PAGES = ["blog"] + list(POST)
 IMGS = ["steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
@@ -74,7 +84,7 @@ class R:
 <a {self.href("top")}{cur("top")}>{t("nav_top")}</a>
 <a {self.href("course")}{cur("course")}>{t("nav_course")}</a>
 <a {self.href("anniv")}{cur("anniv")}>{t("nav_anniv")}</a>
-<a {self.href("top", "access")}>{t("nav_access")}</a>
+{self.blognav()}<a {self.href("top", "access")}>{t("nav_access")}</a>
 <a {self.href("top", "reserve")}>{t("nav_reserve")}</a>
 </nav>
 <details class="langsel"><summary aria-label="{t("lang")}">{LANG_LABEL[self.lang]}</summary><ul>{langs}</ul></details>
@@ -89,14 +99,25 @@ class R:
 <a class="tel" href="tel:{TEL_INTL}">{TEL}</a>
 </div>'''
 
+    def has_blog(self):
+        return self.lang == "ja" and self.mode == "site"
+
+    def blognav(self):
+        if not self.has_blog():
+            return ""
+        cur = ' aria-current="page"' if self.page in BLOG_PAGES else ""
+        return f'<a href="/blog/"{cur}>{BLOG_NAME}</a>\n'
+
     def footer(self):
         t = self.t
+        bl = f'<a href="/blog/">{BLOG_NAME}</a>' if self.has_blog() else ""
         return f'''<footer class="ft"><div class="wrap">
 <p class="name">{e(self.x(STORE["name"]))}</p>
 <p>{e(self.x(STORE["addr"]))}<br><span class="num">{TEL}</span>（+81-99-248-7400）</p>
-<div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("anniv")}>{t("nav_anniv")}</a><a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
+<div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("anniv")}>{t("nav_anniv")}</a>{bl}<a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
 <p class="sns"><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener">{t("insta")}</a></p>
 <p style="margin-top:24px">{t("foot_note")}</p>
+<p class="upd">{UPD[self.lang]} <time datetime="{TODAY}">{TODAY}</time></p>
 </div></footer>
 <nav class="bar" aria-label="quick">
 <a {self.href("course")}>{t("nav_course")}</a>
@@ -266,6 +287,7 @@ class R:
 <p class="walk">{t("walkin")}<a class="tel" href="tel:{TEL_INTL}">{TEL}</a></p></div>
 </div></div></section>
 
+{self.top_blog()}
 <section class="sec" id="faq"><div class="wrap">
 <span class="kicker">Questions</span><h2>{t("faq_h")}</h2><span class="rule"></span>
 {self.faq()}
@@ -288,6 +310,8 @@ class R:
         cnt = f'<tr><th scope="row">{t("r_count")}</th>' + "".join(f'<td class="num">{c["count"]}</td>' for c in COURSES) + "</tr>"
         def alc(key, items):
             li = "".join(f'<li><span>{e(self.x(n))}</span>' + (f'<span class="num">{self.yen_plain(p)}</span>' if p else "") + "</li>" for n, p in items)
+            if self.lang != "ja":
+                li = li.replace("1/2 ", {"en": "half ", "zh-cn": "半只 ", "zh-tw": "半隻 ", "ko": "반 마리 "}[self.lang]).replace("1尾 ", {"en": "whole ", "zh-cn": "整只 ", "zh-tw": "整隻 ", "ko": "한 마리 "}[self.lang])
             return f'<div><h3>{t(key)}</h3><ul>{li}</ul></div>'
         return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a {self.href("top")}>{t("nav_top")}</a> ／ {t("nav_course")}</p>
@@ -324,7 +348,7 @@ class R:
 
 <section class="sec" id="alacarte"><div class="wrap">
 <span class="kicker">A la carte</span><h2>{t("alc_h")}</h2><span class="rule"></span>
-<div class="alc">{alc("alc_steak", ALC["steak"])}{alc("alc_sushi", ALC["sushi"])}{alc("alc_special", ALC["special"])}</div>
+<div class="alc">{"".join(alc("alc_" + k, ALC[k]) for k in ("steak", "sushi", "special", "appetizer", "vegetable", "rice", "dessert"))}</div>
 <p class="note">{t("alc_note")}</p>
 </div></section>
 {self.reserve()}'''
@@ -362,8 +386,72 @@ class R:
 </div></section>
 {self.reserve()}'''
 
+    # ------------------------------------------------------------ 牧場だより（日本語のみ）
+    def post_list(self, posts):
+        return '<ul class="posts">' + "".join(
+            f'<li><a href="/blog/{p["slug"]}/"><figure>{self.img(p["img"], None)}</figure><div><time datetime="{p["date"]}">{jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></div></a></li>'
+            for p in posts) + "</ul>"
+
+    def top_blog(self):
+        if not self.has_blog():
+            return ""
+        return f'''<section class="sec" id="journal"><div class="wrap">
+<span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><span class="rule"></span>
+{self.post_list(POSTS[:3])}
+<p class="more"><a class="btn" href="/blog/">{BLOG_NAME}の一覧</a></p>
+</div></section>'''
+
+    def blog(self):
+        return f'''<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ {BLOG_NAME}</p>
+<span class="kicker">Journal</span><h1>{BLOG_NAME}</h1>
+<p>鹿児島の和牛のこと、部位の選び方、肉寿司のこと、記念日の段取り。店でよく聞かれることを、書いて残していきます。</p>
+</div></section>
+<section class="sec"><div class="wrap">{self.post_list(POSTS)}</div></section>
+{self.reserve()}'''
+
+    def article(self):
+        p = POST[self.page]
+        out = []
+        for b in p["body"]:
+            k = b[0]
+            if k == "h2": out.append(f"<h2>{e(b[1])}</h2>")
+            elif k == "p": out.append(f"<p>{inline(b[1])}</p>")
+            elif k == "ul": out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
+            elif k == "dl": out.append('<dl class="pdl">' + "".join(f'<div><dt>{e(n)}<span class="num">{e(v)}</span></dt><dd>{inline(d)}</dd></div>' for n, v, d in b[1]) + "</dl>")
+            elif k == "img": out.append(f'<figure class="pfig">{self.img(b[1], b[2])}<figcaption>{e(b[2])}</figcaption></figure>')
+        pts = '<ul class="points">' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul>"
+        others = [q for q in POSTS if q is not p][:3]
+        upd = f'　更新 <time datetime="{p["updated"]}">{jdate(p["updated"])}</time>' if p.get("updated") else ""
+        return f'''<section class="ph"><div class="wrap">
+<p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">{BLOG_NAME}</a></p>
+<h1 class="ptitle">{e(p["title"])}</h1>
+<p class="pmeta"><time datetime="{p["date"]}">{jdate(p["date"])}</time>{upd}　{e(STORE["name"][0])}</p>
+</div></section>
+<article class="sec post"><div class="wrap">
+{"" if p.get("nohero") else '<figure class="phero">' + self.img(p["img"], None, eager=True) + "</figure>"}
+<div class="pbody">
+<p class="plead">{e(p["lead"])}</p>
+{pts}
+{"".join(out)}
+<p class="psign">{e(STORE["full"][0])}<br>{e(STORE["addr"][0])}／<a href="tel:{TEL_INTL}">{TEL}</a><br>11:00〜14:00、18:00〜22:00／12月31日・1月1日休み</p>
+</div></div></article>
+<section class="sec paper"><div class="wrap"><h2>ほかの記事</h2>{self.post_list(others)}</div></section>
+{self.reserve()}'''
+
+    def title(self):
+        if self.page == "blog": return f"{BLOG_NAME}｜きりしま牧場 天文館店のブログ"
+        if self.page in POST: return POST[self.page]["title"] + "｜きりしま牧場 天文館店"
+        return self.t("t_" + self.page)
+
+    def desc(self):
+        if self.page == "blog": return "鹿児島県産黒毛和牛のこと、ステーキの部位の選び方、肉寿司、記念日の段取り。鹿児島・天文館の黒毛和牛専門店 きりしま牧場 天文館店が、店でよく聞かれることを書いたブログ「牧場だより」です。"
+        if self.page in POST: return POST[self.page]["desc"]
+        return self.t("d_" + self.page)
+
     def body(self):
-        return f'{self.header()}\n<main id="main">\n{getattr(self, self.page)()}\n</main>\n{self.footer()}'
+        fn = self.article if self.page in POST else getattr(self, self.page)
+        return f'{self.header()}\n<main id="main">\n{fn()}\n</main>\n{self.footer()}'
 
     # ------------------------------------------------------------ head
     def canonical(self, lang=None, page=None):
@@ -372,6 +460,21 @@ class R:
     def jsonld(self):
         if self.page == "anniv":
             return ""
+        if self.page in BLOG_PAGES:
+            pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": STORE["name"][0], "url": SITE_URL + "/"}
+            crumbs = [{"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
+                      {"@type": "ListItem", "position": 2, "name": BLOG_NAME, "item": SITE_URL + "/blog/"}]
+            if self.page == "blog":
+                out = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": BLOG_NAME, "url": SITE_URL + "/blog/", "inLanguage": "ja", "publisher": pub,
+                        "blogPost": [{"@type": "BlogPosting", "headline": q["title"], "url": SITE_URL + "/blog/" + q["slug"] + "/", "datePublished": q["date"]} for q in POSTS]}]
+            else:
+                q = POST[self.page]
+                crumbs.append({"@type": "ListItem", "position": 3, "name": q["title"], "item": self.canonical()})
+                out = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": q["title"], "description": q["desc"], "url": self.canonical(), "mainEntityOfPage": self.canonical(),
+                        "image": SITE_URL + f"/assets/img/{q['img']}.jpg", "datePublished": q["date"], "dateModified": q.get("updated", q["date"]), "inLanguage": "ja",
+                        "author": pub, "publisher": pub, "isPartOf": {"@id": SITE_URL + "/blog/#blog"}}]
+            out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
+            return "\n".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in out)
         i = self.i
         rest = {
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
@@ -407,23 +510,23 @@ class R:
         return "\n".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in out)
 
     def document(self):
-        key = {"top": "top", "course": "course", "anniv": "anniv"}[self.page]
-        alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.canonical(lang=l)}">' for l in LANGS)
-        alts += f'<link rel="alternate" hreflang="x-default" href="{self.canonical(lang="en")}">'
+        isblog = self.page in BLOG_PAGES
+        alts = "" if isblog else "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.canonical(lang=l)}">' for l in LANGS)
+        alts += "" if isblog else f'<link rel="alternate" hreflang="x-default" href="{self.canonical(lang="en")}">'
         return f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[self.lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(self.t("t_" + key))}</title>
-<meta name="description" content="{e(self.t("d_" + key))}">
+<title>{e(self.title())}</title>
+<meta name="description" content="{e(self.desc())}">
 <link rel="canonical" href="{self.canonical()}">
 {alts}
-<meta property="og:type" content="restaurant">
-<meta property="og:title" content="{e(self.t("t_" + key))}">
-<meta property="og:description" content="{e(self.t("d_" + key))}">
+<meta property="og:type" content="{"article" if self.page in POST else "restaurant"}">
+<meta property="og:title" content="{e(self.title())}">
+<meta property="og:description" content="{e(self.desc())}">
 <meta property="og:url" content="{self.canonical()}">
-<meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/img/{POST[self.page]["img"] + ".jpg" if self.page in POST else "og.jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15110f">
 <meta name="format-detection" content="telephone=no">
@@ -446,6 +549,32 @@ def read(name):
         return f.read()
 
 
+def llms():
+    """AI向けの案内（llms.txt）。店の事実を短い文と一覧でまとめる。build のたびに作り直す。"""
+    j = lambda k: T[k][0].replace("<br>", "／")
+    L = [f"# {STORE['full'][0]}", "", f"> {T['d_top'][0]}", "",
+         "## 基本情報", f"- 店名：{STORE['name'][0]}（{STORE['name'][1]}）", f"- 住所：{STORE['addr'][0]}", f"- 電話：{TEL}（{TEL_INTL}）",
+         f"- 営業時間：{j('i_hours_v')}", f"- 定休日：{j('i_closed_v')}", f"- 席：{j('i_seats_v')}", f"- {j('i_smoke_v')}",
+         f"- アクセス：{j('i_access_v')}", f"- お支払い：{j('i_pay_v')}", f"- 外国語：{j('i_lang_v')}", f"- 認定・メディア：{j('rec1')}／{j('rec2')}", "- Instagram：https://www.instagram.com/kirishimafarm/", "",
+         "## こだわり", f"- {j('a1_h')}：{j('a1_p')}", f"- {j('a2_h')}：{j('a2_p')}", f"- {j('a3_h')}：{j('a3_p')}", "",
+         "## ディナーコース（お一人様・税込・料理のみ。全コース1名様から。＋2,000円で2時間飲み放題）"]
+    L += [f"- {c['name'][0]} {c['price']:,}円（全{c['count']}品）：{c['lead'][0]}" for c in COURSES]
+    L += ["", "## ランチ（11:00〜14:00）", f"- {j('l1_n')}：{j('l1_d')}", f"- {j('l2_n')}：{j('l2_p')}。{j('l2_d')}", f"- {j('l3_n')} 6,800円：{j('l3_d')}", "",
+          "## 季節・限定", f"- {j('x_n')}：{j('x_d')}", f"- {j('n29_n')}：{j('n29_d')}", "",
+          "## アラカルト（税込）"]
+    for k in ("steak", "sushi", "special", "appetizer", "vegetable", "rice", "dessert"):
+        L += [f"- {n[0]}：{p}円" for n, p in ALC[k]]
+    L += ["", "## 記念日・会食", f"- {j('anniv_p')}", f"- {j('an1_h')}：{j('an1_p')}", f"- {j('an2_h')}：{j('an2_p')}", f"- {j('an4_h')}：{j('an4_p')}", f"- {j('quick_k')}：{j('quick_p')}", "",
+          "## ページ", f"- [トップ]({SITE_URL}/)", f"- [コース・メニュー]({SITE_URL}/course/)", f"- [記念日・会食]({SITE_URL}/celebrations/)", f"- [{BLOG_NAME}]({SITE_URL}/blog/)"]
+    L += [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['points'][0]}" for p in POSTS]
+    L += ["- English: " + SITE_URL + "/en/", "- 简体中文: " + SITE_URL + "/zh-cn/", "- 繁體中文: " + SITE_URL + "/zh-tw/", "- 한국어: " + SITE_URL + "/ko/", "",
+          "## よくあるご質問"]
+    for qq, aa in FAQ:
+        L += [f"### {qq[0]}", aa[0], ""]
+    L += [f"最終更新：{TODAY}"]
+    return "\n".join(L) + "\n"
+
+
 def build_site():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, "assets", "img"))
@@ -463,6 +592,14 @@ def build_site():
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(r.document())
             urls.append(r.canonical())
+        if lang == "ja":
+            for page in BLOG_PAGES:
+                r = R(lang, page, "site")
+                d = os.path.join(OUT, PATH[page])
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                    f.write(r.document())
+                urls.append(r.canonical())
         # 送信完了ページ（JSが動かない環境の受け皿）
         r = R(lang, "top", "site")
         d = os.path.join(OUT, r.base().strip("/"), "thanks")
@@ -471,9 +608,11 @@ def build_site():
             f.write(f'''<!DOCTYPE html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{e(r.t("done_h"))}</title><link rel="stylesheet" href="/assets/site.css"></head><body>{r.header()}<main id="main"><section class="sec"><div class="wrap"><div class="done"><h3>{r.t("done_h")}</h3><p>{r.t("done_p")}</p><p style="margin-top:16px"><span class="num" style="font-size:24px;color:var(--ink)">{TEL}</span></p></div></div></section></main>{r.footer()}</body></html>''')
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+                + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(llms())
     for extra in ("netlify.toml", "README.md"):
         p = os.path.join(ROOT, "deploy", extra)
         if os.path.exists(p):
