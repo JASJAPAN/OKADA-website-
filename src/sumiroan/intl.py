@@ -5,36 +5,36 @@
 # ---------------------------------------------------------------- 物語
 # 章ごとに（見出し, 本文の行の並び, 写真）。写真は img/ の名前、無ければ None。
 STORY = {
- "ja": dict(k="炭炉庵の、ある夜", h="いちばんおいしいところだけ", ch=[
-   ("十二月、天文館。", ["東京から出張で来た後輩が、電停で白い息を吐いた。", "「鹿児島って、何がうまいんですか」", "「全部。……でも今夜は、いちばんおいしいところだけ連れていく」"], None),
-   ("地下へ。", ["フォリス観光ビルの階段を一段下りるたびに、アーケードのにぎわいが遠くなる。", "扉のある個室に通されて、戸を閉めた。", "掘りごたつに足を下ろした後輩が、「ここ、落ち着きますね」と小さく笑った。"], "room6"),
-   ("二色の鍋。", ["鍋に、出汁が二つ。六つの中から、ひとつずつ選んだ。", "鹿児島の黒豚を一枚、湯にくぐらせて、色が変わったらすぐに口へ。", "後輩は黙った。もう一枚、また一枚。", "となりの皿では、生の本まぐろが自分の番を待っている。"], "set"),
-   ("また来ます。", ["芋焼酎が二杯目になったころ、後輩がぽつりと言った。", "「次は、家族を連れてきます」", "扉の向こうで、天文館の夜はまだ続いていた。"], None)],
-   end="この夜の続きは、炭炉庵で。"),
- "en": dict(k="One night at Sumiroan", h="Only the very best of Kagoshima", ch=[
-   ("December, Tenmonkan.", ["At the tram stop, a younger colleague up from Tokyo let out a white breath.", "“So what’s good to eat in Kagoshima?”", "“Everything. …But tonight, I’m taking you to only the very best.”"], None),
-   ("Down the stairs.", ["With every step down into the Foris Kanko Building, the bustle of the arcade fades.", "We’re shown to a private room, and slide the door shut.", "Feet down into the sunken table, my colleague smiles: “This is so calm.”"], "room6"),
-   ("A pot of two broths.", ["Two broths in one pot, chosen from six.", "A slice of Kagoshima kurobuta pork, swished through the broth, eaten the moment it turns pale.", "My colleague goes quiet. Another slice. And another.", "On the next plate, fresh bluefin tuna waits its turn."], "set"),
-   ("We’ll be back.", ["Two glasses of imo shochu in, my colleague says quietly:", "“Next time, I’m bringing my family.”", "Beyond the door, the Tenmonkan night carries on."], None)],
-   end="The rest of this night is at Sumiroan."),
- "ko": dict(k="스미로안의 어느 밤", h="가고시마에서 가장 맛있는 것만", ch=[
-   ("12월, 덴몬칸.", ["도쿄에서 출장 온 후배가 전차 정류장에서 하얀 입김을 내뱉었다.", "“가고시마는 뭐가 맛있어요?”", "“전부 다. …그래도 오늘 밤은, 제일 맛있는 것만 데려가 줄게.”"], None),
-   ("지하로.", ["포리스 관광빌딩 계단을 한 칸씩 내려갈 때마다 아케이드의 소란이 멀어진다.", "문이 달린 개인실로 안내받아, 문을 닫았다.", "호리고타쓰에 다리를 내린 후배가 “여기, 마음이 편하네요” 하고 작게 웃었다."], "room6"),
-   ("두 가지 육수의 냄비.", ["냄비 하나에 육수가 두 가지. 여섯 가지 중에서 하나씩 골랐다.", "가고시마 흑돼지 한 장을 육수에 살짝 담갔다가, 색이 변하자마자 입으로.", "후배는 말이 없어졌다. 한 장 더, 또 한 장.", "옆 접시에서는 생참다랑어가 자기 차례를 기다리고 있다."], "set"),
-   ("또 올게요.", ["고구마 소주가 두 잔째가 되었을 무렵, 후배가 조용히 말했다.", "“다음엔 가족을 데리고 올게요.”", "문 너머로, 덴몬칸의 밤은 아직 이어지고 있었다."], None)],
-   end="이 밤의 다음 이야기는, 스미로안에서."),
- "zh-tw": dict(k="炭爐庵的某個夜晚", h="只帶你吃鹿兒島最好吃的", ch=[
-   ("十二月，天文館。", ["從東京來出差的後輩，在電車站呼出一口白氣。", "「鹿兒島有什麼好吃的？」", "「全部都好吃。……不過今晚，只帶你去吃最好吃的。」"], None),
-   ("往地下走。", ["沿著 Foris 觀光大樓的樓梯一階一階往下，拱廊商店街的喧鬧漸漸遠去。", "被帶進有門的包廂，拉上門。", "把腿放進下沉式座位的後輩，小聲笑著說：「這裡讓人好放鬆。」"], "room6"),
-   ("兩種湯底的鍋。", ["一個鍋裡有兩種湯底，從六種裡各挑了一種。", "把一片鹿兒島黑豬肉放進湯裡涮一下，顏色一變就送進嘴裡。", "後輩安靜了下來。再一片，又一片。", "旁邊的盤子裡，生的黑鮪魚正等著輪到自己。"], "set"),
-   ("還會再來。", ["第二杯芋燒酎喝到一半時，後輩輕聲說：", "「下次，我要帶家人一起來。」", "門的另一邊，天文館的夜晚還在繼續。"], None)],
-   end="這個夜晚的後續，就在炭爐庵。"),
- "zh-cn": dict(k="炭炉庵的某个夜晚", h="只带你吃鹿儿岛最好吃的", ch=[
-   ("十二月，天文馆。", ["从东京来出差的后辈，在电车站呼出一口白气。", "「鹿儿岛有什么好吃的？」", "「全都好吃。……不过今晚，只带你去吃最好吃的。」"], None),
-   ("往地下走。", ["沿着 Foris 观光大厦的楼梯一级一级往下，拱廊商店街的喧闹渐渐远去。", "被带进带门的包间，拉上门。", "把腿放进下沉式座位的后辈，小声笑着说：「这里让人好放松。」"], "room6"),
-   ("两种汤底的锅。", ["一口锅里有两种汤底，从六种里各挑了一种。", "把一片鹿儿岛黑猪肉放进汤里涮一下，颜色一变就送进嘴里。", "后辈安静了下来。再一片，又一片。", "旁边的盘子里，生的蓝鳍金枪鱼正等着轮到自己。"], "set"),
-   ("还会再来。", ["第二杯芋烧酒喝到一半时，后辈轻声说：", "「下次，我要带家人一起来。」", "门的另一边，天文馆的夜晚还在继续。"], None)],
-   end="这个夜晚的后续，就在炭炉庵。"),
+ "ja": dict(k="天文館むかしばなし", h="ふたいろのおなべ", ch=[
+   ("むかしむかし。", ["むかしむかし、天文館の町に、小さな男の子と小さな女の子がおりました。", "ある寒い冬の晩、ふたりは手をつないで、電車通りを歩いておりました。", "「おなかがすいたねえ」「すいたねえ」"], None),
+   ("ふしぎな階段。", ["すると、ビルのかげに、地下へつづく階段がありました。", "とん、とん、とん。一段おりるたびに、町のにぎわいが遠くなります。", "いちばん下の戸を、そうっと開けてみると、小さなお部屋に、あたたかい掘りごたつが待っておりました。"], "room6"),
+   ("ふたいろのおなべ。", ["運ばれてきたお鍋には、まんなかに仕切りがひとつ。六つのおだしから、ひとつずつ選びます。", "「ぼくは、こっち」「わたしは、こっち」", "鹿児島の黒豚を一枚、ゆらゆらとくぐらせて、色が変わったら、ぱくり。", "ふたりは顔を見合わせて、にっこり。となりのお皿では、まぐろが「つぎは、わたし」と待っておりました。"], "set"),
+   ("めでたし、めでたし。", ["やがて大きくなったふたりは、こんどは自分たちの子どもの手をひいて、あの階段をおりていきました。", "戸のむこうでは、今夜もお鍋がふたいろ、湯気をたてております。", "めでたし、めでたし。"], None)],
+   end="つぎに、あの戸をあけるのは、あなたかもしれません。"),
+ "en": dict(k="A Tenmonkan folktale", h="The Pot of Two Colors", ch=[
+   ("Once upon a time.", ["Once upon a time, in the town of Tenmonkan, there lived a little boy and a little girl.", "One cold winter evening, they were walking hand in hand along the tram street.", "\u201cI\u2019m hungry.\u201d \u201cMe too.\u201d"], None),
+   ("The mysterious stairs.", ["Then, in the shadow of a building, they found a staircase leading underground.", "Step, step, step. With every step down, the noise of the town grew fainter.", "They gently opened the door at the bottom, and there was a little room with a warm sunken table waiting for them."], "room6"),
+   ("The pot of two colors.", ["The pot they were brought had a divider down the middle. From six broths, they each chose one.", "\u201cI\u2019ll take this side.\u201d \u201cAnd I\u2019ll take that one.\u201d", "They swished a slice of Kagoshima kurobuta pork through the broth, and the moment it turned pale\u2014into their mouths.", "They looked at each other and smiled. On the next plate, the tuna was waiting: \u201cMe next.\u201d"], "set"),
+   ("Happily ever after.", ["In time the two grew up, and one day they led their own children by the hand down those same stairs.", "Behind the door, tonight too, a pot of two colors is giving off its steam.", "And they all lived happily ever after."], None)],
+   end="The next one to open that door might be you."),
+ "ko": dict(k="덴몬칸 옛날이야기", h="두 빛깔 냄비", ch=[
+   ("옛날 옛적에.", ["옛날 옛적에, 덴몬칸 마을에 작은 남자아이와 작은 여자아이가 살았어요.", "어느 추운 겨울 저녁, 두 아이는 손을 잡고 전찻길을 걷고 있었어요.", "\u201c배고프다.\u201d \u201c나도 배고파.\u201d"], None),
+   ("신기한 계단.", ["그때, 건물 그늘에 지하로 이어지는 계단이 있었어요.", "콩, 콩, 콩. 한 칸 내려갈 때마다 마을의 소란이 멀어져요.", "맨 아래 문을 살며시 열어 보니, 작은 방에 따뜻한 호리고타쓰가 기다리고 있었어요."], "room6"),
+   ("두 빛깔 냄비.", ["나온 냄비 한가운데에는 칸막이가 하나. 여섯 가지 육수 중에서 하나씩 골라요.", "\u201c나는 이쪽.\u201d \u201c나는 저쪽.\u201d", "가고시마 흑돼지 한 장을 살랑살랑 담갔다가, 색이 변하면 냠.", "두 아이는 서로 얼굴을 보고 방긋. 옆 접시에서는 참치가 \u201c다음은 나야\u201d 하고 기다리고 있었어요."], "set"),
+   ("오래오래 행복하게.", ["어느덧 어른이 된 두 사람은, 이번에는 자기 아이들의 손을 잡고 그 계단을 내려갔어요.", "문 너머에서는 오늘 밤에도 두 빛깔 냄비가 김을 피우고 있답니다.", "그리고 오래오래 행복하게 살았답니다."], None)],
+   end="다음에 그 문을 여는 사람은, 당신일지도 몰라요."),
+ "zh-tw": dict(k="天文館的老故事", h="雙色的鍋", ch=[
+   ("很久很久以前。", ["很久很久以前，在天文館的小鎮上，住著一個小男孩和一個小女孩。", "一個寒冷的冬夜，兩個人手牽著手，走在電車路上。", "「肚子好餓喔。」「我也好餓。」"], None),
+   ("神奇的樓梯。", ["就在這時，大樓的陰影裡，出現了一道通往地下的樓梯。", "咚、咚、咚。每往下走一階，小鎮的喧鬧就遠了一些。", "輕輕推開最下面的那扇門，小小的房間裡，溫暖的下沉式座位正等著他們。"], "room6"),
+   ("雙色的鍋。", ["端上來的鍋子正中間有一道隔板，從六種湯底裡各挑一種。", "「我要這邊。」「我要那邊。」", "把一片鹿兒島黑豬肉輕輕涮一涮，顏色一變，就一口吃掉。", "兩個人互看一眼，笑了。旁邊的盤子裡，鮪魚正說著「下一個輪到我」，乖乖等著。"], "set"),
+   ("從此過著幸福的日子。", ["後來，長大的兩個人，這次牽著自己孩子的手，走下了那道樓梯。", "門的另一邊，今晚雙色的鍋依然冒著熱氣。", "從此以後，大家都過著幸福快樂的日子。"], None)],
+   end="下一個推開那扇門的，也許就是你。"),
+ "zh-cn": dict(k="天文馆的老故事", h="双色的锅", ch=[
+   ("很久很久以前。", ["很久很久以前，在天文馆的小镇上，住着一个小男孩和一个小女孩。", "一个寒冷的冬夜，两个人手拉着手，走在电车路上。", "「肚子好饿呀。」「我也好饿。」"], None),
+   ("神奇的楼梯。", ["就在这时，大楼的阴影里，出现了一道通往地下的楼梯。", "咚、咚、咚。每往下走一级，小镇的喧闹就远了一些。", "轻轻推开最下面的那扇门，小小的房间里，温暖的下沉式座位正等着他们。"], "room6"),
+   ("双色的锅。", ["端上来的锅正中间有一道隔板，从六种汤底里各挑一种。", "「我要这边。」「我要那边。」", "把一片鹿儿岛黑猪肉轻轻涮一涮，颜色一变，就一口吃掉。", "两个人互相看了一眼，笑了。旁边的盘子里，金枪鱼正说着「下一个轮到我」，乖乖等着。"], "set"),
+   ("从此过上了幸福的日子。", ["后来，长大的两个人，这次牵着自己孩子的手，走下了那道楼梯。", "门的另一边，今晚双色的锅依然冒着热气。", "从此以后，大家都过上了幸福快乐的日子。"], None)],
+   end="下一个推开那扇门的，也许就是你。"),
 }
 
 # ---------------------------------------------------------------- 外国語の1枚ページ
