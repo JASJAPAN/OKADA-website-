@@ -6,34 +6,34 @@
 # 章ごとに（見出し, 本文の行の並び, 写真）。写真は img/ の名前、無ければ None。
 STORY = {
  "ja": dict(k="天文館むかしばなし", h="ふたいろのおなべ", ch=[
-   ("むかしむかし。", ["むかしむかし、天文館の町に、小さな男の子と小さな女の子がおりました。", "ある寒い冬の晩、ふたりは手をつないで、電車通りを歩いておりました。", "「おなかがすいたねえ」「すいたねえ」"], None),
-   ("ふしぎな階段。", ["すると、ビルのかげに、地下へつづく階段がありました。", "とん、とん、とん。一段おりるたびに、町のにぎわいが遠くなります。", "いちばん下の戸を、そうっと開けてみると、小さなお部屋に、あたたかい掘りごたつが待っておりました。"], "room6"),
+   ("むかしむかし。", ["むかしむかし、天文館の町に、小さな男の子と小さな女の子がおりました。", "ある寒い冬の晩、ふたりは手をつないで、町を歩いておりました。", "「おなかがすいたねえ」「すいたねえ」"], None),
+   ("ふしぎな石段。", ["すると、古い蔵のかげに、地下へつづく石段がありました。", "とん、とん、とん。一段おりるたびに、町のにぎわいが遠くなります。", "いちばん下の戸を、そうっと開けてみると、小さなお部屋に、あたたかい掘りごたつが待っておりました。"], "room6"),
    ("ふたいろのおなべ。", ["運ばれてきたお鍋には、まんなかに仕切りがひとつ。六つのおだしから、ひとつずつ選びます。", "「ぼくは、こっち」「わたしは、こっち」", "鹿児島の黒豚を一枚、ゆらゆらとくぐらせて、色が変わったら、ぱくり。", "ふたりは顔を見合わせて、にっこり。となりのお皿では、まぐろが「つぎは、わたし」と待っておりました。"], "set"),
-   ("めでたし、めでたし。", ["やがて大きくなったふたりは、こんどは自分たちの子どもの手をひいて、あの階段をおりていきました。", "戸のむこうでは、今夜もお鍋がふたいろ、湯気をたてております。", "めでたし、めでたし。"], None)],
+   ("めでたし、めでたし。", ["やがて大きくなったふたりは、こんどは自分たちの子どもの手をひいて、あの石段をおりていきました。", "戸のむこうでは、今夜もお鍋がふたいろ、湯気をたてております。", "めでたし、めでたし。"], None)],
    end="つぎに、あの戸をあけるのは、あなたかもしれません。"),
  "en": dict(k="A Tenmonkan folktale", h="The Pot of Two Colors", ch=[
-   ("Once upon a time.", ["Once upon a time, in the town of Tenmonkan, there lived a little boy and a little girl.", "One cold winter evening, they were walking hand in hand along the tram street.", "\u201cI\u2019m hungry.\u201d \u201cMe too.\u201d"], None),
-   ("The mysterious stairs.", ["Then, in the shadow of a building, they found a staircase leading underground.", "Step, step, step. With every step down, the noise of the town grew fainter.", "They gently opened the door at the bottom, and there was a little room with a warm sunken table waiting for them."], "room6"),
+   ("Once upon a time.", ["Once upon a time, in the town of Tenmonkan, there lived a little boy and a little girl.", "One cold winter evening, they were walking hand in hand through the town.", "\u201cI\u2019m hungry.\u201d \u201cMe too.\u201d"], None),
+   ("The mysterious stone steps.", ["Then, in the shadow of an old storehouse, they found stone steps leading underground.", "Step, step, step. With every step down, the noise of the town grew fainter.", "They gently opened the door at the bottom, and there was a little room with a warm sunken table waiting for them."], "room6"),
    ("The pot of two colors.", ["The pot they were brought had a divider down the middle. From six broths, they each chose one.", "\u201cI\u2019ll take this side.\u201d \u201cAnd I\u2019ll take that one.\u201d", "They swished a slice of Kagoshima kurobuta pork through the broth, and the moment it turned pale\u2014into their mouths.", "They looked at each other and smiled. On the next plate, the tuna was waiting: \u201cMe next.\u201d"], "set"),
-   ("Happily ever after.", ["In time the two grew up, and one day they led their own children by the hand down those same stairs.", "Behind the door, tonight too, a pot of two colors is giving off its steam.", "And they all lived happily ever after."], None)],
+   ("Happily ever after.", ["In time the two grew up, and one day they led their own children by the hand down those same stone steps.", "Behind the door, tonight too, a pot of two colors is giving off its steam.", "And they all lived happily ever after."], None)],
    end="The next one to open that door might be you."),
  "ko": dict(k="덴몬칸 옛날이야기", h="두 빛깔 냄비", ch=[
-   ("옛날 옛적에.", ["옛날 옛적에, 덴몬칸 마을에 작은 남자아이와 작은 여자아이가 살았어요.", "어느 추운 겨울 저녁, 두 아이는 손을 잡고 전찻길을 걷고 있었어요.", "\u201c배고프다.\u201d \u201c나도 배고파.\u201d"], None),
-   ("신기한 계단.", ["그때, 건물 그늘에 지하로 이어지는 계단이 있었어요.", "콩, 콩, 콩. 한 칸 내려갈 때마다 마을의 소란이 멀어져요.", "맨 아래 문을 살며시 열어 보니, 작은 방에 따뜻한 호리고타쓰가 기다리고 있었어요."], "room6"),
+   ("옛날 옛적에.", ["옛날 옛적에, 덴몬칸 마을에 작은 남자아이와 작은 여자아이가 살았어요.", "어느 추운 겨울 저녁, 두 아이는 손을 잡고 마을을 걷고 있었어요.", "\u201c배고프다.\u201d \u201c나도 배고파.\u201d"], None),
+   ("신기한 돌계단.", ["그때, 오래된 곳간 그늘에 땅속으로 이어지는 돌계단이 있었어요.", "콩, 콩, 콩. 한 칸 내려갈 때마다 마을의 소란이 멀어져요.", "맨 아래 문을 살며시 열어 보니, 작은 방에 따뜻한 호리고타쓰가 기다리고 있었어요."], "room6"),
    ("두 빛깔 냄비.", ["나온 냄비 한가운데에는 칸막이가 하나. 여섯 가지 육수 중에서 하나씩 골라요.", "\u201c나는 이쪽.\u201d \u201c나는 저쪽.\u201d", "가고시마 흑돼지 한 장을 살랑살랑 담갔다가, 색이 변하면 냠.", "두 아이는 서로 얼굴을 보고 방긋. 옆 접시에서는 참치가 \u201c다음은 나야\u201d 하고 기다리고 있었어요."], "set"),
-   ("오래오래 행복하게.", ["어느덧 어른이 된 두 사람은, 이번에는 자기 아이들의 손을 잡고 그 계단을 내려갔어요.", "문 너머에서는 오늘 밤에도 두 빛깔 냄비가 김을 피우고 있답니다.", "그리고 오래오래 행복하게 살았답니다."], None)],
+   ("오래오래 행복하게.", ["어느덧 어른이 된 두 사람은, 이번에는 자기 아이들의 손을 잡고 그 돌계단을 내려갔어요.", "문 너머에서는 오늘 밤에도 두 빛깔 냄비가 김을 피우고 있답니다.", "그리고 오래오래 행복하게 살았답니다."], None)],
    end="다음에 그 문을 여는 사람은, 당신일지도 몰라요."),
  "zh-tw": dict(k="天文館的老故事", h="雙色的鍋", ch=[
-   ("很久很久以前。", ["很久很久以前，在天文館的小鎮上，住著一個小男孩和一個小女孩。", "一個寒冷的冬夜，兩個人手牽著手，走在電車路上。", "「肚子好餓喔。」「我也好餓。」"], None),
-   ("神奇的樓梯。", ["就在這時，大樓的陰影裡，出現了一道通往地下的樓梯。", "咚、咚、咚。每往下走一階，小鎮的喧鬧就遠了一些。", "輕輕推開最下面的那扇門，小小的房間裡，溫暖的下沉式座位正等著他們。"], "room6"),
+   ("很久很久以前。", ["很久很久以前，在天文館的小鎮上，住著一個小男孩和一個小女孩。", "一個寒冷的冬夜，兩個人手牽著手，走在鎮上。", "「肚子好餓喔。」「我也好餓。」"], None),
+   ("神奇的石階。", ["就在這時，老倉庫的陰影裡，出現了一道通往地下的石階。", "咚、咚、咚。每往下走一階，小鎮的喧鬧就遠了一些。", "輕輕推開最下面的那扇門，小小的房間裡，溫暖的下沉式座位正等著他們。"], "room6"),
    ("雙色的鍋。", ["端上來的鍋子正中間有一道隔板，從六種湯底裡各挑一種。", "「我要這邊。」「我要那邊。」", "把一片鹿兒島黑豬肉輕輕涮一涮，顏色一變，就一口吃掉。", "兩個人互看一眼，笑了。旁邊的盤子裡，鮪魚正說著「下一個輪到我」，乖乖等著。"], "set"),
-   ("從此過著幸福的日子。", ["後來，長大的兩個人，這次牽著自己孩子的手，走下了那道樓梯。", "門的另一邊，今晚雙色的鍋依然冒著熱氣。", "從此以後，大家都過著幸福快樂的日子。"], None)],
+   ("從此過著幸福的日子。", ["後來，長大的兩個人，這次牽著自己孩子的手，走下了那道石階。", "門的另一邊，今晚雙色的鍋依然冒著熱氣。", "從此以後，大家都過著幸福快樂的日子。"], None)],
    end="下一個推開那扇門的，也許就是你。"),
  "zh-cn": dict(k="天文馆的老故事", h="双色的锅", ch=[
-   ("很久很久以前。", ["很久很久以前，在天文馆的小镇上，住着一个小男孩和一个小女孩。", "一个寒冷的冬夜，两个人手拉着手，走在电车路上。", "「肚子好饿呀。」「我也好饿。」"], None),
-   ("神奇的楼梯。", ["就在这时，大楼的阴影里，出现了一道通往地下的楼梯。", "咚、咚、咚。每往下走一级，小镇的喧闹就远了一些。", "轻轻推开最下面的那扇门，小小的房间里，温暖的下沉式座位正等着他们。"], "room6"),
+   ("很久很久以前。", ["很久很久以前，在天文馆的小镇上，住着一个小男孩和一个小女孩。", "一个寒冷的冬夜，两个人手拉着手，走在镇上。", "「肚子好饿呀。」「我也好饿。」"], None),
+   ("神奇的石阶。", ["就在这时，老仓库的阴影里，出现了一道通往地下的石阶。", "咚、咚、咚。每往下走一级，小镇的喧闹就远了一些。", "轻轻推开最下面的那扇门，小小的房间里，温暖的下沉式座位正等着他们。"], "room6"),
    ("双色的锅。", ["端上来的锅正中间有一道隔板，从六种汤底里各挑一种。", "「我要这边。」「我要那边。」", "把一片鹿儿岛黑猪肉轻轻涮一涮，颜色一变，就一口吃掉。", "两个人互相看了一眼，笑了。旁边的盘子里，金枪鱼正说着「下一个轮到我」，乖乖等着。"], "set"),
-   ("从此过上了幸福的日子。", ["后来，长大的两个人，这次牵着自己孩子的手，走下了那道楼梯。", "门的另一边，今晚双色的锅依然冒着热气。", "从此以后，大家都过上了幸福快乐的日子。"], None)],
+   ("从此过上了幸福的日子。", ["后来，长大的两个人，这次牵着自己孩子的手，走下了那道石阶。", "门的另一边，今晚双色的锅依然冒着热气。", "从此以后，大家都过上了幸福快乐的日子。"], None)],
    end="下一个推开那扇门的，也许就是你。"),
 }
 
