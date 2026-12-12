@@ -121,11 +121,10 @@ class R:
 <header class="hd"><div class="wrap">
 <a class="brand" {self.href("top")}><b>炭炉庵</b><span>Sumiroan</span></a>
 <nav class="nav" aria-label="main">{nav}</nav>
-<a class="lang" {self.href("top" if self.page in BLOG_PAGES else None, lang=other)} hreflang="{other}" lang="{other}">{LANG_LABEL[other]}</a>
 <a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net_s")}</a><a class="call" href="tel:{TEL_INTL}">{TEL}</a>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
-<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a>{self.langs_html()}</div>'''
+<div class="drawer">{nav}<a {self.href("top", "reserve")}>{t("nav_reserve")}</a><a class="tel" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="tel" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>'''
 
     def footer(self):
         t = self.t
@@ -679,7 +678,6 @@ def intl_document(c):
 <a class="skip" href="#main">Skip</a>
 <header class="hd"><div class="wrap">
 <a class="brand" href="{INTL_HREF[c]}"><b>炭炉庵</b><span>Sumiroan</span></a>
-<a class="lang" href="/" hreflang="ja" lang="ja">日本語</a>
 <a class="call net" data-cta="header" href="{NET_URL}" target="_blank" rel="noopener">{e(L["cta_net"])}</a>
 </div></header>
 <main id="main">
