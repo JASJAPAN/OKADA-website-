@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="雪の山道を手をつないで歩く男の子と女の子">
+<rect width="600" height="420" fill="#dcdfe0"/>
+<path d="M0 230 L110 120 L190 190 L290 70 L400 180 L470 130 L600 230 V420 H0Z" fill="#8f9597"/>
+<path d="M290 70 L262 102 L280 96 L292 110 L306 94 L320 100Z M110 120 L92 138 L106 134 L116 144 L128 134Z M470 130 L452 148 L466 144 L478 152 L488 144Z" fill="#f4f2ec"/>
+<path d="M0 270 L90 210 L170 250 L250 200 L360 260 L460 215 L600 275 V420 H0Z" fill="#6c7274"/>
+<g fill="#3f4446">
+<path d="M60 300 l14-40 l14 40z M78 305 l12-34 l12 34z M520 300 l14-42 l14 42z M545 308 l11-32 l11 32z M500 312 l10-28 l10 28z"/>
+</g>
+<path d="M0 330 Q150 300 300 325 T600 320 V420 H0Z" fill="#f4f2ec"/>
+<path d="M-10 372 Q120 350 250 372 T520 368 T620 372" fill="none" stroke="#8aa3ad" stroke-width="10" stroke-linecap="round"/>
+<path d="M330 330 Q300 350 260 360" fill="none" stroke="#e4e0d6" stroke-width="16" stroke-linecap="round"/>
+<g transform="translate(262 286)">
+<circle cx="0" cy="0" r="9" fill="#2b2925"/><circle cx="0" cy="2" r="7" fill="#e9cfb4"/>
+<path d="M-9 10 L9 10 L13 44 L-13 44Z" fill="#4b5d6e"/><path d="M-6 44 v8 M6 44 v8" stroke="#2b2925" stroke-width="3"/>
+<path d="M9 18 L24 26" stroke="#4b5d6e" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(296 290)">
+<circle cx="0" cy="-1" r="9" fill="#2b2925"/><circle cx="0" cy="2" r="7" fill="#e9cfb4"/><circle cx="-7" cy="-6" r="4" fill="#2b2925"/>
+<path d="M-8 10 L8 10 L12 40 L-12 40Z" fill="#b5452e"/><path d="M-5 40 v8 M5 40 v8" stroke="#2b2925" stroke-width="3"/>
+<path d="M-8 18 L-11 24" stroke="#b5452e" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#fff" opacity=".95">
+<circle cx="40" cy="40" r="3"/><circle cx="120" cy="70" r="2.5"/><circle cx="200" cy="30" r="3"/><circle cx="240" cy="140" r="2"/><circle cx="350" cy="50" r="3"/><circle cx="420" cy="100" r="2.5"/><circle cx="510" cy="40" r="3"/><circle cx="570" cy="110" r="2"/><circle cx="160" cy="170" r="2.5"/><circle cx="330" cy="200" r="2"/><circle cx="450" cy="230" r="3"/><circle cx="80" cy="200" r="2"/><circle cx="560" cy="190" r="2.5"/><circle cx="300" cy="140" r="2"/><circle cx="20" cy="140" r="2.5"/><circle cx="390" cy="300" r="2.5"/><circle cx="180" cy="290" r="2"/>
+</g>
+</svg>

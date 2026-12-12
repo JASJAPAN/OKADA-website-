@@ -617,6 +617,9 @@ def story_html(lang, img, cta):
     out = []
     for n, (h, lines, ph) in enumerate(S["ch"]):
         body = "".join(f"<p>{e(x)}</p>" for x in lines)
+        if ph and ph.startswith("il"):   # 挿絵を背景に敷く
+            out.append(f'<div class="st-ch bg" style="background-image:url(/assets/story/{ph[2:]}.svg);background-color:{ {"1": "#f4f2ec", "2": "#eeebe3", "3": "#2b2118", "4": "#fbfaf6"}[ph[2:]] }"><div class="st-tx rv"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div></div>')
+            continue
         fig = f'<figure class="st-ph">{img(ph)}</figure>' if ph else ""
         out.append(f'<div class="st-ch rv{" has-ph" if ph else ""}"><div class="st-tx"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div>{fig}</div>')
     return (f'<section class="story paper" id="story"><div class="wrap"><div class="st-head rv"><span class="kicker">{e(S["k"])}</span><h2>{e(S["h"])}</h2></div>'
@@ -723,6 +726,7 @@ def build_site():
     for f in ("site.css", "site.js"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, "assets", f))
     shutil.copytree(os.path.join(ROOT, "media"), os.path.join(OUT, "assets", "media"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, "story"), os.path.join(OUT, "assets", "story"), dirs_exist_ok=True)
     open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(FAVICON)
     for k in IMGS + ["og"]:
         shutil.copy(os.path.join(ROOT, "img", k + ".jpg"), os.path.join(OUT, "assets", "img", k + ".jpg"))

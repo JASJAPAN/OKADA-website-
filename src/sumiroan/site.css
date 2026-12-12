@@ -731,3 +731,11 @@ html[lang=ko] .story p,html[lang=ko] .st-tx p{word-break:keep-all}
 .i-card .ja{font-size:18px;line-height:1.8}.i-card small{font-size:13px;color:var(--ink-soft)}
 .i-map{margin-top:22px}
 .i-faq details{border-bottom:1px solid rgba(217,212,200,.15);padding:14px 0}.i-faq summary{cursor:pointer}.i-faq p{margin:10px 0 0;opacity:.9}
+/* 物語：挿絵を背景に */
+.story{padding-bottom:clamp(60px,8vw,100px)}
+.st-ch.bg{display:flex;align-items:center;justify-content:center;max-width:none;margin:0 calc(50% - 50vw);padding:clamp(90px,16vw,200px) 18px;background-position:center;background-size:cover;background-repeat:no-repeat}
+.st-ch.bg .st-tx{max-width:540px;width:100%;margin:0;background:rgba(243,238,228,.9);padding:clamp(26px,4vw,44px) clamp(22px,4vw,48px);box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.st-head{margin-bottom:clamp(36px,5vw,60px)}
+.st-end{margin-top:clamp(48px,7vw,80px)}
+.story{overflow-x:clip}
+@media(max-width:700px){.st-ch.bg{display:block;padding:60vw 16px 36px;background-size:100% auto;background-position:top center}.st-ch.bg .st-tx{margin:0 auto}}
