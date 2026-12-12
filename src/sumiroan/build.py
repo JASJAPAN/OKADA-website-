@@ -257,7 +257,7 @@ class R:
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
 {self.story()}
 
-<section class="def"><div class="wrap rv"><span class="kicker">{t("def_k")}</span><h2>{t("def_h")}</h2><p>{t("def_p1")}</p><p>{t("def_p2")}</p>
+<section class="def"><div class="wrap rv"><p>{t("def_p1")}</p>
 <dl class="facts f4 rv"><div><dt>{t("fact0")}</dt><dd><b class="num">{VISITS[0]}</b>{t("fact0_u")}<small>{t("fact0_s")}</small></dd></div><div><dt>{t("fact1")}</dt><dd><b class="num">{REVIEW_SRC[2]}</b>{t("fact1_u")}<small>{t("fact1_s")}</small></dd></div><div><dt>{t("fact2")}</dt><dd><b class="num">{ROOM_TOTAL}</b>{t("fact2_u")}<small>{t("fact2_s")}</small></dd></div><div><dt>{t("fact3")}</dt><dd><b class="num">{MAX_GUESTS}</b>{t("fact3_u")}<small>{t("fact3_s")}</small></dd></div></dl>
 </div></section>
 
