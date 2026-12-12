@@ -206,6 +206,11 @@ ILL_TABLE = '''<svg class="ill-table" viewBox="0 0 300 150" role="img" aria-labe
 MOTIF = {'spring': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)" fill="#E9AEB5"><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(0)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(72)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(144)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(216)"/><ellipse rx="5.2" ry="8.5" cy="-8" transform="rotate(288)"/><circle r="2.6" fill="#D98A93"/></g></svg>', 'summer': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C24 12 31 16 31 25a11 11 0 0 1-22 0c0-6 4-9 6-14c1 4 3 6 5 6c0-5-1-9 0-13z" fill="#D9653F"/><path d="M20 20c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#F3B25F"/></svg>', 'autumn': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l3 8 6-4-1 8 8-1-5 6 5 4-8 1 2 7-7-4-3 8-3-8-7 4 2-7-8-1 5-4-5-6 8 1-1-8 6 4z" fill="#C9692F"/><path d="M20 22v15" stroke="#9B4E22" stroke-width="1.4"/></svg>', 'winter': '<svg class="motif" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#9DB3C4" stroke-width="1.6" stroke-linecap="round" transform="translate(20 20)"><g transform="rotate(0)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(60)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(120)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(180)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(240)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g><g transform="rotate(300)"><path d="M0 0V-15M0 -9l-4-4M0 -9l4-4"/></g></g></svg>'}
 
 
+COLORS13 = ('<ul class="colors13" aria-label="野菜巻き串の13種：ブロッコリー・えのき・エリンギ・レタスチーズ・レタス・水菜・ネギ・人参・にら・オクラ・しそチーズ・しそ・トマト">'
+    + "".join(f'<li style="--c:{c}"><i></i><span>{n}</span></li>' for n, c in [('ブロッコリー', '#4f8a3a'), ('えのき', '#efe6cf'), ('エリンギ', '#e3d3b4'), ('レタスチーズ', '#d9e9a8'), ('レタス', '#a9d06a'), ('水菜', '#6fa34a'), ('ネギ', '#f4f1e4'), ('人参', '#e8812e'), ('にら', '#3f7d33'), ('オクラ', '#7aa646'), ('しそチーズ', '#f1dc9a'), ('しそ', '#4b7a3a'), ('トマト', '#d63b2e')])
+    + "</ul>")
+
+
 def gift(side, k, season, word, lines, tale, fact, price, btn, href):
     """物語の四つのおくりもの。写真と、お話（絵本の調子）と、実際の店のこと。"""
     th = "".join(f"<span>{l}</span>" for l in lines)
@@ -213,6 +218,7 @@ def gift(side, k, season, word, lines, tale, fact, price, btn, href):
     tl = f'<p class="tale">{tale}</p>' if tale else ""
     return (f'<article class="gift {side}"><figure>{img(k)}</figure><div class="tx">'
             f'<p class="gk"><b>{season}</b>の包み　{word}</p><h3>{th}</h3>{tl}'
+            + (COLORS13 if side == "feature" else "")
             + ('<p class="stat"><b class="num">95<small>%</small></b><span>ご来店のお客さまの95%以上が<br>注文する、いちばんの人気料理</span></p>' if side == "feature" else "") +
             f'<p class="fact">{fact}</p>{pr}<p><a class="link" href="{href}">{btn}</a></p></div></article>')
 
