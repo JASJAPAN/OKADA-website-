@@ -618,7 +618,7 @@ def story_html(lang, img, cta):
     for n, (h, lines, ph) in enumerate(S["ch"]):
         body = "".join(f"<p>{e(x)}</p>" for x in lines)
         if ph and ph.startswith("il"):   # 挿絵を背景に敷く
-            out.append(f'<div class="st-ch bg" style="background-image:url(/assets/story/{ph[2:]}.svg);background-color:{ {"1": "#f4f2ec", "2": "#eeebe3", "3": "#2b2118", "4": "#fbfaf6"}[ph[2:]] }"><div class="st-tx rv"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div></div>')
+            out.append(f'<div class="st-ch bg" style="--il:url(/assets/story/{ph[2:]}.svg)"><div class="st-tx rv"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div></div>')
             continue
         fig = f'<figure class="st-ph">{img(ph)}</figure>' if ph else ""
         out.append(f'<div class="st-ch rv{" has-ph" if ph else ""}"><div class="st-tx"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div>{fig}</div>')
