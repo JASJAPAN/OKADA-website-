@@ -249,11 +249,11 @@ class R:
         hp = f'<span>{t("hero_price")}</span><b class="num">{t("hero_price_v")}</b>{"円より" if self.lang == "ja" else ""}<small>{t("hero_price_n").replace("&lt;br&gt;", "<br>")}</small>'
         return f'''<section class="hero"><figure class="hero-media">{self.img("hero", True, 1800, 1800).replace("<img ", "<img class=\"sl on\" ", 1)}{self.hero_slides()}</figure>
 <div class="wrap hero-in">
-<div class="hero-copy"><p class="where">{t("hero_k")}</p><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
+<div class="hero-copy"><p class="yago">{"炭炉庵" if self.lang == "ja" else "炭炉庵 Sumiroan"}</p>
 <h1>{"".join("<span>"+x+"</span>" for x in t("hero_h").split("|"))}</h1>
-<p class="lead"><b>{t("hero_p")}</b><span>{t("hero_p2")}</span></p>
+
 <div class="btns"><a class="btn solid" data-cta="hero" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_net")}</a><a class="btn" href="tel:{TEL_INTL}">{t("cta_call")}　{TEL}</a></div>
-<p class="hlink"><a {self.href("course")}>{t("cta_course_t")}</a></p></div>
+</div>
 </div><p class="kanban" aria-hidden="true">炭炉庵</p></section>
 {self.story()}
 

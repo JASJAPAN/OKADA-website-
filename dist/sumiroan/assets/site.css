@@ -740,3 +740,4 @@ html[lang=ko] .story p,html[lang=ko] .st-tx p{word-break:keep-all}
 .st-head{margin-bottom:clamp(20px,3vw,40px)}
 .st-end{margin-top:clamp(20px,4vw,50px)}
 @media(max-width:700px){.st-ch.bg{padding:90px 22px}.st-ch.bg::before{background-size:auto 100%;opacity:.38}}
+.hero-media{overflow:hidden}.hero-in{z-index:1}
