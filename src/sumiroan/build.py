@@ -8,7 +8,7 @@ import base64, html, io, json, os, re, shutil
 from content import *
 from blog import POSTS, BLOG_NAME, BLOG_LEAD
 from diary import DIARY as _DIARY_ALL
-from intl import STORY, INTL, DISH_PRICE, COURSE_PRICES, CARD_JA
+from intl import STORY_ON, STORY, INTL, DISH_PRICE, COURSE_PRICES, CARD_JA
 INTL_LANGS = list(INTL)
 INTL_HREF = {c: "/" + INTL[c]["path"] for c in INTL}
 ALL_LABEL = [("ja", "日本語", "/"), ("en", "English", "/en/")] + [(c, INTL[c]["label"], INTL_HREF[c]) for c in INTL]
@@ -610,6 +610,8 @@ def langs_html(cur):
 
 def story_html(lang, img, cta):
     """物語の節。lang は ja / en / ko / zh-tw / zh-cn"""
+    if not STORY_ON:
+        return ""
     S = STORY[lang]
     nums = ["一", "二", "三", "四"] if lang in ("ja", "zh-tw", "zh-cn") else ["I", "II", "III", "IV"]
     out = []
