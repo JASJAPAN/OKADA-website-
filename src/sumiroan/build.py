@@ -620,7 +620,7 @@ def story_html(lang, img, cta):
         fig = f'<figure class="st-ph">{img(ph)}</figure>' if ph else ""
         out.append(f'<div class="st-ch rv{" has-ph" if ph else ""}"><div class="st-tx"><span class="st-no">{nums[n]}</span><h3>{e(h)}</h3>{body}</div>{fig}</div>')
     return (f'<section class="story paper" id="story"><div class="wrap"><div class="st-head rv"><span class="kicker">{e(S["k"])}</span><h2>{e(S["h"])}</h2></div>'
-            + "".join(out) + f'<div class="st-end rv"><p>{e(S["end"])}</p>{cta}</div></div></section>')
+            + "".join(out) + f'<div class="st-end rv"><p>{"<br>".join(e(x) for x in S["end"].split("|"))}</p>{cta}</div></div></section>')
 
 
 def intl_document(c):

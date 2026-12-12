@@ -4,38 +4,38 @@
 
 # ---------------------------------------------------------------- 物語
 # 章ごとに（見出し, 本文の行の並び, 写真）。写真は img/ の名前、無ければ None。
-STORY_ON = False   # 物語は藤田さんが考えた文に差し替えてから True にする
+STORY_ON = True   # 物語「炭焼きじいさんの庵」（2026-12-12 藤田さん了承）
 STORY = {
- "ja": dict(k="炭炉庵むかしばなし", h="ふたいろのおなべ", ch=[
-   ("むかしむかし。", ["むかしむかし、ある山のふもとに、小さな男の子と小さな女の子がおりました。", "ある寒い冬の日、ふたりは手をつないで、川にそった山道を歩いておりました。", "「おなかがすいたねえ」「すいたねえ」"], None),
-   ("炭の庵。", ["日がくれかけたころ、木々のむこうに、わらぶき屋根の小さな家が見えました。", "屋根からは、炭のけむりがほそくのぼっております。", "とん、とん。戸をたたくと、なかから「どうぞ」と声がします。", "そうっと開けてみると、炉には炭が赤々とおこり、あたたかい掘りごたつが待っておりました。"], None),
-   ("ふたいろのおなべ。", ["炉にかけられたお鍋には、まんなかに仕切りがひとつ。六つのおだしから、ひとつずつ選びます。", "「ぼくは、こっち」「わたしは、こっち」", "黒豚を一枚、ゆらゆらとくぐらせて、色が変わったら、ぱくり。", "ふたりは顔を見合わせて、にっこり。となりのお皿では、海からとどいたまぐろが「つぎは、わたし」と待っておりました。"], "set"),
-   ("めでたし、めでたし。", ["やがて大きくなったふたりは、こんどは自分たちの子どもの手をひいて、あの庵の戸をたたきました。", "炉の上では、今夜もお鍋がふたいろ、湯気をたてております。", "めでたし、めでたし。"], None)],
-   end="その庵の名は、炭炉庵。つぎに戸をたたくのは、あなたかもしれません。"),
- "en": dict(k="A Sumiroan folktale", h="The Pot of Two Colors", ch=[
-   ("Once upon a time.", ["Once upon a time, at the foot of a mountain, there lived a little boy and a little girl.", "One cold winter day, they were walking hand in hand along a mountain path beside the river.", "\u201cI\u2019m hungry.\u201d \u201cMe too.\u201d"], None),
-   ("The charcoal hut.", ["As the sun began to set, they saw a little thatched house beyond the trees.", "A thin thread of charcoal smoke was rising from its roof.", "Knock, knock. From inside, a voice called, \u201cCome in.\u201d", "They gently opened the door. Charcoal glowed red in the hearth, and a warm sunken table was waiting for them."], None),
-   ("The pot of two colors.", ["The pot hanging over the hearth had a divider down the middle. From six broths, they each chose one.", "\u201cI\u2019ll take this side.\u201d \u201cAnd I\u2019ll take that one.\u201d", "They swished a slice of kurobuta pork through the broth, and the moment it turned pale\u2014into their mouths.", "They looked at each other and smiled. On the next plate, tuna brought from the sea was waiting: \u201cMe next.\u201d"], "set"),
-   ("Happily ever after.", ["In time the two grew up, and one day they led their own children by the hand to knock on the door of that same hut.", "Over the hearth, tonight too, a pot of two colors is giving off its steam.", "And they all lived happily ever after."], None)],
-   end="The name of that hut is Sumiroan. The next one to knock on its door might be you."),
- "ko": dict(k="스미로안 옛날이야기", h="두 빛깔 냄비", ch=[
-   ("옛날 옛적에.", ["옛날 옛적에, 어느 산기슭에 작은 남자아이와 작은 여자아이가 살았어요.", "어느 추운 겨울날, 두 아이는 손을 잡고 강을 따라 산길을 걷고 있었어요.", "\u201c배고프다.\u201d \u201c나도 배고파.\u201d"], None),
-   ("숯의 암자.", ["해가 질 무렵, 나무들 너머로 초가지붕을 얹은 작은 집이 보였어요.", "지붕 위로 숯 연기가 가늘게 피어오르고 있었어요.", "똑, 똑. 문을 두드리자 안에서 \u201c들어오세요\u201d 하는 목소리가 들렸어요.", "살며시 열어 보니, 화로에는 숯불이 빨갛게 타오르고, 따뜻한 호리고타쓰가 기다리고 있었어요."], None),
-   ("두 빛깔 냄비.", ["화로에 올린 냄비 한가운데에는 칸막이가 하나. 여섯 가지 육수 중에서 하나씩 골라요.", "\u201c나는 이쪽.\u201d \u201c나는 저쪽.\u201d", "흑돼지 한 장을 살랑살랑 담갔다가, 색이 변하면 냠.", "두 아이는 서로 얼굴을 보고 방긋. 옆 접시에서는 바다에서 온 참치가 \u201c다음은 나야\u201d 하고 기다리고 있었어요."], "set"),
-   ("오래오래 행복하게.", ["어느덧 어른이 된 두 사람은, 이번에는 자기 아이들의 손을 잡고 그 암자의 문을 두드렸어요.", "화로 위에서는 오늘 밤에도 두 빛깔 냄비가 김을 피우고 있답니다.", "그리고 오래오래 행복하게 살았답니다."], None)],
-   end="그 암자의 이름은 스미로안(炭炉庵). 다음에 그 문을 두드리는 사람은, 당신일지도 몰라요."),
- "zh-tw": dict(k="炭爐庵的老故事", h="雙色的鍋", ch=[
-   ("很久很久以前。", ["很久很久以前，在一座山腳下，住著一個小男孩和一個小女孩。", "一個寒冷的冬日，兩個人手牽著手，沿著河邊的山路走著。", "「肚子好餓喔。」「我也好餓。」"], None),
-   ("炭火小庵。", ["天快黑的時候，樹林的另一頭，出現了一間茅草屋頂的小屋。", "屋頂上，細細的炭煙正裊裊升起。", "叩、叩。敲了敲門，裡面傳來一聲「請進」。", "輕輕推開門，爐裡的炭火燒得通紅，溫暖的下沉式座位正等著他們。"], None),
-   ("雙色的鍋。", ["掛在爐上的鍋子正中間有一道隔板，從六種湯底裡各挑一種。", "「我要這邊。」「我要那邊。」", "把一片黑豬肉輕輕涮一涮，顏色一變，就一口吃掉。", "兩個人互看一眼，笑了。旁邊的盤子裡，從海邊送來的鮪魚正說著「下一個輪到我」，乖乖等著。"], "set"),
-   ("從此過著幸福的日子。", ["後來，長大的兩個人，這次牽著自己孩子的手，敲響了那間小庵的門。", "爐上，今晚雙色的鍋依然冒著熱氣。", "從此以後，大家都過著幸福快樂的日子。"], None)],
-   end="那間小庵的名字，叫做炭爐庵。下一個敲門的，也許就是你。"),
- "zh-cn": dict(k="炭炉庵的老故事", h="双色的锅", ch=[
-   ("很久很久以前。", ["很久很久以前，在一座山脚下，住着一个小男孩和一个小女孩。", "一个寒冷的冬日，两个人手拉着手，沿着河边的山路走着。", "「肚子好饿呀。」「我也好饿。」"], None),
-   ("炭火小庵。", ["天快黑的时候，树林的另一头，出现了一间茅草屋顶的小屋。", "屋顶上，细细的炭烟正袅袅升起。", "叩、叩。敲了敲门，里面传来一声「请进」。", "轻轻推开门，炉里的炭火烧得通红，温暖的下沉式座位正等着他们。"], None),
-   ("双色的锅。", ["挂在炉上的锅正中间有一道隔板，从六种汤底里各挑一种。", "「我要这边。」「我要那边。」", "把一片黑猪肉轻轻涮一涮，颜色一变，就一口吃掉。", "两个人互相看了一眼，笑了。旁边的盘子里，从海边送来的金枪鱼正说着「下一个轮到我」，乖乖等着。"], "set"),
-   ("从此过上了幸福的日子。", ["后来，长大的两个人，这次牵着自己孩子的手，敲响了那间小庵的门。", "炉上，今晚双色的锅依然冒着热气。", "从此以后，大家都过上了幸福快乐的日子。"], None)],
-   end="那间小庵的名字，叫做炭炉庵。下一个敲门的，也许就是你。"),
+ "ja": dict(k="炭炉庵むかしばなし", h="炭焼きじいさんの庵", ch=[
+   ("雪の山道", ["むかしむかし、ある山のふもとに、小さな男の子と小さな女の子がおりました。", "ある冬の日、ふたりは山へ薪をひろいに行き、帰り道がわからなくなってしまいました。", "雪はしんしんと降り、指の先まで冷たくなります。", "「さむいねえ」「さむいねえ」"], None),
+   ("炭のけむり", ["ふと見ると、木々のむこうに、ほそいけむりがのぼっております。", "たどっていくと、わらぶき屋根の小さな庵がありました。", "とん、とん。戸をたたくと、白いひげの炭焼きじいさんが顔を出しました。", "「おやおや、こんな雪の日に。さあ、お入り」"], None),
+   ("炉のまえで", ["じいさんは炉に炭をくべて、火を赤々とおこしました。", "ふたりを掘りごたつに座らせると、鍋をひとつ、炉にかけます。", "鍋のまんなかには仕切りがひとつ。「好きなおだしを、ひとつずつお選び」", "じいさんが黒豚を一枚、ゆらゆらとくぐらせて、ふたりのお椀へ。", "ぱくり。ふたりの頬が、炭火のように赤くなりました。", "「海の人が置いていった、とっておきもあるぞ」", "じいさんが出したのは、つやつやのまぐろでした。"], "set"),
+   ("忘れられない火", ["朝になると、雪はやんでおりました。", "じいさんは山の下まで、ふたりを送ってくれました。", "ふたりは大きくなっても、あの炉の火を、ずっと忘れませんでした。", "そして今度は、自分たちの子どもの手をひいて、あの庵の戸をたたいたのです。"], None)],
+   end="その庵の名は、炭炉庵。|炉の火は、今夜も消えずに燃えております。"),
+ "en": dict(k="A Sumiroan folktale", h="The Charcoal Maker\u2019s Hut", ch=[
+   ("The snowy mountain path", ["Once upon a time, at the foot of a mountain, there lived a little boy and a little girl.", "One winter day, the two went up the mountain to gather firewood, and lost their way home.", "The snow fell softly and steadily, and their fingers grew cold to the very tips.", "\u201cIt\u2019s so cold.\u201d \u201cSo cold.\u201d"], None),
+   ("A thread of smoke", ["Then they noticed a thin thread of smoke rising beyond the trees.", "Following it, they came to a little hut with a thatched roof.", "Knock, knock. A charcoal maker with a white beard peeked out.", "\u201cWell, well, on a snowy day like this? Come in, come in.\u201d"], None),
+   ("By the hearth", ["The old man added charcoal to the hearth and stirred the fire to a bright red glow.", "He sat the two at the sunken table and hung a pot over the hearth.", "Down the middle of the pot ran a divider. \u201cChoose a broth you like, one each.\u201d", "He swished a slice of kurobuta pork through the broth and placed it in their bowls.", "One bite, and their cheeks turned as red as the charcoal fire.", "\u201cAnd I have a little treasure the sea folk left with me.\u201d", "What he brought out was glistening tuna."], "set"),
+   ("A fire never forgotten", ["By morning, the snow had stopped.", "The old man walked the two all the way down the mountain.", "Even after they grew up, they never forgot the fire in that hearth.", "And one day, they led their own children by the hand and knocked on the door of that hut."], None)],
+   end="The name of that hut is Sumiroan.|The fire in its hearth is still burning tonight."),
+ "ko": dict(k="스미로안 옛날이야기", h="숯 굽는 할아버지의 암자", ch=[
+   ("눈 내리는 산길", ["옛날 옛적에, 어느 산기슭에 작은 남자아이와 작은 여자아이가 살았어요.", "어느 겨울날, 두 아이는 땔감을 주우러 산에 갔다가 돌아가는 길을 잃고 말았어요.", "눈은 소복소복 내리고, 손끝까지 꽁꽁 얼어 갔어요.", "\u201c춥다.\u201d \u201c너무 추워.\u201d"], None),
+   ("숯 연기", ["문득 보니, 나무들 너머로 가느다란 연기가 피어오르고 있었어요.", "따라가 보니, 초가지붕을 얹은 작은 암자가 있었어요.", "똑, 똑. 문을 두드리자, 하얀 수염의 숯 굽는 할아버지가 얼굴을 내밀었어요.", "\u201c아이고, 이렇게 눈 오는 날에. 어서 들어오렴.\u201d"], None),
+   ("화로 앞에서", ["할아버지는 화로에 숯을 넣고, 불을 빨갛게 피웠어요.", "두 아이를 호리고타쓰에 앉히고, 냄비 하나를 화로에 올렸어요.", "냄비 한가운데에는 칸막이가 하나. \u201c좋아하는 육수를 하나씩 고르렴.\u201d", "할아버지가 흑돼지 한 장을 살랑살랑 담갔다가 두 아이의 그릇에 담아 주었어요.", "냠. 두 아이의 볼이 숯불처럼 빨개졌어요.", "\u201c바닷사람이 두고 간 귀한 것도 있단다.\u201d", "할아버지가 꺼낸 것은 윤기가 흐르는 참치였어요."], "set"),
+   ("잊을 수 없는 불", ["아침이 되자, 눈은 그쳐 있었어요.", "할아버지는 산 아래까지 두 아이를 바래다주었어요.", "두 아이는 어른이 되어서도, 그 화로의 불을 결코 잊지 않았어요.", "그리고 이번에는 자기 아이들의 손을 잡고, 그 암자의 문을 두드렸답니다."], None)],
+   end="그 암자의 이름은 스미로안(炭炉庵).|화로의 불은 오늘 밤에도 꺼지지 않고 타오르고 있답니다."),
+ "zh-tw": dict(k="炭爐庵的老故事", h="燒炭爺爺的小庵", ch=[
+   ("下雪的山路", ["很久很久以前，在一座山腳下，住著一個小男孩和一個小女孩。", "一個冬日，兩個人上山撿柴，卻找不到回家的路了。", "雪靜靜地下著，連指尖都凍得冰冷。", "「好冷喔。」「好冷喔。」"], None),
+   ("炭煙", ["忽然一看，樹林的另一頭，有一縷細細的煙升起。", "循著煙走去，有一間茅草屋頂的小庵。", "叩、叩。敲了敲門，一位白鬍子的燒炭爺爺探出頭來。", "「哎呀哎呀，這麼大的雪天。快進來吧。」"], None),
+   ("爐火前", ["爺爺往爐裡添了炭，把火燒得通紅。", "讓兩個人坐進下沉式座位，把一口鍋掛到爐上。", "鍋子正中間有一道隔板。「喜歡哪種湯底，一人挑一種吧。」", "爺爺把一片黑豬肉輕輕涮一涮，放進兩人的碗裡。", "一口吃下，兩個人的臉頰紅得像炭火一樣。", "「還有海邊的人留下的珍貴好東西喔。」", "爺爺拿出來的，是油亮亮的鮪魚。"], "set"),
+   ("忘不了的火", ["到了早上，雪已經停了。", "爺爺一路把兩個人送到山下。", "兩個人長大以後，也始終沒有忘記那爐火。", "後來，他們牽著自己孩子的手，敲響了那間小庵的門。"], None)],
+   end="那間小庵的名字，叫做炭爐庵。|爐火今晚依然燒著，從未熄滅。"),
+ "zh-cn": dict(k="炭炉庵的老故事", h="烧炭爷爷的小庵", ch=[
+   ("下雪的山路", ["很久很久以前，在一座山脚下，住着一个小男孩和一个小女孩。", "一个冬日，两个人上山捡柴，却找不到回家的路了。", "雪静静地下着，连指尖都冻得冰凉。", "「好冷呀。」「好冷呀。」"], None),
+   ("炭烟", ["忽然一看，树林的另一头，有一缕细细的烟升起。", "顺着烟走去，有一间茅草屋顶的小庵。", "叩、叩。敲了敲门，一位白胡子的烧炭爷爷探出头来。", "「哎呀哎呀，这么大的雪天。快进来吧。」"], None),
+   ("炉火前", ["爷爷往炉里添了炭，把火烧得通红。", "让两个人坐进下沉式座位，把一口锅挂到炉上。", "锅正中间有一道隔板。「喜欢哪种汤底，一人挑一种吧。」", "爷爷把一片黑猪肉轻轻涮一涮，放进两人的碗里。", "一口吃下，两个人的脸颊红得像炭火一样。", "「还有海边的人留下的珍贵好东西哦。」", "爷爷拿出来的，是油亮亮的金枪鱼。"], "set"),
+   ("忘不了的火", ["到了早上，雪已经停了。", "爷爷一路把两个人送到山下。", "两个人长大以后，也始终没有忘记那炉火。", "后来，他们牵着自己孩子的手，敲响了那间小庵的门。"], None)],
+   end="那间小庵的名字，叫做炭炉庵。|炉火今晚依然燃烧着，从未熄灭。"),
 }
 
 # ---------------------------------------------------------------- 外国語の1枚ページ
