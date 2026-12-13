@@ -197,7 +197,7 @@ class R:
         else:
             h1 = e(h)
         sig = "".join(f'<figure>{self.img(k, None)}<figcaption><b>{e(t(n))}</b><span>{e(t(d))}</span></figcaption></figure>'
-                      for k, n, d in (("sushi", "s1_n", "s1_d"), ("aburi", "s2_n", "s2_d"), ("rossini", "s3_n", "s3_d"), ("steak", "s4_n", "s4_d")))
+                      for k, n, d in (("sushi", "s1_n", "s1_d"), ("aburi", "s2_n", "s2_d"), ("rossini", "s3_n", "s3_d"), ("sirloin", "s4_n", "s4_d")))
         info = "".join(f"<div><dt>{t(k)}</dt><dd>{v}</dd></div>" for k, v in (
             ("i_name", e(self.x(STORE["name"])) + ("" if self.lang == "ja" else f'<br><span lang="ja">{STORE["full"][0]}</span>')),
             ("i_addr", e(self.x(STORE["addr"])) + ("" if self.lang == "ja" else f'<br><span lang="ja">{STORE["addr_ja"]}</span>')),
@@ -272,7 +272,7 @@ class R:
 </section>
 
 <section class="sec" id="room"><div class="wrap duo frame">
-<figure>{self.img("room", None)}</figure>
+<figure>{self.img("glass", None)}</figure>
 <div><span class="kicker">The room</span><h2>{t("seat_h")}</h2><span class="rule"></span>
 <p class="intro">{t("seat_p")}</p></div>
 </div>
@@ -378,7 +378,7 @@ class R:
 </div></section>
 
 <section class="sec"><div class="wrap duo flip">
-<figure>{self.img("room2", None)}</figure>
+<figure>{self.img("cele", None)}</figure>
 <div><span class="kicker">Surprise</span><h2>{t("flow_h")}</h2><span class="rule"></span>
 <ol class="flow"><li>{t("flow1")}</li><li>{t("flow2")}</li><li>{t("flow3")}</li></ol></div>
 </div></section>
@@ -485,7 +485,7 @@ class R:
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
             "name": STORE["name"][i], "alternateName": [STORE["full"][0], STORE["name"][1]],
             "url": self.canonical(page="top"), "telephone": TEL_INTL,
-            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("steak", "sushi", "room")],
+            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("sirloin", "sushi", "glass")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0843", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "千日町3-5 くらかわビル1階"},
             "servesCuisine": ["和牛ステーキ", "肉寿司", "Wagyu steak", "Wagyu sushi"], "description": self.t("d_top"),

@@ -39,4 +39,4 @@
 - 探される言葉を自然に1〜2回：天文館、個室、記念日・誕生日・接待・顔合わせ、黒毛和牛、ステーキ、肉寿司、ランチ、クリスマス など。
 - 最後に関係するページへのリンクを1〜2個（`/course/`、`/celebrations/`、`/blog/<記事>/`。記事の slug は `blog.py`）。
 - 文は短く、ですます。絵文字・「！」・「ぜひ」は使わない。
-- img（一覧の小さな写真）：sushi, aburi, rossini, spread, dessert, room, cut, b1, b2, b3, cele, glass, room2 から内容に合うもの。同じ写真を続けない。粗い steak・sirloin は使わない。
+- img（一覧の小さな写真）：sushi, aburi, rossini, spread, dessert, cut, b1, b2, b3, cele, glass, sirloin から内容に合うもの。同じ写真を続けない。改装前の room・room2 は使わない。
