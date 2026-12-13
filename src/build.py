@@ -6,10 +6,13 @@
 import base64, datetime, html, json, os, re, shutil, sys
 from content import *
 from blog import POSTS
+from diary import DIARY
 
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
 BLOG_NAME = "牧場だより"
-POST = {"b-" + p["slug"]: p for p in POSTS}
+DPOSTS = [d for d in DIARY if d["date"] <= TODAY]   # 未来の日付の日記は出さない
+DIARY_NAME = "日々のこと"
+POST = {"b-" + p["slug"]: p for p in POSTS + DPOSTS}
 jdate = lambda d: "{}年{}月{}日".format(*(int(x) for x in d.split("-")))
 inline = lambda t: re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', html.escape(t, quote=True))
 UPD = {"ja": "最終更新", "en": "Last updated", "zh-cn": "最后更新", "zh-tw": "最後更新", "ko": "최종 업데이트"}
@@ -397,7 +400,7 @@ class R:
             return ""
         return f'''<section class="sec" id="journal"><div class="wrap">
 <span class="kicker">Journal</span><h2>{BLOG_NAME}</h2><span class="rule"></span>
-{self.post_list(POSTS[:3])}
+{self.post_list(DPOSTS[:1] + POSTS[:2])}
 <p class="more"><a class="btn" href="/blog/">{BLOG_NAME}の一覧</a></p>
 </div></section>'''
 
@@ -407,7 +410,8 @@ class R:
 <span class="kicker">Journal</span><h1>{BLOG_NAME}</h1>
 <p>鹿児島の和牛のこと、部位の選び方、肉寿司のこと、記念日の段取り。店でよく聞かれることを、書いて残していきます。</p>
 </div></section>
-<section class="sec"><div class="wrap">{self.post_list(POSTS)}</div></section>
+{f'<section class="sec"><div class="wrap"><h2 class="bsec">{DIARY_NAME}</h2><p class="bnote">店の一日を、短く書き留めています。</p>{self.post_list(DPOSTS[:31])}</div></section>' if DPOSTS else ""}
+<section class="sec"><div class="wrap"><h2 class="bsec">読みもの</h2>{self.post_list(POSTS)}</div></section>
 {self.reserve()}'''
 
     def article(self):
@@ -420,8 +424,9 @@ class R:
             elif k == "ul": out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
             elif k == "dl": out.append('<dl class="pdl">' + "".join(f'<div><dt>{e(n)}<span class="num">{e(v)}</span></dt><dd>{inline(d)}</dd></div>' for n, v, d in b[1]) + "</dl>")
             elif k == "img": out.append(f'<figure class="pfig">{self.img(b[1], b[2])}<figcaption>{e(b[2])}</figcaption></figure>')
-        pts = '<ul class="points">' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul>"
-        others = [q for q in POSTS if q is not p][:3]
+        isd = p["slug"].startswith("hibi-")
+        pts = '<ul class="points">' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul>" if p.get("points") else ""
+        others = ([q for q in DPOSTS if q is not p][:2] + POSTS[:2]) if isd else [q for q in POSTS if q is not p][:3]
         upd = f'　更新 <time datetime="{p["updated"]}">{jdate(p["updated"])}</time>' if p.get("updated") else ""
         return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ <a href="/blog/">{BLOG_NAME}</a></p>
@@ -429,9 +434,9 @@ class R:
 <p class="pmeta"><time datetime="{p["date"]}">{jdate(p["date"])}</time>{upd}　{e(STORE["name"][0])}</p>
 </div></section>
 <article class="sec post"><div class="wrap">
-{"" if p.get("nohero") else '<figure class="phero">' + self.img(p["img"], None, eager=True) + "</figure>"}
+{"" if (p.get("nohero") or isd) else '<figure class="phero">' + self.img(p["img"], None, eager=True) + "</figure>"}
 <div class="pbody">
-<p class="plead">{e(p["lead"])}</p>
+{"" if isd else '<p class="plead">' + e(p["lead"]) + "</p>"}
 {pts}
 {"".join(out)}
 <p class="psign">{e(STORE["full"][0])}<br>{e(STORE["addr"][0])}／<a href="tel:{TEL_INTL}">{TEL}</a><br>11:00〜14:00、18:00〜22:00／12月31日・1月1日休み</p>
@@ -466,7 +471,7 @@ class R:
                       {"@type": "ListItem", "position": 2, "name": BLOG_NAME, "item": SITE_URL + "/blog/"}]
             if self.page == "blog":
                 out = [{"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "/blog/#blog", "name": BLOG_NAME, "url": SITE_URL + "/blog/", "inLanguage": "ja", "publisher": pub,
-                        "blogPost": [{"@type": "BlogPosting", "headline": q["title"], "url": SITE_URL + "/blog/" + q["slug"] + "/", "datePublished": q["date"]} for q in POSTS]}]
+                        "blogPost": [{"@type": "BlogPosting", "headline": q["title"], "url": SITE_URL + "/blog/" + q["slug"] + "/", "datePublished": q["date"]} for q in DPOSTS + POSTS]}]
             else:
                 q = POST[self.page]
                 crumbs.append({"@type": "ListItem", "position": 3, "name": q["title"], "item": self.canonical()})

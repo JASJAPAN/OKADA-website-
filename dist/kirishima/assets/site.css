@@ -539,3 +539,8 @@ h1,h2,h3{font-weight:400}
 .psign{margin-top:64px!important;padding-top:24px;border-top:1px solid rgba(185,160,112,.3);font-size:13px!important;line-height:2!important;color:#b8ad9b!important}
 .ft .upd{margin-top:10px;font-size:11.5px;letter-spacing:.1em;opacity:.7}
 .alc{row-gap:44px}
+
+/* v7: 日々のこと */
+.bsec{font-family:var(--f-display);font-weight:500;font-size:24px;letter-spacing:.1em;color:#f6efe2}
+.bnote{font-size:13.5px;margin-top:10px;color:#b8ad9b}
+.bsec+.posts,.bnote+.posts{margin-top:28px}
