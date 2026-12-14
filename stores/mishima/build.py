@@ -188,6 +188,12 @@ def telbig(label="ご予約・お問い合わせ"):
     return f'<p class="telbig"><span>{label}</span><a class="num" href="tel:{TEL_INTL}">{TEL}</a></p>'
 
 
+def gmap(hl="ja", title="三島畜産 鹿児島中央駅店の地図", cls="gmap"):
+    """ページの中にそのまま出る Google マップ（店の位置にピン）"""
+    return (f'<iframe class="{cls}" title="{e(title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen '
+            f'src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl={hl}&output=embed"></iframe>')
+
+
 def closing():
     return ('<section class="closing">' + img("warayaki", "") + '<div class="wrap"><h2>ご予約</h2>'
             '<p>16:00〜24:00（定休日なし）　当日のご予約もお受けします</p>' + telbig("三島畜産 鹿児島中央駅店") + f'<a class="netbtn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する（24時間受付）</a>' + '</div></section>')
@@ -344,7 +350,7 @@ def top():
 <div><dt>駐車場</dt><dd>なし（近くのコインパーキングをご利用ください）</dd></div>
 <div><dt>お子様</dt><dd>ご利用いただけます</dd></div>
 </dl>
-<iframe class="gmap" title="三島畜産 鹿児島中央駅店の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=ja&output=embed"></iframe>
+{gmap()}
 <p class="more links-row"><a class="link" href="/access/">アクセス・お支払い方法</a><a class="link" href="{MAP}" target="_blank" rel="noopener">Googleマップで開く</a></p></div>
 <div><p class="kataru">よう聞かれること。</p>
 <h2>よくある質問</h2><div class="faq">{faq}</div>
@@ -435,6 +441,7 @@ def intl_page(code):
 <section class="sec" id="visit"><div class="wrap">
 <h2>{e(T["h_visit"])}</h2>
 <div class="rows block">{visit}</div>
+{gmap(hl={"zh-Hant":"zh-TW","zh-Hans":"zh-CN"}.get(T["code"],T["code"]), title=T["store"]+" map")}
 <h3 class="subh">{e(T["h_card"])}</h3>
 <p class="intro" style="margin-top:12px">{e(T["card_intro"])}</p>
 <ul class="card">{card}</ul>
@@ -608,7 +615,8 @@ def access():
 <p class="crumb"><a href="/">トップ</a> ／ アクセス</p>
 <h1>アクセス・店舗情報</h1>
 <p class="lead">JR鹿児島中央駅から徒歩約3分、市電の高見橋電停から徒歩約3分です。店は建物の地下1階にあります。</p>
-<p class="more" style="margin-top:40px"><a class="link" href="{MAP}" target="_blank" rel="noopener">Googleマップで開く</a></p>{telbig()}
+{gmap(cls="gmap big")}
+<p class="more" style="margin-top:20px"><a class="link" href="{MAP}" target="_blank" rel="noopener">Googleマップで開く（道案内）</a></p>{telbig()}
 </div></section>
 <section class="sec"><div class="wrap two">
 <div><h2>店舗情報</h2>

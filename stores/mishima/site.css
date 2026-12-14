@@ -562,3 +562,5 @@ figure.ph4::before{background:radial-gradient(ellipse at center,transparent 62%,
 .mphoto .p{font-family:var(--f-min);font-size:16px;margin-top:4px;color:var(--wara)}
 .mphoto .p small{font-size:10.5px;margin-left:2px;font-family:var(--f-go);color:var(--soft)}
 @media(max-width:860px){.mphoto{gap:20px 14px}.mphoto .n{font-size:13.5px}}
+.gmap.big{height:420px;margin-top:32px;filter:none}
+@media(max-width:860px){.gmap.big{height:340px}}
