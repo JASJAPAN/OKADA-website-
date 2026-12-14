@@ -30,7 +30,7 @@
 <a href="/ko/course/">코스·메뉴</a>
 <a href="/ko/celebrations/" aria-current="page">기념일·모임</a>
 <a href="/ko/#access">오시는 길</a>
-<a href="/ko/#reserve">예약 요청</a>
+<a href="/ko/#reserve">예약</a>
 </nav>
 <details class="langsel"><summary aria-label="언어">한국어</summary><ul><li><a href="/celebrations/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/en/celebrations/" hreflang="en" lang="en">English</a></li><li><a href="/zh-cn/celebrations/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/zh-tw/celebrations/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/ko/celebrations/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -40,7 +40,7 @@
 <a href="/ko/course/"><small>Courses &amp; menu</small>코스·메뉴</a>
 <a href="/ko/celebrations/"><small>Celebrations</small>기념일·모임</a>
 <a href="/ko/#access"><small>Access</small>오시는 길</a>
-<a href="/ko/#reserve"><small>Reservation</small>예약 요청</a>
+<a href="/ko/#reserve"><small>Reservation</small>예약</a>
 <a class="tel" href="tel:+81-99-248-7400">099-248-7400</a>
 </div>
 <main id="main">
@@ -64,55 +64,30 @@
 <section class="sec"><div class="wrap duo flip">
 <figure><img src="/assets/img/cele.jpg" alt="기념일 테이블 코디네이트" width="960" height="960" loading="lazy" decoding="async"></figure>
 <div><span class="kicker">Surprise</span><h2>서프라이즈 진행 순서</h2><span class="rule"></span>
-<ol class="flow"><li>예약 요청의 '요청 사항'에 축하 내용과 메시지를 적어 보냅니다.</li><li>매장에서 연락드려 코스, 꽃다발, 내는 타이밍을 확인합니다.</li><li>당일에는 동행분이 눈치채지 않도록 안내합니다.</li></ol></div>
+<ol class="flow"><li>온라인 예약의 '요청 사항'란이나 전화로 축하 내용과 메시지를 알려 주세요.</li><li>매장에서 연락드려 코스, 꽃다발, 내는 타이밍을 확인합니다.</li><li>당일에는 동행분이 눈치채지 않도록 안내합니다.</li></ol></div>
 </div></section>
 
 <section class="sec deep"><div class="wrap">
 <span class="kicker">Stories</span><h2>이곳에서 맞은 기념일</h2><span class="rule"></span>
 <div class="eps"><blockquote>메시지 플레이트로 프러포즈하신 두 분이 부부가 되어, 해마다 결혼기념일에 찾아 주십니다.</blockquote><blockquote>아버지의 날, 따님이 메시지 플레이트로 아버님께 '고맙습니다'를 전하셨습니다.</blockquote></div>
 </div></section>
-<section class="sec deep" id="reserve"><span class="bigword" aria-hidden="true">Reserve</span><div class="wrap rsv">
-<div><span class="kicker">Reservation</span><h2 data-on="희망 사항을 보내 주세요. 매장에서 회신드립니다." data-off="예약은 전화로 받습니다.">희망 사항을 보내 주세요. 매장에서 회신드립니다.</h2><span class="rule"></span>
-<p class="intro" data-on="전송 시점에는 예약이 확정되지 않습니다. 좌석을 확인한 뒤 이메일로 연락드립니다. 당일 예약이나 급한 경우에는 전화해 주세요." data-off="코스는 전날까지 예약을 권합니다. 영업시간은 11:00~14:00, 18:00~22:00입니다.">전송 시점에는 예약이 확정되지 않습니다. 좌석을 확인한 뒤 이메일로 연락드립니다. 당일 예약이나 급한 경우에는 전화해 주세요.</p>
-<a class="tel" href="tel:+81-99-248-7400">099-248-7400</a><p class="sub">+81-99-248-7400</p></div>
-<div><div class="rsv-off" hidden><p>예약 없이도 자리가 있으면 안내해 드립니다. 당일 좌석은 전화가 가장 빠릅니다.</p><a class="num" href="tel:+81-99-248-7400">099-248-7400</a><p>+81-99-248-7400</p></div><form class="form" name="reservation" method="POST" action="/reserve" data-rsv novalidate>
-<input type="hidden" name="store" value="kirishima"><input type="hidden" name="language" value="ko">
-<p class="hp"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></p>
-<div class="grid three">
-<div><label for="f-date-ko">희망 날짜</label><input id="f-date-ko" type="date" name="date" required></div>
-<div><label for="f-time-ko">희망 시간</label><select id="f-time-ko" name="time" required><option value="">선택해 주세요</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></div>
-<div><label for="f-people-ko">인원</label><select id="f-people-ko" name="people" required><option value="">선택해 주세요</option><option>1명</option><option>2명</option><option>3명</option><option>4명</option><option>5명</option><option>6명</option><option>7명</option><option>8명</option><option>9명</option><option>10명</option><option>11명</option><option>12명</option><option>13명</option><option>14명</option><option>15명</option><option>16명</option><option>17명</option><option>18명</option><option>19명</option><option>20명</option></select></div>
-</div>
-<div class="grid" style="margin-top:16px"><div><label for="f-course-ko">코스</label><select id="f-course-ko" name="course" required><option value="">선택해 주세요</option><option>심플 코스 6,000엔</option><option>베이직 코스 8,000엔</option><option>스타일 코스 11,000엔</option><option>프리미엄 코스 15,000엔</option><option>런치 코스</option><option>골라 먹는 와규 스시 런치</option><option>애니버서리 런치 코스</option><option>좌석만(요리는 당일 선택)</option><option>상담 후 결정</option></select></div></div>
-<div class="grid two" style="margin-top:16px">
-<div><label for="f-name-ko">이름</label><input id="f-name-ko" name="name" autocomplete="name" required></div>
-<div><label for="f-email-ko">이메일</label><input id="f-email-ko" type="email" name="email" autocomplete="email" inputmode="email" required></div>
-<div><label for="f-tel-ko">전화번호(선택)</label><input id="f-tel-ko" type="tel" name="tel" autocomplete="tel"></div>
-<div><label for="f-purpose-ko">이용 목적(선택)</label><select id="f-purpose-ko" name="purpose"><option value="">선택해 주세요</option><option>생일</option><option>기념일</option><option>접대·회식</option><option>가족 식사·상견례</option><option>여행</option><option>기타</option></select></div>
-</div>
-<div class="grid" style="margin-top:16px"><div><label for="f-note-ko">요청 사항(선택)</label><textarea id="f-note-ko" name="note" placeholder="알레르기, 못 드시는 재료, 디저트 플레이트 메시지 등"></textarea></div></div>
-<p class="policy">취소 규정: 전날까지 50%, 당일 100%. 10인 이상은 7일 전까지 50%, 당일 100%. 대관은 20일 전까지 60%, 10일 전부터 100%. 좌석만 예약은 1인 4,000엔으로 계산합니다. 인원·날짜 변경도 동일하게 적용됩니다.<br>입력하신 내용은 예약 응대에만 사용합니다.</p>
-<label class="agree" for="f-agree-ko"><input id="f-agree-ko" type="checkbox" name="agree" value="yes" required><span>취소 규정을 확인했습니다.</span></label>
-<button class="btn solid" type="submit" data-label="예약 요청 보내기" data-sending="보내는 중…">예약 요청 보내기</button>
-<p class="msg" role="alert" data-err="전송하지 못했습니다. 전화로 연락해 주세요." data-req="입력하지 않은 필수 항목이 있습니다."></p>
-</form>
-<div class="done" hidden tabindex="-1"><h3>요청을 접수했습니다</h3><p>아직 예약이 확정되지 않았습니다. 좌석을 확인한 뒤 이메일로 회신드립니다. 다음 날까지 연락이 없으면 전화해 주세요.</p><ul></ul>
-<p style="margin-top:16px"><span class="num" style="font-size:24px;color:var(--ink)">099-248-7400</span></p>
-</div></div>
+<section class="sec deep" id="reserve"><div class="wrap rsv2">
+<span class="kicker">Reservation</span><h2>온라인 또는 전화로 예약하세요.</h2>
+<p class="intro">온라인 예약은 24시간 받습니다(Hot Pepper Gourmet, 일본어). 당일 좌석은 전화로 확인해 주세요.</p>
+<div class="btns"><a class="btn solid" href="https://www.hotpepper.jp/strJ003737356/yoyaku/" target="_blank" rel="noopener">온라인 예약</a><a class="btn" href="tel:+81-99-248-7400">전화 예약 <span class="num">099-248-7400</span></a></div>
 </div></section>
 </main>
 <footer class="ft"><div class="wrap">
 <p class="name">기리시마 목장 덴몬칸점</p>
 <p>일본 가고시마현 가고시마시 센니치초 3-5 구라카와 빌딩 1층 (〒892-0843)<br><span class="num">099-248-7400</span>（+81-99-248-7400）</p>
-<div class="links"><a href="/ko/">홈</a><a href="/ko/course/">코스·메뉴</a><a href="/ko/celebrations/">기념일·모임</a><a href="/ko/#access">오시는 길</a><a href="/ko/#reserve">예약 요청</a></div>
-<p class="sns"><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener">Instagram @kirishimafarm</a></p>
+<div class="links"><a href="/ko/">홈</a><a href="/ko/course/">코스·메뉴</a><a href="/ko/celebrations/">기념일·모임</a><a href="/ko/#access">오시는 길</a><a href="/ko/#reserve">예약</a></div>
+<p class="ft-media"><span>다른 사이트</span><a href="https://www.hotpepper.jp/strJ003737356/" target="_blank" rel="noopener me"><img src="/assets/media/hp.png" alt="" width="28" height="28" loading="lazy"><span>ホットペッパーグルメ</span></a><a href="https://r.gnavi.co.jp/fbxs200/" target="_blank" rel="noopener me"><img src="/assets/media/gn.png" alt="" width="28" height="28" loading="lazy"><span>ぐるなび</span></a><a href="https://tabelog.com/kagoshima/A4601/A460101/46014710/" target="_blank" rel="noopener me"><img src="/assets/media/tb.png" alt="" width="28" height="28" loading="lazy"><span>食べログ</span></a><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="28" height="28" loading="lazy"><span>Instagram</span></a></p>
 <p style="margin-top:24px">사진은 이미지입니다. 내용과 가격은 바뀔 수 있습니다.</p>
-<p class="upd">최종 업데이트 <time datetime="2026-12-14">2026-12-14</time></p>
+<p class="upd">최종 업데이트 <time datetime="2026-12-15">2026-12-15</time></p>
 </div></footer>
 <nav class="bar" aria-label="quick">
-<a href="/ko/course/">코스·메뉴</a>
-<a class="main" href="/ko/#reserve">예약 요청</a>
-<a href="tel:+81-99-248-7400">전화</a>
+<a class="main" href="https://www.hotpepper.jp/strJ003737356/yoyaku/" target="_blank" rel="noopener">온라인 예약</a>
+<a href="tel:+81-99-248-7400">전화 예약</a>
 </nav>
 <script src="/assets/site.js" defer></script>
 </body>

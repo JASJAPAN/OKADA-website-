@@ -30,7 +30,7 @@
 <a href="/zh-tw/course/">套餐與菜單</a>
 <a href="/zh-tw/celebrations/" aria-current="page">紀念日·宴請</a>
 <a href="/zh-tw/#access">交通</a>
-<a href="/zh-tw/#reserve">預約申請</a>
+<a href="/zh-tw/#reserve">預約</a>
 </nav>
 <details class="langsel"><summary aria-label="語言">繁體中文</summary><ul><li><a href="/celebrations/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/en/celebrations/" hreflang="en" lang="en">English</a></li><li><a href="/zh-cn/celebrations/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/zh-tw/celebrations/" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="/ko/celebrations/" hreflang="ko" lang="ko">한국어</a></li></ul></details>
 <button class="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -40,7 +40,7 @@
 <a href="/zh-tw/course/"><small>Courses &amp; menu</small>套餐與菜單</a>
 <a href="/zh-tw/celebrations/"><small>Celebrations</small>紀念日·宴請</a>
 <a href="/zh-tw/#access"><small>Access</small>交通</a>
-<a href="/zh-tw/#reserve"><small>Reservation</small>預約申請</a>
+<a href="/zh-tw/#reserve"><small>Reservation</small>預約</a>
 <a class="tel" href="tel:+81-99-248-7400">099-248-7400</a>
 </div>
 <main id="main">
@@ -64,55 +64,30 @@
 <section class="sec"><div class="wrap duo flip">
 <figure><img src="/assets/img/cele.jpg" alt="紀念日餐桌佈置" width="960" height="960" loading="lazy" decoding="async"></figure>
 <div><span class="kicker">Surprise</span><h2>驚喜流程</h2><span class="rule"></span>
-<ol class="flow"><li>提交預約申請，在「其他需求」中寫明慶祝內容與祝福語。</li><li>店方回覆，確認套餐、花束與上桌時機。</li><li>當天會配合，不讓同行者提前察覺。</li></ol></div>
+<ol class="flow"><li>線上預約時在「需求」欄，或來電告知慶祝內容與祝福語。</li><li>店方回覆，確認套餐、花束與上桌時機。</li><li>當天會配合，不讓同行者提前察覺。</li></ol></div>
 </div></section>
 
 <section class="sec deep"><div class="wrap">
 <span class="kicker">Stories</span><h2>在本店度過的紀念日</h2><span class="rule"></span>
 <div class="eps"><blockquote>一對客人曾在這裡用祝福甜點盤求婚，如今已成夫婦，每年結婚紀念日都會光臨。</blockquote><blockquote>父親節那天，一位女兒用祝福甜點盤向父親說了「謝謝」。</blockquote></div>
 </div></section>
-<section class="sec deep" id="reserve"><span class="bigword" aria-hidden="true">Reserve</span><div class="wrap rsv">
-<div><span class="kicker">Reservation</span><h2 data-on="請提交您的需求，店方將回覆確認。" data-off="請致電預約。">請提交您的需求，店方將回覆確認。</h2><span class="rule"></span>
-<p class="intro" data-on="提交後預約尚未確定。店方確認空位後將以電子郵件回覆。當天預約或急事請來電。" data-off="套餐建議最晚前一天預約。營業時間為11:00～14:00、18:00～22:00。">提交後預約尚未確定。店方確認空位後將以電子郵件回覆。當天預約或急事請來電。</p>
-<a class="tel" href="tel:+81-99-248-7400">099-248-7400</a><p class="sub">+81-99-248-7400</p></div>
-<div><div class="rsv-off" hidden><p>未預約也可入座（視空位而定）。當天的空位，打電話確認最快。</p><a class="num" href="tel:+81-99-248-7400">099-248-7400</a><p>+81-99-248-7400</p></div><form class="form" name="reservation" method="POST" action="/reserve" data-rsv novalidate>
-<input type="hidden" name="store" value="kirishima"><input type="hidden" name="language" value="zh-tw">
-<p class="hp"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></p>
-<div class="grid three">
-<div><label for="f-date-zh-tw">日期</label><input id="f-date-zh-tw" type="date" name="date" required></div>
-<div><label for="f-time-zh-tw">時間</label><select id="f-time-zh-tw" name="time" required><option value="">請選擇</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></div>
-<div><label for="f-people-zh-tw">人數</label><select id="f-people-zh-tw" name="people" required><option value="">請選擇</option><option>1位</option><option>2位</option><option>3位</option><option>4位</option><option>5位</option><option>6位</option><option>7位</option><option>8位</option><option>9位</option><option>10位</option><option>11位</option><option>12位</option><option>13位</option><option>14位</option><option>15位</option><option>16位</option><option>17位</option><option>18位</option><option>19位</option><option>20位</option></select></div>
-</div>
-<div class="grid" style="margin-top:16px"><div><label for="f-course-zh-tw">套餐</label><select id="f-course-zh-tw" name="course" required><option value="">請選擇</option><option>Simple 套餐 6,000日圓</option><option>Basic 套餐 8,000日圓</option><option>Style 套餐 11,000日圓</option><option>Premium 套餐 15,000日圓</option><option>午間套餐</option><option>自選和牛壽司午餐</option><option>紀念日午間套餐</option><option>僅訂位（當天點餐）</option><option>想諮詢後決定</option></select></div></div>
-<div class="grid two" style="margin-top:16px">
-<div><label for="f-name-zh-tw">姓名</label><input id="f-name-zh-tw" name="name" autocomplete="name" required></div>
-<div><label for="f-email-zh-tw">電子郵件</label><input id="f-email-zh-tw" type="email" name="email" autocomplete="email" inputmode="email" required></div>
-<div><label for="f-tel-zh-tw">電話（選填）</label><input id="f-tel-zh-tw" type="tel" name="tel" autocomplete="tel"></div>
-<div><label for="f-purpose-zh-tw">用餐目的（選填）</label><select id="f-purpose-zh-tw" name="purpose"><option value="">請選擇</option><option>生日</option><option>紀念日</option><option>商務宴請</option><option>家庭聚餐·兩家見面</option><option>旅行</option><option>其他</option></select></div>
-</div>
-<div class="grid" style="margin-top:16px"><div><label for="f-note-zh-tw">其他需求（選填）</label><textarea id="f-note-zh-tw" name="note" placeholder="過敏、忌口、甜點盤祝福語等"></textarea></div></div>
-<p class="policy">取消規定：前一天及之前取消收取50%，當天100%。10位以上：7天前為止50%，當天100%。包場：20天前為止60%，10天前起100%。僅訂位按每位4,000日圓計算。人數或日期變更同樣適用。<br>所填資訊僅用於處理您的預約。</p>
-<label class="agree" for="f-agree-zh-tw"><input id="f-agree-zh-tw" type="checkbox" name="agree" value="yes" required><span>我已閱讀取消規定。</span></label>
-<button class="btn solid" type="submit" data-label="提交預約申請" data-sending="正在提交…">提交預約申請</button>
-<p class="msg" role="alert" data-err="提交失敗，請改用電話聯絡。" data-req="有必填欄位未填寫。"></p>
-</form>
-<div class="done" hidden tabindex="-1"><h3>已收到您的申請</h3><p>預約尚未確定。店方確認空位後將以電子郵件回覆。如次日仍未收到回覆，請來電。</p><ul></ul>
-<p style="margin-top:16px"><span class="num" style="font-size:24px;color:var(--ink)">099-248-7400</span></p>
-</div></div>
+<section class="sec deep" id="reserve"><div class="wrap rsv2">
+<span class="kicker">Reservation</span><h2>可線上或電話預約。</h2>
+<p class="intro">線上預約24小時受理（Hot Pepper Gourmet，日文）。當天座位請來電。</p>
+<div class="btns"><a class="btn solid" href="https://www.hotpepper.jp/strJ003737356/yoyaku/" target="_blank" rel="noopener">線上預約</a><a class="btn" href="tel:+81-99-248-7400">電話預約 <span class="num">099-248-7400</span></a></div>
 </div></section>
 </main>
 <footer class="ft"><div class="wrap">
 <p class="name">霧島牧場 天文館店</p>
 <p>日本鹿兒島縣鹿兒島市千日町3-5 Kurakawa大樓1樓（〒892-0843）<br><span class="num">099-248-7400</span>（+81-99-248-7400）</p>
-<div class="links"><a href="/zh-tw/">首頁</a><a href="/zh-tw/course/">套餐與菜單</a><a href="/zh-tw/celebrations/">紀念日·宴請</a><a href="/zh-tw/#access">交通</a><a href="/zh-tw/#reserve">預約申請</a></div>
-<p class="sns"><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener">Instagram @kirishimafarm</a></p>
+<div class="links"><a href="/zh-tw/">首頁</a><a href="/zh-tw/course/">套餐與菜單</a><a href="/zh-tw/celebrations/">紀念日·宴請</a><a href="/zh-tw/#access">交通</a><a href="/zh-tw/#reserve">預約</a></div>
+<p class="ft-media"><span>其他平台</span><a href="https://www.hotpepper.jp/strJ003737356/" target="_blank" rel="noopener me"><img src="/assets/media/hp.png" alt="" width="28" height="28" loading="lazy"><span>ホットペッパーグルメ</span></a><a href="https://r.gnavi.co.jp/fbxs200/" target="_blank" rel="noopener me"><img src="/assets/media/gn.png" alt="" width="28" height="28" loading="lazy"><span>ぐるなび</span></a><a href="https://tabelog.com/kagoshima/A4601/A460101/46014710/" target="_blank" rel="noopener me"><img src="/assets/media/tb.png" alt="" width="28" height="28" loading="lazy"><span>食べログ</span></a><a href="https://www.instagram.com/kirishimafarm/" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="28" height="28" loading="lazy"><span>Instagram</span></a></p>
 <p style="margin-top:24px">圖片僅供參考，菜色與價格可能調整。</p>
-<p class="upd">最後更新 <time datetime="2026-12-14">2026-12-14</time></p>
+<p class="upd">最後更新 <time datetime="2026-12-15">2026-12-15</time></p>
 </div></footer>
 <nav class="bar" aria-label="quick">
-<a href="/zh-tw/course/">套餐與菜單</a>
-<a class="main" href="/zh-tw/#reserve">預約申請</a>
-<a href="tel:+81-99-248-7400">電話</a>
+<a class="main" href="https://www.hotpepper.jp/strJ003737356/yoyaku/" target="_blank" rel="noopener">線上預約</a>
+<a href="tel:+81-99-248-7400">電話預約</a>
 </nav>
 <script src="/assets/site.js" defer></script>
 </body>

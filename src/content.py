@@ -288,7 +288,7 @@ T = {
     "設有9間雙人包廂。拆下隔門後，可合併為最多容納20位的包廂。",
     "2인용 개인실 9실. 칸막이 문을 떼면 최대 20인까지의 개인실이 됩니다."),
  "flow_h": ("サプライズの進め方", "How a surprise works", "惊喜流程", "驚喜流程", "서프라이즈 진행 순서"),
- "flow1": ("予約リクエストの「ご要望」に、お祝いの内容とメッセージを書いて送る。", "Send a reservation request and write the occasion and message under Requests.", "提交预约申请，在“其他要求”中写明庆祝内容与祝福语。", "提交預約申請，在「其他需求」中寫明慶祝內容與祝福語。", "예약 요청의 '요청 사항'에 축하 내용과 메시지를 적어 보냅니다."),
+ "flow1": ("ネット予約の「ご要望」欄か、お電話で、お祝いの内容とメッセージをお伝えください。", "Tell us the occasion and message in the Requests field when booking online, or by phone.", "在线预约时在“要求”栏，或致电告知庆祝内容与祝福语。", "線上預約時在「需求」欄，或來電告知慶祝內容與祝福語。", "온라인 예약의 '요청 사항'란이나 전화로 축하 내용과 메시지를 알려 주세요."),
  "flow2": ("店から折り返し、コース・花束・お出しするタイミングを確認します。", "We reply to confirm the course, the bouquet and the timing.", "店方回复，确认套餐、花束与上桌时机。", "店方回覆，確認套餐、花束與上桌時機。", "매장에서 연락드려 코스, 꽃다발, 내는 타이밍을 확인합니다."),
  "flow3": ("当日は、お連れ様に気づかれないようご案内します。", "On the day, we keep it out of sight until the moment.", "当天会配合，不让同行者提前察觉。", "當天會配合，不讓同行者提前察覺。", "당일에는 동행분이 눈치채지 않도록 안내합니다."),
 
@@ -801,3 +801,35 @@ FAQ = [
    "前一天及之前取消收取50%，當天100%。10位以上：7天前為止50%。包場：20天前為止60%，10天前起100%。僅訂位按每位4,000日圓計算。",
    "전날까지 50%, 당일 100%입니다. 10인 이상은 7일 전까지 50%, 대관은 20일 전까지 60%·10일 전부터 100%. 좌석만 예약은 1인 4,000엔으로 계산합니다.")),
 ]
+
+# 2026-12-15 シンプル化・ネット予約（ホットペッパー）・掲載ページ
+HP_URL = "https://www.hotpepper.jp/strJ003737356/"
+NET_URL = "https://www.hotpepper.jp/strJ003737356/yoyaku/"
+MEDIA = [("ホットペッパーグルメ", "hp", HP_URL), ("ぐるなび", "gn", "https://r.gnavi.co.jp/fbxs200/"),
+         ("食べログ", "tb", "https://tabelog.com/kagoshima/A4601/A460101/46014710/"), ("Instagram", "ig", "https://www.instagram.com/kirishimafarm/")]
+T.update({
+ "nav_reserve": ("ご予約", "Reserve", "预约", "預約", "예약"),
+ "cta_reserve": ("ネットで予約", "Book online", "在线预约", "線上預約", "온라인 예약"),
+ "cta_tel": ("電話で予約", "Call to book", "电话预约", "電話預約", "전화 예약"),
+ "rsv_h": ("ご予約は、ネットかお電話で。", "Reserve online, or by phone.", "可在线或电话预约。", "可線上或電話預約。", "온라인 또는 전화로 예약하세요."),
+ "rsv_p": ("ネット予約は24時間受け付けています。当日のお席は、お電話がいちばん早く確かめられます。",
+           "Online booking is open 24 hours (Hot Pepper Gourmet, in Japanese). For a table today, please call.",
+           "网上预约24小时受理（Hot Pepper Gourmet，日语）。当天座位请致电。",
+           "線上預約24小時受理（Hot Pepper Gourmet，日文）。當天座位請來電。",
+           "온라인 예약은 24시간 받습니다(Hot Pepper Gourmet, 일본어). 당일 좌석은 전화로 확인해 주세요."),
+ "celeb": ("各界の著名人やプロスポーツ選手にも、お忍びでご利用いただいています。",
+           "Quietly chosen by public figures and professional athletes.",
+           "各界名人与职业运动员也会低调光临。",
+           "各界名人與職業運動員也會低調光臨。",
+           "각계 유명인과 프로 스포츠 선수들도 조용히 찾는 곳입니다."),
+ "seat_s": ("お二人用の個室が9室。最大20名様まで。", "Nine private rooms for two; up to 20 guests together.",
+            "9间双人包间，最多可容纳20位。", "9間雙人包廂，最多可容納20位。", "2인 개별실 9실, 최대 20명까지."),
+ "media_h": ("掲載ページ", "Also on", "其他平台", "其他平台", "다른 사이트"),
+})
+T.update({
+ "alt_ranch": ("夕暮れの牧草地に立つ黒毛の牛", "A black cow in pasture at sunset", "夕阳下牧场里的黑牛", "夕陽下牧場裡的黑牛", "해 질 녘 목초지의 흑소"),
+ "alt_ranch2": ("朝霧の牧草地", "Pasture in morning mist", "晨雾中的牧场", "晨霧中的牧場", "아침 안개 속 목초지"),
+ "alt_ranch3": ("丘の牧草地で草を食む黒毛の牛たち", "Black cattle grazing on a hillside pasture", "在山坡牧场吃草的黑牛", "在山坡牧場吃草的黑牛", "언덕 목초지에서 풀을 뜯는 흑소들"),
+ "alt_room3": ("店で揃えるワインとシャンパーニュ", "Wines and Champagne on our list", "店内提供的葡萄酒与香槟", "店內提供的葡萄酒與香檳", "가게에서 갖춘 와인과 샴페인"),
+})
+T.update({"alt_cele2": ("金箔をのせた和牛ロッシーニの肉寿司", "Wagyu Rossini nikuzushi with gold leaf", "点缀金箔的和牛罗西尼肉寿司", "點綴金箔的和牛羅西尼肉壽司", "금박을 올린 와규 로시니 니쿠즈시")})
