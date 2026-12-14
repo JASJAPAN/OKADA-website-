@@ -582,3 +582,4 @@ h1,h2,h3{font-weight:400}
 .stmt>img{opacity:.42}
 .hero3 h1{font-size:clamp(24px,6.4vw,52px);word-break:keep-all;overflow-wrap:anywhere}
 @media(min-width:900px){.panel:not([hidden]){display:grid!important;grid-template-columns:220px minmax(0,560px)!important;justify-content:start;gap:60px!important;align-items:start}}
+.scape img{object-position:50% 55%}

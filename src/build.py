@@ -23,7 +23,7 @@ PAGES = ["top", "course", "anniv"]
 PATH = {"top": "", "course": "course/", "anniv": "celebrations/", "blog": "blog/"}
 PATH.update({k: "blog/" + p["slug"] + "/" for k, p in POST.items()})
 BLOG_PAGES = ["blog"] + list(POST)
-IMGS = ["cele2", "ranch", "ranch2", "ranch3", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
+IMGS = ["cele2", "sushi2", "ranch", "ranch2", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
 
@@ -251,7 +251,7 @@ class R:
 <p class="more"><a class="btn" {self.href("course")}>{t("course_more")}</a></p>
 </div></section>
 
-<figure class="scape">{self.img("ranch3", None)}</figure>
+<figure class="scape">{self.img("sushi2", None)}</figure>
 
 <section class="sec" id="lunch"><span class="bigword" aria-hidden="true">Lunch</span><div class="wrap duo frame">
 <figure>{self.img("spread", None)}</figure>

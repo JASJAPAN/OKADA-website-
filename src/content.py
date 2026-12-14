@@ -833,3 +833,4 @@ T.update({
  "alt_room3": ("店で揃えるワインとシャンパーニュ", "Wines and Champagne on our list", "店内提供的葡萄酒与香槟", "店內提供的葡萄酒與香檳", "가게에서 갖춘 와인과 샴페인"),
 })
 T.update({"alt_cele2": ("金箔をのせた和牛ロッシーニの肉寿司", "Wagyu Rossini nikuzushi with gold leaf", "点缀金箔的和牛罗西尼肉寿司", "點綴金箔的和牛羅西尼肉壽司", "금박을 올린 와규 로시니 니쿠즈시")})
+T.update({"alt_sushi2": ("黒毛和牛の肉寿司四貫", "Four pieces of wagyu nikuzushi", "四贯黑毛和牛肉寿司", "四貫黑毛和牛肉壽司", "흑모 와규 니쿠즈시 네 점")})
