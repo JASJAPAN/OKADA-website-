@@ -58,7 +58,7 @@ def restaurant_ld(lang="ja"):
          "maximumAttendeeCapacity": 150,
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("全席個室", "個室確約", "掘りごたつ", "貸切", "宴会 最大150名", "飲み放題", "英語併記メニュー")],
          "image": [SITE_URL + "/assets/img/" + n + ".jpg" for n in ("nikuzushi", "torisashi", "shabu", "room")],
-         "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES],
+         "makesOffer": [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/" + c["id"] + "/"} for c in COURSES],
          "keywords": "鹿児島中央駅 個室, 鹿児島中央駅 居酒屋, 鹿児島中央駅 宴会, 個室確約, 忘年会, 新年会, 歓送迎会, 接待, 鹿児島県産黒毛和牛, 肉寿司, かごしま黒豚, 黒豚しゃぶしゃぶ, 薩摩地鶏, 鹿児島郷土料理, 芋焼酎, 飲み放題",
          "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": NET_URL, "inLanguage": "ja", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]},
                              "result": {"@type": "FoodEstablishmentReservation", "name": "三島畜産 鹿児島中央駅店のご予約"}},
@@ -176,7 +176,7 @@ def img(name, alt, eager=False, sizes="(max-width:860px) 100vw, 50vw"):
 def price_rows(link=True):
     out = ""
     for c in COURSES:
-        nm = f'<a href="/course/#{c["id"]}">{c["name"]}</a>' if link else c["name"]
+        nm = f'<a href="/course/{c["id"]}/">{c["name"]}</a>' if link else c["name"]
         pop = ""
         note = "・" + c["note"] if c["note"] else ""
         out += (f'<li><figure class="cimg">{img(COURSE_IMG[c["id"]], c["name"], sizes="(max-width:860px) 100vw, 20vw")}</figure><p class="pp num">{c["price"]:,}<small>円</small></p><div><h3>{nm}{pop}</h3>'
@@ -204,7 +204,7 @@ def top():
     pick = {c["price"]: c for c in COURSES}
     def occ(label, price, text):
         c = pick[price]
-        return (f'<li><figure class="cimg">{img(COURSE_IMG[c["id"]], c["name"], sizes="(max-width:860px) 100vw, 30vw")}</figure><p class="occ">{label}</p><div><h3><a href="/course/#{c["id"]}">{c["name"]}</a></h3><p>{text}</p>'
+        return (f'<li><figure class="cimg">{img(COURSE_IMG[c["id"]], c["name"], sizes="(max-width:860px) 100vw, 30vw")}</figure><p class="occ">{label}</p><div><h3><a href="/course/{c["id"]}/">{c["name"]}</a></h3><p>{text}</p>'
                 f'<p class="sub">{c["count"]}・2.5時間飲み放題付き{"・" + c["note"] if c["note"] else ""}</p></div>'
                 f'<p class="pp num">{price:,}<small>円</small></p></li>')
     def ji(side, photo, kind, lines, text, price, btn, href, no=""):
@@ -465,14 +465,95 @@ def intl_page(code):
 
 
 # ------------------------------------------------------------ コース
-def course():
-    arts = ""
-    for c in COURSES:
+# 献立の料理名 → 写真（その料理そのものが写っている写真だけを当てる）
+DISH_PHOTO = [("藁焼きたたき", "katsuo"), ("藁焼き鰹", "katsuo"), ("かつおたたき", "tataki"), ("五種盛り", "sashimi"),
+              ("地鶏刺し", "torisashi"), ("地鶏の炭火たたき", "torisashi"), ("つくね", "tsukune"), ("角煮", "kakuni"),
+              ("さつま揚げ", "satsumaage"), ("きびなごフライ", "kibifry"), ("馬肉の赤身刺し", "basashi"), ("豪快焼き", "gokai"),
+              ("黒毛和牛の炙り焼き", "warayaki"), ("しゃぶしゃぶ", "shabu"),
+              ("鮭といくら", "ikurakama"), ("黒毛和牛の贅沢釜飯", "wagyukama"), ("黒毛和牛の極上釜飯", "wagyukama"),
+              ("黒毛和牛といくらの極上釜飯", "wagyukama"), ("黒毛和牛ステーキの釜飯", "wagyukama")]
+SANDAI_ID = "sandai"
+
+
+def all_courses():
+    sd = dict(SANDAI, id=SANDAI_ID, count=f'{sum(len(i) for _, i in SANDAI["menu"])}品', note="鍋あり（黒豚しゃぶしゃぶ）",
+              nashi=SANDAI["menu"], ari=None, ari_text="")
+    return COURSES + [sd]
+
+
+def course_photos(c, limit=8):
+    seen, out = set(), []
+    for menu in (c.get("nashi") or [], c.get("ari") or []):
+        for _, items in menu:
+            for it in items:
+                for opt in it.replace("選べる釜飯：", "").replace("選べる鍋：", "").split("／"):
+                    for key, ph in DISH_PHOTO:
+                        if key in opt and ph not in seen:
+                            seen.add(ph); out.append((ph, opt))
+                            break
+    return out[:limit]
+
+
+def course_cards(cur=None):
+    li = ""
+    for c in all_courses():
+        ph = COURSE_IMG.get(c["id"], "satsumaage")
+        here = ' aria-current="page"' if c["id"] == cur else ""
+        li += (f'<li><a href="/course/{c["id"]}/"{here}><figure>{img(ph, "", sizes="(max-width:860px) 50vw, 25vw")}</figure>'
+               f'<p class="nm">{e(c["name"])}</p><p class="pr num">{c["price"]:,}<small>円</small></p></a></li>')
+    return f'<ul class="ccards">{li}</ul>'
+
+
+def course_page(c):
+    cs = all_courses()
+    i = [x["id"] for x in cs].index(c["id"])
+    prev_, next_ = cs[i - 1] if i > 0 else None, cs[i + 1] if i + 1 < len(cs) else None
+    hero = COURSE_IMG.get(c["id"], "satsumaage")
+    photos = course_photos(c)
+    gal = "".join(f'<li><figure>{img(p, n, sizes="(max-width:860px) 60vw, 22vw")}</figure><p>{e(n)}</p></li>' for p, n in photos)
+    if c["id"] == SANDAI_ID:
+        kon = f'<div class="kon one">{kondate(c["nashi"])}</div>'
+    else:
         ari = kondate(c["ari"]) if c["ari"] else f'<p class="tel-note">{c["ari_text"]}<br><a class="num" href="tel:{TEL_INTL}">{TEL}</a></p>'
-        cond = f'<p class="cond">税込・お一人様　{c["count"]}・2.5時間飲み放題付き・2名様から{"・" + c["note"] if c["note"] else ""}</p>'
-        arts += f'''<article class="course" id="{c["id"]}"><header><h2>{c["name"]}</h2><p class="pr num">{c["price"]:,}<small>円</small></p></header>
-{cond}<p class="desc">{e(c["lead"])}</p>
-<div class="kon"><div><h3>鍋なし</h3>{kondate(c["nashi"])}</div><div><h3>鍋あり</h3>{ari}</div></div></article>'''
+        kon = (f'<div class="ktabs"><input type="radio" name="k" id="k1" checked><label for="k1">鍋なし</label>'
+               f'<input type="radio" name="k" id="k2"><label for="k2">鍋あり</label>'
+               f'<div class="kp k1">{kondate(c["nashi"])}</div><div class="kp k2">{ari}</div></div>')
+    note = "・" + c["note"] if c["note"] else ""
+    pn = ""
+    if prev_:
+        pn += f'<a class="prev" href="/course/{prev_["id"]}/"><small>前のコース</small>{e(prev_["name"])}　<span class="num">{prev_["price"]:,}円</span></a>'
+    if next_:
+        pn += f'<a class="next" href="/course/{next_["id"]}/"><small>次のコース</small>{e(next_["name"])}　<span class="num">{next_["price"]:,}円</span></a>'
+    galh = f'<ul class="cgal">{gal}</ul>' if gal else ""
+    body = (f'<section class="cdetail"><div class="wrap">'
+            f'<p class="crumb"><a href="/">トップ</a> ／ <a href="/course/">コース</a> ／ {e(c["name"])}</p>'
+            f'<div class="chead"><figure>{img(hero, c["name"], eager=True)}</figure>'
+            f'<div><h1>{e(c["name"])}</h1><p class="cp num">{c["price"]:,}<small>円</small></p>'
+            f'<p class="cond">税込・お一人様　{c["count"]}・2.5時間飲み放題付き・2名様から{e(note)}</p>'
+            f'<p class="desc">{e(c["lead"])}</p>{telbig("このコースを電話で予約")}</div></div>'
+            f'{galh}'
+            f'<div class="cbody"><div><h2>献立</h2>{kon}</div>'
+            f'<div class="crules"><h2>ご案内</h2><ul class="notes">'
+            f'<li>お時間は2時間30分（金曜・土曜・祝前日は2時間）。飲み放題のラストオーダーは終了30分前です。</li>'
+            f'<li>料理のみ（飲み放題なし）はコース料金から1,000円引き。＋500円でプラチナ飲み放題にできます。</li>'
+            f'<li>献立は仕入れにより変わることがあります。</li></ul>'
+            f'<p class="more"><a class="link" href="/course/#rules">キャンセル・飲み放題の内容</a></p></div></div>'
+            f'<nav class="cpn">{pn}</nav>'
+            f'<h2 class="other">ほかのコース</h2>{course_cards(c["id"])}'
+            f'</div></section>\n{closing()}')
+    url = SITE_URL + f'/course/{c["id"]}/'
+    ld = [{"@context": "https://schema.org", "@type": "Menu", "name": f'{c["name"]}（{c["price"]:,}円・2.5時間飲み放題付き）｜{FULL}', "url": url, "inLanguage": "ja",
+           "offers": {"@type": "Offer", "price": c["price"], "priceCurrency": "JPY"},
+           "hasMenuSection": [{"@type": "MenuSection", "name": k, "hasMenuItem": [{"@type": "MenuItem", "name": n} for n in items]} for k, items in c["nashi"]]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
+              {"@type": "ListItem", "position": 2, "name": "コース", "item": SITE_URL + "/course/"},
+              {"@type": "ListItem", "position": 3, "name": c["name"], "item": url}]}]
+    desc = f'三島畜産 鹿児島中央駅店の{c["name"]}（税込{c["price"]:,}円・{c["count"]}・2.5時間飲み放題付き）。{c["lead"]}全席個室、鹿児島中央駅から徒歩約3分。'
+    return page(f'course/{c["id"]}/', f'{c["name"]} {c["price"]:,}円（飲み放題付き）｜{NAME}', desc, body, ld)
+
+
+def course():
     nomi = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in NOMIHO)
     body = f'''<section class="ph">{img("sashimi", "", eager=True)}<div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ コース</p>
@@ -480,15 +561,10 @@ def course():
 <p class="lead">鹿児島の郷土料理を組んだ、2.5時間飲み放題付きのコースです。3,500円から10,000円まで七つの価格があり、どれも鍋なしと鍋ありを選べます。価格はお一人様・税込、ご予約は2名様から承ります。</p>
 {telbig()}
 </div></section>
-<section class="sec tone"><div class="wrap">
-<h2>価格で選ぶ</h2>
-<div class="block">{price_rows().replace("/course/#", "#")}</div>
-</div></section>
-<section class="sec" style="padding-top:0;border-top:0"><div class="wrap">
-{arts}
-<article class="course" id="sandai"><header><h2>{SANDAI["name"]}</h2><p class="pr num">{SANDAI["price"]:,}<small>円</small></p></header>
-<p class="cond">税込・お一人様　2.5時間飲み放題付き・2名様から・鍋あり（黒豚しゃぶしゃぶ）</p><p class="desc">{e(SANDAI["lead"])}</p>
-<div class="kon"><div><h3>献立</h3>{kondate(SANDAI["menu"])}</div></div></article>
+<section class="sec"><div class="wrap">
+<h2>コースを選ぶ</h2>
+{course_cards()}
+<p class="taxnote">価格はお一人様・税込・2.5時間飲み放題付き。写真を押すと、献立と写真のページが開きます。</p>
 </div></section>
 <section class="sec tone" id="rules"><div class="wrap two">
 <div><h2>コースの決まりごと</h2>
@@ -514,7 +590,7 @@ def course():
 <ul class="notes"><li>単品飲み放題はお席2時間、1時間の延長は＋500円です。＋500円でプラチナ飲み放題に変えられます。</li><li>二次会プランは金曜・土曜・祝前日の21:00〜23:00に始まるご予約で、2名様から承ります。</li><li>価格は税込です。</li></ul>
 </div></div></section>
 {closing()}'''
-    offers = [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/#" + c["id"]} for c in COURSES]
+    offers = [{"@type": "Offer", "name": c["name"] + "（2.5時間飲み放題付き）", "price": c["price"], "priceCurrency": "JPY", "url": SITE_URL + "/course/" + c["id"] + "/"} for c in COURSES]
     ld = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": FULL, "url": SITE_URL + "/", "makesOffer": offers}
     return page("course/", f"宴会コース（2.5時間飲み放題付き 3,500円〜）｜{NAME}",
                 "三島畜産 鹿児島中央駅店のコース。2.5時間飲み放題付きで3,500円・4,000円・4,500円・5,000円・6,000円・8,000円・10,000円（税込）。鍋なし・鍋ありを選べ、個室でご利用いただけます。献立と条件を掲載。",
@@ -786,6 +862,8 @@ def main():
     pages = {"": top(), "warayaki/": warayaki(), "course/": course(), "menu/": menu(), "private-room/": room(), "access/": access(), "faq/": faq(), "blog/": blog_index()}
     for p in blog.POSTS:
         pages[f'blog/{p["slug"]}/'] = blog_post(p)
+    for c in all_courses():
+        pages[f'course/{c["id"]}/'] = course_page(c)
     for p in DIARY:
         pages[f'blog/{p["slug"]}/'] = hibi_post(p)
     for code, T in intl.L.items():
