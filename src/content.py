@@ -834,3 +834,4 @@ T.update({
 })
 T.update({"alt_cele2": ("金箔をのせた和牛ロッシーニの肉寿司", "Wagyu Rossini nikuzushi with gold leaf", "点缀金箔的和牛罗西尼肉寿司", "點綴金箔的和牛羅西尼肉壽司", "금박을 올린 와규 로시니 니쿠즈시")})
 T.update({"alt_sushi2": ("黒毛和牛の肉寿司四貫", "Four pieces of wagyu nikuzushi", "四贯黑毛和牛肉寿司", "四貫黑毛和牛肉壽司", "흑모 와규 니쿠즈시 네 점")})
+T.update({"alt_beef": ("サシの入った黒毛和牛のステーキ肉", "Marbled wagyu steaks", "带雪花纹的和牛牛排肉", "帶油花的和牛牛排肉", "마블링이 든 와규 스테이크용 고기")})

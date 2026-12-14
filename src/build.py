@@ -23,7 +23,7 @@ PAGES = ["top", "course", "anniv"]
 PATH = {"top": "", "course": "course/", "anniv": "celebrations/", "blog": "blog/"}
 PATH.update({k: "blog/" + p["slug"] + "/" for k, p in POST.items()})
 BLOG_PAGES = ["blog"] + list(POST)
-IMGS = ["cele2", "sushi2", "ranch", "ranch2", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
+IMGS = ["cele2", "sushi2", "ranch", "beef", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
 
@@ -232,7 +232,7 @@ class R:
 <p class="hero3-place"><span>{e(self.x(STORE["name"]))}</span><span class="num">11:00–14:00 / 18:00–22:00</span></p></section>
 
 <section class="sec way" id="about"><div class="wrap">
-<div class="way-top"><div><span class="kicker">Our way</span><h2 class="rv">{t("about_h")}</h2></div><figure class="rv d1">{self.img("ranch2", None)}</figure></div>
+<div class="way-top"><div><span class="kicker">Our way</span><h2 class="rv">{t("about_h")}</h2></div><figure class="rv d1">{self.img("beef", None)}</figure></div>
 <div class="pillars">
 <article class="rv"><span class="kn" aria-hidden="true">一</span><h3>{t("a1_h")}</h3></article>
 <article class="rv d1"><span class="kn" aria-hidden="true">二</span><h3>{t("a2_h")}</h3></article>
