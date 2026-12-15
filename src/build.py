@@ -125,6 +125,7 @@ class R:
 <p>{e(self.x(STORE["addr"]))}<br><span class="num">{TEL}</span>（+81-99-248-7400）</p>
 <div class="links"><a {self.href("top")}>{t("nav_top")}</a><a {self.href("course")}>{t("nav_course")}</a><a {self.href("anniv")}>{t("nav_anniv")}</a>{bl}<a {self.href("top", "access")}>{t("nav_access")}</a><a {self.href("top", "reserve")}>{t("nav_reserve")}</a></div>
 <p class="ft-media"><span>{t("media_h")}</span>{"".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="{self.icon(ic)}" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, ic, u in MEDIA)}</p>
+<p class="ft-ouen"><a href="{OUEN_URL}" target="_blank" rel="noopener">{t("ouen")}</a></p>
 <p style="margin-top:24px">{t("foot_note")}</p>
 <p class="upd">{UPD[self.lang]} <time datetime="{TODAY}">{TODAY}</time></p>
 </div></footer>
@@ -350,6 +351,7 @@ class R:
 <div class="alc">{"".join(alc("alc_" + k, ALC[k]) for k in ("steak", "sushi", "special", "appetizer", "vegetable", "rice", "dessert"))}</div>
 <p class="note">{t("alc_note")}</p>
 </div></section>
+{self.reads(["nikuzushi", "steak-bui", "course-erabikata"])}
 {self.reserve()}'''
 
     # ------------------------------------------------------------ 記念日
@@ -383,7 +385,13 @@ class R:
 <span class="kicker">Stories</span><h2>{t("ep_h")}</h2><span class="rule"></span>
 <div class="eps"><blockquote>{t("ep1")}</blockquote><blockquote>{t("ep2")}</blockquote></div>
 </div></section>
+{self.reads(["kinenbi-koshitsu", "christmas-dinner"])}
 {self.reserve()}'''
+
+    def reads(self, slugs):
+        if not self.has_blog(): return ""
+        ps = [POST["b-" + s] for s in slugs if "b-" + s in POST]
+        return f'<section class="sec paper"><div class="wrap"><h2>あわせて読みたい</h2>{self.post_list(ps)}</div></section>' if ps else ""
 
     # ------------------------------------------------------------ 牧場だより（日本語のみ）
     def post_list(self, posts):
@@ -435,6 +443,7 @@ class R:
 {"" if isd else '<p class="plead">' + e(p["lead"]) + "</p>"}
 {pts}
 {"".join(out)}
+<p class="prel">関連：<a href="/course/">コース・メニュー</a>　<a href="/celebrations/">記念日・会食</a>　<a href="/#faq">よくあるご質問</a></p>
 <p class="psign">{e(STORE["full"][0])}<br>{e(STORE["addr"][0])}／<a href="tel:{TEL_INTL}">{TEL}</a><br>11:00〜14:00、18:00〜22:00／12月31日・1月1日休み</p>
 </div></div></article>
 <section class="sec paper"><div class="wrap"><h2>ほかの記事</h2>{self.post_list(others)}</div></section>
@@ -459,8 +468,6 @@ class R:
         return SITE_URL + self.base(lang) + PATH[page or self.page]
 
     def jsonld(self):
-        if self.page == "anniv":
-            return ""
         if self.page in BLOG_PAGES:
             pub = {"@type": "Restaurant", "@id": SITE_URL + "/#restaurant", "name": STORE["name"][0], "url": SITE_URL + "/"}
             crumbs = [{"@type": "ListItem", "position": 1, "name": "トップ", "item": SITE_URL + "/"},
@@ -481,12 +488,12 @@ class R:
             "@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
             "name": STORE["name"][i], "alternateName": [STORE["full"][0], STORE["name"][1]],
             "url": self.canonical(page="top"), "telephone": TEL_INTL,
-            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("sirloin", "sushi", "glass")],
+            "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("sushi2", "rossini2", "sushi", "room3")],
             "address": {"@type": "PostalAddress", "postalCode": "892-0843", "addressCountry": "JP", "addressRegion": "鹿児島県",
                         "addressLocality": "鹿児島市", "streetAddress": "千日町3-5 くらかわビル1階"},
-            "servesCuisine": ["和牛ステーキ", "肉寿司", "Wagyu steak", "Wagyu sushi"], "description": self.t("d_top"),
+            "servesCuisine": ["和牛ステーキ", "肉寿司", "Japanese", "Wagyu", "Wagyu steak", "Wagyu sushi"], "hasMap": "https://www.google.com/maps/search/?api=1&query=" + __import__("urllib.parse").parse.quote(STORE["full"][0]), "description": self.t("d_top"),
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Private rooms", "value": True}],
-            "award": ["サントリー 神泡超達人店"],
+            "award": ["和牛日本一鹿児島応援店（鹿児島県）", "サントリー 神泡超達人店"], "subjectOf": {"@type": "WebPage", "name": "和牛日本一鹿児島応援店 きりしま牧場天文館店（鹿児島県）", "url": OUEN_URL},
             "priceRange": "¥1,800〜¥15,000", "acceptsReservations": NET_URL,
             "currenciesAccepted": "JPY",
             "paymentAccepted": "Cash, Visa, Mastercard, JCB, American Express, Diners Club, Discover, UnionPay, Alipay, WeChat Pay, PayPay",
@@ -556,7 +563,7 @@ def llms():
     L = [f"# {STORE['full'][0]}", "", f"> {T['d_top'][0]}", "",
          "## 基本情報", f"- 店名：{STORE['name'][0]}（{STORE['name'][1]}）", f"- 住所：{STORE['addr'][0]}", f"- 電話：{TEL}（{TEL_INTL}）",
          f"- 営業時間：{j('i_hours_v')}", f"- 定休日：{j('i_closed_v')}", f"- 席：{j('i_seats_v')}", f"- {j('i_smoke_v')}",
-         f"- アクセス：{j('i_access_v')}", f"- お支払い：{j('i_pay_v')}", f"- 外国語：{j('i_lang_v')}", f"- 認定・メディア：{j('rec1')}／{j('rec2')}", "- Instagram：https://www.instagram.com/kirishimafarm/", "",
+         f"- アクセス：{j('i_access_v')}", f"- お支払い：{j('i_pay_v')}", f"- 外国語：{j('i_lang_v')}", f"- 認定・メディア：{j('ouen')}（{OUEN_URL}）／{j('rec1')}／{j('rec2')}", "- Instagram：https://www.instagram.com/kirishimafarm/", "",
          "## こだわり", f"- {j('a1_h')}：{j('a1_p')}", f"- {j('a2_h')}：{j('a2_p')}", f"- {j('a3_h')}：{j('a3_p')}", "",
          "## ディナーコース（お一人様・税込・料理のみ。全コース1名様から。＋2,000円で2時間飲み放題）"]
     L += [f"- {c['name'][0]} {c['price']:,}円（全{c['count']}品）：{c['lead'][0]}" for c in COURSES]

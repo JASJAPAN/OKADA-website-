@@ -480,17 +480,18 @@ T = {
     "Instagram @kirishimafarm"),
 
  # ページのtitle / description
- "t_top": ("きりしま牧場 天文館店｜鹿児島県産黒毛和牛のステーキと肉寿司",
-           "Kirishima Bokujo Tenmonkan | Kagoshima Wagyu Steak & Wagyu Sushi",
-           "雾岛牧场 天文馆店｜鹿儿岛黑毛和牛牛排与和牛寿司",
-           "霧島牧場 天文館店｜鹿兒島黑毛和牛牛排與和牛壽司",
-           "기리시마 목장 덴몬칸점 | 가고시마 흑모 와규 스테이크와 와규 스시"),
+ "t_top": ("鹿児島・天文館の黒毛和牛ステーキと肉寿司｜きりしま牧場 天文館店",
+           "Kagoshima Wagyu Steak & Wagyu Sushi in Tenmonkan | Kirishima Bokujo",
+           "鹿儿岛和牛牛排与和牛寿司・天文馆包间｜雾岛牧场 天文馆店",
+           "鹿兒島和牛牛排與和牛壽司・天文館包廂｜霧島牧場 天文館店",
+           "가고시마 맛집 | 와규 스테이크와 와규 스시 | 기리시마 목장 덴몬칸점"),
  "d_top": (
     "鹿児島・天文館の黒毛和牛専門店。鹿児島県産黒毛和牛A4等級以上だけを使ったステーキと肉寿司。全席個室。ディナーコース6,000円〜、ランチ1,800円〜、1名様から。天文館通電停徒歩2分。",
-    "A wagyu restaurant in Tenmonkan, Kagoshima: A4-or-higher Kagoshima Japanese Black beef as steak cooked to order and as wagyu sushi. All private rooms. Dinner courses from ¥6,000, lunch from ¥1,800, bookable for one. 2 minutes from Tenmonkan-dori tram stop.",
-    "位于鹿儿岛天文馆的黑毛和牛专门店。只用鹿儿岛县产A4等级以上黑毛和牛，提供现煎牛排与和牛寿司。全席包间。晚餐套餐6,000日元起，午餐1,800日元起，1位起订。支持银联、支付宝、微信支付。",
-    "位於鹿兒島天文館的黑毛和牛專門店。只用鹿兒島縣產A4等級以上黑毛和牛，提供現煎牛排與和牛壽司。全席包廂。晚餐套餐6,000日圓起，午餐1,800日圓起，1位起訂。",
-    "가고시마 덴몬칸의 흑모 와규 전문점. 가고시마산 A4 등급 이상 흑모 와규만으로 주문 후 굽는 스테이크와 와규 스시를 냅니다. 전석 개인실. 디너 코스 6,000엔부터, 런치 1,800엔부터, 1인 예약 가능."),
+    "Kagoshima wagyu steak and wagyu sushi in Tenmonkan, Kagoshima. A4-or-higher Kagoshima Japanese Black beef only. Private dining: every table is a private room. Dinner courses from ¥6,000, lunch from ¥1,800, bookable for one. 2 minutes from Tenmonkan-dori tram stop.",
+    "鹿儿岛天文馆美食・黑毛和牛专门店。只用鹿儿岛县产A4等级以上黑毛和牛，提供现煎牛排与和牛寿司。全席包间。晚餐套餐6,000日元起，午餐1,800日元起，1位起订。天文馆通电车站步行2分钟。支持银联、支付宝、微信支付。",
+    "鹿兒島天文館美食・黑毛和牛專門店。只用鹿兒島縣產A4等級以上黑毛和牛，提供現煎牛排與和牛壽司。全席包廂。晚餐套餐6,000日圓起，午餐1,800日圓起，1位起訂。天文館通電車站步行2分鐘。",
+    "가고시마 덴몬칸 맛집, 흑모 와규 전문점. 가고시마산 A4 등급 이상 흑모 와규만으로 주문 후 굽는 스테이크와 와규 스시를 냅니다. 전석 개인실. 디너 코스 6,000엔부터, 런치 1,800엔부터, 1인 예약 가능. 덴몬칸도리 전차역 도보 2분."),
+
  "t_course": ("コース・メニュー｜きりしま牧場 天文館店", "Courses & Menu | Kirishima Bokujo Tenmonkan", "套餐与菜单｜雾岛牧场 天文馆店", "套餐與菜單｜霧島牧場 天文館店", "코스·메뉴 | 기리시마 목장 덴몬칸점"),
  "d_course": ("ディナーコース4種（6,000円・8,000円・11,000円・15,000円）の献立と違い、ランチ、肉寿司ランチ、アラカルトの価格。",
               "Full menus for the four dinner courses (¥6,000, ¥8,000, ¥11,000, ¥15,000), lunch, the wagyu sushi lunch and a la carte prices.",
@@ -840,3 +841,6 @@ T.update({
  "alt_table2": ("深紅の花とキャンドルのテーブルコーディネート", "Table setting with deep red flowers and candles", "深红花朵与蜡烛的餐桌布置", "深紅花朵與蠟燭的餐桌佈置", "진홍색 꽃과 촛불의 테이블 코디네이트"),
  "alt_rossini2": ("金箔をのせた和牛ロッシーニの肉寿司", "Wagyu Rossini nikuzushi with gold leaf", "点缀金箔的和牛罗西尼肉寿司", "點綴金箔的和牛羅西尼肉壽司", "금박을 올린 와규 로시니 니쿠즈시"),
 })
+
+OUEN_URL = "https://www.pref.kagoshima.jp/ag07/ouen/543.html"
+T["ouen"] = ("和牛日本一鹿児島応援店（鹿児島県登録）", "Registered “Kagoshima Wagyu Supporter Restaurant” (Kagoshima Prefecture)", "鹿儿岛县认定「和牛日本一鹿儿岛应援店」", "鹿兒島縣認定「和牛日本一鹿兒島應援店」", "가고시마현 등록 ‘와규 일본 제일 가고시마 응원점’")

@@ -583,3 +583,8 @@ h1,h2,h3{font-weight:400}
 .hero3 h1{font-size:clamp(24px,6.4vw,52px);word-break:keep-all;overflow-wrap:anywhere}
 @media(min-width:900px){.panel:not([hidden]){display:grid!important;grid-template-columns:220px minmax(0,560px)!important;justify-content:start;gap:60px!important;align-items:start}}
 .scape img{object-position:50% 55%}
+/* v9 */
+.ft-ouen{margin-top:18px;font-size:12px;letter-spacing:.06em}
+.ft-ouen a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.prel{margin-top:28px;font-size:13px}
+.prel a{margin-right:1em;text-decoration:underline;text-underline-offset:3px}
