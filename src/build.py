@@ -23,7 +23,7 @@ PAGES = ["top", "course", "anniv"]
 PATH = {"top": "", "course": "course/", "anniv": "celebrations/", "blog": "blog/"}
 PATH.update({k: "blog/" + p["slug"] + "/" for k, p in POST.items()})
 BLOG_PAGES = ["blog"] + list(POST)
-IMGS = ["cele2", "sushi2", "ranch", "beef", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
+IMGS = ["table1", "table2", "rossini2", "cele2", "sushi2", "ranch", "beef", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
 
@@ -109,7 +109,7 @@ class R:
             return "data:image/png;base64," + base64.b64encode(f.read()).decode()
 
     def has_blog(self):
-        return self.lang == "ja" and self.mode == "site"
+        return self.lang == "ja"
 
     def blognav(self):
         if not self.has_blog():
@@ -363,8 +363,8 @@ class R:
 </div></section>
 
 <section class="sec"><div class="wrap duo frame">
-<figure>{self.img("dessert", None, eager=True)}</figure>
-<figure>{self.img("glass", None)}</figure>
+<figure>{self.img("rossini2", None, eager=True)}</figure>
+<figure>{self.img("table2", None)}</figure>
 </div></section>
 
 <section class="sec paper"><div class="wrap">
@@ -374,7 +374,7 @@ class R:
 </div></section>
 
 <section class="sec"><div class="wrap duo flip">
-<figure>{self.img("cele", None)}</figure>
+<figure>{self.img("table1", None)}</figure>
 <div><span class="kicker">Surprise</span><h2>{t("flow_h")}</h2><span class="rule"></span>
 <ol class="flow"><li>{t("flow1")}</li><li>{t("flow2")}</li><li>{t("flow3")}</li></ol></div>
 </div></section>
@@ -624,10 +624,18 @@ def build_site():
 
 def build_preview():
     views = []
+    inv = {"/" + v: k for k, v in PATH.items()}
+    def golink(m):
+        path, anc = m.group(1), (m.group(2) or "")[1:]
+        k = inv.get(path)
+        return f'href="#ja-{k}" data-go="ja:{k}:{anc}"' if k else m.group(0)
     for lang in LANGS:
-        for page in PAGES:
+        for page in PAGES + (BLOG_PAGES if lang == "ja" else []):
             r = R(lang, page, "preview")
-            views.append(f'<div class="view" data-view="{lang}-{page}" lang="{HTML_LANG[lang]}" hidden>\n{r.body()}\n</div>')
+            body = r.body()
+            if lang == "ja":
+                body = re.sub(r'href="(/(?:blog/[^"#]*|course/|celebrations/)?)(#[^"]*)?"', golink, body)
+            views.append(f'<div class="view" data-view="{lang}-{page}" lang="{HTML_LANG[lang]}" hidden>\n{body}\n</div>')
     imgs = {}
     for k in IMGS:
         with open(os.path.join(ROOT, "img4", f"{k}.jpg"), "rb") as f:
