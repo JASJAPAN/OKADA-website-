@@ -588,3 +588,9 @@ h1,h2,h3{font-weight:400}
 .ft-ouen a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .prel{margin-top:28px;font-size:13px}
 .prel a{margin-right:1em;text-decoration:underline;text-underline-offset:3px}
+/* v10 hero: portrait nikuzushi photo on the right half on PC */
+@media(min-width:900px){
+.hero3-media{left:auto;right:0;width:54%}
+.hero3-media img{object-position:50% 45%}
+.hero3-media::after{background:linear-gradient(90deg,#0d0a09 0%,#0d0a09 3%,rgba(13,10,9,.6) 26%,rgba(13,10,9,0) 60%),linear-gradient(180deg,rgba(13,10,9,0) 70%,var(--sumi) 100%)}
+}

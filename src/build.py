@@ -224,7 +224,7 @@ class R:
 <div>{pop}<p class="price">{self.yen(c["price"])}</p></div>
 <article class="menu-card"><p class="en">{c["en"]} course</p>{"" if self.lang == "en" else "<h3>" + e(self.x(c["name"])) + "</h3>"}<dl>{dl}</dl>{swap}</article></div>'''
         return f'''<section class="hero3">
-<figure class="hero3-media">{self.img("sushi2", None, eager=True)}</figure>
+<figure class="hero3-media">{self.img("steak", None, eager=True)}</figure>
 <div class="wrap hero3-in">
 <span class="kicker rv">Kirishima Bokujo · Tenmonkan</span>
 <h1 class="rv d1">{h1}</h1>
