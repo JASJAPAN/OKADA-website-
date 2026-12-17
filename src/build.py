@@ -224,13 +224,15 @@ class R:
 <div>{pop}<p class="price">{self.yen(c["price"])}</p></div>
 <article class="menu-card"><p class="en">{c["en"]} course</p>{"" if self.lang == "en" else "<h3>" + e(self.x(c["name"])) + "</h3>"}<dl>{dl}</dl>{swap}</article></div>'''
         return f'''<section class="hero3">
-<figure class="hero3-media">{self.img("ranch", None, eager=True)}</figure>
+<figure class="hero3-media">{self.img("sushi2", None, eager=True)}</figure>
 <div class="wrap hero3-in">
 <span class="kicker rv">Kirishima Bokujo · Tenmonkan</span>
 <h1 class="rv d1">{h1}</h1>
 <div class="btns rv d2"><a class="btn solid" href="{NET_URL}" target="_blank" rel="noopener">{t("cta_reserve")}</a><a class="btn" {self.href("course")}>{t("cta_course")}</a></div>
 </div>
 <p class="hero3-place"><span>{e(self.x(STORE["name"]))}</span><span class="num">11:00–14:00 / 18:00–22:00</span></p></section>
+
+<figure class="scape">{self.img("ranch", None)}</figure>
 
 <section class="sec way" id="about"><div class="wrap">
 <div class="way-top"><div><span class="kicker">Our way</span><h2 class="rv">{t("about_h")}</h2></div><figure class="rv d1">{self.img("beef", None)}</figure></div>
@@ -251,8 +253,6 @@ class R:
 <p class="note">{t("course_note")}</p>
 <p class="more"><a class="btn" {self.href("course")}>{t("course_more")}</a></p>
 </div></section>
-
-<figure class="scape">{self.img("sushi2", None)}</figure>
 
 <section class="sec" id="lunch"><span class="bigword" aria-hidden="true">Lunch</span><div class="wrap duo frame">
 <figure>{self.img("spread", None)}</figure>
