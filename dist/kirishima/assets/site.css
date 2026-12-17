@@ -611,3 +611,6 @@ h1,h2,h3{font-weight:400}
 @media(max-width:899px){.dish2 .sub4{grid-template-columns:1fr 1fr;gap:28px 14px}.dish2 .sub4 h3{font-size:14px;letter-spacing:.08em;margin-top:12px}}
 /* course: centre price + menu card */
 @media(min-width:900px){.panel:not([hidden]){justify-content:center!important}}
+/* v12 room photo (480px source): keep it from being enlarged */
+.room-photo{max-width:480px}
+.room-photo img{aspect-ratio:1/1;object-fit:cover;width:100%}

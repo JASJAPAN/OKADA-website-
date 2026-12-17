@@ -844,3 +844,5 @@ T.update({
 
 OUEN_URL = "https://www.pref.kagoshima.jp/ag07/ouen/543.html"
 T["ouen"] = ("和牛日本一鹿児島応援店（鹿児島県登録）", "Registered “Kagoshima Wagyu Supporter Restaurant” (Kagoshima Prefecture)", "鹿儿岛县认定「和牛日本一鹿儿岛应援店」", "鹿兒島縣認定「和牛日本一鹿兒島應援店」", "가고시마현 등록 ‘와규 일본 제일 가고시마 응원점’")
+
+T["alt_room4"] = ("二名様用の個室", "A private room for two", "双人包间", "雙人包廂", "2인용 개인실")

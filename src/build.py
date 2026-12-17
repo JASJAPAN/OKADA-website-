@@ -23,7 +23,7 @@ PAGES = ["top", "course", "anniv"]
 PATH = {"top": "", "course": "course/", "anniv": "celebrations/", "blog": "blog/"}
 PATH.update({k: "blog/" + p["slug"] + "/" for k, p in POST.items()})
 BLOG_PAGES = ["blog"] + list(POST)
-IMGS = ["table1", "table2", "rossini2", "cele2", "sushi2", "ranch", "beef", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
+IMGS = ["room4", "table1", "table2", "rossini2", "cele2", "sushi2", "ranch", "beef", "room3", "steak", "sushi", "aburi", "rossini", "spread", "dessert", "room", "cut", "b1", "b2", "b3", "cele", "glass", "room2", "sirloin"]
 PX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 
 
@@ -272,7 +272,7 @@ class R:
 </section>
 
 <section class="sec" id="room"><div class="wrap duo frame">
-<figure>{self.img("room3", None)}</figure>
+<figure class="room-photo">{self.img("room4", None)}</figure>
 <div><span class="kicker">The room</span><h2>{t("seat_h")}</h2><span class="rule"></span>
 <p class="intro">{t("seat_s")}</p><p class="celeb">{t("celeb")}</p></div>
 </div>
