@@ -114,6 +114,7 @@ def page(path, title, desc, body, ld=(), lang="ja", alt=None, og="ja_JP", T=None
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<script>if(location.hostname.slice(-13)==="onrender.com")location.replace("{SITE_URL}"+location.pathname+location.search+location.hash)</script>
 {alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(NAME)}">
 <meta property="og:title" content="{e(title)}">
