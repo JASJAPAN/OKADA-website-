@@ -594,3 +594,20 @@ h1,h2,h3{font-weight:400}
 .hero3-media img{object-position:50% 45%}
 .hero3-media::after{background:linear-gradient(90deg,#0d0a09 0%,#0d0a09 3%,rgba(13,10,9,.6) 26%,rgba(13,10,9,0) 60%),linear-gradient(180deg,rgba(13,10,9,0) 70%,var(--sumi) 100%)}
 }
+/* v11 brush-up */
+.sec h2,.stmt h2{word-break:keep-all;overflow-wrap:anywhere}
+/* hero: no hard seam on PC, keep ikura clear of the kicker on SP */
+@media(min-width:900px){
+.hero3-media{width:58%}
+.hero3-media img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero3-media::after{background:linear-gradient(180deg,rgba(13,10,9,0) 72%,var(--sumi) 100%)}
+}
+@media(max-width:899px){
+.hero3-media img{object-position:62% 18%}
+.hero3-media::after{background:linear-gradient(180deg,rgba(13,10,9,.25) 0%,rgba(13,10,9,0) 30%,rgba(13,10,9,.72) 58%,var(--sumi) 100%)}
+.hero3 .kicker{display:none}
+}
+/* signature: two columns on phones */
+@media(max-width:899px){.dish2 .sub4{grid-template-columns:1fr 1fr;gap:28px 14px}.dish2 .sub4 h3{font-size:14px;letter-spacing:.08em;margin-top:12px}}
+/* course: centre price + menu card */
+@media(min-width:900px){.panel:not([hidden]){justify-content:center!important}}
