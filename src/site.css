@@ -614,3 +614,35 @@ h1,h2,h3{font-weight:400}
 /* v12 room photo (480px source): keep it from being enlarged */
 .room-photo{max-width:480px}
 .room-photo img{aspect-ratio:1/1;object-fit:cover;width:100%}
+/* v13 smartphone polish */
+.ph h1,.sec h2,.stmt h2,.posts h3,.post h1{word-break:keep-all;overflow-wrap:anywhere}
+.ph h1{max-width:none}
+.cmp-sp{display:none}
+@media(max-width:699px){
+.tbl-scroll{display:none}
+.cmp-sp{display:grid;gap:14px;margin-top:24px}
+.cmp-sp .cs{border:1px solid rgba(36,28,23,.2);padding:16px 18px;background:rgba(255,255,255,.35)}
+.cmp-sp .cs-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid rgba(36,28,23,.25)}
+.cmp-sp .cs-h b{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.08em}
+.cmp-sp .cs-h .num{font-size:20px}
+.cmp-sp dl{display:grid;grid-template-columns:5.6em 1fr;gap:6px 12px;margin:0;font-size:13.5px;line-height:1.7}
+.cmp-sp dt{font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);padding-top:2px}
+.cmp-sp dd{margin:0}
+/* header: never wider than the screen (long English name) */
+.hd .wrap{gap:10px}
+.hd .brand{min-width:0;flex:1 1 auto}
+.hd .brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;letter-spacing:.08em}
+.hd .brand span{display:none}
+.langsel summary{padding:5px 8px;font-size:11px}
+/* a la carte: name on top, price below on the right, so names stay on one or two lines */
+.alc li{flex-wrap:wrap;gap:2px 12px;font-size:14px}
+.alc li>span:first-child{flex:1 1 100%}
+.alc li>span.num{margin-left:auto;white-space:nowrap}
+/* signature names */
+.dish2 .sub4 h3{font-size:13px;letter-spacing:.04em;line-height:1.6}
+/* section rhythm a little tighter on phones */
+.sec{padding-top:72px;padding-bottom:72px}
+.ph{padding-top:40px}
+.posts h3{font-size:15px;line-height:1.7}
+}
+.sec.paper .btn.solid{background:#15110f;border-color:#15110f;color:#efe7da}

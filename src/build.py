@@ -308,6 +308,11 @@ class R:
         def row(lbl, key):
             return f'<tr><th scope="row">{t(lbl)}</th>' + "".join(f"<td>{e(self.x(c[key]))}</td>" for c in COURSES) + "</tr>"
         cnt = f'<tr><th scope="row">{t("r_count")}</th>' + "".join(f'<td class="num">{c["count"]}</td>' for c in COURSES) + "</tr>"
+        cmp_sp = '<div class="cmp-sp">' + "".join(
+            f'<div class="cs"><p class="cs-h"><b>{e(self.x(c["name"]))}</b><span class="num">{self.yen_plain(f"{c['price']:,}")}</span></p>'
+            f'<dl><dt>{t("r_sushi")}</dt><dd>{e(self.x(c["sushi"]))}</dd><dt>{t("r_steak")}</dt><dd>{e(self.x(c["steak"]))}</dd>'
+            f'<dt>{t("r_extra")}</dt><dd>{e(self.x(c["extra"]))}</dd><dt>{t("r_count")}</dt><dd>{c["count"]}</dd></dl></div>'
+            for c in COURSES) + "</div>"
         def alc(key, items):
             li = "".join(f'<li><span>{e(self.x(n))}</span>' + (f'<span class="num">{self.yen_plain(p)}</span>' if p else "") + "</li>" for n, p in items)
             if self.lang != "ja":
@@ -324,6 +329,7 @@ class R:
 <span class="kicker">Dinner course</span><h2>{t("cmp_h")}</h2><span class="rule"></span>
 <div class="tbl-scroll"><table class="cmp"><thead><tr><th></th>{head}</tr></thead>
 <tbody>{row("r_sushi", "sushi")}{row("r_steak", "steak")}{row("r_extra", "extra")}{cnt}</tbody></table></div>
+{cmp_sp}
 <p class="note">{t("cmp_note")}</p>
 <div class="menu-list">{"".join(cards)}</div>
 <p class="note"><b>{t("opt_h")}</b>　{t("opt_p")}</p>
