@@ -414,72 +414,69 @@ def banquet():
 {reserve()}'''
 
 
+KICON = {
+ "hana": '<circle cx="17" cy="14" r="5"/><circle cx="31" cy="14" r="5"/><circle cx="24" cy="9" r="5"/><path d="M17 19l6 10M31 19l-6 10M24 14v15M16 28h16l-5 14h-6z"/>',
+ "cake": '<rect x="10" y="24" width="28" height="14"/><path d="M10 30c4 3 6-3 9 0s6-3 9 0 6-3 10 0M24 24V15M6 38h36"/><circle cx="24" cy="11" r="2"/>',
+ "heya": '<rect x="8" y="10" width="32" height="28"/><path d="M24 10v28" stroke-dasharray="3 3"/><rect x="12" y="20" width="8" height="8"/><rect x="28" y="20" width="8" height="8"/>',
+ "yen": '<circle cx="24" cy="24" r="15"/><path d="M18 15l6 9 6-9M24 24v10M18 26h12M18 30h12"/>',
+ "sho": '<rect x="13" y="8" width="22" height="32"/><path d="M18 16h12M18 22h12M18 28h8"/>',
+ "hito": '<circle cx="17" cy="17" r="5"/><circle cx="31" cy="17" r="5"/><path d="M8 38c0-7 4-11 9-11s9 4 9 11M22 38c0-7 4-11 9-11s9 4 9 11"/>',
+ "tel": '<rect x="16" y="6" width="16" height="36" rx="3"/><path d="M22 36h4"/>',
+ "cal": '<rect x="8" y="12" width="32" height="28"/><path d="M8 20h32M16 8v7M32 8v7M18 30l4 4 8-8"/>',
+ "saifu": '<rect x="8" y="14" width="32" height="22" rx="2"/><path d="M30 22h10v8H30a4 4 0 010-8z"/>',
+}
+
+
+def kicon(k):
+    return f'<svg class="kic" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{KICON[k]}</svg>'
+
+
 def kanji():
-    help_ = "".join(f'<article><h3>{t}</h3><p>{d}</p></article>' for t, d in KANJI_HELP)
+    help_ = "".join(f'<li>{kicon(ic)}<h3>{t}</h3><p>{sh}</p></li>' for ic, t, sh, _ in KANJI_HELP)
     seki = "".join(f'<tr><th scope="row">{n}</th><td>{d}</td></tr>' for n, _, _, d in FLOOR_PLANS)
     cs = "".join(f'<tr><th scope="row">{yen(c["price"])}円</th><td><b>{c["name"]}</b>（全{c["count"]}品）<br>{e(c["lead"])}</td></tr>' for c in COURSES)
     sogaku = "".join(f'<tr><th scope="row">{n}名様</th>' + "".join(f'<td class="num">{yen(n * p)}円</td>' for p in (4000, 5000, 6000)) + "</tr>" for n in (15, 30, 50, 70, 100))
     tell = "".join(f"<li>{x}</li>" for x in KANJI_TELL)
-    check = "".join(f'<section><h3>{t}</h3><ul>' + "".join(f'<li><label><input type="checkbox"><span>{x}</span></label></li>' for x in xs) + "</ul></section>" for t, xs in KANJI_CHECK)
+    check = "".join(f'<details{" open" if i == 0 else ""}><summary>{t}</summary><ul>' + "".join(f'<li><label><input type="checkbox"><span>{x}</span></label></li>' for x in xs) + "</ul></details>" for i, (t, xs) in enumerate(KANJI_CHECK))
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in KANJI_FAQ)
+
+    def dan(no, ic, h, pts, more_t, more):
+        li = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in pts)
+        return f'<section class="dan"><p class="dn">{no}</p>{kicon(ic)}<h3>{h}</h3><ul class="pt">{li}</ul><details class="kuwa"><summary>{more_t}</summary><div>{more}</div></details></section>'
+
+    d1 = dan("1", "hito", "人数を決める", [("だいたいで大丈夫", "部屋は店が作ります。"), ("15名様から230名様まで", "仕切りを外して、ひとつの部屋に。")], "人数ごとの席の取り方",
+             f'<div class="tbl"><table class="hyo seki"><tbody>{seki}</tbody></table></div><p class="note">2名・4名・6名・10名・20名様の個室もあります。<a href="{url("banquet", "layout")}">店内の見取り図を見る</a></p>')
+    d2 = dan("2", "yen", "予算を決める", [("飲み放題付きで3,500円から", "七つの価格から選べます。"), ("総額は、人数×価格", "追加が出るのは延長と単品だけ。")], "コースと総額の表",
+             f'<div class="tbl"><table class="sogaku"><thead><tr><th scope="col">人数</th><th scope="col">4,000円</th><th scope="col">5,000円</th><th scope="col">6,000円</th></tr></thead><tbody>{sogaku}</tbody></table></div>'
+             f'<p class="note">税込、飲み放題付き。12月26日から1月3日は、お一人様500円を加算します。全員がお酒を飲まない会は、料理だけ（1,000円引き）にもできます。</p>'
+             f'<div class="tbl"><table class="hyo"><tbody>{cs}</tbody></table></div><p class="note">どの価格にも「鍋なし」と「鍋あり」があります。<a href="{url("course")}">献立を見る</a></p>')
+    d3 = dan("3", "tel", "予約する", [("11名様からは、お電話で", "部屋とコースを店がご提案します。"), ("花束とお祝いも、このときに", "予算と色を伝えるだけ。")], "電話で伝える七つと、キャンセル料",
+             f'<ol class="tell">{tell}</ol><p class="note">お電話は{TEL}（16時〜24時、無休）。少人数は<a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a>が24時間使えます。</p><p class="note">キャンセル料：{CANCEL}</p>')
+    d4 = dan("4", "cal", "当日まで", [("人数が変わったら、すぐお電話を", "席と料理を合わせ直します。"), ("場所は、天文館通電停から2分", "フォリス観光ビル天文館の3階です。")], "時間・たばこ・お子様・二次会",
+             '<ul class="ten"><li><b>時間</b>　飲み放題は2時間30分。金・土・祝前日は2時間制。＋500円で30分延長できます。</li>'
+             '<li><b>駐車場</b>　ありません。近くのコインパーキングをご案内ください。</li>'
+             '<li><b>たばこ・お子様</b>　分煙で、全席が完全個室です。お子様用の椅子と食器があります。</li>'
+             '<li><b>二次会</b>　金・土・祝前日の21時以降は、二次会プラン（2,500円・2名様から）があります。</li></ul>')
+    d5 = dan("5", "saifu", "お会計", [("総額は、予約のときに決まります", "当日あわてません。"), ("請求書払いもご相談ください", "カード、交通系IC、QR決済も使えます。")], "支払い方法と領収書",
+             f'<ul class="ten"><li><b>当日払い</b>　{PAY}</li><li><b>請求書払い</b>　会社のご利用で。ご予約のときにお知らせください。</li><li><b>領収書</b>　宛名と、分けて出すかどうかを、お会計の前にお伝えください。</li></ul>')
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 幹事さまへ</p>
-<h1>天文館で、宴会の幹事を任されたら。</h1>
-<p>人数の読み、予算、予約、当日の段取り、お会計まで。南薩農場が、幹事さまの隣で一緒に進めます。花束の手配も、店にお任せください。</p>
-<p class="anchors"><a href="#makaseru">店に任せる</a><a href="#dandori">段取り</a><a href="#kakunin">確認表</a><a href="#kanji-faq">ご質問</a></p>
+<h1>幹事さま、あとは店にお任せください。</h1>
+<p>天文館で宴会の幹事を任されたら。五つの段取りを、南薩農場が一緒に進めます。</p>
 </div></section>
 
-<section class="sec paper" id="makaseru"><div class="wrap"><h2>幹事さまが、店に任せられること。</h2>
-<p class="intro">幹事の仕事は、店を決めたあとのほうが多いものです。次のことは、南薩農場が引き受けます。</p>
-<div class="feat">{help_}</div>
-<p class="more btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で相談する {TEL}</a><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a></p></div></section>
+<section class="sec paper" id="makaseru"><div class="wrap"><h2>店に任せられること</h2>
+<ul class="omakase">{help_}</ul>
+<p class="more btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で相談する</a><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a></p></div></section>
 
-<section class="sec" id="dandori"><div class="wrap"><h2>宴会の幹事、五つの段取り。</h2>
-<p class="intro">店に電話する前から、お会計が終わるまで。順番に進めれば、当日あわてません。</p>
-
-<div class="dan" id="dan1"><p class="dn">一</p><div><h3>人数を読む。部屋は店が作ります。</h3>
-<p>人数は、だいたいで構いません。南薩農場は全席が掘りごたつの完全個室で、仕切りを外してつなげ、その人数がひとつの部屋に入るようにします。</p>
-<div class="tbl"><table class="hyo seki"><thead><tr><th scope="col">人数</th><th scope="col">席の取り方</th></tr></thead><tbody>{seki}</tbody></table></div>
-<p class="note">2名・4名・6名・10名・20名様の個室もあります。<a href="{url("banquet", "layout")}">店内の見取り図を見る</a></p></div></div>
-
-<div class="dan" id="dan2"><p class="dn">二</p><div><h3>予算を決める。総額はこの表で。</h3>
-<p>会費から逆算して、お一人様の予算を決めます。冬のコースは七つの価格があり、どれも飲み放題付き・税込です。</p>
-<div class="tbl"><table class="hyo"><thead><tr><th scope="col">お一人様</th><th scope="col">コースと特徴</th></tr></thead><tbody>{cs}</tbody></table></div>
-<p class="note">どの価格にも「鍋なし」と「鍋あり」があり、品数は同じです。席を立って話す人が多い会は鍋なし、ひとつの卓を囲みたい会は鍋ありが向いています。<a href="{url("course")}">献立を見る</a></p>
-<div class="tbl"><table class="sogaku"><thead><tr><th scope="col">人数</th><th scope="col">4,000円</th><th scope="col">5,000円</th><th scope="col">6,000円</th></tr></thead><tbody>{sogaku}</tbody></table></div>
-<p class="note">人数×お一人様の価格で計算した総額です（税込、飲み放題付き）。12月26日から1月3日は、お一人様500円を加算します。全員がお酒を飲まない会は、料理だけ（コース料金から1,000円引き）にもできます。</p></div></div>
-
-<div class="dan" id="dan3"><p class="dn">三</p><div><h3>予約する。伝えるのは七つ。</h3>
-<p>11名様以上の宴会、貸切、請求書払いは、お電話が確実です。次の七つを伝えていただければ、部屋とコースをこちらでご提案します。</p>
-<ol class="tell">{tell}</ol>
-<p class="note">お電話は{TEL}（16時〜24時、無休）。少人数は<a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a>が24時間使えます。</p>
-<p class="note">キャンセル料：{CANCEL}</p></div></div>
-
-<div class="dan" id="dan4"><p class="dn">四</p><div><h3>当日まで。決めておくと楽なこと。</h3>
-<ul class="ten">
-<li><b>時間</b>　飲み放題は2時間30分。金曜・土曜・祝前日は2時間制です。ラストオーダーは終了の30分前。＋500円で30分延長できます。</li>
-<li><b>花束・お祝い</b>　花束の手配とサプライズプレートは、ご予約のときに。渡す時間を決めておくと、当日は合図だけで済みます。</li>
-<li><b>場所の案内</b>　鹿児島市電「天文館通」電停から歩いて2分、フォリス観光ビル天文館の3階です。駐車場はないので、車の方には近くのコインパーキングをご案内ください。</li>
-<li><b>たばこ・お子様</b>　分煙です。全席が仕切りのある完全個室です。お子様連れも歓迎で、お子様用の椅子と食器があります。</li>
-<li><b>二次会</b>　金・土・祝前日の21時以降は、料理3品と2時間飲み放題の二次会プラン（2,500円・2名様から）があります。</li>
-</ul></div></div>
-
-<div class="dan" id="dan5"><p class="dn">五</p><div><h3>お会計。赤字を出さないために。</h3>
-<p>コースは飲み放題付きの決まった価格なので、総額は予約のときに分かります。追加が出るのは、延長と、コースにない単品を頼んだときだけです。</p>
-<ul class="ten">
-<li><b>当日払い</b>　{PAY}</li>
-<li><b>請求書払い</b>　会社のご利用ではご相談いただけます。ご予約のときにお知らせください。</li>
-<li><b>領収書</b>　宛名と、分けて出すかどうかを、お会計の前にお伝えください。</li>
-</ul></div></div>
-</div></section>
+<section class="sec" id="dandori"><div class="wrap"><h2>五つの段取り</h2>
+<div class="dans">{d1}{d2}{d3}{d4}{d5}</div></div></section>
 
 <section class="sec paper" id="kakunin"><div class="wrap"><h2>幹事さまの確認表</h2>
-<p class="intro">済んだものに印を付けながらお使いください。画面を保存しておくと、当日も見返せます。</p>
+<p class="intro">済んだものに印を付けながらお使いください。</p>
 <div class="chk">{check}</div></div></section>
 
-{reviews(REVIEWS_ENKAI)}
-
-<section class="sec" id="kanji-faq"><div class="wrap"><h2>幹事さまから、よくいただくご質問</h2>
+<section class="sec" id="kanji-faq"><div class="wrap"><h2>よくいただくご質問</h2>
 <div class="faq">{faq}</div>
 <p class="more btns"><a class="btn" href="{url("banquet")}">個室と宴会のご案内</a><a class="btn" href="{url("course")}">コースを見る</a></p></div></section>
 {reserve()}'''
@@ -715,7 +712,7 @@ def llms():
          f"- {SANDAI['price']:,}円　{SANDAI['name']}（全{SANDAI['count']}品）：{SANDAI['lead']}", "",
          "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in DIARY[:30]] + [
          f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)", "",
-         "## 幹事さまに店が引き受けること"] + [f"- {t}：{d}" for t, d in KANJI_HELP] + [f"- くわしくは：{SITE_URL}/kanji/", "", "## 宴会の人数と席の取り方"] + [f"- {n}：{d}" for n, _, _, d in FLOOR_PLANS] + [f"- 見取り図：{SITE_URL}/banquet/#layout", "", "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
+         "## 幹事さまに店が引き受けること"] + [f"- {t}：{d}" for _, t, _, d in KANJI_HELP] + [f"- くわしくは：{SITE_URL}/kanji/", "", "## 宴会の人数と席の取り方"] + [f"- {n}：{d}" for n, _, _, d in FLOOR_PLANS] + [f"- 見取り図：{SITE_URL}/banquet/#layout", "", "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
     return "\n".join(L)
 
 

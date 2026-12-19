@@ -449,31 +449,48 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .ft-media a span{display:inline;opacity:1;letter-spacing:.04em}.ft-media a{text-decoration:none;margin:6px 16px 6px 0;vertical-align:middle}
 
 /* 幹事さまへ */
-.dan{display:grid;grid-template-columns:44px 1fr;gap:0 14px;margin-top:64px;padding-top:28px;border-top:1px solid var(--sumi)}
-.dan>div{min-width:0}
-.dan .dn{font-family:var(--f-min);font-size:30px;line-height:1.2;color:var(--ki-d,#a47c10)}
-.dan h3{font-family:var(--f-min);font-weight:400;font-size:22px;line-height:1.6;letter-spacing:.06em}
-.dan p{margin-top:14px;font-size:15px}
-.dan .tbl{margin-top:22px}
-.hyo{width:100%;border-collapse:collapse;font-size:14px}
+.kic{width:44px;height:44px;color:#a47c10;display:block}
+.omakase{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.omakase li{background:var(--kami);padding:24px 16px 22px}
+.omakase h3{font-family:var(--f-min);font-weight:400;font-size:17px;letter-spacing:.06em;margin-top:12px;line-height:1.5}
+.omakase p{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--cha)}
+.dans{margin-top:36px;display:grid;gap:18px}
+.dan{position:relative;background:#fff;border:1px solid var(--line);padding:26px 20px 8px}
+.dan .dn{font-family:var(--f-min);font-size:46px;line-height:1;color:#a47c10}
+.dan .kic{position:absolute;right:20px;top:24px;width:52px;height:52px}
+.dan h3{font-family:var(--f-min);font-weight:400;font-size:25px;letter-spacing:.1em;margin-top:10px}
+.pt{list-style:none;margin:16px 0 0;padding:0}
+.pt li{padding:12px 0 12px 20px;border-top:1px solid var(--line);position:relative}
+.pt li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--ki)}
+.pt b{display:block;font-weight:500;font-size:15.5px;line-height:1.6}
+.pt span{display:block;font-size:13px;color:var(--cha);line-height:1.7}
+.kuwa{border-top:1px solid var(--line)}
+.kuwa summary{cursor:pointer;list-style:none;padding:14px 26px 14px 0;font-size:13px;letter-spacing:.06em;color:var(--cha);position:relative}
+.kuwa summary::-webkit-details-marker{display:none}
+.kuwa summary::after{content:"＋";position:absolute;right:2px;top:13px}
+.kuwa[open] summary::after{content:"－"}
+.kuwa>div{padding:0 0 18px}
+.kuwa .tbl{margin-top:6px}
+.hyo{width:100%;border-collapse:collapse;font-size:13.5px}
 .tbl table.hyo{min-width:0}
-.hyo th,.hyo td{padding:13px 8px 13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.8}
-.hyo thead th{font-weight:400;font-size:12.5px;color:var(--cha);border-bottom:1px solid var(--sumi)}
-.hyo tbody th{font-family:var(--f-min);font-weight:400;font-size:15.5px;white-space:nowrap;padding-right:16px}
+.hyo th,.hyo td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.75}
+.hyo tbody th{font-family:var(--f-min);font-weight:400;font-size:15px;white-space:nowrap;padding-right:14px}
+.hyo.seki tbody th{white-space:normal;width:6.5em;font-size:14.5px}
 .hyo td b{font-weight:500}
-.tell{margin:18px 0 0;padding-left:1.4em;font-size:15px;line-height:2.1}
-.ten{list-style:none;margin:18px 0 0;padding:0}
-.ten li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.9}
+.tell{margin:8px 0 0;padding-left:1.4em;font-size:14px;line-height:2;list-style:decimal}
+.ten{list-style:none;margin:6px 0 0;padding:0}
+.ten li{padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.85}
 .ten b{font-weight:500;margin-right:.4em}
-.chk{margin-top:36px;display:grid;gap:34px}
-.chk h3{font-family:var(--f-min);font-weight:400;font-size:19px;letter-spacing:.08em;border-bottom:1px solid var(--sumi);padding-bottom:8px}
-.chk ul{list-style:none;margin:6px 0 0;padding:0}
-.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7;cursor:pointer}
+.chk{margin-top:28px;border-top:1px solid var(--sumi)}
+.chk details{border-bottom:1px solid var(--line)}
+.chk summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-family:var(--f-min);font-size:18px;letter-spacing:.08em;position:relative}
+.chk summary::-webkit-details-marker{display:none}
+.chk summary::after{content:"＋";position:absolute;right:4px;top:18px;font-size:14px}
+.chk details[open] summary::after{content:"－"}
+.chk ul{list-style:none;margin:0;padding:0 0 14px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:14.5px;line-height:1.7;cursor:pointer}
 .chk input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--sumi)}
 .chk input:checked+span{opacity:.5;text-decoration:line-through}
-@media(min-width:900px){.dan{grid-template-columns:80px 1fr}.dan .dn{font-size:44px}.dan h3{font-size:26px}.chk{grid-template-columns:1fr 1fr;gap:48px 64px}}
-@media print{.hd,.bar,.rsv,.ft,.koe,#koe,.anchors{display:none!important}}
-
-.tell{list-style:decimal}
-.hyo.seki tbody th{white-space:normal;width:6.5em;font-size:15px}
-.ph .anchors a{white-space:nowrap}
+@media(min-width:900px){.omakase{grid-template-columns:repeat(3,1fr)}.omakase li{padding:34px 28px 30px}.omakase h3{font-size:20px}.omakase p{font-size:13.5px}
+.dans{grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}.dan{padding:32px 28px 10px}}
+@media print{.hd,.bar,.rsv,.ft,.anchors{display:none!important}}
