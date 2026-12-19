@@ -447,3 +447,33 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .ft-media a{display:inline-block;white-space:nowrap}
 .ft-media a{display:inline-flex !important;align-items:center;gap:8px}.ft-media img{width:28px;height:28px;border-radius:6px;flex:none}
 .ft-media a span{display:inline;opacity:1;letter-spacing:.04em}.ft-media a{text-decoration:none;margin:6px 16px 6px 0;vertical-align:middle}
+
+/* 幹事さまへ */
+.dan{display:grid;grid-template-columns:44px 1fr;gap:0 14px;margin-top:64px;padding-top:28px;border-top:1px solid var(--sumi)}
+.dan>div{min-width:0}
+.dan .dn{font-family:var(--f-min);font-size:30px;line-height:1.2;color:var(--ki-d,#a47c10)}
+.dan h3{font-family:var(--f-min);font-weight:400;font-size:22px;line-height:1.6;letter-spacing:.06em}
+.dan p{margin-top:14px;font-size:15px}
+.dan .tbl{margin-top:22px}
+.hyo{width:100%;border-collapse:collapse;font-size:14px}
+.tbl table.hyo{min-width:0}
+.hyo th,.hyo td{padding:13px 8px 13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.8}
+.hyo thead th{font-weight:400;font-size:12.5px;color:var(--cha);border-bottom:1px solid var(--sumi)}
+.hyo tbody th{font-family:var(--f-min);font-weight:400;font-size:15.5px;white-space:nowrap;padding-right:16px}
+.hyo td b{font-weight:500}
+.tell{margin:18px 0 0;padding-left:1.4em;font-size:15px;line-height:2.1}
+.ten{list-style:none;margin:18px 0 0;padding:0}
+.ten li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.9}
+.ten b{font-weight:500;margin-right:.4em}
+.chk{margin-top:36px;display:grid;gap:34px}
+.chk h3{font-family:var(--f-min);font-weight:400;font-size:19px;letter-spacing:.08em;border-bottom:1px solid var(--sumi);padding-bottom:8px}
+.chk ul{list-style:none;margin:6px 0 0;padding:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--sumi)}
+.chk input:checked+span{opacity:.5;text-decoration:line-through}
+@media(min-width:900px){.dan{grid-template-columns:80px 1fr}.dan .dn{font-size:44px}.dan h3{font-size:26px}.chk{grid-template-columns:1fr 1fr;gap:48px 64px}}
+@media print{.hd,.bar,.rsv,.ft,.koe,#koe,.anchors{display:none!important}}
+
+.tell{list-style:decimal}
+.hyo.seki tbody th{white-space:normal;width:6.5em;font-size:15px}
+.ph .anchors a{white-space:nowrap}
