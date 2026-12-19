@@ -439,6 +439,7 @@ def kanji():
     tell = "".join(f"<li>{x}</li>" for x in KANJI_TELL)
     check = "".join(f'<details{" open" if i == 0 else ""}><summary>{t}</summary><ul>' + "".join(f'<li><label><input type="checkbox"><span>{x}</span></label></li>' for x in xs) + "</ul></details>" for i, (t, xs) in enumerate(KANJI_CHECK))
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in KANJI_FAQ)
+    jis = "".join(f'<li><p class="n"><b>{n}</b><small>{u}</small></p><p class="t">{t}</p></li>' for n, u, t in KANJI_JISSEKI)
 
     def dan(no, ic, h, pts, more_t, more):
         li = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in pts)
@@ -464,6 +465,9 @@ def kanji():
 <h1>幹事さま、あとは店にお任せください。</h1>
 <p>天文館で宴会の幹事を任されたら。五つの段取りを、南薩農場が一緒に進めます。</p>
 </div></section>
+
+<section class="sec jis" id="jisseki"><div class="wrap"><h2>宴会の実績</h2>
+<ul class="jisseki">{jis}</ul></div></section>
 
 <section class="sec paper" id="makaseru"><div class="wrap"><h2>店に任せられること</h2>
 <ul class="omakase">{help_}</ul>
@@ -712,7 +716,7 @@ def llms():
          f"- {SANDAI['price']:,}円　{SANDAI['name']}（全{SANDAI['count']}品）：{SANDAI['lead']}", "",
          "## ページ"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" for p, t in NAV] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in POSTS] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['lead']}" for p in DIARY[:30]] + [
          f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)", "",
-         "## 幹事さまに店が引き受けること"] + [f"- {t}：{d}" for _, t, _, d in KANJI_HELP] + [f"- くわしくは：{SITE_URL}/kanji/", "", "## 宴会の人数と席の取り方"] + [f"- {n}：{d}" for n, _, _, d in FLOOR_PLANS] + [f"- 見取り図：{SITE_URL}/banquet/#layout", "", "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
+         "## 宴会の実績"] + [f"- {n}{u}：{t}" for n, u, t in KANJI_JISSEKI] + ["", "## 幹事さまに店が引き受けること"] + [f"- {t}：{d}" for _, t, _, d in KANJI_HELP] + [f"- くわしくは：{SITE_URL}/kanji/", "", "## 宴会の人数と席の取り方"] + [f"- {n}：{d}" for n, _, _, d in FLOOR_PLANS] + [f"- 見取り図：{SITE_URL}/banquet/#layout", "", "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
     return "\n".join(L)
 
 
