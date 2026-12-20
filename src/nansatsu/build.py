@@ -427,6 +427,20 @@ KICON = {
 }
 
 
+KILL = {   # 段取りごとの挿し絵（線は墨、色は黄）
+ "hito": '<rect x="18" y="16" width="124" height="88" rx="2"/><path d="M44 16v88M116 16v88" stroke-dasharray="4 4" stroke="#b9b09d"/><rect x="52" y="50" width="56" height="20" rx="2" fill="#d5a51a" stroke="none"/>'
+         + "".join(f'<circle cx="{x}" cy="{y}" r="6.5"/>' for x in (62, 80, 98) for y in (36, 84)) + '<circle cx="31" cy="60" r="5" stroke="#b9b09d"/><circle cx="129" cy="60" r="5" stroke="#b9b09d"/>',
+ "yen": '<path d="M30 60h64v12a18 18 0 01-18 18H48a18 18 0 01-18-18z" fill="#fff"/><path d="M24 60h76M50 46c-5-7 5-9 0-16M66 46c-5-7 5-9 0-16M82 46c-5-7 5-9 0-16"/><circle cx="124" cy="48" r="20" fill="#d5a51a" stroke="none"/><path d="M116 38l8 11 8-11M124 49v13M116 52h16M116 57h16" stroke="#1c1a17"/><path d="M104 96h40" stroke="#b9b09d"/>',
+ "tel": '<rect x="26" y="18" width="42" height="84" rx="7" fill="#fff"/><path d="M42 92h10"/><rect x="82" y="20" width="62" height="38" rx="9" fill="#d5a51a" stroke="none"/><path d="M92 58l-8 12 20-12" fill="#d5a51a" stroke="none"/><circle cx="101" cy="39" r="2.6" fill="#1c1a17" stroke="none"/><circle cx="113" cy="39" r="2.6" fill="#1c1a17" stroke="none"/><circle cx="125" cy="39" r="2.6" fill="#1c1a17" stroke="none"/><circle cx="112" cy="76" r="5"/><circle cx="124" cy="76" r="5"/><circle cx="118" cy="70" r="5"/><path d="M112 81l5 9M124 81l-5 9M112 90h12l-4 14h-4z"/>',
+ "cal": '<rect x="22" y="26" width="70" height="66" rx="3" fill="#fff"/><path d="M22 44h70" /><rect x="22" y="26" width="70" height="18" rx="3" fill="#d5a51a" stroke="none"/><path d="M38 20v12M76 20v12M40 68l10 10 20-20"/><path d="M124 100c-14-18-20-27-20-37a20 20 0 0140 0c0 10-6 19-20 37z" fill="#fff"/><circle cx="124" cy="62" r="7" fill="#d5a51a" stroke="none"/>',
+ "saifu": '<path d="M30 16h54v88l-9-7-9 7-9-7-9 7-9-7-9 7z" fill="#fff"/><path d="M42 34h30M42 46h30M42 58h18M42 76h30"/><rect x="96" y="46" width="48" height="32" rx="5" fill="#d5a51a" stroke="none"/><path d="M96 56h48" stroke="#1c1a17" stroke-width="5"/><path d="M104 68h12" stroke="#1c1a17"/>',
+}
+
+
+def kill(k):
+    return f'<svg class="kil" viewBox="0 0 160 120" aria-hidden="true" fill="none" stroke="#1c1a17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{KILL[k]}</svg>'
+
+
 def kicon(k):
     return f'<svg class="kic" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{KICON[k]}</svg>'
 
@@ -443,7 +457,7 @@ def kanji():
 
     def dan(no, ic, h, pts, more_t, more):
         li = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in pts)
-        return f'<section class="dan"><p class="dn">{no}</p>{kicon(ic)}<h3>{h}</h3><ul class="pt">{li}</ul><details class="kuwa"><summary>{more_t}</summary><div>{more}</div></details></section>'
+        return f'<section class="dan"><h3><b>{no}</b>{h}</h3><div class="dbody"><ul class="pt">{li}</ul>{kill(ic)}</div><details class="kuwa"><summary>{more_t}</summary><div>{more}</div></details></section>'
 
     d1 = dan("1", "hito", "人数を決める", [("だいたいで大丈夫", "部屋は店が作ります。"), ("15名様から230名様まで", "仕切りを外して、ひとつの部屋に。")], "人数ごとの席の取り方",
              f'<div class="tbl"><table class="hyo seki"><tbody>{seki}</tbody></table></div><p class="note">2名・4名・6名・10名・20名様の個室もあります。<a href="{url("banquet", "layout")}">店内の見取り図を見る</a></p>')

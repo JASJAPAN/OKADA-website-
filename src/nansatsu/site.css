@@ -503,3 +503,19 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .jisseki .n small{font-size:15px;margin-left:4px;color:var(--kinari)}
 .jisseki .t{margin-top:10px;font-size:12.5px;line-height:1.75;color:#d8d0bf}
 @media(min-width:900px){.jisseki{grid-template-columns:repeat(4,1fr);gap:40px}.jisseki .n b{font-size:64px}.jisseki .t{font-size:13.5px}}
+
+/* 幹事さまへ：段取りを帯の見出しと挿し絵で（2026-12-20） */
+.dans{display:block;margin-top:36px;max-width:860px}
+.dan{position:relative;background:#fbf8f1;border:1px solid var(--line);padding:0;margin-top:34px}
+.dan:first-child{margin-top:0}
+.dan+.dan::before{content:"";position:absolute;left:50%;top:-35px;width:1px;height:34px;background:var(--sumi);opacity:.35}
+.dan h3{margin:0;background:var(--sumi);color:var(--kinari);font-family:var(--f-min);font-weight:400;font-size:21px;letter-spacing:.12em;padding:13px 18px;display:flex;align-items:center;gap:14px}
+.dan h3 b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ki);color:var(--sumi);font-weight:400;font-size:20px;letter-spacing:0;display:grid;place-items:center;line-height:1}
+.dbody{padding:18px 18px 4px;display:grid;gap:6px}
+.kil{width:150px;height:auto;margin:0 auto;display:block;order:-1}
+.dan .pt{margin:0}
+.dan .pt li:first-child{border-top:0}
+.dan .pt b{font-size:16px}
+.dan .pt span{font-size:13.5px}
+.dan .kuwa{margin:0 18px}
+@media(min-width:760px){.dbody{grid-template-columns:1fr 220px;align-items:center;gap:28px;padding:26px 30px 10px}.kil{width:200px;order:0}.dan h3{font-size:24px;padding:16px 30px}.dan .kuwa{margin:0 30px}.dan .pt b{font-size:17px}.dan .pt span{font-size:14.5px}}
