@@ -97,8 +97,8 @@ NET_URL = "https://www.hotpepper.jp/strJ003985349/yoyaku/"
 
 def reserve():
     return f'''<section class="rsv" id="reserve"><div class="wrap">
-<div><h2>人数とご予算を、お電話でお聞かせください。</h2>
-<p>個室とコースを、こちらでご提案します。11名様以上の宴会、貸切、請求書払いのご相談もこの番号へどうぞ。</p></div>
+<div><h2>ご予約は、ネットでもお電話でも。</h2>
+<p>人数とご予算を教えていただければ、個室とコースをこちらでご提案します。宴会、貸切、請求書払いのご相談もどうぞ。</p></div>
 <div class="rsv-box"><a class="rsv-tel" href="tel:{TEL_INTL}">{TEL}</a>
 <p>受付 16:00〜24:00（毎日）</p>
 <p class="rsv-net"><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a><span>24時間受付。ホットペッパーグルメの予約ページが開きます。</span></p>
@@ -385,7 +385,7 @@ def banquet():
     sc = scene_cards()
     sogaku = "".join(f'<tr><th scope="row">{n}名様</th>' + "".join(f'<td class="num">{yen(n * p)}円</td>' for p in (4000, 5000, 6000)) + "</tr>" for n in (15, 30, 50, 70, 100))
     plans = "".join(f'<li>{floor_svg(on, box, n)}<h3>{n}</h3><p>{d}</p></li>' for n, on, box, d in FLOOR_PLANS)
-    flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算をお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
+    flow = "".join(f"<li>{x}</li>" for x in ("日にち、人数、ご予算を、ネット予約かお電話でお知らせください。", "人数に合う個室と、ご予算に合うコースをご提案します。鍋の有無、選べる釜飯もこのとき決めます。", "人数の変更は、分かった時点でご連絡ください。", "当日は3階へ。お席でスタッフがコースの流れをご説明します。"))
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
 <h1>2名様から230名様まで、全席完全個室。</h1>
@@ -465,9 +465,9 @@ def kanji():
              f'<div class="tbl"><table class="sogaku"><thead><tr><th scope="col">人数</th><th scope="col">4,000円</th><th scope="col">5,000円</th><th scope="col">6,000円</th></tr></thead><tbody>{sogaku}</tbody></table></div>'
              f'<p class="note">税込、飲み放題付き。12月26日から1月3日は、お一人様500円を加算します。全員がお酒を飲まない会は、料理だけ（1,000円引き）にもできます。</p>'
              f'<div class="tbl"><table class="hyo"><tbody>{cs}</tbody></table></div><p class="note">どの価格にも「鍋なし」と「鍋あり」があります。<a href="{url("course")}">献立を見る</a></p>')
-    d3 = dan("3", "tel", "予約する", [("11名様からは、お電話で", "部屋とコースを店がご提案します。"), ("花束とお祝いも、このときに", "予算と色を伝えるだけ。")], "電話で伝える七つと、キャンセル料",
-             f'<ol class="tell">{tell}</ol><p class="note">お電話は{TEL}（16時〜24時、無休）。少人数は<a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a>が24時間使えます。</p><p class="note">キャンセル料：{CANCEL}</p>')
-    d4 = dan("4", "cal", "当日まで", [("人数が変わったら、すぐお電話を", "席と料理を合わせ直します。"), ("場所は、天文館通電停から2分", "フォリス観光ビル天文館の3階です。")], "時間・たばこ・お子様・二次会",
+    d3 = dan("3", "tel", "予約する", [("ネットでも、お電話でも", "ネット予約は24時間。部屋とコースは店がご提案します。"), ("花束とお祝いも、このときに", "予算と色を伝えるだけ。")], "予約で伝える七つと、キャンセル料",
+             f'<ol class="tell">{tell}</ol><p class="note"><a href="{NET_URL}" target="_blank" rel="noopener">ネット予約</a>は24時間使えます。伝えたいことは、ご要望の欄にお書きください。お電話は{TEL}（16時〜24時、無休）。</p><p class="note">キャンセル料：{CANCEL}</p>')
+    d4 = dan("4", "cal", "当日まで", [("人数が変わったら、早めにご連絡を", "席と料理を合わせ直します。"), ("場所は、天文館通電停から2分", "フォリス観光ビル天文館の3階です。")], "時間・たばこ・お子様・二次会",
              '<ul class="ten"><li><b>時間</b>　飲み放題は2時間30分。金・土・祝前日は2時間制。＋500円で30分延長できます。</li>'
              '<li><b>駐車場</b>　ありません。近くのコインパーキングをご案内ください。</li>'
              '<li><b>たばこ・お子様</b>　分煙で、全席が完全個室です。お子様用の椅子と食器があります。</li>'
@@ -485,7 +485,7 @@ def kanji():
 
 <section class="sec paper" id="makaseru"><div class="wrap"><h2>店に任せられること</h2>
 <ul class="omakase">{help_}</ul>
-<p class="more btns"><a class="btn fill" href="tel:{TEL_INTL}">電話で相談する</a><a class="btn" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a></p></div></section>
+<p class="more btns"><a class="btn fill" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する</a><a class="btn" href="tel:{TEL_INTL}">電話で相談する</a></p></div></section>
 
 <section class="sec" id="dandori"><div class="wrap"><h2>五つの段取り</h2>
 <div class="dans">{d1}{d2}{d3}{d4}{d5}</div></div></section>
@@ -623,7 +623,7 @@ def restaurant(lang="ja"):
             "containedInPlace": {"@type": "Place", "name": "フォリス観光ビル天文館"},
             "knowsLanguage": ["ja", "en"],
             "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": "tel:" + TEL_INTL, "actionPlatform": "https://schema.org/MobileWebPlatform"},
-                                "result": {"@type": "FoodEstablishmentReservation", "name": "お電話でのご予約（16:00〜24:00）"}},
+                                "result": {"@type": "FoodEstablishmentReservation", "name": "ネット予約（24時間）・お電話（16:00〜24:00）"}},
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
                                ("完全個室", "掘りごたつ", "貸切（最大230名）", "飲み放題", "英語併記メニュー", "お子様用の椅子・食器", "請求書払いの相談", "サプライズプレート")]}
 
@@ -722,7 +722,7 @@ TODAY = datetime.date.today().isoformat()
 def llms():
     """AI向けの案内（llms.txt）。店の事実を、短い文と一覧でまとめる。"""
     L = [f"# {FULL}", "", f"> {DESC['top']}", "",
-         "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」「南薩農場」）", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約は電話で。受付16:00〜24:00）",
+         "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」「南薩農場」）", f"- 住所：〒{ZIP} {ADDR}（鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}（ご予約はネットでもお電話でも。電話の受付は16:00〜24:00）",
          "- 営業時間：16:00〜24:00（料理ラストオーダー23:00、ドリンク23:30）、定休日なし", "- 席：全230席、全席が掘りごたつの完全個室。2名・4名・6名・10名用があり、仕切りを外して最大230名まで",
          "- 料理：鹿児島の郷土料理（黒豚しゃぶしゃぶ、薩摩地鶏の刺身、きびなご、枕崎のかつおのたたき、さつま揚げ、釜飯）と焼酎", "",
          "## 使い方ごとの案内"] + [f"- {n}（{k}）：{d}" for n, k, d, *_ in SCENES] + ["",
