@@ -15,7 +15,7 @@ SITE_URL = "https://izumi-seinikuten.onrender.com"  # 仮。独自ドメイン�
 STORE_ID = "izumi"
 TEL = "099-295-0145"
 TEL_INTL = "+81-99-295-0145"
-SISTER_URL = "https://kirishima-bokujo.onrender.com"
+SISTER_URL = "https://kirishima-bokujo.jp"
 MAP_URL = ("https://www.google.com/maps/search/?api=1&query="
            "%E3%81%84%E3%81%9A%E3%81%BF%E7%B2%BE%E8%82%89%E5%BA%97+%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97"
            "+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA3-5")
