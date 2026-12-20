@@ -3,14 +3,32 @@
   python3 build.py           → ../../dist/izumi/    本番用（ルートからのURL、hreflang、構造化データ、サイトマップ）
   python3 build.py preview   → ../../preview/izumi/ 確認用（相対パス。どこに置いても開ける）
 """
-import html, json, os, shutil, sys
+import datetime, html, json, os, re, shutil, sys
 from content import *
+from blog import POSTS as _POSTS
+from diary import DIARY as _DIARY
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MODE = "preview" if len(sys.argv) > 1 and sys.argv[1] == "preview" else "site"
 OUT = os.path.join(ROOT, "..", "..", "preview" if MODE == "preview" else "dist", STORE_ID)
-PAGES = ["top", "course", "rooms", "kagoshima", "access", "guide"]
-PATH = {"top": "", "course": "course/", "rooms": "rooms/", "kagoshima": "kagoshima/", "access": "access/", "guide": "guide/"}
+PAGES = ["top", "course", "rooms", "kagoshima", "access", "guide", "blog"]
+PATH = {"top": "", "course": "course/", "rooms": "rooms/", "kagoshima": "kagoshima/", "access": "access/", "guide": "guide/", "blog": "blog/"}
+# 読みもの：公開日が今日（日本時間）より先のものは出さない。日記は日本語だけ
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+DIARY = [dict(d, lang="ja") for d in _DIARY if d["date"] <= TODAY]
+POSTS = [p for p in _POSTS if p["date"] <= TODAY]
+ALL = POSTS + DIARY
+for p in ALL:
+    PATH[f'{p["lang"]}:{p["slug"]}'] = f'blog/{p["slug"]}/'
+
+
+def posts_of(lang):
+    return [p for p in POSTS if p["lang"] == lang]
+
+
+def twin(p, lang):
+    """同じ slug の、別の言語の記事（外国語ガイドどうし）。"""
+    return next((q for q in POSTS if q["lang"] == lang and q["slug"] == p["slug"]), None)
 NAV = ["course", "rooms", "kagoshima", "access", "guide"]
 IMGS = ["tsubo", "room", "room2", "counter", "plates", "horumon", "spread", "drinks"]
 CI = {c["id"]: n for n, c in enumerate(COURSES)}
@@ -21,8 +39,8 @@ def e(s):
 
 
 class R:
-    def __init__(self, lang, page):
-        self.lang, self.page = lang, page
+    def __init__(self, lang, page, post=None):
+        self.lang, self.page, self.post = lang, page, post
         self.i = LANGS.index(lang)
 
     def t(self, k):
@@ -34,7 +52,11 @@ class R:
     # ---- URL
     def rel(self, lang=None, page=None):
         lang = lang or self.lang
-        page = self.page if page is None else page
+        if page is None:
+            page = self.page
+            if self.post and lang != self.lang:  # 言語切替：同じ記事がなければ、その言語の一覧へ
+                q = twin(self.post, lang)
+                page = f'{lang}:{q["slug"]}' if q else "blog"
         return ("" if lang == "ja" else lang + "/") + PATH[page]
 
     def url(self, lang=None, page=None, anchor=""):
@@ -90,7 +112,7 @@ class R:
 
     def footer(self):
         t = self.t
-        links = "".join(f'<a href="{self.url(page=p)}">{t("nav_" + p)}</a>' for p in ["top"] + NAV)
+        links = "".join(f'<a href="{self.url(page=p)}">{t("nav_" + p)}</a>' for p in ["top"] + NAV + ["blog"])
         return f'''<footer class="ft"><div class="wrap">
 <p class="name">{e(self.x(STORE["name"]))}</p>
 <p>{e(self.x(STORE["addr"]))}<br><span class="num">{TEL}</span>（{TEL_INTL}）</p>
@@ -220,6 +242,7 @@ class R:
 <div><h2>{t("s_access_short")}</h2><p class="sub2">{t("ac_lead")}</p><p>{self.chev(self.url(page="access"), t("more_access"))}</p></div>
 <div>{self.info(short=True)}</div>
 </div></section>
+{self.blog_block()}
 {self.faq_block(more=True)}
 {self.reserve()}'''
 
@@ -318,6 +341,101 @@ class R:
 {self.faq_block()}
 {self.reserve()}'''
 
+    # ---- 読みもの（いずみだより）
+    def jdate(self, d):
+        y, m, dd = (int(x) for x in d.split("-"))
+        if self.lang == "en":
+            return datetime.date(y, m, dd).strftime("%B ") + f"{dd}, {y}"
+        if self.lang == "ko":
+            return f"{y}년 {m}월 {dd}일"
+        return f"{y}年{m}月{dd}日"
+
+    def inline(self, text):
+        def link(m):
+            path = m.group(2).strip("/")
+            if path.startswith("blog/"):
+                key = f'{self.lang}:{path.split("/")[1]}'
+            else:
+                key = next(k for k, v in PATH.items() if v.strip("/") == path)
+            return f'<a href="{self.url(page=key)}">{m.group(1)}</a>'
+        return re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", link, e(text))
+
+    def plist(self, items):
+        if not items:
+            return ""
+        li = ""
+        for p in items:
+            href = self.url(page=f'{p["lang"]}:{p["slug"]}')
+            li += (f'<li><a href="{href}"><figure>{self.img(p["img"], 480, 480)}</figure>'
+                   f'<div><time datetime="{p["date"]}">{self.jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></div></a></li>')
+        return f'<ul class="posts">{li}</ul>'
+
+    def hlist(self, items):
+        li = ""
+        for p in items:
+            href = self.url(page=f'ja:{p["slug"]}')
+            li += f'<li><a href="{href}"><time datetime="{p["date"]}">{self.jdate(p["date"])}</time><h3>{e(p["title"])}</h3><p>{e(p["lead"])}</p></a></li>'
+        return f'<ul class="hibi">{li}</ul>'
+
+    def blog_block(self):
+        """トップの FAQ の上。日本語は日記があれば日記の最新3本、なければ記事の新しい3本。"""
+        t = self.t
+        if self.lang == "ja" and DIARY:
+            inner = self.hlist(DIARY[:3])
+        else:
+            items = posts_of(self.lang)[:3]
+            if not items:
+                return ""
+            inner = self.plist(items)
+        return (f'<section class="sec white" id="journal"><div class="wrap">\n<h2 class="big">{t("blog_new")}</h2>{inner}\n'
+                f'<p class="center">{self.chev(self.url(page="blog"), t("blog_more"))}</p>\n</div></section>')
+
+    def blog(self):
+        t = self.t
+        hibi = ""
+        if self.lang == "ja" and DIARY:
+            hibi = (f'<section class="sec gray" id="hibi"><div class="wrap">\n<h2>{t("hibi_h")}</h2>'
+                    f'<p class="sub2">{t("hibi_lead")}</p>{self.hlist(DIARY)}\n</div></section>')
+        return (f'{self.phead(t("blog_h1"), t("blog_lead"))}\n'
+                f'<section class="sec white"><div class="wrap">{self.plist(posts_of(self.lang))}</div></section>\n'
+                f'{hibi}\n{self.reserve()}')
+
+    def article(self):
+        t, p = self.t, self.post
+        out = []
+        for b in p["body"]:
+            k = b[0]
+            if k == "h2": out.append(f"<h2>{e(b[1])}</h2>")
+            elif k == "p": out.append(f"<p>{self.inline(b[1])}</p>")
+            elif k == "ul": out.append("<ul>" + "".join(f"<li>{self.inline(x)}</li>" for x in b[1]) + "</ul>")
+            elif k == "dl": out.append('<dl class="pdl">' + "".join(f'<div><dt>{e(n)}<span class="num">{e(v)}</span></dt><dd>{self.inline(d)}</dd></div>' for n, v, d in b[1]) + "</dl>")
+            elif k == "img": out.append(f'<figure class="pfig">{self.img(b[1], 480, 480)}<figcaption>{e(b[2])}</figcaption></figure>')
+        hibi = "src" in p
+        pts = ""
+        if not hibi:
+            pts = f'<aside class="points"><p class="ph">{t("points_h")}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in p["points"]) + "</ul></aside>"
+        if hibi:
+            others = self.hlist([q for q in DIARY if q is not p][:3])
+        else:
+            others = self.plist([q for q in posts_of(self.lang) if q is not p][:2])
+        all_link = f'<p class="center">{self.chev(self.url(page="blog"), t("blog_all"))}</p>'
+        if "<li>" in others:
+            more = f'<section class="sec gray"><div class="wrap"><h2>{t("hibi_other" if hibi else "blog_other")}</h2>{others}\n{all_link}</div></section>'
+        else:
+            more = f'<section class="sec gray"><div class="wrap">{all_link}</div></section>'
+        name = e(self.x(STORE["name"]))
+        return (f'<section class="phead post-h"><div class="wrap narrow">\n'
+                f'<p class="crumb"><a href="{self.url(page="top")}">{e(self.x(STORE["short"]))}</a><span>／</span><a href="{self.url(page="blog")}">{t("nav_blog")}</a></p>\n'
+                f'<h1>{e(p["title"])}</h1>\n'
+                f'<p class="meta"><time datetime="{p["date"]}">{t("posted")} {self.jdate(p["date"])}</time>　{name}</p>\n'
+                f'</div></section>\n'
+                f'<article class="sec white post"><div class="wrap narrow">\n'
+                f'<figure class="phero">{self.img(p["img"], 480, 480, eager=True)}</figure>\n'
+                f'<p class="plead">{e(p["lead"])}</p>\n{pts}\n'
+                f'<div class="pbody">{"".join(out)}</div>\n'
+                f'<p class="psign">{name}<br>{e(self.x(STORE["addr"]))}<br><a class="num" href="tel:{TEL_INTL}">{TEL}</a>（{TEL_INTL}）<br>{t("a_h1")}／{t("a_h2")}</p>\n'
+                f'</div></article>\n{more}\n{self.reserve()}')
+
     # ---- 構造化データ
     def ld(self):
         out = [{
@@ -348,18 +466,51 @@ class R:
                    "offers": {"@type": "Offer", "price": c["price"], "priceCurrency": "JPY"}} for c in COURSES]
             out.append({"@context": "https://schema.org", "@type": "Menu", "name": self.t("c_h1"), "inLanguage": HTML_LANG[self.lang],
                         "url": self.abs(page="course"), "hasMenuSection": {"@type": "MenuSection", "name": self.t("c_h1"), "hasMenuItem": mi}})
-        if self.page != "top":
+        if self.page == "top":
+            out.append({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/",
+                        "name": STORE["name"][0], "inLanguage": [HTML_LANG[l] for l in LANGS], "publisher": {"@id": SITE_URL + "/#restaurant"}})
+        crumbs = [(self.x(STORE["name"]), self.abs(page="top"))]
+        if self.post:
+            p = self.post
+            crumbs += [(self.t("nav_blog"), self.abs(page="blog")), (p["title"], self.abs())]
+            out.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+                        "inLanguage": HTML_LANG[self.lang], "datePublished": p["date"], "dateModified": p.get("modified", p["date"]),
+                        "image": SITE_URL + f'/assets/img/{p["img"]}.jpg', "url": self.abs(),
+                        "mainEntityOfPage": {"@type": "WebPage", "@id": self.abs()},
+                        "isPartOf": {"@type": "Blog", "@id": self.abs(page="blog") + "#blog", "name": self.t("nav_blog")},
+                        "author": {"@id": SITE_URL + "/#restaurant"}, "publisher": {"@id": SITE_URL + "/#restaurant"},
+                        "about": {"@id": SITE_URL + "/#restaurant"}})
+        elif self.page == "blog":
+            crumbs += [(self.t("nav_blog"), self.abs())]
+            mine = posts_of(self.lang) + (DIARY if self.lang == "ja" else [])
+            out.append({"@context": "https://schema.org", "@type": "Blog", "@id": self.abs() + "#blog", "name": self.t("nav_blog"),
+                        "url": self.abs(), "inLanguage": HTML_LANG[self.lang], "publisher": {"@id": SITE_URL + "/#restaurant"},
+                        "blogPost": [{"@type": "BlogPosting", "headline": q["title"], "datePublished": q["date"],
+                                      "url": SITE_URL + "/" + self.rel(page=f'{q["lang"]}:{q["slug"]}')} for q in mine]})
+        elif self.page != "top":
+            crumbs += [(self.t("nav_" + self.page), self.abs())]
+        if len(crumbs) > 1:
             out.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": self.x(STORE["name"]), "item": self.abs(page="top")},
-                {"@type": "ListItem", "position": 2, "name": self.t("nav_" + self.page), "item": self.abs()}]})
+                {"@type": "ListItem", "position": n + 1, "name": nm, "item": u} for n, (nm, u) in enumerate(crumbs)]})
         return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in out)
 
     def render(self):
         t = self.t
-        title, desc = t("t_" + self.page), t("d_" + self.page)
-        alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.abs(lang=l)}">' for l in LANGS)
-        alts += f'<link rel="alternate" hreflang="x-default" href="{self.abs(lang="en")}">'
-        body = getattr(self, self.page)()
+        if self.post:
+            p = self.post
+            title, desc = f'{p["title"]}｜{self.x(STORE["name"])}', p["desc"]
+            sib = [(l, q) for l in LANGS for q in [p if l == self.lang else twin(p, l)] if q]
+            alts = ""
+            if len(sib) > 1:
+                alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.abs(lang=l)}">' for l, q in sib)
+                if any(l == "en" for l, q in sib):
+                    alts += f'<link rel="alternate" hreflang="x-default" href="{self.abs(lang="en")}">'
+            body = self.article()
+        else:
+            title, desc = t("t_" + self.page), t("d_" + self.page)
+            alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{self.abs(lang=l)}">' for l in LANGS)
+            alts += f'<link rel="alternate" hreflang="x-default" href="{self.abs(lang="en")}">'
+            body = getattr(self, self.page)()
         return f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[self.lang]}">
 <head>
@@ -369,7 +520,7 @@ class R:
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{self.abs()}">
 {alts}
-<meta property="og:type" content="restaurant">
+<meta property="og:type" content="{"article" if self.post else "restaurant"}">
 <meta property="og:site_name" content="{e(self.x(STORE["name"]))}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -381,7 +532,7 @@ class R:
 <link rel="icon" href="{self.asset("favicon.svg")}" type="image/svg+xml">
 <link rel="stylesheet" href="{self.asset("site.css")}">
 {self.ld()}</head>
-<body class="p-{self.page}">
+<body class="p-{"post" if self.post else self.page}">
 {self.header()}
 <main id="main">
 {body}
@@ -410,13 +561,38 @@ def main():
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(r.render())
             urls.append(r.abs())
+    for p in ALL:
+        r = R(p["lang"], f'{p["lang"]}:{p["slug"]}', post=p)
+        d = os.path.join(OUT, r.rel())
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(r.render())
+        urls.append(r.abs())
     if MODE == "site":
+        with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+            f.write(llms())
         with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
         with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
             f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(MODE, "→", os.path.normpath(OUT), len(urls), "pages")
+
+
+def llms():
+    lines = [f"# {STORE['name'][0]}", "", f"> {T['d_top'][0]}", "",
+             f"- 住所: {ADDR_JA}", f"- 電話: {TEL}（{TEL_INTL}）", f"- 営業: {T['a_h1'][0]}／{T['a_h2'][0]}",
+             "- コース（税込・お一人様、120分制・注文90分まで、2名様から）: " + "、".join(f"{c['ja']} {c['price']:,}円" for c in COURSES),
+             "", "## ページ"]
+    for l in LANGS:
+        for pg in PAGES:
+            r = R(l, pg)
+            lines.append(f"- [{T['t_' + pg][r.i]}]({r.abs()})")
+    lines += ["", "## いずみだより（記事）"]
+    for p in ALL:
+        r = R(p["lang"], f'{p["lang"]}:{p["slug"]}', post=p)
+        lines.append(f"- [{p['title']}]({r.abs()}): {p['desc']}")
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
