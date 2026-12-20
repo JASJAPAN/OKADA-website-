@@ -519,3 +519,10 @@ html:lang(ko){--f-min:"AppleMyungjo","Noto Serif CJK KR","Batang",serif;--f-body
 .dan .pt span{font-size:13.5px}
 .dan .kuwa{margin:0 18px}
 @media(min-width:760px){.dbody{grid-template-columns:1fr 220px;align-items:center;gap:28px;padding:26px 30px 10px}.kil{width:200px;order:0}.dan h3{font-size:24px;padding:16px 30px}.dan .kuwa{margin:0 30px}.dan .pt b{font-size:17px}.dan .pt span{font-size:14.5px}}
+
+/* 幹事様満足宣言 */
+.ph h1.sengen{display:inline-flex;flex-wrap:wrap;gap:0 .3em;border-top:1px solid var(--ki);border-bottom:1px solid var(--ki);padding:.35em .1em;letter-spacing:.2em;color:var(--ki);font-size:clamp(34px,9.6vw,64px);line-height:1.35}
+.ph h1.sengen span{white-space:nowrap}
+.ph .sengen-sub{font-family:var(--f-min);font-size:19px;letter-spacing:.1em;margin-top:22px;color:var(--kinari)}
+@media(min-width:900px){.ph .sengen-sub{font-size:24px}}
+@media(max-width:600px){.ph .sengen-sub{font-size:16.5px;letter-spacing:.03em;white-space:nowrap}}
