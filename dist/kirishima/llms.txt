@@ -79,22 +79,22 @@
 - お時間の限られた方へ：クルーズ船の寄港日など、短い滞在でも和牛を味わえます。旬の野菜サラダ、肉寿司3種盛り、フィレステーキ100g。お出しするまで15分ほどです。ご予約なしでもご案内できますが、混み合う日はお待ちいただくことがあります。
 
 ## ページ
-- [トップ](https://kirishima-bokujo.onrender.com/)
-- [コース・メニュー](https://kirishima-bokujo.onrender.com/course/)
-- [記念日・会食](https://kirishima-bokujo.onrender.com/celebrations/)
-- [牧場だより](https://kirishima-bokujo.onrender.com/blog/)
-- [天文館のクリスマスディナー。個室で過ごす、黒毛和牛の全7品](https://kirishima-bokujo.onrender.com/blog/christmas-dinner/)：期間は12月1日から26日まで。2名様のコースで、全7品です。
-- [肉寿司とは。きりしま牧場の五つの肉寿司と、炙りのこと](https://kirishima-bokujo.onrender.com/blog/nikuzushi/)：肉寿司は、鹿児島県産黒毛和牛を握りにしたもの。きりしま牧場では、ステーキと並ぶもう一つの看板です。
-- [サーロイン、フィレ、シャトーブリアン、イチボ。和牛ステーキの部位の違いと選び方](https://kirishima-bokujo.onrender.com/blog/steak-bui/)：脂の甘みを楽しむならサーロイン、やわらかい赤身ならフィレ。迷ったら、この二つから選んでください。
-- [鹿児島県産黒毛和牛とは。「和牛日本一」の産地で食べる](https://kirishima-bokujo.onrender.com/blog/kagoshima-wagyu/)：鹿児島県は、和牛の飼養頭数が全国で最も多い県です。
-- [天文館で記念日・誕生日のディナー。個室の店で、お祝いを頼むときの段取り](https://kirishima-bokujo.onrender.com/blog/kinenbi-koshitsu/)：テーブルコーディネートとメッセージ入りデザートプレートは無料。プレートの言葉は、ご来店の前日までに。
-- [はじめての方へ。四つのディナーコースの選び方](https://kirishima-bokujo.onrender.com/blog/course-erabikata/)：コースは6,000円、8,000円、11,000円、15,000円の四つ（お一人様・税込・料理のみ）。違いは、肉寿司の数とステーキの部位です。
-- [天文館で和牛ランチ。1,800円からの昼の三つの選び方](https://kirishima-bokujo.onrender.com/blog/wagyu-lunch/)：ランチは毎日11:00から14:00（ラストオーダー13:30）。お席は昼もすべて個室です。
-- [鹿児島の短い滞在で、和牛を味わう。15分で出せる三皿](https://kirishima-bokujo.onrender.com/blog/short-stay/)：旬の野菜サラダ、肉寿司3種盛り、フィレステーキ100g。この三皿なら、お出しするまで15分ほどです。
-- English: https://kirishima-bokujo.onrender.com/en/
-- 简体中文: https://kirishima-bokujo.onrender.com/zh-cn/
-- 繁體中文: https://kirishima-bokujo.onrender.com/zh-tw/
-- 한국어: https://kirishima-bokujo.onrender.com/ko/
+- [トップ](https://kirishima-bokujo.jp/)
+- [コース・メニュー](https://kirishima-bokujo.jp/course/)
+- [記念日・会食](https://kirishima-bokujo.jp/celebrations/)
+- [牧場だより](https://kirishima-bokujo.jp/blog/)
+- [天文館のクリスマスディナー。個室で過ごす、黒毛和牛の全7品](https://kirishima-bokujo.jp/blog/christmas-dinner/)：期間は12月1日から26日まで。2名様のコースで、全7品です。
+- [肉寿司とは。きりしま牧場の五つの肉寿司と、炙りのこと](https://kirishima-bokujo.jp/blog/nikuzushi/)：肉寿司は、鹿児島県産黒毛和牛を握りにしたもの。きりしま牧場では、ステーキと並ぶもう一つの看板です。
+- [サーロイン、フィレ、シャトーブリアン、イチボ。和牛ステーキの部位の違いと選び方](https://kirishima-bokujo.jp/blog/steak-bui/)：脂の甘みを楽しむならサーロイン、やわらかい赤身ならフィレ。迷ったら、この二つから選んでください。
+- [鹿児島県産黒毛和牛とは。「和牛日本一」の産地で食べる](https://kirishima-bokujo.jp/blog/kagoshima-wagyu/)：鹿児島県は、和牛の飼養頭数が全国で最も多い県です。
+- [天文館で記念日・誕生日のディナー。個室の店で、お祝いを頼むときの段取り](https://kirishima-bokujo.jp/blog/kinenbi-koshitsu/)：テーブルコーディネートとメッセージ入りデザートプレートは無料。プレートの言葉は、ご来店の前日までに。
+- [はじめての方へ。四つのディナーコースの選び方](https://kirishima-bokujo.jp/blog/course-erabikata/)：コースは6,000円、8,000円、11,000円、15,000円の四つ（お一人様・税込・料理のみ）。違いは、肉寿司の数とステーキの部位です。
+- [天文館で和牛ランチ。1,800円からの昼の三つの選び方](https://kirishima-bokujo.jp/blog/wagyu-lunch/)：ランチは毎日11:00から14:00（ラストオーダー13:30）。お席は昼もすべて個室です。
+- [鹿児島の短い滞在で、和牛を味わう。15分で出せる三皿](https://kirishima-bokujo.jp/blog/short-stay/)：旬の野菜サラダ、肉寿司3種盛り、フィレステーキ100g。この三皿なら、お出しするまで15分ほどです。
+- English: https://kirishima-bokujo.jp/en/
+- 简体中文: https://kirishima-bokujo.jp/zh-cn/
+- 繁體中文: https://kirishima-bokujo.jp/zh-tw/
+- 한국어: https://kirishima-bokujo.jp/ko/
 
 ## よくあるご質問
 ### どんな牛肉を使っていますか。

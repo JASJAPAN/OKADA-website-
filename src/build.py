@@ -624,6 +624,9 @@ def build_site():
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    for name, body in VERIFY.items():   # 検索エンジンの所有確認（消すと確認が外れる）
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            f.write(body)
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:

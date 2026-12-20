@@ -6,7 +6,10 @@ LANGS = ["ja", "en", "zh-cn", "zh-tw", "ko"]
 LANG_LABEL = {"ja": "日本語", "en": "English", "zh-cn": "简体中文", "zh-tw": "繁體中文", "ko": "한국어"}
 HTML_LANG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "ko": "ko"}
 
-SITE_URL = "https://kirishima-bokujo.onrender.com"  # 独自ドメインを取ったら差し替える
+SITE_URL = "https://kirishima-bokujo.jp"
+INDEXNOW_KEY = "94ab7b29c864f4c03cef4804ec2747c3"   # IndexNow（Bing などへ更新を知らせる）の鍵
+VERIFY = {f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY,
+          "googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html"}   # Search Console の所有確認（消さない）
 API_URL = ""  # 予約リクエストの受け口（全店共通）のURL。空の間はフォームを出さず、電話の案内だけを出す
 STORE_ID = "kirishima"  # 店ごとの識別名。予約の振り分けと公開フォルダ名に使う
 TEL = "099-248-7400"
