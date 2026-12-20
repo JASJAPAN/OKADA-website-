@@ -30,7 +30,7 @@ def twin(p, lang):
     """同じ slug の、別の言語の記事（外国語ガイドどうし）。"""
     return next((q for q in POSTS if q["lang"] == lang and q["slug"] == p["slug"]), None)
 NAV = ["course", "rooms", "kagoshima", "access", "guide"]
-IMGS = ["tsubo", "room", "room2", "counter", "plates", "horumon", "spread", "drinks"]
+IMGS = ["tsubo", "room", "room2", "counter", "plates", "horumon", "spread", "drinks", "hero", "hero-s", "takara"]
 CI = {c["id"]: n for n, c in enumerate(COURSES)}
 
 
@@ -119,11 +119,12 @@ class R:
 <p>{t("a_h1")}<br>{t("a_h2")}</p>
 <p class="links">{links}</p>
 <p class="sis"><a href="{SISTER_URL}{"/" if self.lang == "ja" else "/" + self.lang + "/"}">{t("sister")}</a></p>
-<p class="fine">{t("foot_note")}<br>{t("foot_op")}</p>
+<p class="fine">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick">
-<a href="{self.url(page="course")}">{t("nav_course")}</a>
-<a class="main" href="tel:{TEL_INTL}">{t("cta_call")} {TEL}</a>
+<a href="{self.url(page="top")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>{t("bar_top")}</a>
+<a href="{self.url(page="course")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>{t("bar_course")}</a>
+<a class="main" href="tel:{TEL_INTL}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>{t("bar_call")}</a>
 </nav>'''
 
     def phead(self, h1, lead):
@@ -199,50 +200,55 @@ class R:
 
     def top(self):
         t = self.t
-        tiles = ""
-        for p, img, h, d, tone in (("rooms", "room", "t_rooms_h", "t_rooms_p", "light"),
-                                    ("kagoshima", "plates", "t_kago_h", "t_kago_p", "dark"),
-                                    ("course", "spread", "t_side_h", "t_side_p", "dark"),
-                                    ("guide", None, "t_visit_h", "t_visit_p", "light")):
-            pic = f'<div class="tile-img">{self.img(img, 480, 480)}</div>' if img else \
-                  '<p class="pay" aria-hidden="true"><span>Alipay</span><span>WeChat Pay</span><span>UnionPay</span><span>English</span><span>中文</span></p>'
-            tiles += f'''<article class="tile {tone}"><h3>{t(h)}</h3><p>{t(d)}</p>
-<p class="links">{self.chev(self.url(page=p), t("more_link"))}</p>{pic}</article>'''
-        cards = ""
+        hero = f'''<section class="h6">
+<picture><source media="(max-width:700px)" srcset="{self.asset("img/hero-s.jpg")}"><img src="{self.asset("img/hero.jpg")}" alt="{e(t("alt_hero"))}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
+<div class="h6-in"><h1>{t("h6_catch")}</h1><p class="h6-sub">{t("h6_sub")}</p><p class="h6-en">{t("h6_en")}</p></div>
+<p class="h6-note">{t("h6_note")}</p>
+</section>'''
+        tiers = ""
         for n, c in enumerate(COURSES):
-            lis = "".join(f"<li>{e(self.x(name))}</li>" for name, start in MATRIX if start == n)
-            pop = f'<p class="new">{t("stamp")}</p>' if c["popular"] else '<p class="new">&nbsp;</p>'
-            inc = f'<p class="inc">{e(t("c_includes").format(self.cshort(COURSES[n - 1])))}＋</p>' if n else '<p class="inc">&nbsp;</p>'
-            cards += f'''<li class="cc">{pop}<h3>{self.cname(c)}</h3><p class="cp"><b class="num">{c["price"]:,}</b>{"円" if self.lang == "ja" else ""}<small>{t("tax_in")}</small></p>
-<p class="cm">{e(self.x(c["mean"]))}</p><hr>{inc}<ul>{lis}</ul>{self.chev(self.url(page="course", anchor=c["id"]), t("more_link"))}</li>'''
-        hls = "".join(f'''<li><p class="hn"><b>{t(f"hl{k}_n")}</b><span>{t(f"hl{k}_u")}</span></p><p>{t(f"hl{k}_c")}</p></li>''' for k in range(1, 5))
-        return f'''<section class="hero"><div class="wrap">
-<p class="eyebrow">{t("a_eyebrow")}</p>
-<h1>{t("catch")}</h1>
-<p class="sub">{t("a_sub")}</p>
-<p class="cta"><a class="pill" href="{self.url(page="course")}">{t("cta_course")}</a>{self.chev("tel:" + TEL_INTL, t("call_link") + " " + TEL)}</p>
-<figure class="hv">{self.img("tsubo", 724, 724, eager=True)}</figure>
+            items = "・".join(e(self.x(name)) for name, start in MATRIX if start == n)
+            inc = e(t("c_includes").format(self.cshort(COURSES[n - 1]))) + " ＋ " if n else ""
+            pop = f'<p class="tg">{t("stamp")}</p>' if c["popular"] else ""
+            price = f'{c["price"]:,}<small>円</small>' if self.lang == "ja" else f'<small>¥</small>{c["price"]:,}'
+            tiers += f'''<li class="tier t{n}">{pop}<h3>{self.cname(c)}</h3>
+<p class="tp">{price}<span>{t("tax_in")}</span></p>
+<p class="ti">{inc}{items}</p>
+<a class="wb" href="{self.url(page="course", anchor=c["id"])}">{t("h6_more")}<i aria-hidden="true">→</i></a></li>'''
+        feats = ""
+        for img, h, p, page in (("room", "h6_rooms", "h6_rooms_p", "rooms"), ("plates", "h6_kago", "h6_kago_p", "kagoshima")):
+            feats += f'''<article class="ft6"><figure>{self.img(img, 480, 480)}</figure>
+<div><h2>{t(h)}</h2><p>{t(p)}</p><a class="wb" href="{self.url(page=page)}">{t("h6_more")}<i aria-hidden="true">→</i></a></div></article>'''
+        if self.lang == "ja":
+            items = sorted([(p, "hibi") for p in DIARY[:3]] + [(p, "post") for p in posts_of("ja")[:3]], key=lambda x: x[0]["date"], reverse=True)[:5]
+        else:
+            items = [(p, "post") for p in posts_of(self.lang)[:3]]
+        news = ""
+        if items:
+            li = "".join(f'''<li><a href="{self.url(page=f'{p["lang"]}:{p["slug"]}')}"><p class="nm"><span class="tag {k}">{t("h6_tag_" + k)}</span><time datetime="{p["date"]}">{self.jdate(p["date"])}</time></p><p class="nt">{e(p["title"])}</p></a></li>''' for p, k in items)
+            news = f'''<section class="sec news6" id="journal"><div class="wrap narrow">
+<h2 class="ttl"><span>{t("h6_news_en")}</span>{t("h6_news")}</h2>
+<ul class="nl">{li}</ul>
+<p class="center"><a class="wb" href="{self.url(page="blog")}">{t("h6_news_more")}<i aria-hidden="true">→</i></a></p>
+</div></section>'''
+        return f'''{hero}
+<section class="sec menu6" id="courses"><div class="wrap">
+<h2 class="ttl"><span>{t("h6_menu_en")}</span>{t("h6_menu")}</h2>
+<p class="lead6">{t("course_p")}</p>
+<ol class="tiers">{tiers}</ol>
+<p class="center"><a class="wb ghost" href="{self.url(page="course")}">{t("cmp_all")}<i aria-hidden="true">→</i></a></p>
 </div></section>
-
-<section class="tiles"><div class="grid">{tiles}</div></section>
-
-<section class="sec white" id="courses"><div class="wrap">
-<h2 class="big">{t("cmp_title")}</h2>
-<p class="center sub2">{t("course_p")}</p>
-<ol class="cards">{cards}</ol>
-<p class="center">{self.chev(self.url(page="course"), t("cmp_all"))}</p>
+<section class="feats">{feats}</section>
+<section class="sec visit6"><div class="wrap narrow center">
+<h2>{t("t_visit_h")}</h2><p>{t("t_visit_p")}</p>
+<p class="pay" aria-hidden="true"><span>Alipay</span><span>WeChat Pay</span><span>UnionPay</span><span>English</span><span>中文</span></p>
+<a class="wb" href="{self.url(page="guide")}">{t("h6_more")}<i aria-hidden="true">→</i></a>
 </div></section>
-
-<section class="sec gray"><div class="wrap">
-<h2 class="big">{t("hl_title")}</h2>
-<ul class="hls">{hls}</ul>
-</div></section>
-
-<section class="sec white" id="access"><div class="wrap split">
-<div><h2>{t("s_access_short")}</h2><p class="sub2">{t("ac_lead")}</p><p>{self.chev(self.url(page="access"), t("more_access"))}</p></div>
+{news}
+<section class="sec acc6" id="access"><div class="wrap split">
+<div><h2 class="ttl l"><span>ACCESS</span>{t("h6_access")}</h2><p class="lead6 l">{t("ac_lead")}</p><p><a class="wb" href="{self.url(page="access")}">{t("more_access")}<i aria-hidden="true">→</i></a></p></div>
 <div>{self.info(short=True)}</div>
 </div></section>
-{self.blog_block()}
 {self.faq_block(more=True)}
 {self.reserve()}'''
 
@@ -527,7 +533,7 @@ class R:
 <meta property="og:url" content="{self.abs()}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f0d0c">
+<meta name="theme-color" content="#151312">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{self.asset("favicon.svg")}" type="image/svg+xml">
 <link rel="stylesheet" href="{self.asset("site.css")}">

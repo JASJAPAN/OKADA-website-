@@ -237,7 +237,7 @@ T = {
     # title / description
     "t_top": ("いずみ精肉店 天文館店｜個室の焼肉食べ放題 2,980円から", "Izumi Seinikuten Tenmonkan | All-you-can-eat yakiniku in private rooms, Kagoshima",
               "Izumi精肉店 天文馆店｜鹿儿岛包厢烤肉自助 2,980日元起", "Izumi精肉店 天文館店｜鹿兒島包廂燒肉吃到飽 2,980日圓起", "이즈미 세이니쿠텐 덴몬칸점｜가고시마 개인실 야키니쿠 무한리필"),
-    "d_top": ("鹿児島・天文館の焼肉食べ放題。掘りごたつの完全個室で120分、2,980円〜5,980円の5コース。黒豚、黒毛和牛、牛タン、冷麺、デザートまで。天文館通電停から徒歩2分。金土は翌2時まで。",
+    "d_top": ("鹿児島・天文館の焼肉食べ放題。掘りごたつの完全個室で120分、2,980円〜5,980円の5コース。黒豚、黒毛和牛、牛タン、冷麺、デザートまで。天文館通電停から徒歩2分。",
               "All-you-can-eat yakiniku in Tenmonkan, Kagoshima. 120 minutes in a private room, five courses from ¥2,980 to ¥5,980 with Kurobuta pork, wagyu and beef tongue. 2 minutes from the tram. English and Chinese menus.",
               "鹿儿岛天文馆的烤肉自助。独立包厢120分钟，5种套餐2,980〜5,980日元，含黑猪、黑毛和牛、牛舌。电车站步行2分钟，备有中文菜单，可用银联、支付宝、微信支付。",
               "鹿兒島天文館的燒肉吃到飽。獨立包廂120分鐘，5種方案2,980〜5,980日圓，含黑豬、黑毛和牛、牛舌。電車站步行2分鐘，備有中文菜單，可用銀聯、支付寶、微信支付。",
@@ -721,4 +721,33 @@ T.update({
     "hibi_other": ("ほかの日", "", "", "", ""),
     "points_h": ("先に答え", "In short", "简要回答", "簡要回答", "핵심 요약"),
     "posted": ("公開", "Published", "发布", "發布", "게시"),
+})
+
+
+# ---------------------------------------------------------------- 6版（ワンカルビ風・2026-12-21）
+T.update({
+    "foot_op": ("", "", "", "", ""),  # 運営会社は載せない（社長指示 2026-12-21）
+    "chip1": ("16:00開店", "Open from 16:00", "16:00开门", "16:00開門", "16:00 오픈"),
+    "h6_catch": ("黒毛和牛まで、<br>食べ放題。", "Wagyu included.<br>All you can eat.", "黑毛和牛，<br>也能吃到饱。", "黑毛和牛，<br>也能吃到飽。", "흑모와규까지,<br>무한리필."),
+    "h6_sub": ("天文館の地下、掘りごたつの個室で過ごす120分。", "120 minutes in a private room beneath Tenmonkan.", "在天文馆地下的包厢里，尽享120分钟。", "在天文館地下的包廂裡，盡享120分鐘。", "덴몬칸 지하의 개인실에서 보내는 120분."),
+    "h6_en": ("Kagoshima Yakiniku — all you can eat", "Kagoshima Yakiniku — all you can eat", "Kagoshima Yakiniku — all you can eat", "Kagoshima Yakiniku — all you can eat", "Kagoshima Yakiniku — all you can eat"),
+    "h6_note": ("写真は盛り付けの一例です。", "Photo shows a serving example.", "图片仅为摆盘示例。", "圖片僅為擺盤示例。", "사진은 담음새의 예시입니다."),
+    "h6_menu": ("コース", "Courses", "套餐", "方案", "코스"),
+    "h6_menu_en": ("COURSE", "COURSE", "COURSE", "COURSE", "COURSE"),
+    "h6_more": ("詳細を見る", "Details", "查看详情", "查看詳情", "자세히 보기"),
+    "h6_rooms": ("扉を閉めれば、<br>私たちだけの焼肉。", "Close the door.<br>The grill is yours.", "关上门，<br>就是你们的烧肉时光。", "關上門，<br>就是你們的燒肉時光。", "문을 닫으면,<br>우리만의 야키니쿠."),
+    "h6_rooms_p": ("掘りごたつの完全個室が6部屋（4名用5・6名用1）。お二人から使えます。20名様からは貸切のご相談を。", "Six private rooms with sunken seating (five for 4, one for 6), from two guests. Groups of 20 or more can book the whole restaurant.", "6间下沉式座位包厢（4人间5间、6人间1间），2位起可用。20位以上可咨询包场。", "6間下沉式座位包廂（4人間5間、6人間1間），2位起可用。20位以上可洽詢包場。", "호리고타츠 개인실 6실(4인실 5, 6인실 1). 2인부터 이용 가능. 20명 이상은 대관 상담."),
+    "h6_kago": ("鹿児島の味も、<br>食べ放題に。", "Kagoshima flavors,<br>all you can eat.", "鹿儿岛的味道，<br>也在自助里。", "鹿兒島的味道，<br>也在吃到飽裡。", "가고시마의 맛도<br>무한리필로."),
+    "h6_kago_p": ("鹿児島黒豚のステーキ、黒豚タン、鶏刺し、さつま揚げ。3,980円のさつまコースから。", "Kagoshima Kurobuta steak, kurobuta tongue, chicken sashimi and satsuma-age, from the ¥3,980 Satsuma course.", "鹿儿岛黑猪排、黑猪舌、鸡肉刺身、萨摩炸鱼饼，3,980日元的Satsuma套餐起。", "鹿兒島黑豬排、黑豬舌、雞肉刺身、薩摩炸魚餅，3,980日圓的Satsuma方案起。", "가고시마 흑돼지 스테이크, 흑돼지 혀, 닭 사시미, 사쓰마아게. 3,980엔 사쓰마 코스부터."),
+    "h6_news": ("いずみだより", "Journal", "店铺日志", "店鋪日誌", "이즈미 소식"),
+    "h6_news_en": ("NEWS", "NEWS", "NEWS", "NEWS", "NEWS"),
+    "h6_tag_hibi": ("日々のこと", "Daily", "日常", "日常", "일상"),
+    "h6_tag_post": ("読みもの", "Guide", "指南", "指南", "가이드"),
+    "h6_news_more": ("いずみだよりを見る", "See all", "查看全部", "查看全部", "전체 보기"),
+    "h6_access": ("アクセス", "Access", "交通", "交通", "오시는 길"),
+    "bar_top": ("トップ", "Top", "首页", "首頁", "홈"),
+    "bar_course": ("コース", "Courses", "套餐", "方案", "코스"),
+    "bar_call": ("電話で予約", "Call to book", "电话预约", "電話預約", "전화 예약"),
+    "alt_hero": ("木の宝箱に盛った焼肉用の肉。豚、牛タン、牛ロース、ウインナー、キムチ", "Yakiniku meats served in a wooden treasure box: pork, beef tongue, beef, sausages and kimchi", "装在木制宝箱里的烤肉用肉：猪肉、牛舌、牛肉、香肠、泡菜", "裝在木製寶箱裡的燒肉用肉：豬肉、牛舌、牛肉、香腸、泡菜", "나무 보물상자에 담은 야키니쿠용 고기: 돼지고기, 우설, 소고기, 소시지, 김치"),
+    "alt_takara": ("ふたを開けた木の宝箱に並ぶ、焼肉用の肉", "Yakiniku meats laid out in an open wooden treasure box", "打开盖子的木制宝箱里排列的烤肉用肉", "打開蓋子的木製寶箱裡排列的燒肉用肉", "뚜껑을 연 나무 보물상자에 담긴 야키니쿠용 고기"),
 })
