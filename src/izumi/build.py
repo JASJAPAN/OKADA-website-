@@ -240,7 +240,7 @@ class R:
 </div></section>
 <section class="feats">{feats}</section>
 <section class="sec visit6"><div class="wrap narrow center">
-<h2>{t("t_visit_h")}</h2><p>{t("t_visit_p")}</p>
+<h2>{t("h6_visit")}</h2><p>{t("t_visit_p")}</p>
 <p class="pay" aria-hidden="true"><span>Alipay</span><span>WeChat Pay</span><span>UnionPay</span><span>English</span><span>中文</span></p>
 <a class="wb" href="{self.url(page="guide")}">{t("h6_more")}<i aria-hidden="true">→</i></a>
 </div></section>

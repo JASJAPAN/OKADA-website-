@@ -757,3 +757,8 @@ T.update({
     "h6_catch": ("肉の宝箱を、<br>ひらこう。", "Open the<br>treasure box of meat.", "打开<br>肉的宝箱吧。", "打開<br>肉的寶箱吧。", "고기의 보물상자를<br>열어 보세요."),
     "h6_sub": ("黒毛和牛まで選べる、5つの焼肉食べ放題。", "Five all-you-can-eat yakiniku courses, up to Japanese Black wagyu.", "可选至黑毛和牛的5种烤肉自助套餐。", "可選至黑毛和牛的5種燒肉吃到飽方案。", "흑모와규까지 고를 수 있는 5가지 야키니쿠 무한리필 코스."),
 })
+
+# 海外のお客様の欄（2026-12-21 社長指示「海外のお客様にも大人気」）
+T.update({
+    "h6_visit": ("海外のお客様にも、<br>大人気。", "A favorite with<br>international guests.", "深受海外客人<br>喜爱。", "深受海外客人<br>喜愛。", "해외 손님에게도<br>큰 인기."),
+})
