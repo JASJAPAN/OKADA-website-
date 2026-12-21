@@ -372,3 +372,10 @@ h2 .kicker a{color:inherit}
   .three b{font-size:13px}
 }
 .hd-ig img{border-radius:6px}.hd-ig{margin-left:12px}
+/* スマホのメニュー：ヘッダーの下に横スクロールで出す */
+@media (max-width:900px){
+  .hd .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:0;gap:10px 16px}
+  .nav{display:flex;order:3;width:100%;margin:0 -22px;padding:0 22px;overflow-x:auto;gap:18px;white-space:nowrap;border-top:1px solid var(--line);scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:10px 0;font-size:13px}
+}
