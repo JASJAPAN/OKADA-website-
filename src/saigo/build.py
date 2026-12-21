@@ -165,7 +165,7 @@ def top():
 <div class="hero-bg">{img("room-sofa", True, sizes="100vw", alt="クッションの並ぶソファ席の個室")}</div>
 <div class="wrap hero-in">
 <h1><span class="h1-sub">天文館の定額個室居酒屋</span><span class="h1-name">ここまで西郷</span></h1>
-<p class="hero-copy">頼むのは、自由。<br>払うのは、<em>ここまで</em>。</p>
+<p class="hero-copy">食べても、飲んでも、<br>お会計は<em>ここまで</em>。</p>
 <p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税抜）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
 <p class="hero-note">お通し代0円・料理約100品とドリンク200種・天文館通電停から徒歩2分</p>
@@ -651,7 +651,7 @@ def mkfonts(src):
     os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
     for ttf, out in (("ZenKakuGothicNew-Regular.ttf", "gothic.woff2"), ("ZenKakuGothicNew-Bold.ttf", "gothic-b.woff2"),
                      ("ZenKakuGothicNew-Black.ttf", "black.woff2"), ("ShipporiMinchoB1-Bold.ttf", "mincho.woff2")):
-        arg = f"--text-file={txt}" if out != "mincho.woff2" else "--text=" + "".join(sorted(set("ここまで西郷定額個室居酒屋天文館頼むのは、自由。払うのは、ここから先は、西郷どんのおごり。0123456789,（）「」" + "".join(STORY))))   # 明朝はロゴ・見出し・物語だけ
+        arg = f"--text-file={txt}" if out != "mincho.woff2" else "--text=" + "".join(sorted(set("ここまで西郷定額個室居酒屋天文館食べても、飲んでも、お会計はここから先は、西郷どんのおごり。0123456789,（）「」" + "".join(STORY))))   # 明朝はロゴ・見出し・物語だけ
         subprocess.run(["pyftsubset", os.path.join(src, ttf), arg, "--flavor=woff2", "--layout-features=*",
                         f"--output-file={os.path.join(ROOT, 'fonts', out)}"], check=True)
     os.remove(txt)
