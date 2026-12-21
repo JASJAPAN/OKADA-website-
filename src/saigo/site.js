@@ -20,9 +20,11 @@
       });
       var pay = Math.min(total, cap);
       tEl.textContent = fmt(total); tEl.classList.toggle('over', total > cap); pEl.textContent = fmt(pay);
+      var bar = box.querySelector('[data-bar]'); if (bar) { bar.style.width = Math.min(100, total / cap * 100) + '%'; bar.parentNode.classList.toggle('full', total >= cap); }
       if (!n) mEl.textContent = 'まだ何も頼んでいません。';
-      else if (total > cap) mEl.innerHTML = '<strong>' + fmt(total - cap) + 'は、いただきません。</strong>ここから先は、いくら頼んでも' + fmt(cap) + 'です。';
+      else if (total > cap) mEl.innerHTML = '<strong>' + fmt(total - cap) + '分は0円。</strong>ここから先は、いくら頼んでも' + fmt(cap) + '（税抜）です。';
       else mEl.textContent = '上限まで、あと' + fmt(cap - total) + '。食べた分だけのお支払いです。';
+      var inEl = box.querySelector('[data-in]'); if (inEl) inEl.textContent = '税込 ' + fmt(Math.round(pay * 1.1));
     }
     box.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
@@ -30,7 +32,7 @@
       var o = b.parentNode.querySelector('output'), v = Math.max(0, Math.min(20, (+o.value || 0) + (+b.dataset.d)));
       o.value = v; o.textContent = v; update();
     });
-    box.querySelectorAll('output').forEach(function (o) { o.value = 0; });
+    box.querySelectorAll('.calc-l li').forEach(function (li) { var o = li.querySelector('output'); o.value = +li.dataset.q || 0; o.textContent = o.value; });
     update();
   });
 
