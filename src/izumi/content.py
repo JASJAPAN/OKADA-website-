@@ -762,3 +762,104 @@ T.update({
 T.update({
     "h6_visit": ("海外のお客様にも、<br>大人気。", "A favorite with<br>international guests.", "深受海外客人<br>喜爱。", "深受海外客人<br>喜愛。", "해외 손님에게도<br>큰 인기."),
 })
+
+
+# ---------------------------------------------------------------- よくある質問 7版（2026-12-21 社長指示：影響力の武器・行動心理学・AIO）
+# 方針：
+# - AIO：質問は検索のことばのまま（「天文館で個室のある焼肉食べ放題は」など）。答えの1文目だけで完結させ、店名・数字・条件を入れる
+# - 社会的証明：ご予約の実数（diary_data.txt の集計）だけを使う。新コース（2026-10-20〜12-20）の予約人数 うんまか202・さつま138・よか93・わっぜ57・おやっとさあ55／
+#   1年の予約人数 7,232名（入力ミスの3日を除く）／金・土の予約組数は平日のおよそ2倍（月〜木4.4組、金7.1組、土9.3組）
+# - 権威：鹿児島県の衛生基準、和牛日本一の県（県の実績として）
+# - 希少性：6名用の個室は1部屋だけ（事実）。「お早めに」「残りわずか」は使わない
+# - 選択の手助け（妥協効果）：目的別に5コースを並べ、迷ったら真ん中を示す
+# - 損失回避は事実の範囲で：鶏刺し・黒豚は さつま から、牛タンは わっぜ だけ、と「入っていないコース」を明示
+for _c in COURSES:
+    _c["popular"] = (_c["id"] == "unmaka")
+
+_Q = lambda *a: a
+_OLD = FAQ2
+FAQ2 = [
+ ("top", _Q("天文館で、個室のある焼肉食べ放題はありますか。", "Is there all-you-can-eat yakiniku with private rooms in Tenmonkan?", "天文馆有带包厢的烤肉自助吗？", "天文館有附包廂的燒肉吃到飽嗎？", "덴몬칸에 개인실이 있는 야키니쿠 무한리필이 있나요?"),
+  _Q("いずみ精肉店 天文館店は、扉のある掘りごたつの完全個室が6部屋ある焼肉食べ放題の店です。2,980円から5,980円（税込）の5コースで、120分制、お二人から個室を使えます。",
+     "Izumi Seinikuten Tenmonkan is an all-you-can-eat yakiniku restaurant with six private rooms with doors and sunken seating. Five courses from ¥2,980 to ¥5,980 (tax included), 120 minutes, private rooms from two guests.",
+     "Izumi精肉店 天文馆店是一家拥有6间带门下沉式包厢的烤肉自助餐厅。5种套餐2,980～5,980日元（含税），120分钟，2位即可使用包厢。",
+     "Izumi精肉店 天文館店是一家擁有6間附門下沉式包廂的燒肉吃到飽餐廳。5種方案2,980～5,980日圓（含稅），120分鐘，2位即可使用包廂。",
+     "이즈미 세이니쿠텐 덴몬칸점은 문이 있는 호리고타츠 개인실 6실을 갖춘 야키니쿠 무한리필 가게입니다. 5가지 코스 2,980~5,980엔(세금 포함), 120분, 2인부터 개인실 이용 가능.")),
+ ("top", FAQ[0][0], FAQ[0][1]),
+ ("top", _Q("いちばん人気のコースはどれですか。", "Which course is the most popular?", "最受欢迎的是哪个套餐？", "最受歡迎的是哪個方案？", "가장 인기 있는 코스는 무엇인가요?"),
+  _Q("ご予約でいちばん多く選ばれているのは、うんまかコース（3,480円）です。豚・鶏に加えて牛カルビ・牛ロースと肉寿司5種が食べ放題になります。鹿児島の黒豚や鶏刺しも楽しみたい方には、次に多く選ばれているさつまコース（3,980円）があります。",
+     "The course booked most often is Unmaka (¥3,480): beef kalbi, beef loin and five kinds of meat sushi on top of pork and chicken. The next most booked, Satsuma (¥3,980), adds Kagoshima Kurobuta pork and chicken sashimi.",
+     "预约中最多人选择的是Unmaka套餐（3,480日元），在猪肉、鸡肉之外，还有牛五花、牛里脊和5种肉寿司。想吃鹿儿岛黑猪和鸡肉刺身的话，第二受欢迎的是Satsuma套餐（3,980日元）。",
+     "預約中最多人選擇的是Unmaka方案（3,480日圓），在豬肉、雞肉之外，還有牛五花、牛里肌和5種肉壽司。想吃鹿兒島黑豬和雞肉刺身的話，第二受歡迎的是Satsuma方案（3,980日圓）。",
+     "예약에서 가장 많이 선택되는 코스는 운마카 코스(3,480엔)입니다. 돼지·닭에 소갈비·소등심과 고기 초밥 5종이 더해집니다. 가고시마 흑돼지와 닭 사시미도 즐기고 싶다면 두 번째로 많이 선택되는 사쓰마 코스(3,980엔)가 있습니다.")),
+ ("top", _Q("予約なしで入れますか。", "Can we come without a reservation?", "不预约可以入店吗？", "不預約可以入店嗎？", "예약 없이도 갈 수 있나요?"),
+  _Q("席が空いていれば、予約なしでもご案内できます。金曜・土曜は平日のおよそ2倍のご予約が入るため、週末はお電話（099-295-0145）でのご予約が確実です。",
+     "Yes, if a table is free. Fridays and Saturdays get about twice as many bookings as weekdays, so for weekends, calling ahead (+81-99-295-0145) is the sure way.",
+     "有空位时可以直接入店。周五、周六的预约约为平日的2倍，周末请电话预约（+81-99-295-0145）更有保障。",
+     "有空位時可以直接入店。週五、週六的預約約為平日的2倍，週末請電話預約（+81-99-295-0145）更有保障。",
+     "자리가 있으면 예약 없이도 안내해 드립니다. 금·토요일은 평일의 약 2배 예약이 들어오므로 주말에는 전화 예약(+81-99-295-0145)이 확실합니다.")),
+ ("top", _Q("海外からの旅行者でも大丈夫ですか。支払いは。", "Is it easy for overseas visitors? How can we pay?", "海外游客也方便吗？怎么付款？", "海外旅客也方便嗎？怎麼付款？", "해외 여행자도 괜찮나요? 결제는요?"),
+  _Q("海外のお客様にも大人気のお店です。英語と中国語を併記したメニューがあり、銀聯・Alipay・WeChat Pay、各種クレジットカードが使えます。料金は税込で、チップは要りません。",
+     "We are a favorite with international guests. Menus are in English and Chinese, and UnionPay, Alipay, WeChat Pay and major cards are accepted. Prices include tax, and there is no tipping.",
+     "本店深受海外客人喜爱。备有英文、中文菜单，可使用银联、支付宝、微信支付及各种信用卡。价格含税，无需小费。",
+     "本店深受海外客人喜愛。備有英文、中文菜單，可使用銀聯、支付寶、微信支付及各種信用卡。價格含稅，無需小費。",
+     "해외 손님에게도 큰 인기인 가게입니다. 영어·중국어 메뉴가 있고 은련, 알리페이, 위챗페이, 각종 신용카드를 사용할 수 있습니다. 요금은 세금 포함이며 팁은 필요 없습니다.")),
+ ("course", _Q("どのコースを選べばいいですか。", "Which course should we choose?", "该选哪个套餐？", "該選哪個方案？", "어떤 코스를 고르면 좋을까요?"),
+  _Q("目的で選ぶのがおすすめです。気軽に焼肉ならよか（2,980円）、牛と肉寿司ならうんまか（3,480円）、鹿児島の黒豚や鶏刺しまでならさつま（3,980円）、和牛ステーキならおやっとさあ（4,480円）、牛タンと黒毛和牛の焼肉までならわっぜ（5,980円）です。迷ったら、いちばん多く選ばれているうんまかコースからどうぞ。",
+     "Choose by what you want: casual pork and chicken, Yoka (¥2,980); beef and meat sushi, Unmaka (¥3,480); Kagoshima Kurobuta and chicken sashimi, Satsuma (¥3,980); wagyu steak, Oyattosa (¥4,480); beef tongue and wagyu yakiniku, Wazze (¥5,980). If unsure, start with Unmaka, the most booked.",
+     "按目的选择：轻松吃猪鸡选Yoka（2,980日元），想吃牛肉和肉寿司选Unmaka（3,480日元），想吃鹿儿岛黑猪和鸡肉刺身选Satsuma（3,980日元），想吃和牛牛排选Oyattosa（4,480日元），想吃牛舌和黑毛和牛烤肉选Wazze（5,980日元）。拿不定主意的话，推荐最多人预约的Unmaka。",
+     "依目的選擇：輕鬆吃豬雞選Yoka（2,980日圓），想吃牛肉和肉壽司選Unmaka（3,480日圓），想吃鹿兒島黑豬和雞肉刺身選Satsuma（3,980日圓），想吃和牛牛排選Oyattosa（4,480日圓），想吃牛舌和黑毛和牛燒肉選Wazze（5,980日圓）。拿不定主意的話，推薦最多人預約的Unmaka。",
+     "목적에 따라 고르세요. 가볍게 돼지·닭은 요카(2,980엔), 소고기와 고기 초밥은 운마카(3,480엔), 가고시마 흑돼지와 닭 사시미까지는 사쓰마(3,980엔), 와규 스테이크는 오얏토사(4,480엔), 우설과 흑모와규 야키니쿠까지는 왓제(5,980엔). 고민된다면 가장 많이 예약되는 운마카부터.")),
+]
+FAQ2 += [
+ ("course", _Q("牛タンや黒毛和牛はどのコースで食べられますか。", "Which course includes beef tongue and wagyu?", "哪个套餐有牛舌和黑毛和牛？", "哪個方案有牛舌和黑毛和牛？", "우설과 흑모와규는 어느 코스에서 먹을 수 있나요?"),
+  _Q("牛タンと、黒毛和牛の上カルビ・ミスジ・上ロースが食べ放題になるのは、わっぜコース（5,980円）だけです。鹿児島県産黒毛和牛ステーキ2種の食べ比べは、おやっとさあコース（4,480円）から付きます。よか・うんまか・さつまの各コースには入っていません。",
+     "Beef tongue and wagyu premium kalbi, misuji and loin are all-you-can-eat only in Wazze (¥5,980). A tasting of two Kagoshima wagyu steaks comes from Oyattosa (¥4,480). They are not in Yoka, Unmaka or Satsuma.",
+     "牛舌以及黑毛和牛上等五花、三筋、上等里脊吃到饱的，只有Wazze套餐（5,980日元）。两种鹿儿岛县产黑毛和牛牛排从Oyattosa套餐（4,480日元）起。Yoka、Unmaka、Satsuma不含。",
+     "牛舌以及黑毛和牛上等五花、三筋、上等里肌吃到飽的，只有Wazze方案（5,980日圓）。兩種鹿兒島縣產黑毛和牛牛排從Oyattosa方案（4,480日圓）起。Yoka、Unmaka、Satsuma不含。",
+     "우설과 흑모와규 상갈비·미스지·상등심 무한리필은 왓제 코스(5,980엔)뿐입니다. 가고시마현산 흑모와규 스테이크 2종은 오얏토사 코스(4,480엔)부터. 요카·운마카·사쓰마에는 포함되지 않습니다.")),
+ ("course", _Q("鶏刺しや鹿児島黒豚はどのコースからですか。", "Which courses include chicken sashimi and Kurobuta pork?", "鸡肉刺身和鹿儿岛黑猪从哪个套餐开始有？", "雞肉刺身和鹿兒島黑豬從哪個方案開始有？", "닭 사시미와 가고시마 흑돼지는 어느 코스부터인가요?"),
+  _Q("さつまコース（3,980円）からです。鹿児島黒豚ステーキ、黒豚タン、鶏刺し（お一人様1皿）、さつま揚げが加わります。よか・うんまかコースでは頼めません。",
+     "From Satsuma (¥3,980): Kagoshima Kurobuta steak, Kurobuta tongue, chicken sashimi (one plate per person) and satsuma-age. They are not available in Yoka or Unmaka.",
+     "从Satsuma套餐（3,980日元）起，新增鹿儿岛黑猪排、黑猪舌、鸡肉刺身（每位1份）、萨摩炸鱼饼。Yoka、Unmaka不能点。",
+     "從Satsuma方案（3,980日圓）起，新增鹿兒島黑豬排、黑豬舌、雞肉刺身（每位1份）、薩摩炸魚餅。Yoka、Unmaka不能點。",
+     "사쓰마 코스(3,980엔)부터입니다. 가고시마 흑돼지 스테이크, 흑돼지 혀, 닭 사시미(1인 1접시), 사쓰마아게가 추가됩니다. 요카·운마카에서는 주문할 수 없습니다.")),
+ ("course", _OLD[5][1], _OLD[5][2]),
+ ("course", _OLD[6][1], _OLD[6][2]),
+ ("course", _OLD[4][1], _OLD[4][2]),
+ ("rooms", _Q("個室は何人まで入れますか。", "How many people fit in a private room?", "包厢最多几个人？", "包廂最多幾個人？", "개인실은 몇 명까지 들어가나요?"),
+  _Q("掘りごたつの完全個室は、4名用が5部屋、6名用が1部屋です。6名用は1部屋だけなので、5〜6名様はお電話で部屋をお確かめのうえご予約ください。20名様からはお店の貸切をご相談いただけます。",
+     "Five rooms seat 4 and one room seats 6. As there is only one room for 6, groups of 5–6 should call to secure it. From 20 guests, you can ask about booking the whole restaurant.",
+     "下沉式包厢4人间5间、6人间1间。6人间只有1间，5～6位请来电确认后预约。20位以上可咨询包场。",
+     "下沉式包廂4人間5間、6人間1間。6人間只有1間，5～6位請來電確認後預約。20位以上可洽詢包場。",
+     "호리고타츠 개인실은 4인실 5실, 6인실 1실입니다. 6인실은 1실뿐이므로 5~6명은 전화로 확인 후 예약해 주세요. 20명 이상은 대관 상담 가능.")),
+ ("rooms", _OLD[8][1], _OLD[8][2]),
+ ("rooms", _Q("宴会や貸切はできますか。", "Can we hold a party or book the whole restaurant?", "可以办宴会或包场吗？", "可以辦宴會或包場嗎？", "회식이나 대관이 가능한가요?"),
+  _Q("できます。20名様からはお店の貸切をご相談いただけます。この1年でご予約いただいたお客様は7,000名を超え、20名様を超える集まりのご予約もいただいています。テーブルの全員が同じコースなので、幹事様は人数とコースを決めるだけです。",
+     "Yes. From 20 guests you can book the whole restaurant. Over the past year more than 7,000 guests booked with us, including groups of over 20. Everyone at a table has the same course, so organizers only need to choose the headcount and the course.",
+     "可以。20位以上可咨询包场。过去一年预约来店的客人超过7,000位，也有20位以上的聚会。同桌同一套餐，召集人只需决定人数和套餐。",
+     "可以。20位以上可洽詢包場。過去一年預約來店的客人超過7,000位，也有20位以上的聚會。同桌同一方案，召集人只需決定人數和方案。",
+     "가능합니다. 20명 이상은 대관 상담이 가능합니다. 지난 1년간 예약 손님은 7,000명을 넘었고 20명이 넘는 모임 예약도 있습니다. 테이블 전원이 같은 코스이므로 간사는 인원과 코스만 정하면 됩니다.")),
+ ("kagoshima", _Q("鹿児島の名物は食べられますか。", "Can we try Kagoshima specialties?", "能吃到鹿儿岛名物吗？", "能吃到鹿兒島名物嗎？", "가고시마 명물을 먹을 수 있나요?"),
+  _Q("さつまコース（3,980円）から、鹿児島黒豚ステーキ、黒豚タン、鶏刺し、さつま揚げが食べ放題に加わります。鹿児島は、2022年の全国和牛能力共進会で「和牛日本一」になった県です。おやっとさあコース（4,480円）からは、鹿児島県産黒毛和牛ステーキ2種の食べ比べも付きます。",
+     "From Satsuma (¥3,980): Kagoshima Kurobuta steak, Kurobuta tongue, chicken sashimi and satsuma-age. Kagoshima was named Japan's No. 1 wagyu prefecture at the 2022 national wagyu competition, and Oyattosa (¥4,480) adds two Kagoshima wagyu steaks.",
+     "从Satsuma套餐（3,980日元）起，可吃到鹿儿岛黑猪排、黑猪舌、鸡肉刺身、萨摩炸鱼饼。鹿儿岛在2022年全国和牛能力共进会上获评“和牛日本第一”，Oyattosa套餐（4,480日元）起还有两种鹿儿岛县产黑毛和牛牛排。",
+     "從Satsuma方案（3,980日圓）起，可吃到鹿兒島黑豬排、黑豬舌、雞肉刺身、薩摩炸魚餅。鹿兒島在2022年全國和牛能力共進會上獲評「和牛日本第一」，Oyattosa方案（4,480日圓）起還有兩種鹿兒島縣產黑毛和牛牛排。",
+     "사쓰마 코스(3,980엔)부터 가고시마 흑돼지 스테이크, 흑돼지 혀, 닭 사시미, 사쓰마아게가 추가됩니다. 가고시마는 2022년 전국 와규 능력 공진회에서 '와규 일본 1위'가 된 현이며, 오얏토사 코스(4,480엔)부터 가고시마현산 흑모와규 스테이크 2종이 나옵니다.")),
+ ("kagoshima", _Q("鶏刺しは生ですか。安心して食べられますか。", "Is the chicken sashimi raw? Is it safe?", "鸡肉刺身是生的吗？可以放心吃吗？", "雞肉刺身是生的嗎？可以放心吃嗎？", "닭 사시미는 날것인가요? 안심하고 먹을 수 있나요?"),
+  _Q("表面をあぶった、中は生の鶏肉です。鹿児島県は生食用の鶏肉に独自の衛生基準を定めていますが、生の肉には食中毒のおそれがあり、お子様・ご高齢の方・体調のすぐれない方は控えてください。お一人様1皿までです。",
+     "It is seared outside and raw inside. Kagoshima Prefecture has its own hygiene standard for raw chicken, but raw meat always carries a risk of food poisoning; children, older people and anyone feeling unwell should avoid it. One plate per person.",
+     "表面炙烤、中间是生的鸡肉。鹿儿岛县对生食鸡肉订有独自的卫生标准，但生肉仍有食物中毒风险，儿童、老年人及身体不适者请勿食用。每位限1份。",
+     "表面炙烤、中間是生的雞肉。鹿兒島縣對生食雞肉訂有獨自的衛生基準，但生肉仍有食物中毒風險，兒童、年長者及身體不適者請勿食用。每位限1份。",
+     "겉을 그을리고 속은 날것인 닭고기입니다. 가고시마현은 생식용 닭고기에 독자적인 위생 기준을 두고 있지만, 날고기에는 식중독 위험이 있으므로 어린이, 고령자, 몸이 안 좋은 분은 삼가 주세요. 1인 1접시까지입니다.")),
+ ("kagoshima", _OLD[11][1], _OLD[11][2]),
+ ("access", _OLD[12][1], _OLD[12][2]),
+ ("access", _OLD[13][1], _OLD[13][2]),
+ ("guide", _Q("外国語のメニューはありますか。", "Do you have menus in other languages?", "有外语菜单吗？", "有外語菜單嗎？", "외국어 메뉴가 있나요?"),
+  _Q("英語と中国語を併記したメニューをご用意しています。海外のお客様にも大人気で、銀聯・Alipay・WeChat Payも使えます。",
+     "Yes, menus in English and Chinese. We are a favorite with international guests, and UnionPay, Alipay and WeChat Pay are accepted.",
+     "备有英文、中文对照菜单。深受海外客人喜爱，也可使用银联、支付宝、微信支付。",
+     "備有英文、中文對照菜單。深受海外客人喜愛，也可使用銀聯、支付寶、微信支付。",
+     "영어·중국어 병기 메뉴가 있습니다. 해외 손님에게도 큰 인기이며 은련, 알리페이, 위챗페이도 사용할 수 있습니다.")),
+ ("guide", _OLD[15][1], _OLD[15][2]),
+]

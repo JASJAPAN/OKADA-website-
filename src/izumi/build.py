@@ -118,7 +118,6 @@ class R:
 <p>{e(self.x(STORE["addr"]))}<br><span class="num">{TEL}</span>（{TEL_INTL}）</p>
 <p>{t("a_h1")}<br>{t("a_h2")}</p>
 <p class="links">{links}</p>
-<p class="sis"><a href="{SISTER_URL}{"/" if self.lang == "ja" else "/" + self.lang + "/"}">{t("sister")}</a></p>
 <p class="fine">{t("foot_note")}</p>
 </div></footer>
 <nav class="bar" aria-label="quick">
