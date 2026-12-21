@@ -28,8 +28,8 @@ SIZE = {f[:-4]: Image.open(os.path.join(ROOT, "img", f)).size for f in os.listdi
 IMGS = sorted(k for k in SIZE if k != "og")
 ALT = {"hero": "唐揚げ、もも焼き、焼きそば、たまご焼きなどが並ぶテーブル", "spread": "ピザ、ナポリタン、カレー、サラダなど30皿近い料理", "karaage": "自慢の唐揚げ",
        "momoyaki": "鉄板で焼くもも焼き", "gyoza": "揚げ餃子とハニーマスタード", "napolitan": "鉄板ナポリタン", "french": "フレンチトースト",
-       "room": "キャンドルとランタンが灯る、ソファ席の個室", "room-sofa": "クッションの並ぶソファ席の個室", "room-long": "キャンドルが並ぶ長いテーブルの個室",
-       "room-candle": "キャンドルの灯るテーブルとワイングラス", "glass": "ワイングラスとキャンドルの明かり"}
+       "room": "ソファ席の個室", "room-sofa": "クッションの並ぶソファ席の個室", "room-long": "長いテーブルの個室",
+       "room-candle": "テーブルとワイングラス", "glass": "ワイングラスの並ぶテーブル"}
 
 
 def yen(n):
@@ -162,12 +162,11 @@ def top():
     rooms = "".join(f'<li><b>{e(n)}</b>{e(d)}</li>' for n, d in ROOMS)
     story = "".join(f"<p>{e(x)}</p>" for x in STORY)
     return f'''<section class="hero">
-<div class="hero-bg">{img("room-sofa", True, sizes="100vw", alt="キャンドルとランタンが灯る、クッションの並ぶソファ席の個室")}</div>
+<div class="hero-bg">{img("room-sofa", True, sizes="100vw", alt="クッションの並ぶソファ席の個室")}</div>
 <div class="wrap hero-in">
 <h1><span class="h1-sub">天文館の定額個室居酒屋</span><span class="h1-name">ここまで西郷</span></h1>
-<p class="hero-copy">キャンドルの個室で、<br>好きなだけ。</p>
-<p class="hero-beat">でも、お会計は<b>ここまで</b>。</p>
-<p class="hero-cap"><span class="num">3,500</span><span class="u">円<small>（税抜）</small></span><span class="hero-cap-t">お一人様の上限。<br>超えた分は、いただきません。</span></p>
+<p class="hero-copy">頼むのは、自由。<br>払うのは、<em>ここまで</em>。</p>
+<p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税抜）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
 <p class="hero-note">お通し代0円・料理約100品とドリンク200種・天文館通電停から徒歩2分</p>
 </div></section>
@@ -200,8 +199,8 @@ def top():
 
 <section class="sec room-sec" id="room"><div class="wrap split">
 <div class="split-img">{img("room")}{img("room-long")}</div>
-<div><p class="eyebrow">個室</p><h2>灯りの部屋は、<br>2名様から50名様まで。<span class="kicker">天文館の個室居酒屋｜2名様〜最大50名様・貸切20名様〜</span></h2>
-<p>ランタンとキャンドルの明かりに、ソファとクッション。仕切りを動かして、人数に合わせた個室をつくります。</p>
+<div><p class="eyebrow">個室</p><h2>ソファの個室は、<br>2名様から50名様まで。<span class="kicker">天文館の個室居酒屋｜2名様〜最大50名様・貸切20名様〜</span></h2>
+<p>ソファとクッションの、落ち着いた個室。仕切りを動かして、人数に合わせた個室をつくります。</p>
 <ul class="rooms">{rooms}</ul>
 <p><a class="btn btn-line" href="{url("room")}">個室・宴会を見る</a></p></div>
 </div></section>
@@ -248,7 +247,7 @@ def nijikai():
 <div><dt>内容</dt><dd>料理10品から3品を選べる＋2時間の飲み放題（200種）</dd></div>
 </dl>
 <h2>何名から使えるか・個室</h2>
-<p>2名様から。キャンドルの灯る個室を、仕切りで人数に合わせてつくります。最大50名様まで。席は「<a href="/room/">個室・宴会</a>」でご覧ください。</p>
+<p>2名様から。ソファ席の個室を、仕切りで人数に合わせてつくります。最大50名様まで。席は「<a href="/room/">個室・宴会</a>」でご覧ください。</p>
 <h2>一次会のお店からの道順</h2>
 <p>鹿児島市千日町3-9 塚田ビル地下1階。センテラス天文館の裏の通りで、天文館通電停から歩いて2分です。</p>
 <h2>料理は少しでいい二次会なら</h2>
@@ -353,7 +352,7 @@ def room():
     scenes = "".join(f'<li><h3>{e(n)}</h3><p>{e(d)}</p></li>' for n, d in SCENES)
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
-<h1>天文館の個室・宴会<small>2名様から最大50名様まで。キャンドルの灯る個室居酒屋</small></h1>
+<h1>天文館の個室・宴会<small>2名様から最大50名様まで。ソファ席の個室居酒屋</small></h1>
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="gal">{img("room")}{img("room-sofa")}{img("room-long")}{img("glass")}</div>
@@ -456,7 +455,7 @@ TITLE = {"top": "ここまで西郷｜天文館の定額個室居酒屋。お会
 DESC = {"top": "鹿児島・天文館の定額個室居酒屋「ここまで西郷」。料理もお酒も食べた分だけ払い、お会計がお一人様3,500円（税抜・税込3,850円）を超えたら、その先はいただきません。料理約100品・ドリンク200種、お通し代なし。個室は2名様から最大50名様。天文館通電停 徒歩2分、16時〜24時。",
         "system": "ここまで西郷の定額のしくみ。一品ずつ注文して食べた分だけ払い、お一人様3,500円（税抜）で上限。食べ飲み放題との違い、お会計の例、自分の頼み方で計算できる表、2時間食べ飲み放題（3,850円）と二次会プラン（2,500円）。",
         "menu": "人気は焼鳥（オリジナル）、手羽先、ソース焼きそば、キムチーズチャーハン、ロシアンたこ焼き。ここまで西郷の単品メニューと飲み物の価格。手作り餃子（タレ7種）、自慢の唐揚げ、もも焼き、鉄板ナポリタン、焼酎、サワー、ハイボール。どれを頼んでもお会計はお一人様3,500円（税抜）まで。",
-        "room": "天文館で個室の飲み会・宴会・女子会・誕生日に。キャンドルの灯る地下の個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜、幹事特典は8名様ごとに1名様無料。",
+        "room": "天文館で個室の飲み会・宴会・女子会・誕生日に。ソファ席の個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜、幹事特典は8名様ごとに1名様無料。",
         "nijikai": "天文館の二次会に。ここまで西郷の二次会プランは、20時〜22時のご入店で、料理10品から3品と2時間飲み放題（200種）がお一人様2,500円（税込）。2名様から、個室は最大50名様。",
         "blog": "定額制の居酒屋とは何か、天文館で安く飲むこつ、幹事が会費を決めやすい店。ここまで西郷のブログ「ここまで通信」。",
         "en": EN["desc"]}
@@ -652,7 +651,7 @@ def mkfonts(src):
     os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
     for ttf, out in (("ZenKakuGothicNew-Regular.ttf", "gothic.woff2"), ("ZenKakuGothicNew-Bold.ttf", "gothic-b.woff2"),
                      ("ZenKakuGothicNew-Black.ttf", "black.woff2"), ("ShipporiMinchoB1-Bold.ttf", "mincho.woff2")):
-        arg = f"--text-file={txt}" if out != "mincho.woff2" else "--text=" + "".join(sorted(set("ここまで西郷定額個室居酒屋天文館キャンドルの個室で、好きなだけ。ここから先は、西郷どんのおごり。0123456789,（）「」" + "".join(STORY))))   # 明朝はロゴ・見出し・物語だけ
+        arg = f"--text-file={txt}" if out != "mincho.woff2" else "--text=" + "".join(sorted(set("ここまで西郷定額個室居酒屋天文館頼むのは、自由。払うのは、ここから先は、西郷どんのおごり。0123456789,（）「」" + "".join(STORY))))   # 明朝はロゴ・見出し・物語だけ
         subprocess.run(["pyftsubset", os.path.join(src, ttf), arg, "--flavor=woff2", "--layout-features=*",
                         f"--output-file={os.path.join(ROOT, 'fonts', out)}"], check=True)
     os.remove(txt)
