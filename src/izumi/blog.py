@@ -137,7 +137,7 @@ POSTS = [
   "lead": "Never tried all-you-can-eat yakiniku in Japan? Here is how it works, step by step, using Izumi Seinikuten in Tenmonkan as the example.",
   "points": ["At Izumi Seinikuten, all-you-can-eat yakiniku lasts 120 minutes, and orders are taken for the first 90. Five courses run from ¥2,980 to ¥5,980 per person, tax included.",
              "Everyone at the table chooses the same course. Higher courses include everything in the course below and add more meat, up to Japanese Black wagyu and beef tongue.",
-             "Cards, UnionPay, Alipay and WeChat Pay are accepted, and menus are written in Japanese, English and Chinese. It is a 2-minute walk from the Tenmonkan-dori tram stop."],
+             "Cards, UnionPay, Alipay and WeChat Pay are accepted, and menus are available in English, Chinese and Korean. It is a 2-minute walk from the Tenmonkan-dori tram stop."],
   "body": [
    ("h2", "1. Choose one course for the table"),
    ("dl", [("Pork & Chicken (Yoka)", "¥2,980", "Pork and chicken yakiniku, cold noodles, bibimbap and dessert."),
@@ -167,7 +167,7 @@ POSTS = [
   "lead": "第一次在日本吃燒肉吃到飽？以天文館的Izumi精肉店為例，從入座到結帳依序說明。",
   "points": ["Izumi精肉店的燒肉吃到飽為120分鐘，前90分鐘可點餐。共5種方案，每位2,980～5,980日圓（含稅）。",
              "同桌需選擇同一方案。越高級的方案包含前一級的全部菜色，再加上更多肉，最高有黑毛和牛與牛舌。",
-             "可使用信用卡、銀聯、支付寶、微信支付，備有日文、英文、中文菜單。從天文館通電車站步行2分鐘。"],
+             "可使用信用卡、銀聯、支付寶、微信支付，備有英文、中文、韓文菜單。從天文館通電車站步行2分鐘。"],
   "body": [
    ("h2", "一、全桌選同一個方案"),
    ("dl", [("豬肉·雞肉（Yoka）", "2,980日圓", "豬肉、雞肉燒肉，加冷麵、拌飯、甜點。"),
@@ -195,7 +195,7 @@ POSTS = [
   "lead": "第一次在日本吃烤肉自助？以天文馆的Izumi精肉店为例，从入座到结账依次说明。",
   "points": ["Izumi精肉店的烤肉自助为120分钟，前90分钟可点餐。共5种套餐，每位2,980～5,980日元（含税）。",
              "同桌需选择同一套餐。越高级的套餐包含前一级的全部菜品，再加上更多肉，最高有黑毛和牛和牛舌。",
-             "可使用信用卡、银联、支付宝、微信支付，备有日文、英文、中文菜单。从天文馆通电车站步行2分钟。"],
+             "可使用信用卡、银联、支付宝、微信支付，备有英文、中文、韩文菜单。从天文馆通电车站步行2分钟。"],
   "body": [
    ("h2", "一、全桌选同一个套餐"),
    ("dl", [("猪肉·鸡肉（Yoka）", "2,980日元", "猪肉、鸡肉烤肉，加冷面、拌饭、甜品。"),
@@ -223,7 +223,7 @@ POSTS = [
   "lead": "일본에서 야키니쿠 무한리필이 처음이신가요? 덴몬칸의 이즈미 세이니쿠텐을 예로, 자리에 앉아서 계산할 때까지 순서대로 설명합니다.",
   "points": ["이즈미 세이니쿠텐의 야키니쿠 무한리필은 120분이며, 주문은 처음 90분까지입니다. 코스는 5가지로 1인 2,980~5,980엔(세금 포함)입니다.",
              "테이블 전원이 같은 코스를 고릅니다. 위 코스는 아래 코스의 메뉴를 모두 포함하고 고기가 더해지며, 가장 위 코스에는 흑모와규와 우설이 있습니다.",
-             "카드, 은련, 알리페이, 위챗페이를 쓸 수 있고, 일본어·영어·중국어 메뉴가 있습니다. 덴몬칸도리 전차역에서 도보 2분입니다."],
+             "카드, 은련, 알리페이, 위챗페이를 쓸 수 있고, 영어·중국어·한국어 메뉴가 있습니다. 덴몬칸도리 전차역에서 도보 2분입니다."],
   "body": [
    ("h2", "1. 테이블 전원이 같은 코스를 고릅니다"),
    ("dl", [("돼지·닭 (요카)", "2,980엔", "돼지·닭 야키니쿠에 냉면, 비빔밥, 디저트까지."),

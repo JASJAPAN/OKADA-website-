@@ -106,8 +106,8 @@ T = {
                "가장 저렴한 요카 코스에서도 샐러드, 김치, 국, 냉면, 용암 돌솥비빔밥, 순두부, 지짐이, 가라아게, 젤라토를 주문할 수 있습니다. 소스는 마늘간장·소금·무즙 3종입니다."),
 
     "s_visit": ("海外からのお客様へ", "For visitors from overseas", "致海外来的客人", "致海外來的客人", "해외에서 오시는 손님께"),
-    "v1": ("英語・中国語を併記したメニューがあります。", "Menus are written in Japanese, English and Chinese.",
-           "备有日文、英文、中文对照的菜单。", "備有日文、英文、中文對照的菜單。", "일본어·영어·중국어가 함께 적힌 메뉴가 있습니다."),
+    "v1": ("英語・中国語・韓国語のメニューがあります。", "Menus are available in English, Chinese and Korean.",
+           "备有英文、中文、韩文菜单。", "備有英文、中文、韓文菜單。", "영어·중국어·한국어 메뉴가 있습니다."),
     "v2": ("銀聯、Alipay、WeChat Pay、各種クレジットカードが使えます。", "UnionPay, Alipay, WeChat Pay and major credit cards are accepted.",
            "可使用银联、支付宝、微信支付及各大信用卡。", "可使用銀聯、支付寶、微信支付及各大信用卡。", "은련, 알리페이, 위챗페이, 주요 신용카드를 사용할 수 있습니다."),
     "v3": ("席が空いていれば、予約なしでも入れます。", "Walk-ins are welcome when a table is free.",
@@ -238,7 +238,7 @@ T = {
     "t_top": ("いずみ精肉店 天文館店｜個室の焼肉食べ放題 2,980円から", "Izumi Seinikuten Tenmonkan | All-you-can-eat yakiniku in private rooms, Kagoshima",
               "Izumi精肉店 天文馆店｜鹿儿岛包厢烤肉自助 2,980日元起", "Izumi精肉店 天文館店｜鹿兒島包廂燒肉吃到飽 2,980日圓起", "이즈미 세이니쿠텐 덴몬칸점｜가고시마 개인실 야키니쿠 무한리필"),
     "d_top": ("鹿児島・天文館の焼肉食べ放題。掘りごたつの完全個室で120分、2,980円〜5,980円の5コース。黒豚、黒毛和牛、牛タン、冷麺、デザートまで。天文館通電停から徒歩2分。",
-              "All-you-can-eat yakiniku in Tenmonkan, Kagoshima. 120 minutes in a private room, five courses from ¥2,980 to ¥5,980 with Kurobuta pork, wagyu and beef tongue. 2 minutes from the tram. English and Chinese menus.",
+              "All-you-can-eat yakiniku in Tenmonkan, Kagoshima. 120 minutes in a private room, five courses from ¥2,980 to ¥5,980 with Kurobuta pork, wagyu and beef tongue. 2 minutes from the tram. English, Chinese and Korean menus.",
               "鹿儿岛天文馆的烤肉自助。独立包厢120分钟，5种套餐2,980〜5,980日元，含黑猪、黑毛和牛、牛舌。电车站步行2分钟，备有中文菜单，可用银联、支付宝、微信支付。",
               "鹿兒島天文館的燒肉吃到飽。獨立包廂120分鐘，5種方案2,980〜5,980日圓，含黑豬、黑毛和牛、牛舌。電車站步行2分鐘，備有中文菜單，可用銀聯、支付寶、微信支付。",
               "가고시마 덴몬칸의 야키니쿠 무한리필. 개인실에서 120분, 2,980〜5,980엔의 5가지 코스. 흑돼지, 흑모와규, 우설까지. 전차역에서 도보 2분."),
@@ -395,10 +395,10 @@ FAQ = [
       "사용할 수 있습니다. VISA, Mastercard, JCB, AMEX, Diners, Discover 카드와 PayPay 등 QR 결제, 교통카드도 가능합니다.")),
     (("外国語のメニューはありますか。", "Do you have menus in other languages?", "有外语菜单吗？", "有外語菜單嗎？", "외국어 메뉴가 있나요?"),
      ("英語と中国語を併記したメニューをご用意しています。",
-      "Yes. Our menus are written in Japanese, English and Chinese.",
-      "备有日文、英文、中文对照的菜单。",
-      "備有日文、英文、中文對照的菜單。",
-      "일본어·영어·중국어가 함께 적힌 메뉴가 있습니다.")),
+      "Yes. Our menus are available in English, Chinese and Korean.",
+      "备有英文、中文、韩文菜单。",
+      "備有英文、中文、韓文菜單。",
+      "영어·중국어·한국어 메뉴가 있습니다.")),
     (("場所はどこですか。駐車場はありますか。", "Where are you? Is there parking?", "店在哪里？有停车场吗？", "店在哪裡？有停車場嗎？", "위치는 어디인가요? 주차장이 있나요?"),
      ("鹿児島市千日町3-5 くらかわビルの地下1階です。市電「天文館通」電停から徒歩2分、センテラス天文館の裏にあります。駐車場はありませんので、近くのコインパーキングをご利用ください。",
       "Basement level 1 of the Kurakawa Building, 3-5 Sennichicho, Kagoshima City: 2 minutes on foot from the Tenmonkan-dori tram stop, behind Centerrace Tenmonkan. There is no parking; please use a nearby pay lot.",
@@ -660,8 +660,8 @@ T.update({
                   "6间下沉式独立包厢：4人间5间、6人间1间。2位也可使用。", "6間下沉式獨立包廂：4人房5間、6人房1間。2位也可使用。", "호리고타쓰식 완전 개인실 6실(4인실 5, 6인실 1). 두 분도 이용 가능."),
     "f_kago_p": ("さつまコースから、鹿児島黒豚のステーキ、黒豚タン、鶏刺し、さつま揚げ。", "From the Satsuma course: Kurobuta pork steak and tongue, chicken sashimi, satsuma-age.",
                  "萨摩套餐起：鹿儿岛黑猪排、黑猪舌、鸡肉刺身、萨摩炸鱼饼。", "薩摩方案起：鹿兒島黑豬排、黑豬舌、雞肉刺身、薩摩炸魚餅。", "사쓰마 코스부터: 흑돼지 스테이크·혀, 닭 사시미, 사쓰마아게."),
-    "f_guide_p": ("英語・中国語併記のメニュー。銀聯・Alipay・WeChat Payも使えます。", "Menus in English and Chinese. UnionPay, Alipay and WeChat Pay accepted.",
-                  "备有英文、中文菜单，可用银联、支付宝、微信支付。", "備有英文、中文菜單，可用銀聯、支付寶、微信支付。", "영어·중국어 메뉴, 은련·알리페이·위챗페이 사용 가능."),
+    "f_guide_p": ("英語・中国語・韓国語のメニュー。銀聯・Alipay・WeChat Payも使えます。", "Menus in English, Chinese and Korean. UnionPay, Alipay and WeChat Pay accepted.",
+                  "备有英文、中文、韩文菜单，可用银联、支付宝、微信支付。", "備有英文、中文、韓文菜單，可用銀聯、支付寶、微信支付。", "영어·중국어·한국어 메뉴, 은련·알리페이·위챗페이 사용 가능."),
     "lbl_visit": ("VISIT", "VISIT", "VISIT", "VISIT", "VISIT"),
     "lbl_faq": ("Q&A", "Q&A", "Q&A", "Q&A", "Q&A"),
     "lbl_reserve": ("RESERVATION", "RESERVATION", "RESERVATION", "RESERVATION", "RESERVATION"),
@@ -683,7 +683,7 @@ T.update({
     "t_side_h": ("冷麺も、デザートも。", "Noodles and dessert, too.", "冷面、甜品也包含。", "冷麵、甜點也包含。", "냉면도, 디저트도."),
     "t_side_p": ("ビビンバ、スンドゥブ、ジェラートまで。いちばん手頃なコースから。", "Bibimbap, sundubu and gelato, even in the entry course.", "拌饭、嫩豆腐锅、冰淇淋，最实惠的套餐也有。", "拌飯、嫩豆腐鍋、冰淇淋，最實惠的方案也有。", "비빔밥, 순두부, 젤라토까지. 가장 저렴한 코스부터."),
     "t_visit_h": ("海外からも、迷わず。", "Easy for visitors.", "海外客人也安心。", "海外客人也安心。", "해외 손님도 편하게."),
-    "t_visit_p": ("英語・中国語のメニュー。銀聯、Alipay、WeChat Payに対応。", "English and Chinese menus. UnionPay, Alipay and WeChat Pay accepted.", "英文、中文菜单。支持银联、支付宝、微信支付。", "英文、中文菜單。支援銀聯、支付寶、微信支付。", "영어·중국어 메뉴. 은련·알리페이·위챗페이 사용 가능."),
+    "t_visit_p": ("英語・中国語・韓国語のメニュー。銀聯、Alipay、WeChat Payに対応。", "English, Chinese and Korean menus. UnionPay, Alipay and WeChat Pay accepted.", "英文、中文、韩文菜单。支持银联、支付宝、微信支付。", "英文、中文、韓文菜單。支援銀聯、支付寶、微信支付。", "영어·중국어·한국어 메뉴. 은련·알리페이·위챗페이 사용 가능."),
     "cmp_title": ("あなたに合うコースは。", "Which course is right for you?", "哪种套餐适合您？", "哪種方案適合您？", "나에게 맞는 코스는?"),
     "cmp_all": ("すべてのコースを比較", "Compare all courses", "比较全部套餐", "比較全部方案", "모든 코스 비교"),
     "tax_in": ("（税込）", " incl. tax", "（含税）", "（含稅）", " (세금 포함)"),
@@ -800,10 +800,10 @@ FAQ2 = [
      "자리가 있으면 예약 없이도 안내해 드립니다. 예약 인원이 금요일은 평일의 약 2배, 토요일은 약 3배이므로 주말에는 전화 예약(+81-99-295-0145)이 확실합니다.")),
  ("top", _Q("海外からの旅行者でも大丈夫ですか。支払いは。", "Is it easy for overseas visitors? How can we pay?", "海外游客也方便吗？怎么付款？", "海外旅客也方便嗎？怎麼付款？", "해외 여행자도 괜찮나요? 결제는요?"),
   _Q("海外のお客様にも大人気のお店です。英語と中国語を併記したメニューがあり、銀聯・Alipay・WeChat Pay、各種クレジットカードが使えます。料金は税込で、チップは要りません。",
-     "We are a favorite with international guests. Menus are in English and Chinese, and UnionPay, Alipay, WeChat Pay and major cards are accepted. Prices include tax, and there is no tipping.",
-     "本店深受海外客人喜爱。备有英文、中文菜单，可使用银联、支付宝、微信支付及各种信用卡。价格含税，无需小费。",
-     "本店深受海外客人喜愛。備有英文、中文菜單，可使用銀聯、支付寶、微信支付及各種信用卡。價格含稅，無需小費。",
-     "해외 손님에게도 큰 인기인 가게입니다. 영어·중국어 메뉴가 있고 은련, 알리페이, 위챗페이, 각종 신용카드를 사용할 수 있습니다. 요금은 세금 포함이며 팁은 필요 없습니다.")),
+     "We are a favorite with international guests. Menus are in English, Chinese and Korean, and UnionPay, Alipay, WeChat Pay and major cards are accepted. Prices include tax, and there is no tipping.",
+     "本店深受海外客人喜爱。备有英文、中文、韩文菜单，可使用银联、支付宝、微信支付及各种信用卡。价格含税，无需小费。",
+     "本店深受海外客人喜愛。備有英文、中文、韓文菜單，可使用銀聯、支付寶、微信支付及各種信用卡。價格含稅，無需小費。",
+     "해외 손님에게도 큰 인기인 가게입니다. 영어·중국어·한국어 메뉴가 있고 은련, 알리페이, 위챗페이, 각종 신용카드를 사용할 수 있습니다. 요금은 세금 포함이며 팁은 필요 없습니다.")),
  ("course", _Q("どのコースを選べばいいですか。", "Which course should we choose?", "该选哪个套餐？", "該選哪個方案？", "어떤 코스를 고르면 좋을까요?"),
   _Q("目的で選ぶのがおすすめです。気軽に焼肉ならよか（2,980円）、牛と肉寿司ならうんまか（3,480円）、鹿児島の黒豚や鶏刺しまでならさつま（3,980円）、和牛ステーキならおやっとさあ（4,480円）、牛タンと黒毛和牛の焼肉までならわっぜ（5,980円）です。迷ったら、いちばん多く選ばれているうんまかコースからどうぞ。",
      "Choose by what you want: casual pork and chicken, Yoka (¥2,980); beef and meat sushi, Unmaka (¥3,480); Kagoshima Kurobuta and chicken sashimi, Satsuma (¥3,980); wagyu steak, Oyattosa (¥4,480); beef tongue and wagyu yakiniku, Wazze (¥5,980). If unsure, start with Unmaka, the most booked.",
@@ -857,10 +857,10 @@ FAQ2 += [
  ("access", _OLD[13][1], _OLD[13][2]),
  ("guide", _Q("外国語のメニューはありますか。", "Do you have menus in other languages?", "有外语菜单吗？", "有外語菜單嗎？", "외국어 메뉴가 있나요?"),
   _Q("英語と中国語を併記したメニューをご用意しています。海外のお客様にも大人気で、銀聯・Alipay・WeChat Payも使えます。",
-     "Yes, menus in English and Chinese. We are a favorite with international guests, and UnionPay, Alipay and WeChat Pay are accepted.",
-     "备有英文、中文对照菜单。深受海外客人喜爱，也可使用银联、支付宝、微信支付。",
-     "備有英文、中文對照菜單。深受海外客人喜愛，也可使用銀聯、支付寶、微信支付。",
-     "영어·중국어 병기 메뉴가 있습니다. 해외 손님에게도 큰 인기이며 은련, 알리페이, 위챗페이도 사용할 수 있습니다.")),
+     "Yes, menus in English, Chinese and Korean. We are a favorite with international guests, and UnionPay, Alipay and WeChat Pay are accepted.",
+     "备有英文、中文、韩文菜单。深受海外客人喜爱，也可使用银联、支付宝、微信支付。",
+     "備有英文、中文、韓文菜單。深受海外客人喜愛，也可使用銀聯、支付寶、微信支付。",
+     "영어·중국어·한국어 메뉴가 있습니다. 해외 손님에게도 큰 인기이며 은련, 알리페이, 위챗페이도 사용할 수 있습니다.")),
  ("guide", _OLD[15][1], _OLD[15][2]),
 ]
 
@@ -1027,3 +1027,45 @@ T.update({
     "reserve_h": ("ご予約は、ネットかお電話で。", "Book online or by phone.", "网上或电话预约。", "網上或電話預約。", "예약은 온라인 또는 전화로."),
     "net_btn": ("ネットで予約する（ホットペッパーグルメ）", "Book online (Hot Pepper Gourmet)", "网上预约（Hot Pepper Gourmet）", "網上預約（Hot Pepper Gourmet）", "온라인 예약 (핫페퍼 구르메)"),
 })
+
+# よくある質問 9.1版（2026-12-22 店の回答：韓国語メニューあり・7名以上は隣の部屋・年末年始のみ＋500円・会計分け可）
+_SEASON = ("年末年始は、各コースの料金にお一人様500円が加わります。", "During the New Year holidays, ¥500 per person is added to each course price.", "年末年初期间，各套餐每位加收500日元。", "年末年初期間，各方案每位加收500日圓。", "연말연시에는 각 코스 요금에 1인 500엔이 추가됩니다.")
+def _swap(t):
+    o = ("年末年始など、時期によって料金が変わる場合があります。", "Prices may change at certain times, such as the New Year holidays.", "年末年初等时期价格可能会有变动。", "年末年初等時期價格可能會有變動。", "연말연시 등 시기에 따라 요금이 달라질 수 있습니다.")
+    return tuple(x.replace(a, b) for x, a, b in zip(t, o, _SEASON))
+_LANGQ = ("英語・中国語・韓国語のメニューがあります。", )
+FAQ2 = [(p, q, _swap(a)) for p, q, a in FAQ2]
+_FIX = {
+ "海外からの旅行者でも大丈夫ですか。支払いは。": _Q(
+  "いずみ精肉店 天文館店は海外のお客様にも大人気です。英語・中国語・韓国語のメニューがあり、銀聯・Alipay・WeChat Pay、各種クレジットカードが使えます。料金は税込で、チップは要りません。",
+  "Izumi Seinikuten Tenmonkan is a favorite with international guests. Menus are available in English, Chinese and Korean, and UnionPay, Alipay, WeChat Pay and major cards are accepted. Prices include tax, and there is no tipping.",
+  "Izumi精肉店 天文馆店深受海外客人喜爱。备有英文、中文、韩文菜单，可使用银联、支付宝、微信支付及各种信用卡。价格含税，无需小费。",
+  "Izumi精肉店 天文館店深受海外客人喜愛。備有英文、中文、韓文菜單，可使用銀聯、支付寶、微信支付及各種信用卡。價格含稅，無需小費。",
+  "이즈미 세이니쿠텐 덴몬칸점은 해외 손님에게도 큰 인기입니다. 영어·중국어·한국어 메뉴가 있고 은련, 알리페이, 위챗페이, 각종 신용카드를 사용할 수 있습니다. 요금은 세금 포함이며 팁은 필요 없습니다."),
+ "外国語のメニューはありますか。": _Q(
+  "英語・中国語・韓国語のメニューをご用意しています。",
+  "Yes, we have menus in English, Chinese and Korean.",
+  "备有英文、中文、韩文菜单。",
+  "備有英文、中文、韓文菜單。",
+  "영어·중국어·한국어 메뉴가 있습니다."),
+}
+_ROOMS_A = _Q(
+  "いずみ精肉店 天文館店の掘りごたつの完全個室は、4名用が5部屋、6名用が1部屋です。6名用は1部屋だけなので、5〜6名様はお電話で部屋をお確かめのうえご予約ください。7名様以上は隣り合うお部屋をご用意でき、20名様からはお店の貸切もご相談いただけます。",
+  "Izumi Seinikuten Tenmonkan has five private rooms for 4 and one for 6, all with sunken seating. As there is only one room for 6, groups of 5–6 should call to secure it. Groups of 7 or more can have rooms next to each other, and from 20 guests you can ask about booking the whole restaurant.",
+  "Izumi精肉店 天文馆店的下沉式包厢有4人间5间、6人间1间。6人间只有1间，5～6位请来电确认后预约。7位以上可安排相邻的包厢，20位以上可咨询包场。",
+  "Izumi精肉店 天文館店的下沉式包廂有4人間5間、6人間1間。6人間只有1間，5～6位請來電確認後預約。7位以上可安排相鄰的包廂，20位以上可洽詢包場。",
+  "이즈미 세이니쿠텐 덴몬칸점의 호리고타츠 개인실은 4인실 5실, 6인실 1실입니다. 6인실은 1실뿐이므로 5~6명은 전화로 확인 후 예약해 주세요. 7명 이상은 나란히 붙은 방을 준비할 수 있고, 20명 이상은 대관도 상담할 수 있습니다.")
+_BILL = ("guide", _Q("会計は別々にできますか。", "Can we pay separately?", "可以分开结账吗？", "可以分開結帳嗎？", "계산을 따로 할 수 있나요?"),
+  _Q("できます。お会計を分けたい場合は、お会計のときにスタッフにお伝えください。",
+     "Yes. Just tell the staff when you pay.",
+     "可以。需要分开结账时，请在结账时告诉店员。",
+     "可以。需要分開結帳時，請在結帳時告訴店員。",
+     "가능합니다. 계산할 때 직원에게 말씀해 주세요."))
+_tmp = []
+for p, q, a in FAQ2:
+    if q[0] in _FIX: a = _FIX[q[0]]
+    if q[0] == "個室はありますか。何名まで入れますか。" or a[0].startswith("いずみ精肉店 天文館店の掘りごたつ"): a = _ROOMS_A
+    _tmp.append((p, q, a))
+_i = max(i for i, (p, q, a) in enumerate(_tmp) if p == "guide")
+_tmp.insert(_i, _BILL)
+FAQ2 = _tmp
