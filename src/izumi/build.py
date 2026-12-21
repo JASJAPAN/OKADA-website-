@@ -184,6 +184,7 @@ class R:
 <h2>{t("reserve_h")}</h2>
 <p>{t("reserve_p")}</p>
 <p class="big"><a class="num" href="tel:{TEL_INTL}">{TEL}</a></p>
+<p class="netb"><a class="wb" href="{SAME_AS[0]}" rel="noopener" target="_blank">{t("net_btn")}<i aria-hidden="true">→</i></a></p>
 <p class="abroad">{t("reserve_from_abroad")} <span class="num">{TEL_INTL}</span></p>
 </div></section>'''
 
