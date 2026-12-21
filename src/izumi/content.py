@@ -751,3 +751,9 @@ T.update({
     "alt_hero": ("木の宝箱に盛った焼肉用の肉。豚、牛タン、牛ロース、ウインナー、キムチ", "Yakiniku meats served in a wooden treasure box: pork, beef tongue, beef, sausages and kimchi", "装在木制宝箱里的烤肉用肉：猪肉、牛舌、牛肉、香肠、泡菜", "裝在木製寶箱裡的燒肉用肉：豬肉、牛舌、牛肉、香腸、泡菜", "나무 보물상자에 담은 야키니쿠용 고기: 돼지고기, 우설, 소고기, 소시지, 김치"),
     "alt_takara": ("ふたを開けた木の宝箱に並ぶ、焼肉用の肉", "Yakiniku meats laid out in an open wooden treasure box", "打开盖子的木制宝箱里排列的烤肉用肉", "打開蓋子的木製寶箱裡排列的燒肉用肉", "뚜껑을 연 나무 보물상자에 담긴 야키니쿠용 고기"),
 })
+
+# キャッチコピー（2026-12-21 社長決定「肉の宝箱を、ひらこう」）
+T.update({
+    "h6_catch": ("肉の宝箱を、<br>ひらこう。", "Open the<br>treasure box of meat.", "打开<br>肉的宝箱吧。", "打開<br>肉的寶箱吧。", "고기의 보물상자를<br>열어 보세요."),
+    "h6_sub": ("黒毛和牛まで選べる、5つの焼肉食べ放題。", "Five all-you-can-eat yakiniku courses, up to Japanese Black wagyu.", "可选至黑毛和牛的5种烤肉自助套餐。", "可選至黑毛和牛的5種燒肉吃到飽方案。", "흑모와규까지 고를 수 있는 5가지 야키니쿠 무한리필 코스."),
+})
