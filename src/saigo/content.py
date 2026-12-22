@@ -24,7 +24,9 @@ MAP_URL = "https://www.google.com/maps/search/?api=1&query=%E3%81%93%E3%81%93%E3
 NET_URL = "https://www.hotpepper.jp/strJ004634387/yoyaku/"
 MEDIA = [("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ004634387/"), ("ぐるなび", "https://r.gnavi.co.jp/fbxs300/")]
 # ヒトサラは旧店名・古い営業時間のまま（2026-12-22）。直るまで載せない
-INSTAGRAM = ""   # 店のInstagramのURL（社長に確認中）。入れるとヘッダーとフッターに出る
+INSTAGRAM = ""   # 店のInstagramのURL（社長に確認中）。入れるとヘッダー・フッター・インスタ欄に「フォローする」が出る
+HASHTAG = "ここまで西郷"
+TAG_URL = "https://www.instagram.com/explore/tags/%E3%81%93%E3%81%93%E3%81%BE%E3%81%A7%E8%A5%BF%E9%83%B7/"
 if INSTAGRAM:
     MEDIA.append(("Instagram", INSTAGRAM))
 SAME_AS = [u for _, u in MEDIA]

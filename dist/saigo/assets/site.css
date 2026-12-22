@@ -480,3 +480,10 @@ h2 .kicker a{color:inherit}
 #access .btn{margin:4px 8px 4px 0}
 .nw{white-space:nowrap}
 @media (max-width:600px){.p-guide .brand small{display:none}}
+.ig-sec{background:linear-gradient(135deg,#2a1d12,#16110c);color:var(--cream)}
+.ig-sec h2{color:var(--cream)}.ig-sec p{color:#e4d8c6}
+.ig-tag{font-family:var(--m);font-size:clamp(30px,7vw,48px);color:var(--amber2)!important;margin:4px 0 14px;letter-spacing:.04em}
+.ig-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.ig-btns .btn{display:inline-flex;align-items:center;gap:10px}.ig-btns img{border-radius:5px}
+.ig-btns .btn{flex-direction:row}
+@media (max-width:600px){.hd-lang{display:none}.hd-ig{margin-left:auto}}

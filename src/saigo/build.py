@@ -76,7 +76,7 @@ def header(page):
 <header class="hd"><div class="wrap">
 <a class="brand" href="{"/" + page + "/" if page in GL else "/"}" aria-label="{FULL} トップ">{LOGO}<small>定額個室居酒屋・天文館</small></a>
 {"" if page in GL else f'<nav class="nav" aria-label="メインメニュー">{nav}</nav>'}
-{f'<a class="hd-ig" href="{INSTAGRAM}" target="_blank" rel="noopener me" aria-label="Instagram"><img src="/assets/media/ig.png" alt="" width="24" height="24"></a>' if INSTAGRAM else ""}<a class="hd-lang" href="#langs" aria-label="Language">{"Language" if page not in GL else "日本語"}</a><a class="hd-rsv" href="{NET_URL}" target="_blank" rel="noopener">{e(G["rsv"][GL.index(page)]) if page in GL else "予約"}</a>
+<a class="hd-ig" href="{INSTAGRAM or TAG_URL}" target="_blank" rel="noopener{" me" if INSTAGRAM else ""}" aria-label="Instagram"><img src="/assets/media/ig.png" alt="" width="24" height="24"></a><a class="hd-lang" href="#langs" aria-label="Language">{"Language" if page not in GL else "日本語"}</a><a class="hd-rsv" href="{NET_URL}" target="_blank" rel="noopener">{e(G["rsv"][GL.index(page)]) if page in GL else "予約"}</a>
 </div></header>'''
 
 
@@ -253,6 +253,14 @@ def top():
 {GUIDE_JA}
 <ul class="courses">{courses}</ul>
 <ul class="perks">{perks}</ul>
+</div></section>
+
+<section class="sec ig-sec" id="instagram"><div class="wrap narrow center">
+<p class="eyebrow">Instagram</p>
+<h2>長いレシート、<br class="sp">撮ってください。</h2>
+<p class="ig-tag">#{HASHTAG}</p>
+<p>お会計のとき、長いレシートを撮って <b>#{HASHTAG}</b> で載せてください。どれだけ長くなっても、払うのはお一人様3,500円（税込3,850円）まで。みんなのレシートは、ハッシュタグから見られます。</p>
+<p class="ig-btns">{f'<a class="btn btn-main" href="{INSTAGRAM}" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="22" height="22">フォローする</a>' if INSTAGRAM else ""}<a class="btn btn-line" href="{TAG_URL}" target="_blank" rel="noopener"><img src="/assets/media/ig.png" alt="" width="22" height="22">#{HASHTAG} の投稿を見る</a></p>
 </div></section>
 
 <section class="sec dark voice" id="voice"><div class="wrap">
