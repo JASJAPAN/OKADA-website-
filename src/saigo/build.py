@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """定額個室居酒屋 ここまで西郷 サイトのビルド。
   python3 build.py              → dist/saigo/  公開用
@@ -591,6 +592,27 @@ def jsonld(page):
 PRELOAD = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in ("black", "gothic"))
 
 
+_ZK = re.compile(r"（税込[0-9,]+円）")
+
+
+def smallzk(html):
+    """本文の「（税込◯円）」を小さくする。script・style・title・属性・すでに小さい所は触らない。"""
+    out, skip, small = [], 0, 0
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            t = part.lower()
+            if re.match(r"<(script|style|title)\b", t): skip += 1
+            elif re.match(r"</(script|style|title)>", t): skip = max(0, skip - 1)
+            elif re.match(r"<small\b", t): small += 1
+            elif t.startswith("</small"): small = max(0, small - 1)
+            out.append(part)
+        elif skip or small:
+            out.append(part)
+        else:
+            out.append(_ZK.sub(lambda m: f'<small class="zk">{m.group(0)}</small>', part))
+    return "".join(out)
+
+
 def document(page):
     title, desc, canon = TITLE[page], DESC[page], SITE_URL + "/" + PATH[page]
     alts = ""
@@ -664,7 +686,7 @@ def build():
         d = os.path.join(OUT, PATH[page])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(document(page))
+            f.write(smallzk(document(page)))
         urls.append(SITE_URL + "/" + PATH[page])
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -687,7 +709,7 @@ def preview(pages):
         vid = page
         hrefs["/" + PATH[page]] = vid
         views.append(f'<div class="view p-{"post" if page in POST else ("guide" if page in GL else page)}" id="v-{vid}" lang="{HTML_LANG.get(page, "ja")}" hidden>{header(page)}<main>{render(page)}</main>{footer(page)}</div>')
-    doc = "".join(views)
+    doc = smallzk("".join(views))
     for fn in os.listdir(os.path.join(ROOT, "fonts")):
         if fn.endswith(".woff2"):
             b = base64.b64encode(open(os.path.join(ROOT, "fonts", fn), "rb").read()).decode()

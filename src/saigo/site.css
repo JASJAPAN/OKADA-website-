@@ -487,3 +487,7 @@ h2 .kicker a{color:inherit}
 .ig-btns .btn{display:inline-flex;align-items:center;gap:10px}.ig-btns img{border-radius:5px}
 .ig-btns .btn{flex-direction:row}
 @media (max-width:600px){.hd-lang{display:none}.hd-ig{margin-left:auto}}
+/* 税込は小さく（社長指示 2026-12-23） */
+.zk,small.zk{font-size:.68em;font-weight:400;letter-spacing:0}
+.hero-cap .cap-in{font-size:13px}
+h1 .zk,h2 .zk,h3 .zk{font-size:.5em}
