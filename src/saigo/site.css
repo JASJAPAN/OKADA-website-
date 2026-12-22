@@ -6,8 +6,8 @@
 
 :root{
   --ink:#16110c; --ink2:#221a12; --ink3:#2e241a;
-  --paper:#f3ede3; --paper2:#e9e1d3; --text:#2a2119; --mute:#7c6d5c;
-  --cream:#f6efe3; --cmute:#bfae98;
+  --paper:#f3ede3; --paper2:#e9e1d3; --text:#2a2119; --mute:#5e5144;
+  --cream:#f6efe3; --cmute:#d3c4ae;
   --amber:#c3a06a; --amber2:#d9bd8c; --red:#b8342a;
   --line:rgba(246,239,227,.16);
   --f:"ZK","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -419,4 +419,64 @@ h2 .kicker a{color:inherit}
 .reviews p{margin:0;font-size:12px;color:var(--cmute)}
 .voice a{color:var(--amber2)}
 @media (max-width:720px){.reviews,.g-sig{grid-template-columns:1fr}}
-.p-guide .bar{display:none!important}.p-guide .hd .wrap{flex-wrap:nowrap}
+.p-guide .hd .wrap{flex-wrap:nowrap}
+
+/* ===== 2026-12-22 多方面レビューの反映 ===== */
+.small{font-size:14px}
+.zk{font-size:.8em}
+.brand small{font-size:12px}
+.ft-note{font-size:13px;color:#d6c8b4}
+.scenes p,.rank-l p,.perks li,.rooms li{font-size:15px}
+.calc-bar span{font-size:12px}
+.hd-rsv{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.hd-lang{color:var(--cmute);font-size:12px;text-decoration:none;margin-left:auto;margin-right:12px;border-bottom:1px solid rgba(211,196,174,.4)}
+@media (max-width:900px){.hd-rsv{margin-left:0}}
+/* 価格：3,500円を1行で */
+.cap-n{display:inline-flex;align-items:baseline;white-space:nowrap}
+.hero-cap .cap-in{font-size:15px;color:var(--amber2);align-self:flex-end;margin-bottom:.6em;white-space:nowrap}
+.hero-cap .u{font-size:26px}
+@media (max-width:600px){.hero-cap .num{font-size:clamp(58px,17vw,84px)}.hero-cap-t{flex-basis:100%;border-left:0;padding-left:0;border-top:1px solid rgba(195,160,106,.5);padding-top:10px}}
+.hero-nb{font-size:16px;font-weight:700;color:var(--cream);margin:-18px 0 22px;padding:10px 14px;background:rgba(195,160,106,.14);border-left:3px solid var(--amber2)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0}
+.chips li{font-size:13px;font-weight:700;color:var(--cream);border:1px solid rgba(211,196,174,.5);padding:5px 10px;border-radius:2px}
+.g-hero .chips{margin:0 0 18px}
+/* 長いレシートの補足 */
+.rc-split{font-weight:700;text-align:center;margin:6px 0 0;font-size:14px}
+.rc-cap{color:var(--cream);font-size:14px;text-align:center;margin-top:14px;transform:rotate(-1.5deg)}
+.rc-cap b{color:var(--amber2)}
+.rc-tr{display:block;font-style:normal;font-size:11px;color:#7a6a58;letter-spacing:.04em}
+/* 金額別の3つの例 */
+.cstrip{background:#fff;border-radius:2px;padding:18px 20px;margin:26px 0;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.cs-h{font-weight:900;margin:0 0 10px}
+.cstrip ul{list-style:none;padding:0;margin:0 0 8px}
+.cstrip li{display:grid;grid-template-columns:7.5em 1fr auto auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid #eadfcd;font-variant-numeric:tabular-nums}
+.cs-k{font-size:14px;color:var(--mute)}.cs-a{font-size:16px}.cs-to{color:var(--amber)}
+.cs-p{font-size:20px;color:var(--red)}
+.cstrip li:last-child .cs-a{text-decoration:line-through;text-decoration-color:var(--red)}
+@media (max-width:480px){.cstrip li{grid-template-columns:1fr auto auto}.cs-k{grid-column:1/-1;margin-bottom:-6px}}
+/* コースの選び方 */
+.cguide{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff6e6;border-left:3px solid var(--red);padding:12px 16px;font-size:15px;margin:10px 0 22px}
+.cguide b{color:var(--red)}
+.dark .cguide{color:var(--text)}
+/* FAQ もっと見る */
+.faq-more>summary{font-weight:900;color:var(--red)}
+/* 幹事の流れ */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 32px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-top:1px solid #eadfcd;font-size:15px;color:var(--mute)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;color:var(--text);font-size:17px;margin-bottom:2px}
+.gal-2{grid-template-columns:1fr 1fr;margin-top:28px}.gal-2 img:first-child{grid-row:auto;grid-column:auto}
+/* 計算機 */
+.cq button{width:44px;height:44px;font-size:20px}
+/* 比較表（スマホ） */
+@media (max-width:600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:10px 8px}.cmp td{min-width:6em}.cmp tbody th{white-space:normal}}
+/* スマホのナビ：右端を薄くして横に続くと分かるように */
+@media (max-width:900px){.nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:44px}.nav a{font-size:14px}}
+/* 下の固定バー */
+.bar{box-shadow:0 -4px 12px rgba(0,0,0,.4)}
+.bar-g a.go small,.btn small{font-weight:400}
+/* タクシーカード */
+.taxi{padding:22px}.taxi-a{font-size:22px;line-height:1.6}.taxi-a small{font-size:15px}
+#access .btn{margin:4px 8px 4px 0}
+.nw{white-space:nowrap}
+@media (max-width:600px){.p-guide .brand small{display:none}}

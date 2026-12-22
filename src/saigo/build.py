@@ -76,14 +76,15 @@ def header(page):
 <header class="hd"><div class="wrap">
 <a class="brand" href="{"/" + page + "/" if page in GL else "/"}" aria-label="{FULL} トップ">{LOGO}<small>定額個室居酒屋・天文館</small></a>
 {"" if page in GL else f'<nav class="nav" aria-label="メインメニュー">{nav}</nav>'}
-{f'<a class="hd-ig" href="{INSTAGRAM}" target="_blank" rel="noopener me" aria-label="Instagram"><img src="/assets/media/ig.png" alt="" width="24" height="24"></a>' if INSTAGRAM else ""}<a class="hd-rsv" href="{NET_URL}" target="_blank" rel="noopener">予約</a>
+{f'<a class="hd-ig" href="{INSTAGRAM}" target="_blank" rel="noopener me" aria-label="Instagram"><img src="/assets/media/ig.png" alt="" width="24" height="24"></a>' if INSTAGRAM else ""}<a class="hd-lang" href="#langs" aria-label="Language">{"Language" if page not in GL else "日本語"}</a><a class="hd-rsv" href="{NET_URL}" target="_blank" rel="noopener">{e(G["rsv"][GL.index(page)]) if page in GL else "予約"}</a>
 </div></header>'''
 
 
 MEDIA_ICON = {"ホットペッパーグルメ": "hp", "ぐるなび": "gn", "ヒトサラ": "hs", "Instagram": "ig"}
 
 
-def footer():
+def footer(page=None):
+    gi = GL.index(page) if page in GL else None
     links = "".join(f'<a href="{url(p)}">{t}</a>' for p, t in NAV) + f'<a href="{url("top", "access")}">アクセス</a>'
     langs = "".join(f'<a href="{"/" if l == "ja" else "/" + l + "/"}" lang="{HTML_LANG[l]}" hreflang="{HTML_LANG[l]}">{GLABEL[l]}</a>' for l in ["ja"] + GL)
     media = "".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u in MEDIA) + f'<a href="{MAP_URL}" target="_blank" rel="noopener">Googleマップ</a>'
@@ -91,12 +92,12 @@ def footer():
 <p class="ft-logo">{LOGO}</p>
 <p class="ft-copy">ここから先は、西郷どんのおごり。</p>
 <p>{FULL}<br>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　{HOURS}　{CLOSED}</p>
-<p class="ft-links">{links}</p>
-<p class="ft-langs" aria-label="Language">{langs}</p>
+{"" if gi is not None else f'<p class="ft-links">{links}</p>'}
+<p class="ft-langs" id="langs" aria-label="Language">{langs}</p>
 <p class="ft-media"><span>同じ店の掲載ページ</span>{media}</p>
 <p class="ft-note">料理写真はイメージです。内容と価格は変わることがあります。単品は税抜（税込）、コースは税込で表示しています。20歳未満の方はご入店いただけません。<br>最終更新日：<time datetime="{TODAY}">{jdate(TODAY)}</time></p>
 </div></footer>
-<nav class="bar" aria-label="予約"><a href="tel:{TEL_INTL}">電話する</a><a class="go" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約（24時間）</a></nav>'''
+<nav class="bar{" bar-g" if gi is not None else ""}" aria-label="予約"><a href="tel:{TEL_INTL}">{e(G["call"][gi]) if gi is not None else "電話する"}</a><a class="go" href="{NET_URL}" target="_blank" rel="noopener">{e(G["book"][gi]) + " " + e(G["jpsite"][gi]) if gi is not None else "ネットで予約（24時間）"}</a></nav>'''
 
 
 def receipt(items, title="", big=False, anim=False):
@@ -116,19 +117,21 @@ def receipt(items, title="", big=False, anim=False):
 </div></figure>'''
 
 
-def long_receipt():
+def long_receipt(lang=None):
     n, rows = LONG
+    tr = G["rc"][GL.index(lang)] if lang else None
+    sub = lambda ja, k: f'{ja}<i class="rc-tr">{e(tr[k])}</i>' if tr else ja
     total = sum(u * q for _, u, q in rows); cap = CAP * n
     li = "".join(f'<li><span>{e(nm)}{f" ×{q}" if q > 1 else ""}</span><b>{u * q:,}</b></li>' for nm, u, q in rows)
     return f'''<figure class="rc rc-big rc-long rc-anim rc-over"><div class="rc-paper">
 <p class="rc-t">ここまで西郷　天文館</p>
 <p class="rc-h">お会計 <small>（税抜・{n}名様）</small></p>
 <ul class="rc-l">{li}</ul>
-<p class="rc-sum"><span>合計</span><b>{total:,}<small>円</small></b></p>
+<p class="rc-sum"><span>{sub("合計", 0)}</span><b>{total:,}<small>円</small></b></p>
 <p class="rc-stamp" aria-hidden="true"><span>ここまで</span></p>
-<p class="rc-pay"><span>お支払い<small>（3,500円×{n}名様）</small></span><b>{cap:,}<small>円</small></b></p><p class="rc-in">税込{round(cap * 1.1):,}円</p>
-<p class="rc-save">{total - cap:,}円分は、西郷どんのおごり。</p>
-</div></figure>'''
+<p class="rc-pay"><span>{sub("お支払い", 1)}<small>（3,500円×{n}名様）</small></span><b>{cap:,}<small>円</small></b></p><p class="rc-in">税込{round(cap * 1.1):,}円</p>
+{f'<p class="rc-save" lang="{HTML_LANG[lang]}">¥{total - cap:,} {e(tr[2])}</p>' if tr else f'<p class="rc-save">{total - cap:,}円分は、西郷どんのおごり。</p><p class="rc-split">4人で割り勘なら、1人3,500円<span class="nw">（税込3,850円）</span>。</p>'}
+</div>{"" if lang else '<figcaption class="rc-cap">この長いレシート、撮って <b>#ここまで西郷</b> で載せてください。</figcaption>'}</figure>'''
 
 
 def reserve():
@@ -138,7 +141,7 @@ def reserve():
 <div class="rsv-box">
 <a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する<small>24時間受付・ホットペッパーグルメ</small></a>
 <a class="btn btn-tel" href="tel:{TEL_INTL}">電話で予約する<small>{TEL}（16:00〜24:00）</small></a>
-<p class="small">キャンセル料：{CANCEL}</p></div>
+<p class="small">20歳未満の方は、同伴でもご入店いただけません。<br>キャンセル料：{CANCEL}</p></div>
 </div></section>'''
 
 
@@ -147,8 +150,11 @@ def fq(*keys):
     return [next(x for x in FAQ if k in x[0]) for k in keys]
 
 
-def faq_html(items):
-    return '<div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items) + "</div>"
+def faq_html(items, show=None):
+    d = lambda xs: "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in xs)
+    if show and len(items) > show:
+        return f'<div class="faq">{d(items[:show])}<details class="faq-more"><summary>質問をもっと見る（{len(items) - show}件）</summary><div class="faq">{d(items[show:])}</div></details></div>'
+    return '<div class="faq">' + d(items) + "</div>"
 
 
 def info_table():
@@ -162,6 +168,16 @@ def info_table():
 
 
 # ---------------------------------------------------------------- トップ
+def cap_strip():
+    """金額別の3つの例（ひとり分・税抜）。食べ放題との違いを一目で。"""
+    rows = [(2000, "軽く飲んだ日"), (3500, "ちょうど上限"), (8000, "たくさん頼んだ日")]
+    li = "".join(f'<li><span class="cs-k">{k}</span><span class="cs-a">{a:,}円分</span><span class="cs-to">→</span><b class="cs-p">{min(a, CAP):,}円</b></li>' for a, k in rows)
+    return f'<div class="cstrip"><p class="cs-h">ひとり分のお会計（税抜）</p><ul>{li}</ul><p class="small">少ない日は少なく。多い日も3,500円（税込3,850円）で止まります。</p></div>'
+
+
+GUIDE_JA = '<p class="cguide"><b>どれにする？</b><span>軽く飲む日 → <a href="/system/">定額</a>（席だけ予約）</span><span>2時間がっつり・幹事特典 → 食べ飲み放題</span><span>2軒目 → <a href="/nijikai/">二次会</a> 2,500円</span></p>'
+
+
 def ranking():
     first = RANKING[0]
     rest = "".join(f'<li><span class="rk">{i}</span><div><h3>{e(n)}</h3><p>{e(d)}</p></div></li>' for i, (n, d, _) in enumerate(RANKING[1:], 2))
@@ -183,9 +199,10 @@ def top():
 <div>
 <h1><span class="h1-sub">天文館の定額個室居酒屋</span><span class="h1-name">ここまで西郷</span></h1>
 <p class="hero-copy">食べても、飲んでも、<br>お会計は<em>ここまで</em>。</p>
-<p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税込3,850円）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
+<p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="cap-n"><span class="num">3,500</span><span class="u">円</span></span><small class="cap-in">（税込3,850円）</small><span class="hero-cap-t">お一人様のお会計の上限。超えた分は、いただきません。</span></p>
+<p class="hero-nb">食べ放題ではありません。一品ずつ頼んで、食べた分だけ。</p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
-<p class="hero-note">お通し代0円・料理約100品とドリンク200種・天文館通電停から徒歩2分</p>
+<ul class="chips"><li>お通し代0円</li><li>誕生日プレート無料</li><li>幹事 8名様ごとに1名様無料</li><li>天文館通電停 徒歩2分</li></ul>
 </div>
 {long_receipt()}
 </div></section>
@@ -194,6 +211,7 @@ def top():
 <div>
 <p class="eyebrow">ここまで西郷とは</p>
 <h2>払うのは、食べた分だけ。<br>それも、3,500円まで。<span class="kicker">定額制の居酒屋｜お一人様3,500円（税込3,850円）まで・お通し代0円</span></h2>
+{cap_strip()}
 <p class="def-p">{e(DEFINITION)}</p>
 <ol class="three">
 <li><b>一品ずつ注文</b>料理約100品、ドリンク200種。</li>
@@ -232,6 +250,7 @@ def top():
 <section class="sec" id="course"><div class="wrap">
 <p class="eyebrow">コース</p>
 <h2>好きなだけなら、定額。<br>2時間とことんなら、食べ飲み放題。<span class="kicker">天文館の飲み放題・<a href="/nijikai/">二次会</a>｜食べ飲み放題3,850円・二次会2,500円（税込）</span></h2>
+{GUIDE_JA}
 <ul class="courses">{courses}</ul>
 <ul class="perks">{perks}</ul>
 </div></section>
@@ -246,7 +265,7 @@ def top():
 <section class="sec paper" id="faq"><div class="wrap narrow">
 <p class="eyebrow">よくあるご質問</p>
 <h2>はじめての方へ</h2>
-{faq_html(FAQ)}
+{faq_html(FAQ, 8)}
 </div></section>
 
 <section class="sec" id="access"><div class="wrap split">
@@ -309,6 +328,7 @@ def system():
 <tr><th>たくさん飲む日</th><td>同じ金額</td><td><b>3,500円で止まる</b></td></tr>
 <tr><th>お通し代</th><td>店による</td><td><b>なし</b></td></tr>
 </tbody></table>
+{cap_strip()}
 </div></section>
 
 <section class="sec dark" id="calc"><div class="wrap">
@@ -336,7 +356,7 @@ def system():
 
 <section class="sec paper" id="course"><div class="wrap">
 <h2>コース</h2>
-<p class="sec-lead">2時間で好きなだけ食べて飲みたい日は、食べ飲み放題。20時からは二次会プラン。</p>
+{GUIDE_JA}
 <ul class="courses">{courses}</ul>
 <ul class="perks">{"".join(f'<li><b>{e(t)}</b>{e(d)}</li>' for t, d in PERKS)}</ul>
 </div></section>
@@ -379,9 +399,16 @@ def room():
 <p class="crumb"><a href="/">トップ</a> ／ 個室・宴会</p>
 <h1>天文館の個室・宴会<small>2名様から最大50名様まで。天文館の定額個室居酒屋</small></h1>
 </div></section>
-<section class="sec"><div class="wrap">
-<div class="gal">{img("spread")}{img("yakitori")}{img("takoyaki")}{img("hero")}</div>
+<section class="sec"><div class="wrap narrow">
+<h2>幹事さまの予約の流れ</h2>
+<ol class="steps">
+<li><b>人数と日時を決める</b>個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜、週末30名様〜。</li>
+<li><b>定額か、食べ飲み放題か</b>席だけ予約なら食べた分だけ（上限3,500円・税込3,850円）。幹事無料の特典を使うなら食べ飲み放題（3,850円・2時間）。</li>
+<li><b>ネットか電話で予約</b>ネットは24時間受付。誕生日のプレートは予約のときにお知らせください。</li>
+<li><b>会費を決める</b>席だけ予約なら、何を頼んでもお一人様3,850円（税込）まで。食べ飲み放題は3,850円（金土祝前日は4,350円）。</li>
+</ol>
 <ul class="rooms rooms-l">{rooms}</ul>
+<div class="gal gal-2">{img("spread")}{img("yakitori")}</div>
 </div></section>
 <section class="sec dark"><div class="wrap narrow">
 <h2>宴会の幹事さまへ</h2>
@@ -445,14 +472,16 @@ def guide(lang):
     how = "".join(f"<li><span class=\"n\">{n}</span>{e(t[i])}</li>" for n, t in enumerate(G["how"], 1))
     sig = "".join(f'<li>{f"<figure>{img(k, alt=n[i], sizes=chr(34)+chr(34))}</figure>" if k else ""}<h3>{e(n[i])}</h3><p>{e(d[i])}</p></li>' for n, d, k in G["sig"])
     rows = "".join(f"<div><dt>{e(k[i])}</dt><dd>{e(v[i])}</dd></div>" for k, v in G["rows"])
-    courses = "".join(f"<li>{e(c[i])}</li>" for c in G["courses"])
+    courses = "".join(f"<li><b>{g('other')}</b> {e(c[i])}</li>" for c in G["courses"])
     return f'''<section class="hero hero-r g-hero"><div class="wrap hero-in hero-grid">
 <div><h1><span class="h1-sub">{g("name")}</span><span class="h1-name" lang="ja">ここまで西郷</span></h1>
 <p class="hero-copy g-copy">{g("h1")}</p>
-<p class="hero-cap"><span class="num">¥3,500</span><span class="u"><small>(¥3,850)</small></span></p>
+<p class="hero-cap"><span class="cap-n"><span class="num">¥3,500</span></span><small class="cap-in">{("(¥3,850 tax incl.)", "（含税3,850日元）", "（含稅3,850日圓）", "(세금 포함 3,850엔)")[i]}</small></p>
+<p class="hero-nb">{g("notbuffet")}</p>
+<ul class="chips"><li>{g("nootoshi")}</li></ul>
 <p class="g-lead">{g("lead")}</p>
-<p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")}</a><a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a></p></div>
-{long_receipt()}
+<p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")} <small>{g("jpsite")}</small></a><a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a></p></div>
+{long_receipt(lang)}
 </div></section>
 <section class="sec"><div class="wrap narrow">
 <h2>{g("how_h")}</h2><ol class="g-how">{how}</ol><p>{g("ex")}</p>
@@ -461,8 +490,9 @@ def guide(lang):
 </div></section>
 <section class="sec paper"><div class="wrap narrow">
 <h2>{g("info_h")}</h2><dl class="info">{rows}<div><dt>{g("call")}</dt><dd><a href="tel:{TEL_INTL}">{TEL_INTL}</a></dd></div></dl>
-<div class="taxi"><p>{g("taxi")}</p><p class="taxi-a" lang="ja">〒{ZIP}<br>{ADDR}<br>{FULL}</p></div>
-<p><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")}</a> <a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a> <a href="/menu/" lang="ja" hreflang="ja">{g("jp")}</a></p>
+<div class="taxi"><p>{g("taxi")}</p><p class="taxi-a" lang="ja">{FULL}<br>〒{ZIP}<br>{ADDR}<br><small>センテラス天文館の裏・天文館通電停 徒歩2分</small><br>{TEL}</p></div>
+<p class="small">{g("booknote")}</p>
+<p><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")} <small>{g("jpsite")}</small></a> <a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a> <a href="/menu/" lang="ja" hreflang="ja">{g("jp")}</a></p>
 <p class="small">{g("foot")}</p>
 </div></section>'''
 
@@ -583,7 +613,7 @@ def document(page):
 <main id="main">
 {render(page)}
 </main>
-{footer()}
+{footer(page)}
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -646,7 +676,7 @@ def preview(pages):
     for page in pages:
         vid = page
         hrefs["/" + PATH[page]] = vid
-        views.append(f'<div class="view p-{"post" if page in POST else ("guide" if page in GL else page)}" id="v-{vid}" lang="{HTML_LANG.get(page, "ja")}" hidden>{header(page)}<main>{render(page)}</main>{footer()}</div>')
+        views.append(f'<div class="view p-{"post" if page in POST else ("guide" if page in GL else page)}" id="v-{vid}" lang="{HTML_LANG.get(page, "ja")}" hidden>{header(page)}<main>{render(page)}</main>{footer(page)}</div>')
     doc = "".join(views)
     for fn in os.listdir(os.path.join(ROOT, "fonts")):
         if fn.endswith(".woff2"):
