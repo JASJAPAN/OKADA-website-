@@ -381,3 +381,17 @@ h2 .kicker a{color:inherit}
 }
 .hero-copy em{font-style:normal;color:var(--amber2)}
 .hero-cap-k{font-family:var(--m);font-size:20px;color:#eadfce;letter-spacing:.1em;align-self:center}
+/* 最初の画面：長いレシートが主役 */
+.hero-r{background:radial-gradient(ellipse at 75% 20%,#3a2a18,var(--ink) 65%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.hero-grid>div:first-child{padding-top:40px}
+.rc-long{max-width:400px;margin-left:auto;transform:rotate(1.5deg)}
+.rc-long .rc-paper{font-size:14px;padding-bottom:40px}
+.rc-long .rc-l li{padding:2px 0}
+.rc-pay small{font-size:11px!important;font-weight:400;color:#8a7b69}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-grid>div:first-child{padding-top:0}.rc-long{margin:0 auto;transform:none}}
+.hero-grid .hero-copy{font-size:clamp(30px,4.2vw,54px);white-space:nowrap}
+@media (max-width:420px){.hero-grid .hero-copy{white-space:normal}}
+.rc-long .rc-pay{flex-wrap:wrap}
+.rc-long .rc-pay>span small{display:block}
+.rc-long .rc-pay b{white-space:nowrap}

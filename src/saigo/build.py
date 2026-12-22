@@ -114,6 +114,21 @@ def receipt(items, title="", big=False, anim=False):
 </div></figure>'''
 
 
+def long_receipt():
+    n, rows = LONG
+    total = sum(u * q for _, u, q in rows); cap = CAP * n
+    li = "".join(f'<li><span>{e(nm)}{f" ×{q}" if q > 1 else ""}</span><b>{u * q:,}</b></li>' for nm, u, q in rows)
+    return f'''<figure class="rc rc-big rc-long rc-anim rc-over"><div class="rc-paper">
+<p class="rc-t">ここまで西郷　天文館</p>
+<p class="rc-h">お会計 <small>（税抜・{n}名様）</small></p>
+<ul class="rc-l">{li}</ul>
+<p class="rc-sum"><span>合計</span><b>{total:,}<small>円</small></b></p>
+<p class="rc-stamp" aria-hidden="true"><span>ここまで</span></p>
+<p class="rc-pay"><span>お支払い<small>（3,500円×{n}名様）</small></span><b>{cap:,}<small>円</small></b></p><p class="rc-in">税込{round(cap * 1.1):,}円</p>
+<p class="rc-save">{total - cap:,}円分は、西郷どんのおごり。</p>
+</div></figure>'''
+
+
 def reserve():
     return f'''<section class="rsv" id="reserve"><div class="wrap">
 <div><p class="eyebrow">ご予約</p><h2>今夜の上限は、<span class="num">3,500</span>円<small>（税抜）</small>。</h2>
@@ -161,17 +176,19 @@ def top():
     perks = "".join(f'<li><b>{e(t)}</b>{e(d)}</li>' for t, d in PERKS)
     rooms = "".join(f'<li><b>{e(n)}</b>{e(d)}</li>' for n, d in ROOMS)
     story = "".join(f"<p>{e(x)}</p>" for x in STORY)
-    return f'''<section class="hero">
-<div class="hero-bg">{img("room-sofa", True, sizes="100vw", alt="クッションの並ぶソファ席の個室")}</div>
-<div class="wrap hero-in">
+    return f'''<section class="hero hero-r">
+<div class="wrap hero-in hero-grid">
+<div>
 <h1><span class="h1-sub">天文館の定額個室居酒屋</span><span class="h1-name">ここまで西郷</span></h1>
 <p class="hero-copy">食べても、飲んでも、<br>お会計は<em>ここまで</em>。</p>
 <p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税抜）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
 <p class="hero-note">お通し代0円・料理約100品とドリンク200種・天文館通電停から徒歩2分</p>
+</div>
+{long_receipt()}
 </div></section>
 
-<section class="sec def" id="about"><div class="wrap split split-r">
+<section class="sec def" id="about"><div class="wrap narrow">
 <div>
 <p class="eyebrow">ここまで西郷とは</p>
 <h2>払うのは、食べた分だけ。<br>それも、3,500円まで。<span class="kicker">定額制の居酒屋｜お一人様3,500円（税抜）まで・お通し代0円</span></h2>
@@ -182,7 +199,6 @@ def top():
 <li><b>3,500円で止まる</b>超えた分と、お通し代は0円。</li>
 </ol>
 </div>
-{receipt(big[1], "たとえば、今日はとことん", big=True, anim=True)}
 </div></section>
 
 <section class="sec story dark" id="story"><div class="wrap narrow center">
