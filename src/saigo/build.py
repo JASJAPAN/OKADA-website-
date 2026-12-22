@@ -539,7 +539,7 @@ for _k, _p in POST.items():
 
 def restaurant():
     return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo", "さクラジマ", "薩摩肉酒場 さクラジマ 鹿児島天文館店"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
+            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo", "さクラジマ"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
             "url": SITE_URL + "/", "telephone": TEL_INTL, "description": DESC["top"], "slogan": CONCEPT,
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "spread", "yakitori")],
             "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": STREET},
