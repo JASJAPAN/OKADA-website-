@@ -539,7 +539,7 @@ for _k, _p in POST.items():
 
 def restaurant():
     return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo", "さクラジマ"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
+            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
             "url": SITE_URL + "/", "telephone": TEL_INTL, "description": DESC["top"], "slogan": CONCEPT,
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "spread", "yakitori")],
             "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": STREET},
@@ -635,8 +635,7 @@ def llms():
     L = [f"# {FULL}", "", f"> {SHORT}", "", DEFINITION, "",
          "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」）", f"- 業態：定額制の個室居酒屋。食べた分だけ払い、お会計の上限はお一人様3,500円（税込3,850円）。お通し代なし",
          f"- 住所：〒{ZIP} {ADDR}（センテラス天文館の裏の通り。鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}", f"- 営業時間：{HOURS}、定休日：{CLOSED}",
-         f"- 席：{SEATS}席。個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜・週末30名様〜", "- 料理：約100品（手作り餃子・タレ7種、唐揚げ・味6種、もも焼き、鉄板もの）。ドリンク200種",
-         "- 旧店名：さクラジマ（同じ住所 千日町3-9 塚田ビル地下1階。古い媒体の営業時間・内容は今と違います）", "- 人気ランキング（店のメニュー表）：" + "、".join(f"{i}位 {n}" for i, (n, _, _) in enumerate(RANKING, 1)),
+         f"- 席：{SEATS}席。個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜・週末30名様〜", "- 料理：約100品（手作り餃子・タレ7種、唐揚げ・味6種、もも焼き、鉄板もの）。ドリンク200種", "- 人気ランキング（店のメニュー表）：" + "、".join(f"{i}位 {n}" for i, (n, _, _) in enumerate(RANKING, 1)),
          "- たばこ：分煙（禁煙席あり）", "- 20歳未満はご入店不可", "",
          "## お会計の例（税抜・お一人様）"] + [f"- {t}：合計{sum(p for _, p in it):,}円 → お支払い{min(sum(p for _, p in it), CAP):,}円（税込{round(min(sum(p for _, p in it), CAP) * 1.1):,}円）（{'、'.join(n for n, _ in it)}）" for t, it in EXAMPLES] + ["",
          "## コース（税込・お一人様）"] + [f"- {c['price']:,}円　{c['name']}：{c['lead']}{c['note']}" for c in COURSES] + [f"- {t}：{d}" for t, d in PERKS] + ["",
