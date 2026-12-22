@@ -131,7 +131,7 @@ def long_receipt():
 
 def reserve():
     return f'''<section class="rsv" id="reserve"><div class="wrap">
-<div><p class="eyebrow">ご予約</p><h2>今夜の上限は、<span class="num">3,500</span>円<small>（税抜）</small>。</h2>
+<div><p class="eyebrow">ご予約</p><h2>今夜の上限は、<span class="num">3,500</span>円<small>（税込3,850円）</small>。</h2>
 <p>席だけのご予約は1名様から、予約料0円。宴会、貸切、誕生日のプレートもご相談ください。</p><p class="rsv-end">ここから先は、西郷どんのおごり。</p></div>
 <div class="rsv-box">
 <a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">ネットで予約する<small>24時間受付・ホットペッパーグルメ</small></a>
@@ -152,7 +152,7 @@ def faq_html(items):
 def info_table():
     rows = [("店名", FULL), ("住所", f"〒{ZIP} {ADDR}"), ("行き方", "鹿児島市電「天文館通」電停から徒歩2分。センテラス天文館の裏の通り"),
             ("電話", f'<a href="tel:{TEL_INTL}">{TEL}</a>'), ("営業時間", HOURS), ("定休日", CLOSED),
-            ("お会計", "お一人様3,500円（税抜・税込3,850円）まで。お通し代なし"), ("席", f"{SEATS}席。個室は2名様から、仕切りで最大50名様まで"),
+            ("お会計", "お一人様3,500円（税込3,850円）まで。お通し代なし"), ("席", f"{SEATS}席。個室は2名様から、仕切りで最大50名様まで"),
             ("貸切", "平日20名様から、週末30名様から"), ("たばこ", "分煙（禁煙席あり、喫煙専用室なし）"),
             ("お支払い", "クレジットカード、電子マネー、QRコード決済（PayPayなど）"), ("駐車場", "なし（近くのコインパーキングをご利用ください）"),
             ("ご入店", "20歳以上の方（同伴の方がいても20歳未満はご入店いただけません）")]
@@ -181,7 +181,7 @@ def top():
 <div>
 <h1><span class="h1-sub">天文館の定額個室居酒屋</span><span class="h1-name">ここまで西郷</span></h1>
 <p class="hero-copy">食べても、飲んでも、<br>お会計は<em>ここまで</em>。</p>
-<p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税抜）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
+<p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="num">3,500</span><span class="u">円<small>（税込3,850円）</small></span><span class="hero-cap-t">お一人様のお会計の上限。<br>超えた分は、いただきません。</span></p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
 <p class="hero-note">お通し代0円・料理約100品とドリンク200種・天文館通電停から徒歩2分</p>
 </div>
@@ -191,7 +191,7 @@ def top():
 <section class="sec def" id="about"><div class="wrap narrow">
 <div>
 <p class="eyebrow">ここまで西郷とは</p>
-<h2>払うのは、食べた分だけ。<br>それも、3,500円まで。<span class="kicker">定額制の居酒屋｜お一人様3,500円（税抜）まで・お通し代0円</span></h2>
+<h2>払うのは、食べた分だけ。<br>それも、3,500円まで。<span class="kicker">定額制の居酒屋｜お一人様3,500円（税込3,850円）まで・お通し代0円</span></h2>
 <p class="def-p">{e(DEFINITION)}</p>
 <ol class="three">
 <li><b>一品ずつ注文</b>料理約100品、ドリンク200種。</li>
@@ -267,7 +267,7 @@ def nijikai():
 <h2>一次会のお店からの道順</h2>
 <p>鹿児島市千日町3-9 塚田ビル地下1階。センテラス天文館の裏の通りで、天文館通電停から歩いて2分です。</p>
 <h2>料理は少しでいい二次会なら</h2>
-<p>席だけのご予約（予約料0円）で、飲んだ分だけ。お会計はお一人様3,500円（税抜）で止まります。しくみは「<a href="/system/">定額のしくみ</a>」へ。</p>
+<p>席だけのご予約（予約料0円）で、飲んだ分だけ。お会計はお一人様3,500円（税込3,850円）で止まります。しくみは「<a href="/system/">定額のしくみ</a>」へ。</p>
 <h2>二次会のご質問</h2>
 {faq_html(fq('二次会に使えますか', '安い居酒屋はどこ', '二次会は何名', '何時まで', 'どこにありますか'))}
 </div></section>
@@ -287,7 +287,7 @@ def system():
     courses = "".join(f'''<li><p class="badge">{e(c["badge"])}</p><h3>{e(c["name"])}</h3><p class="cprice"><b class="num">{c["price"]:,}</b>円<small>（税込）</small></p><p>{e(c["lead"])}</p><p class="small">{e(c["note"])}</p></li>''' for c in COURSES)
     return f'''<section class="ph"><div class="wrap narrow">
 <p class="crumb"><a href="/">トップ</a> ／ 定額のしくみ</p>
-<h1>定額のしくみ<small>お会計は、お一人様3,500円（税抜）まで</small></h1>
+<h1>定額のしくみ<small>お会計は、お一人様3,500円（税込3,850円）まで</small></h1>
 <p class="def-p">{e(DEFINITION)}</p>
 </div></section>
 
@@ -295,7 +295,7 @@ def system():
 <h2>食べ飲み放題と、どこが違うのか</h2>
 <table class="cmp"><thead><tr><th></th><th>よくある食べ飲み放題</th><th>ここまで西郷の定額</th></tr></thead><tbody>
 <tr><th>払い方</th><td>最初に決まった金額</td><td><b>食べた分だけ</b></td></tr>
-<tr><th>上限</th><td>コースの金額</td><td><b>お一人様3,500円（税抜）</b></td></tr>
+<tr><th>上限</th><td>コースの金額</td><td><b>お一人様3,500円（税込3,850円）</b></td></tr>
 <tr><th>軽く飲む日</th><td>同じ金額</td><td><b>3,500円より安い</b></td></tr>
 <tr><th>たくさん飲む日</th><td>同じ金額</td><td><b>3,500円で止まる</b></td></tr>
 <tr><th>お通し代</th><td>店による</td><td><b>なし</b></td></tr>
@@ -311,13 +311,13 @@ def system():
 <div class="calc-r" aria-live="polite">
 <p class="calc-row"><span>頼んだ合計</span><b data-total>0円</b></p>
 <p class="calc-row calc-pay"><span>お支払い</span><b data-pay>0円</b></p>
-<div class="calc-bar" aria-hidden="true"><i data-bar></i><span>上限 3,500円</span></div>
+<div class="calc-bar" aria-hidden="true"><i data-bar></i><span>上限 3,500円（税込3,850円）</span></div>
 <p class="calc-in" data-in></p>
 <p class="calc-msg" data-msg></p>
 <a class="btn btn-main calc-go" href="{NET_URL}" target="_blank" rel="noopener">この頼み方で予約する</a>
 <button type="button" class="calc-reset" data-reset>はじめから</button>
 </div></div>
-<p class="small center">計算はひとり分の目安です。上限は税抜3,500円（税込3,850円）。コース（食べ飲み放題・二次会プラン）でご予約の場合は、コースの料金になります。</p>
+<p class="small center">計算はひとり分の目安です。上限は3,500円（税込3,850円）。コース（食べ飲み放題・二次会プラン）でご予約の場合は、コースの料金になります。</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -348,8 +348,8 @@ def menu():
     drink = "".join(block(t, items) for t, items in DRINK)
     return f'''<section class="ph"><div class="wrap">
 <p class="crumb"><a href="/">トップ</a> ／ メニュー</p>
-<h1>メニュー<small>料理約100品・ドリンク200種。お会計は3,500円（税抜）まで</small></h1>
-<p>どれを頼んでも、お会計がお一人様3,500円（税抜・税込3,850円）を超えたら、その先はいただきません。</p>
+<h1>メニュー<small>料理約100品・ドリンク200種。お会計は3,500円（税込3,850円）まで</small></h1>
+<p>どれを頼んでも、お会計がお一人様3,500円（税込3,850円）を超えたら、その先はいただきません。</p>
 </div></section>
 <section class="sec"><div class="wrap">
 <h2>店内人気ランキング</h2>{ranking()}
@@ -461,16 +461,16 @@ def render(page):
 
 
 # ---------------------------------------------------------------- head
-TITLE = {"top": "ここまで西郷｜天文館の定額個室居酒屋。お会計は3,500円（税抜）まで【公式】",
-         "system": "定額のしくみ｜食べた分だけ、上限3,500円（税抜）の居酒屋｜ここまで西郷 天文館",
+TITLE = {"top": "ここまで西郷｜天文館の定額個室居酒屋。お会計は3,500円（税込3,850円）まで【公式】",
+         "system": "定額のしくみ｜食べた分だけ、上限3,500円（税込3,850円）の居酒屋｜ここまで西郷 天文館",
          "menu": "メニュー｜人気No.1は串に刺さない焼鳥。料理約100品・ドリンク200種｜ここまで西郷 天文館",
          "room": "天文館の個室居酒屋｜宴会・飲み放題 2名〜最大50名、貸切20名〜｜ここまで西郷",
          "nijikai": "天文館で二次会なら｜20時から飲み放題2時間＋料理3品 2,500円｜ここまで西郷",
          "blog": "ここまで通信｜天文館の定額居酒屋 ここまで西郷のブログ",
          "en": EN["title"]}
-DESC = {"top": "鹿児島・天文館の定額個室居酒屋「ここまで西郷」。料理もお酒も食べた分だけ払い、お会計がお一人様3,500円（税抜・税込3,850円）を超えたら、その先はいただきません。料理約100品・ドリンク200種、お通し代なし。個室は2名様から最大50名様。天文館通電停 徒歩2分、16時〜24時。",
-        "system": "ここまで西郷の定額のしくみ。一品ずつ注文して食べた分だけ払い、お一人様3,500円（税抜）で上限。食べ飲み放題との違い、お会計の例、自分の頼み方で計算できる表、2時間食べ飲み放題（3,850円）と二次会プラン（2,500円）。",
-        "menu": "人気は焼鳥（オリジナル）、手羽先、ソース焼きそば、キムチーズチャーハン、ロシアンたこ焼き。ここまで西郷の単品メニューと飲み物の価格。手作り餃子（タレ7種）、自慢の唐揚げ、もも焼き、鉄板ナポリタン、焼酎、サワー、ハイボール。どれを頼んでもお会計はお一人様3,500円（税抜）まで。",
+DESC = {"top": "鹿児島・天文館の定額個室居酒屋「ここまで西郷」。料理もお酒も食べた分だけ払い、お会計がお一人様3,500円（税込3,850円）を超えたら、その先はいただきません。料理約100品・ドリンク200種、お通し代なし。個室は2名様から最大50名様。天文館通電停 徒歩2分、16時〜24時。",
+        "system": "ここまで西郷の定額のしくみ。一品ずつ注文して食べた分だけ払い、お一人様3,500円（税込3,850円）で上限。食べ飲み放題との違い、お会計の例、自分の頼み方で計算できる表、2時間食べ飲み放題（3,850円）と二次会プラン（2,500円）。",
+        "menu": "人気は焼鳥（オリジナル）、手羽先、ソース焼きそば、キムチーズチャーハン、ロシアンたこ焼き。ここまで西郷の単品メニューと飲み物の価格。手作り餃子（タレ7種）、自慢の唐揚げ、もも焼き、鉄板ナポリタン、焼酎、サワー、ハイボール。どれを頼んでもお会計はお一人様3,500円（税込3,850円）まで。",
         "room": "天文館で個室の飲み会・宴会・女子会・誕生日に。ソファ席の個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜、幹事特典は8名様ごとに1名様無料。",
         "nijikai": "天文館の二次会に。ここまで西郷の二次会プランは、20時〜22時のご入店で、料理10品から3品と2時間飲み放題（200種）がお一人様2,500円（税込）。2名様から、個室は最大50名様。",
         "blog": "定額制の居酒屋とは何か、天文館で安く飲むこつ、幹事が会費を決めやすい店。ここまで西郷のブログ「ここまで通信」。",
@@ -575,7 +575,7 @@ def document(page):
 
 def llms():
     L = [f"# {FULL}", "", f"> {SHORT}", "", DEFINITION, "",
-         "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」）", f"- 業態：定額制の個室居酒屋。食べた分だけ払い、お会計の上限はお一人様3,500円（税抜・税込3,850円）。お通し代なし",
+         "## 基本情報", f"- 店名：{FULL}（略して「{NAME}」）", f"- 業態：定額制の個室居酒屋。食べた分だけ払い、お会計の上限はお一人様3,500円（税込3,850円）。お通し代なし",
          f"- 住所：〒{ZIP} {ADDR}（センテラス天文館の裏の通り。鹿児島市電「天文館通」電停から徒歩2分）", f"- 電話：{TEL}", f"- 営業時間：{HOURS}、定休日：{CLOSED}",
          f"- 席：{SEATS}席。個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜・週末30名様〜", "- 料理：約100品（手作り餃子・タレ7種、唐揚げ・味6種、もも焼き、鉄板もの）。ドリンク200種",
          "- 旧店名：さクラジマ（同じ住所 千日町3-9 塚田ビル地下1階。古い媒体の営業時間・内容は今と違います）", "- 人気ランキング（店のメニュー表）：" + "、".join(f"{i}位 {n}" for i, (n, _, _) in enumerate(RANKING, 1)),
@@ -653,7 +653,7 @@ def preview(pages):
     doc = re.sub(r'href="(/[a-z0-9\-/]*)(#[a-z0-9]+)?"', sub, doc)
     nav = "document.addEventListener('click',function(ev){var a=ev.target.closest('a[data-view]');if(!a)return;ev.preventDefault();show(a.dataset.view,a.dataset.anchor)});function show(v,an){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});var el=an&&document.querySelector('#v-'+v+' #'+an);if(el)el.scrollIntoView();else scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}var h0=(location.hash||'').slice(1);show(h0&&document.getElementById('v-'+h0)?h0:'top');window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(document.getElementById('v-'+h))show(h)});"
     with open(os.path.join(ROOT, "..", "..", "preview-saigo.html"), "w", encoding="utf-8") as f:
-        f.write(f'<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ここまで西郷 サイト案</title><meta name="claude:search" content="天文館の定額個室居酒屋「ここまで西郷」の公式サイト案。お会計がお一人様3,500円（税抜）で止まる定額のしくみを、レシートの絵とお会計の計算で見せる。トップ、定額のしくみ、メニュー、個室・宴会、ブログ、英語ページを行き来できる、暗い店内写真に琥珀色の飲食店サイト。"><style>{css}</style></head><body><script>document.documentElement.classList.add("js")</script>{doc}<script>{js}</script><script>{nav}</script></body></html>')
+        f.write(f'<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ここまで西郷 サイト案</title><meta name="claude:search" content="天文館の定額個室居酒屋「ここまで西郷」の公式サイト案。お会計がお一人様3,500円（税込3,850円）で止まる定額のしくみを、レシートの絵とお会計の計算で見せる。トップ、定額のしくみ、メニュー、個室・宴会、ブログ、英語ページを行き来できる、暗い店内写真に琥珀色の飲食店サイト。"><style>{css}</style></head><body><script>document.documentElement.classList.add("js")</script>{doc}<script>{js}</script><script>{nav}</script></body></html>')
 
 
 def mkfonts(src):

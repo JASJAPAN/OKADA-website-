@@ -395,3 +395,5 @@ h2 .kicker a{color:inherit}
 .rc-long .rc-pay{flex-wrap:wrap}
 .rc-long .rc-pay>span small{display:block}
 .rc-long .rc-pay b{white-space:nowrap}
+.hero-cap .u small{font-size:13px;color:#d8ccb9}
+.rsv h2 small{font-size:.4em}
