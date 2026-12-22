@@ -90,14 +90,14 @@ def footer(page=None):
     media = "".join(f'<a href="{u}" target="_blank" rel="noopener me"><img src="/assets/media/{MEDIA_ICON[n]}.png" alt="" width="28" height="28" loading="lazy"><span>{n}</span></a>' for n, u in MEDIA) + f'<a href="{MAP_URL}" target="_blank" rel="noopener">Googleマップ</a>'
     return f'''<footer class="ft"><div class="wrap">
 <p class="ft-logo">{LOGO}</p>
-<p class="ft-copy">ここから先は、西郷どんのおごり。</p>
-<p>{FULL}<br>〒{ZIP} {ADDR}<br><a href="tel:{TEL_INTL}">{TEL}</a>　{HOURS}　{CLOSED}</p>
+<p class="ft-copy">{"ここから先は、西郷どんのおごり。" if gi is None else e(G["h1"][gi])}</p>
+<p>{FULL}<br>〒{ZIP} {ADDR if gi is None else e(G["rows"][1][1][gi])}<br><a href="tel:{TEL_INTL}">{TEL}</a>　{HOURS + "　" + CLOSED if gi is None else e(G["rows"][0][1][gi])}</p>
 {"" if gi is not None else f'<p class="ft-links">{links}</p>'}
 <p class="ft-langs" id="langs" aria-label="Language">{langs}</p>
-<p class="ft-media"><span>同じ店の掲載ページ</span>{media}</p>
-<p class="ft-note">料理写真はイメージです。内容と価格は変わることがあります。単品は税抜（税込）、コースは税込で表示しています。20歳未満の方はご入店いただけません。<br>最終更新日：<time datetime="{TODAY}">{jdate(TODAY)}</time></p>
+<p class="ft-media"><span>{"同じ店の掲載ページ" if gi is None else e(G["also"][gi])}</span>{media}</p>
+{f'<p class="ft-note">{e(G["foot"][gi])}</p>' if gi is not None else ""}<p class="ft-note"{" hidden" if gi is not None else ""}>料理写真はイメージです。内容と価格は変わることがあります。単品は税抜（税込）、コースは税込で表示しています。20歳未満の方はご入店いただけません。<br>最終更新日：<time datetime="{TODAY}">{jdate(TODAY)}</time></p>
 </div></footer>
-<nav class="bar{" bar-g" if gi is not None else ""}" aria-label="予約"><a href="tel:{TEL_INTL}">{e(G["call"][gi]) if gi is not None else "電話する"}</a><a class="go" href="{NET_URL}" target="_blank" rel="noopener">{e(G["book"][gi]) + " " + e(G["jpsite"][gi]) if gi is not None else "ネットで予約（24時間）"}</a></nav>'''
+<nav class="bar{" bar-g" if gi is not None else ""}" aria-label="予約"><a href="tel:{TEL_INTL}">{e(G["call"][gi]) + " " + e(G["jponly"][gi]) if gi is not None else "電話する"}</a><a class="go" href="{NET_URL}" target="_blank" rel="noopener">{e(G["book"][gi]) + " " + e(G["jpsite"][gi]) if gi is not None else "ネットで予約（24時間）"}</a></nav>'''
 
 
 def receipt(items, title="", big=False, anim=False):
@@ -143,6 +143,9 @@ def reserve():
 <a class="btn btn-tel" href="tel:{TEL_INTL}">電話で予約する<small>{TEL}（16:00〜24:00）</small></a>
 <p class="small">20歳未満の方は、同伴でもご入店いただけません。<br>キャンセル料：{CANCEL}</p></div>
 </div></section>'''
+
+
+PAGE_FAQ = {'system': ('定額制の居酒屋とは', '定額と食べ飲み放題', '食べ飲み放題とは', 'お会計に上限', 'お会計の上限', 'お通し', '幹事', '二次会', '20歳', 'キャンセル'), 'room': ('個室はありますか', '宴会は何名', '幹事', '誕生日', '二次会', 'たばこ', 'キャンセル'), 'nijikai': ('二次会に使えますか', '安い居酒屋はどこ', '二次会は何名', '何時まで', 'どこにありますか')}
 
 
 def fq(*keys):
@@ -202,7 +205,7 @@ def top():
 <p class="hero-cap"><span class="hero-cap-k">ここまで＝</span><span class="cap-n"><span class="num">3,500</span><span class="u">円</span></span><small class="cap-in">（税込3,850円）</small><span class="hero-cap-t">お一人様のお会計の上限。超えた分は、いただきません。</span></p>
 <p class="hero-nb">食べ放題ではありません。一品ずつ頼んで、食べた分だけ。</p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">予約する</a><a class="btn btn-line" href="{url("system")}">定額のしくみ</a></p>
-<ul class="chips"><li>お通し代0円</li><li>誕生日プレート無料</li><li>幹事 8名様ごとに1名様無料</li><li>天文館通電停 徒歩2分</li></ul>
+<ul class="chips"><li>お通し代0円</li><li>誕生日プレート無料</li><li>幹事 8名様ごとに1名様無料</li><li>天文館通電停 徒歩2分・地下1階</li></ul>
 </div>
 {long_receipt()}
 </div></section>
@@ -259,8 +262,8 @@ def top():
 <p class="eyebrow">Instagram</p>
 <h2>長いレシート、<br class="sp">撮ってください。</h2>
 <p class="ig-tag">#{HASHTAG}</p>
-<p>お会計のとき、長いレシートを撮って <b>#{HASHTAG}</b> で載せてください。どれだけ長くなっても、払うのはお一人様3,500円（税込3,850円）まで。みんなのレシートは、ハッシュタグから見られます。</p>
-<p class="ig-btns">{f'<a class="btn btn-main" href="{INSTAGRAM}" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="22" height="22">フォローする</a>' if INSTAGRAM else ""}<a class="btn btn-line" href="{TAG_URL}" target="_blank" rel="noopener"><img src="/assets/media/ig.png" alt="" width="22" height="22">#{HASHTAG} の投稿を見る</a></p>
+<p>お会計のとき、長いレシートを撮って <b>#{HASHTAG}</b> で載せてください。どれだけ長くなっても、払うのはお一人様3,500円（税込3,850円）まで。</p>
+<p class="ig-btns">{f'<a class="btn btn-main" href="{INSTAGRAM}" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="22" height="22">フォローする</a>' if INSTAGRAM else ""}</p>
 </div></section>
 
 <section class="sec dark voice" id="voice"><div class="wrap">
@@ -305,7 +308,7 @@ def nijikai():
 <h2>料理は少しでいい二次会なら</h2>
 <p>席だけのご予約（予約料0円）で、飲んだ分だけ。お会計はお一人様3,500円（税込3,850円）で止まります。しくみは「<a href="/system/">定額のしくみ</a>」へ。</p>
 <h2>二次会のご質問</h2>
-{faq_html(fq('二次会に使えますか', '安い居酒屋はどこ', '二次会は何名', '何時まで', 'どこにありますか'))}
+{faq_html(fq(*PAGE_FAQ['nijikai']))}
 </div></section>
 {reserve()}'''
 
@@ -371,7 +374,7 @@ def system():
 
 <section class="sec"><div class="wrap narrow">
 <h2>しくみについてのご質問</h2>
-{faq_html(fq('定額制の居酒屋とは', '食べ飲み放題とは', 'お会計に上限', 'お会計の上限', 'お通し', '幹事', '二次会', '20歳', 'キャンセル'))}
+{faq_html(fq(*PAGE_FAQ['system']))}
 <p class="more">くわしくは、記事「<a href="/blog/teigakusei-izakaya/">定額制の居酒屋とは。食べ飲み放題との違いと、天文館での使い方</a>」へ。</p>
 </div></section>
 {reserve()}'''
@@ -413,7 +416,7 @@ def room():
 <li><b>人数と日時を決める</b>個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜、週末30名様〜。</li>
 <li><b>定額か、食べ飲み放題か</b>席だけ予約なら食べた分だけ（上限3,500円・税込3,850円）。幹事無料の特典を使うなら食べ飲み放題（3,850円・2時間）。</li>
 <li><b>ネットか電話で予約</b>ネットは24時間受付。誕生日のプレートは予約のときにお知らせください。</li>
-<li><b>会費を決める</b>席だけ予約なら、何を頼んでもお一人様3,850円（税込）まで。食べ飲み放題は3,850円（金土祝前日は4,350円）。</li>
+<li><b>会費を決める</b>席だけ予約なら、何を頼んでもお一人様3,500円（税込3,850円）まで。食べ飲み放題は3,850円（金土祝前日は4,350円）。</li>
 </ol>
 <ul class="rooms rooms-l">{rooms}</ul>
 <div class="gal gal-2">{img("spread")}{img("yakitori")}</div>
@@ -424,7 +427,7 @@ def room():
 <p>会費は、お一人様3,850円（税込）で集めれば足ります。何を頼んでも、お会計がそれを超えることはありません。食べ飲み放題（3,850円・2時間）なら、8名様ごとに1名様が無料です。</p>
 </div></section>
 <section class="sec paper"><div class="wrap"><h2>こんな集まりに</h2><ul class="scenes">{scenes}</ul></div></section>
-<section class="sec"><div class="wrap narrow"><h2>宴会のご質問</h2>{faq_html(fq('個室はありますか', '宴会は何名', '幹事', '誕生日', '二次会', 'たばこ', 'キャンセル'))}
+<section class="sec"><div class="wrap narrow"><h2>宴会のご質問</h2>{faq_html(fq(*PAGE_FAQ['room']))}
 <p class="more">幹事さまへ：記事「<a href="/blog/kanji-kaihi/">天文館の飲み会、幹事が会費を決めやすい店の条件</a>」</p></div></section>
 {reserve()}'''
 
@@ -480,7 +483,7 @@ def guide(lang):
     how = "".join(f"<li><span class=\"n\">{n}</span>{e(t[i])}</li>" for n, t in enumerate(G["how"], 1))
     sig = "".join(f'<li>{f"<figure>{img(k, alt=n[i], sizes=chr(34)+chr(34))}</figure>" if k else ""}<h3>{e(n[i])}</h3><p>{e(d[i])}</p></li>' for n, d, k in G["sig"])
     rows = "".join(f"<div><dt>{e(k[i])}</dt><dd>{e(v[i])}</dd></div>" for k, v in G["rows"])
-    courses = "".join(f"<li><b>{g('other')}</b> {e(c[i])}</li>" for c in G["courses"])
+    courses = "".join(f"<li>{e(c[i])}</li>" for c in G["courses"])
     return f'''<section class="hero hero-r g-hero"><div class="wrap hero-in hero-grid">
 <div><h1><span class="h1-sub">{g("name")}</span><span class="h1-name" lang="ja">ここまで西郷</span></h1>
 <p class="hero-copy g-copy">{g("h1")}</p>
@@ -490,14 +493,14 @@ def guide(lang):
 <p class="g-lead">{g("lead")}</p>
 <p class="hero-btns"><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")} <small>{g("jpsite")}</small></a><a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a></p></div>
 {long_receipt(lang)}
-</div></section>
+</div><p class="wrap g-ig"><a href="{INSTAGRAM}" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="22" height="22">{g("igline")}</a></p></section>
 <section class="sec"><div class="wrap narrow">
 <h2>{g("how_h")}</h2><ol class="g-how">{how}</ol><p>{g("ex")}</p>
 <h2 class="mt">{g("sig_h")}</h2><ul class="g-sig">{sig}</ul>
-<h2 class="mt">{g("course_h")}</h2><ul class="g-list">{courses}</ul>
+<h2 class="mt">{g("course_h")}</h2><p>{g("other")}</p><ul class="g-list">{courses}</ul>
 </div></section>
 <section class="sec paper"><div class="wrap narrow">
-<h2>{g("info_h")}</h2><dl class="info">{rows}<div><dt>{g("call")}</dt><dd><a href="tel:{TEL_INTL}">{TEL_INTL}</a></dd></div></dl>
+<h2>{g("info_h")}</h2><dl class="info">{rows}<div><dt>{g("call")}</dt><dd><a href="tel:{TEL_INTL}">{TEL_INTL}</a> {g("jponly")}</dd></div></dl>
 <div class="taxi"><p>{g("taxi")}</p><p class="taxi-a" lang="ja">{FULL}<br>〒{ZIP}<br>{ADDR}<br><small>センテラス天文館の裏・天文館通電停 徒歩2分</small><br>{TEL}</p></div>
 <p class="small">{g("booknote")}</p>
 <p><a class="btn btn-main" href="{NET_URL}" target="_blank" rel="noopener">{g("book")} <small>{g("jpsite")}</small></a> <a class="btn btn-line" href="{MAP_URL}" target="_blank" rel="noopener">{g("map")}</a> <a href="/menu/" lang="ja" hreflang="ja">{g("jp")}</a></p>
@@ -536,7 +539,7 @@ for _k, _p in POST.items():
 
 def restaurant():
     return {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE_URL + "/#restaurant",
-            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo", "さクラジマ"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
+            "name": FULL, "alternateName": [NAME, "ここまで西郷 天文館", "Kokomade Saigo", "さクラジマ", "薩摩肉酒場 さクラジマ 鹿児島天文館店"] + [G["name"][i] for i in range(len(GL))], "availableLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko"],
             "url": SITE_URL + "/", "telephone": TEL_INTL, "description": DESC["top"], "slogan": CONCEPT,
             "image": [SITE_URL + f"/assets/img/{k}.jpg" for k in ("hero", "spread", "yakitori")],
             "address": {"@type": "PostalAddress", "postalCode": ZIP, "addressCountry": "JP", "addressRegion": "鹿児島県", "addressLocality": "鹿児島市", "streetAddress": STREET},
@@ -569,8 +572,8 @@ def jsonld(page):
         crumbs += [("ここまで通信", SITE_URL + "/blog/"), (p["title"], SITE_URL + "/" + PATH[page])]
     else:
         crumbs.append(((dict(NAV) | GLABEL)[page], SITE_URL + "/" + PATH[page]))
-    if page in ("system", "room", "nijikai"):
-        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ if any(k in q for k in {"system": ("定額", "上限", "お通し", "飲み放題とは"), "room": ("個室", "宴会", "幹事", "誕生日"), "nijikai": ("二次会",)}[page])]})
+    if page in PAGE_FAQ:
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq(*PAGE_FAQ[page])]})
     if page == "system":
         out.append({"@context": "https://schema.org", "@type": "Menu", "name": "定額のしくみとコース", "url": SITE_URL + "/system/", "inLanguage": "ja", "hasMenuSection": [{"@type": "MenuSection", "name": "コース", "hasMenuItem": [
             {"@type": "MenuItem", "name": c["name"], "description": c["lead"] + c["note"], "offers": {"@type": "Offer", "price": c["price"], "priceCurrency": "JPY"}} for c in COURSES]}]})
@@ -635,10 +638,10 @@ def llms():
          f"- 席：{SEATS}席。個室は2名様から、仕切りで最大50名様まで。貸切は平日20名様〜・週末30名様〜", "- 料理：約100品（手作り餃子・タレ7種、唐揚げ・味6種、もも焼き、鉄板もの）。ドリンク200種",
          "- 旧店名：さクラジマ（同じ住所 千日町3-9 塚田ビル地下1階。古い媒体の営業時間・内容は今と違います）", "- 人気ランキング（店のメニュー表）：" + "、".join(f"{i}位 {n}" for i, (n, _, _) in enumerate(RANKING, 1)),
          "- たばこ：分煙（禁煙席あり）", "- 20歳未満はご入店不可", "",
-         "## お会計の例（税込・お一人様）"] + [f"- {t}：合計{sum(p for _, p in it):,}円 → お支払い{min(sum(p for _, p in it), CAP_IN):,}円（{'、'.join(n for n, _ in it)}）" for t, it in EXAMPLES] + ["",
+         "## お会計の例（税抜・お一人様）"] + [f"- {t}：合計{sum(p for _, p in it):,}円 → お支払い{min(sum(p for _, p in it), CAP):,}円（税込{round(min(sum(p for _, p in it), CAP) * 1.1):,}円）（{'、'.join(n for n, _ in it)}）" for t, it in EXAMPLES] + ["",
          "## コース（税込・お一人様）"] + [f"- {c['price']:,}円　{c['name']}：{c['lead']}{c['note']}" for c in COURSES] + [f"- {t}：{d}" for t, d in PERKS] + ["",
          "## こんな使い方に"] + [f"- {n}：{d}" for n, d in SCENES] + ["",
-         "## ページ"] + [f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" + ("：ご入店20時〜22時、料理3品＋2時間飲み放題 2,500円（税込）" if p == "nijikai" else "") for p, t in NAV] + [f"- [English]({SITE_URL}/en/)"] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['points'][0] if p.get('points') else p['lead']}" for p in POSTS] + ["",
+         "## ページ"] + [f"- [English]({SITE_URL}/en/) / [简体中文]({SITE_URL}/zh-cn/) / [繁體中文]({SITE_URL}/zh-tw/) / [한국어]({SITE_URL}/ko/)"] + [f"- [{t}]({SITE_URL}/{PATH[p]})" + ("：ご入店20時〜22時、料理3品＋2時間飲み放題 2,500円（税込）" if p == "nijikai" else "") for p, t in NAV] + [f"- [Instagram @kokomadesaigo]({INSTAGRAM})：長いレシートは #{HASHTAG}"] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/)：{p['points'][0] if p.get('points') else p['lead']}" for p in POSTS] + ["",
          "## よくあるご質問"] + [f"- {q} {a}" for q, a in FAQ] + ["", f"更新日：{TODAY}", ""]
     return "\n".join(L)
 
