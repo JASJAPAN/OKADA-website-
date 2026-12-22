@@ -10,6 +10,13 @@
     rcs.forEach(function (r) { io.observe(r); });
   } else rcs.forEach(function (r) { r.classList.add('go'); });
 
+  /* 定額のグラフ：見えたら線を引く */
+  var ccs = document.querySelectorAll('.cchart');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io2.unobserve(en.target); } }); }, { threshold: .4 });
+    ccs.forEach(function (c) { io2.observe(c); });
+  } else ccs.forEach(function (c) { c.classList.add('in'); });
+
   /* お会計の計算 */
   document.querySelectorAll('.calc').forEach(function (box) {
     var cap = +box.dataset.cap || CAP, tEl = box.querySelector('[data-total]'), pEl = box.querySelector('[data-pay]'), mEl = box.querySelector('[data-msg]');

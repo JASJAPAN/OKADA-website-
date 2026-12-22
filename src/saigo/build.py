@@ -172,6 +172,31 @@ def info_table():
 
 
 # ---------------------------------------------------------------- トップ
+def cap_chart(lang=None):
+    """定額のグラフ：横＝頼んだ金額、縦＝お支払い。3,500円で線が平らになる。"""
+    W, H, L, T, R, Bm = 520, 380, 62, 44, 30, 58
+    mx = 8000
+    X = lambda v: L + (W - L - R) * v / mx
+    Y = lambda v: H - Bm - (H - Bm - T) * v / mx
+    t = {None: ("頼んだ金額（お一人様・税抜）", "お支払い", "ふつうの居酒屋", "ここまで西郷", "ここから先は、いただきません。", "円"),
+         }.get(lang) or {"en": ("What you order (per person, before tax)", "You pay", "Usual izakaya", "Kokomade Saigo", "Beyond this, it's on us.", ""),
+                         "ko": ("주문 금액(1인·세전)", "결제", "일반 이자카야", "고코마데 사이고", "여기부터는 받지 않습니다.", "엔"),
+                         "zh-cn": ("点单金额（每位·税前）", "实付", "一般居酒屋", "到此为止 西乡", "超出部分不收费。", "日元"),
+                         "zh-tw": ("點單金額（每位·稅前）", "實付", "一般居酒屋", "到此為止 西鄉", "超出部分不收費。", "日圓")}[lang]
+    grid = "".join(f'<line x1="{L}" y1="{Y(v):.0f}" x2="{W-R}" y2="{Y(v):.0f}" class="cc-g"/><text x="{L-8}" y="{Y(v)+4:.0f}" class="cc-t" text-anchor="end">{v:,}</text>' for v in (0, 2000, 4000, 6000, 8000))
+    xt = "".join(f'<text x="{X(v):.0f}" y="{H-Bm+20}" class="cc-t" text-anchor="middle">{v:,}</text>' for v in (0, 2000, 4000, 6000, 8000))
+    usual = f'<line x1="{X(0)}" y1="{Y(0)}" x2="{X(mx):.0f}" y2="{Y(mx):.0f}" class="cc-u"/>'
+    ours = f'<polyline points="{X(0)},{Y(0)} {X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f}" class="cc-o" pathLength="1"/>'
+    gap = f'<polygon points="{X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(mx):.0f}" class="cc-s"/>'
+    dot = f'<circle cx="{X(CAP):.0f}" cy="{Y(CAP):.0f}" r="7" class="cc-d"/><text x="{X(CAP)-10:.0f}" y="{Y(CAP)-14:.0f}" class="cc-k" text-anchor="end">3,500{t[5]}</text>'
+    lab = (f'<text x="{X(5600):.0f}" y="{Y(5600)-10:.0f}" class="cc-lu" text-anchor="end">{t[2]}</text>'
+           f'<text x="{X(mx)-6:.0f}" y="{Y(CAP)+22:.0f}" class="cc-lo" text-anchor="end">{t[3]}</text>'
+           '')
+    axes = f'<text x="{(L+W-R)/2:.0f}" y="{H-8}" class="cc-a" text-anchor="middle">{t[0]}</text><text x="6" y="18" class="cc-a">{t[1]}（{t[5] or "¥"}）</text>'
+    return (f'<figure class="cchart"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{t[1]}は3,500{t[5]}で止まる">'
+            f'{grid}{xt}{gap}{usual}{ours}{dot}{lab}{axes}</svg><figcaption class="cc-cap">{t[4]}</figcaption></figure>')
+
+
 def cap_strip():
     """金額別の3つの例（ひとり分・税抜）。食べ放題との違いを一目で。"""
     rows = [(2000, "軽く飲んだ日"), (3500, "ちょうど上限"), (8000, "たくさん頼んだ日")]
@@ -215,7 +240,7 @@ def top():
 <div>
 <p class="eyebrow">ここまで西郷とは</p>
 <h2>払うのは、食べた分だけ。<br>それも、3,500円まで。<span class="kicker">定額制の居酒屋｜お一人様3,500円（税込3,850円）まで・お通し代0円</span></h2>
-{cap_strip()}
+{cap_chart()}
 <p class="def-p">{e(DEFINITION)}</p>
 <ol class="three">
 <li><b>一品ずつ注文</b>料理約100品、ドリンク200種。</li>
@@ -340,6 +365,7 @@ def system():
 <tr><th>たくさん飲む日</th><td>同じ金額</td><td><b>3,500円で止まる</b></td></tr>
 <tr><th>お通し代</th><td>店による</td><td><b>なし</b></td></tr>
 </tbody></table>
+{cap_chart()}
 {cap_strip()}
 </div></section>
 
@@ -496,7 +522,7 @@ def guide(lang):
 {long_receipt(lang)}
 </div><p class="wrap g-ig"><a href="{INSTAGRAM}" target="_blank" rel="noopener me"><img src="/assets/media/ig.png" alt="" width="22" height="22">{g("igline")}</a></p></section>
 <section class="sec"><div class="wrap narrow">
-<h2>{g("how_h")}</h2><ol class="g-how">{how}</ol><p>{g("ex")}</p>
+<h2>{g("how_h")}</h2><ol class="g-how">{how}</ol><p>{g("ex")}</p>{cap_chart(lang)}
 <h2 class="mt">{g("sig_h")}</h2><ul class="g-sig">{sig}</ul>
 <h2 class="mt">{g("course_h")}</h2><p>{g("other")}</p><ul class="g-list">{courses}</ul>
 </div></section>

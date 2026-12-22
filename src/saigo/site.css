@@ -491,3 +491,22 @@ h2 .kicker a{color:inherit}
 .zk,small.zk{font-size:.68em;font-weight:400;letter-spacing:0}
 .hero-cap .cap-in{font-size:13px}
 h1 .zk,h2 .zk,h3 .zk{font-size:.5em}
+/* 定額のグラフ */
+.cchart{margin:28px 0;background:#fff;padding:14px 10px 6px;border-radius:2px}
+.cchart svg{width:100%;height:auto;display:block;font-family:inherit}
+.cc-g{stroke:#eadfcd;stroke-width:1}
+.cc-t{font-size:15px;fill:#7a6a58;font-variant-numeric:tabular-nums}
+.cc-a{font-size:15px;fill:#5e5144;font-weight:700}
+.cc-u{stroke:#a99a87;stroke-width:3;stroke-dasharray:8 7}
+.cc-o{fill:none;stroke:var(--red);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js .cchart .cc-o{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.js .cchart.in .cc-o{stroke-dashoffset:0}
+.cc-s{fill:rgba(190,40,30,.10)}
+.cc-d{fill:var(--red)}
+.cc-k{font-size:26px;font-weight:900;fill:var(--red)}
+.cc-lu{font-size:16px;fill:#8a7b68}
+.cc-lo{font-size:19px;font-weight:900;fill:var(--red)}
+.cc-ls{font-size:19px;font-weight:900;fill:#3a2e22}
+.g-wrap .cchart,.p-guide .cchart{color:var(--text)}
+.cchart{max-width:640px;margin-left:auto;margin-right:auto}
+.cc-cap{text-align:center;font-weight:900;font-size:17px;color:var(--red);margin:6px 0 4px}
