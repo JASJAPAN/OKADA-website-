@@ -110,8 +110,8 @@ DRINK = [
 
 # ---------------------------------------------------------------- 席
 SEATS = 45
-ROOMS = [("2名様から", "ソファ席の個室。デート、記念日、二人飲みに。"),
-         ("4〜8名様", "ソファ席の個室。女子会、同期の飲み会、誕生日に。"),
+ROOMS = [("2名様から", "少人数の個室。デート、記念日、二人飲みに。"),
+         ("4〜8名様", "女子会、同期の飲み会、誕生日に。"),
          ("10〜20名様", "仕切りを動かして、人数に合わせた個室にします。部署の飲み会、歓送迎会に。"),
          ("最大50名様", "仕切りを外して、店内をひとつの宴会場に。貸切は平日20名様から、週末30名様から。")]
 
@@ -124,7 +124,7 @@ STORY = ["店の名前は「ここまで西郷」。",
 SCENES = [
     ("仕事帰りの一杯", "1名様から、席だけのご予約もできます（予約料0円）。軽く飲んで帰る日は、飲んだ分だけ。"),
     ("同期・友人と", "何杯飲んでも、お会計はお一人様3,500円（税込3,850円）まで。割り勘で揉めません。"),
-    ("女子会", "ソファとクッションの個室。デザートのフレンチトーストやわらび餅も、上限の内側です。"),
+    ("女子会", "個室で気がねなく。デザートのフレンチトーストやわらび餅も、上限の内側です。"),
     ("誕生日・記念日", "サプライズプレートを無料でご用意します。2名様から個室を使えます。"),
     ("会社の宴会", "最大50名様。食べ飲み放題は8名様ごとに1名様無料。会費が先に決められます。"),
     ("二次会", "ご入店20時〜22時の二次会プラン（2,500円・料理10品から3品と2時間飲み放題）。"),
@@ -161,10 +161,63 @@ FAQ = [
 # 口コミの数字はサイトに出さない（社長：4.3は自慢できる数字ではない。Googleの数字を確認してから）
 REVIEW_SRC = ("ホットペッパーグルメ", "https://www.hotpepper.jp/strJ004634387/report/", "4.3", "67", "2026年12月")
 
-# ---------------------------------------------------------------- 英語の案内ページ
-EN = {
-    "title": "Kokomade Saigo | Fixed-price private-room izakaya in Tenmonkan, Kagoshima",
-    "desc": "An izakaya in Tenmonkan, Kagoshima where you order freely and pay for what you have, but never more than ¥3,500 per person (¥3,850 with tax). About 100 dishes and 200 drinks. Private rooms from 2 guests. Open 16:00–24:00.",
-    "h1": "Order anything. Your bill stops at ¥3,500.",
-    "lead": "Kokomade Saigo is an izakaya with a ceiling on the bill. Order dishes and drinks one by one and pay for what you have, but once your bill passes ¥3,500 per person (¥3,850 including tax), the rest is on us. No table charge. Two minutes on foot from Tenmonkan-dori tram stop.",
+# お客様の声（ホットペッパーグルメの口コミから短く抜粋。文は変えない。2026年10月）
+REVIEWS = [("色々品数があって美味しかったです！", "友人・知人・3名様", "2026年10月"),
+           ("船盛の唐揚げポテトフライ良かった。", "会社の宴会・6名様", "2026年10月"),
+           ("とても気持ちよくご飯楽しめました。", "友人・知人", "2026年10月")]
+
+# ---------------------------------------------------------------- 外国語の案内ページ（en, zh-cn, zh-tw, ko）
+GL = ["en", "zh-cn", "zh-tw", "ko"]
+GLABEL = {"ja": "日本語", "en": "English", "zh-cn": "简体中文", "zh-tw": "繁體中文", "ko": "한국어"}
+HTML_LANG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "ko": "ko"}
+G = {
+ "name": ("Kokomade Saigo, Tenmonkan", "Kokomade Saigo 天文馆店", "Kokomade Saigo 天文館店", "고코마데 사이고 덴몬칸점"),
+ "title": ("Kokomade Saigo | Fixed-price izakaya in Tenmonkan, Kagoshima — your bill stops at ¥3,500",
+           "Kokomade Saigo｜鹿儿岛天文馆的定额居酒屋，消费最多3,500日元",
+           "Kokomade Saigo｜鹿兒島天文館的定額居酒屋，消費最多3,500日圓",
+           "고코마데 사이고 | 가고시마 덴몬칸의 정액제 이자카야, 계산은 3,500엔까지"),
+ "desc": ("An izakaya in Tenmonkan, Kagoshima. Order dishes and drinks one by one and pay for what you have — but never more than ¥3,500 per person (¥3,850 with tax). About 100 dishes and 200 drinks. No table charge. Private rooms from 2 guests. Open 16:00–24:00.",
+          "鹿儿岛天文馆的居酒屋。料理和饮品逐一点单，按实际消费付款，但每人最多3,500日元（含税3,850日元），超出部分不收费。约100道料理、200种饮品，无座位费。包间2位起。16:00～24:00营业。",
+          "鹿兒島天文館的居酒屋。料理和飲品逐一點單，按實際消費付款，但每人最多3,500日圓（含稅3,850日圓），超出部分不收費。約100道料理、200種飲品，無座位費。包廂2位起。16:00～24:00營業。",
+          "가고시마 덴몬칸의 이자카야. 요리와 음료를 하나씩 주문하고 먹은 만큼만 계산합니다. 단, 1인 3,500엔(세금 포함 3,850엔)을 넘는 금액은 받지 않습니다. 요리 약 100종, 음료 200종, 자릿세 없음. 개별실 2명부터. 16:00~24:00 영업."),
+ "h1": ("Eat and drink all you like. Your bill stops here.", "尽情吃，尽情喝，账单到此为止。", "盡情吃，盡情喝，帳單到此為止。", "마음껏 먹고 마셔도, 계산은 여기까지."),
+ "lead": ("Order anything from about 100 dishes and 200 drinks, and pay only for what you have. Once your bill passes ¥3,500 per person (¥3,850 with tax), the rest is on us. That is what our name means: “Kokomade” — “up to here.” No table charge.",
+          "从约100道料理和200种饮品中自由点单，只为实际消费付款。每人账单超过3,500日元（含税3,850日元）后，超出部分由本店承担。店名“Kokomade（到此为止）”正是这个意思。无座位费。",
+          "從約100道料理和200種飲品中自由點單，只為實際消費付款。每人帳單超過3,500日圓（含稅3,850日圓）後，超出部分由本店負擔。店名「Kokomade（到此為止）」正是這個意思。無座位費。",
+          "요리 약 100종과 음료 200종 중에서 자유롭게 주문하고, 먹은 만큼만 계산하세요. 1인 계산이 3,500엔(세금 포함 3,850엔)을 넘으면 그 이상은 가게가 부담합니다. 가게 이름 '고코마데(여기까지)'의 뜻입니다. 자릿세 없음."),
+ "how_h": ("How the bill works", "结账方式", "結帳方式", "계산 방법"),
+ "how": [("Order one by one", "逐一点单", "逐一點單", "하나씩 주문"), ("Pay for what you have", "按实际消费付款", "按實際消費付款", "먹은 만큼 계산"), ("Stops at ¥3,500 per person", "每人3,500日元封顶", "每人3,500日圓封頂", "1인 3,500엔에서 멈춤")],
+ "ex": ("Example (4 guests): the bill comes to ¥20,590. You pay ¥14,000 (¥3,500 × 4), ¥15,400 with tax.",
+        "示例（4位）：账单合计20,590日元，实付14,000日元（3,500日元×4位），含税15,400日元。",
+        "範例（4位）：帳單合計20,590日圓，實付14,000日圓（3,500日圓×4位），含稅15,400日圓。",
+        "예시(4명): 합계 20,590엔이어도 결제는 14,000엔(3,500엔×4명), 세금 포함 15,400엔."),
+ "sig_h": ("Most ordered", "人气菜品", "人氣菜色", "인기 메뉴"),
+ "sig": [(("Yakitori, off the skewer", "去签烤鸡", "去籤烤雞", "꼬치 없는 야키토리"), ("Our No.1. Grilled chicken served off the skewer, easy to share.", "本店人气第一。不串签，方便分享。", "本店人氣第一。不串籤，方便分享。", "인기 1위. 꼬치에 꿰지 않아 나눠 먹기 좋습니다."), "yakitori"),
+         (("Chicken wings, salt and pepper", "椒盐鸡翅", "椒鹽雞翅", "소금후추 닭날개"), ("Crisp skin and juicy meat.", "外皮酥脆，肉汁丰富。", "外皮酥脆，肉汁豐富。", "바삭한 껍질과 육즙.") , ""),
+         (("Sauce yakisoba", "酱汁炒面", "醬汁炒麵", "소스 야키소바"), ("Pan-fried noodles with our sauce.", "特制酱汁炒面。", "特製醬汁炒麵。", "특제 소스로 볶은 면."), ""),
+         (("Russian roulette takoyaki", "俄罗斯轮盘章鱼烧", "俄羅斯輪盤章魚燒", "러시안 룰렛 다코야키"), ("One ball has a surprise inside.", "其中一颗藏有惊喜。", "其中一顆藏有驚喜。", "하나에만 무언가가 들어 있습니다."), "takoyaki")],
+ "course_h": ("Courses", "套餐", "套餐", "코스"),
+ "courses": [("All-you-can-eat-and-drink, 2 hours: ¥3,850 per person (+¥500 on Fri, Sat and before holidays). From 2 guests.",
+              "2小时无限畅吃畅饮：每位3,850日元（周五、周六及节假日前一天加500日元）。2位起。",
+              "2小時無限暢吃暢飲：每位3,850日圓（週五、週六及假日前一天加500日圓）。2位起。",
+              "2시간 무제한 식사·음료: 1인 3,850엔(금·토·공휴일 전날 +500엔). 2명부터."),
+             ("After-party plan, entry 20:00–22:00: 3 dishes and 2 hours of drinks, ¥2,500.",
+              "二次会套餐（20:00～22:00入店）：3道料理＋2小时畅饮，2,500日元。",
+              "二次會套餐（20:00～22:00入店）：3道料理＋2小時暢飲，2,500日圓。",
+              "2차 플랜(20:00~22:00 입장): 요리 3품 + 2시간 음료 무제한, 2,500엔.")],
+ "info_h": ("Hours and how to find us", "营业时间与交通", "營業時間與交通", "영업시간·오시는 길"),
+ "rows": [(("Hours", "营业时间", "營業時間", "영업시간"), ("16:00–24:00 (last order 23:00). Irregular holidays.", "16:00～24:00（最后点单23:00）。不定期休息。", "16:00～24:00（最後點單23:00）。不定期休息。", "16:00~24:00 (라스트 오더 23:00). 부정기 휴무.")),
+          (("Address", "地址", "地址", "주소"), ("B1F Tsukada Bldg., 3-9 Sennichi-cho, Kagoshima City", "鹿儿岛市千日町3-9 塚田大厦 地下1楼", "鹿兒島市千日町3-9 塚田大樓 地下1樓", "가고시마시 센니치초 3-9 쓰카다 빌딩 지하 1층")),
+          (("Getting here", "交通", "交通", "교통"), ("2 minutes on foot from Tenmonkan-dori tram stop, behind Center Terrace Tenmonkan. No parking.", "市电“天文馆通”站步行2分钟，Center Terrace天文馆后方。无停车场。", "市電「天文館通」站步行2分鐘，Center Terrace天文館後方。無停車場。", "노면전차 '덴몬칸도리' 정류장에서 도보 2분, 센테라스 덴몬칸 뒤편. 주차장 없음.")),
+          (("Seating", "座位", "座位", "좌석"), ("45 seats. Private rooms from 2 guests; parties up to 50.", "45席。包间2位起，宴会最多50位。", "45席。包廂2位起，宴會最多50位。", "45석. 개별실 2명부터, 연회 최대 50명.")),
+          (("Payment", "支付方式", "支付方式", "결제 수단"), ("Credit cards, e-money, QR code payments.", "信用卡、电子货币、二维码支付。", "信用卡、電子錢包、QR碼支付。", "신용카드, 전자화폐, QR 결제.")),
+          (("Smoking", "吸烟", "吸菸", "흡연"), ("Separate smoking and non-smoking seats.", "分烟（设有禁烟座位）。", "分菸（設有禁菸座位）。", "분연(금연석 있음).")),
+          (("Age", "年龄", "年齡", "연령"), ("Guests must be 20 or older.", "未满20岁者不可入店。", "未滿20歲者不可入店。", "20세 미만은 입장할 수 없습니다.")),
+          (("Cancellation", "取消规定", "取消規定", "취소 규정"), ("Courses: 100% from 10 days before. Table-only bookings: ¥4,000 per person on the day.", "套餐：10天前起收取100%。仅订位：当天每位4,000日元。", "套餐：10天前起收取100%。僅訂位：當天每位4,000日圓。", "코스: 10일 전부터 100%. 좌석만 예약: 당일 1인 4,000엔."))],
+ "taxi": ("Show this address to a taxi driver", "乘出租车时请出示此地址", "搭計程車時請出示此地址", "택시에서는 이 주소를 보여 주세요"),
+ "map": ("Open in Google Maps", "在Google地图中打开", "在Google地圖中開啟", "Google 지도로 열기"),
+ "book": ("Book online", "在线预约", "線上預約", "온라인 예약"),
+ "call": ("Call", "电话", "電話", "전화"),
+ "jp": ("Full menu (Japanese)", "完整菜单（日文）", "完整菜單（日文）", "전체 메뉴(일본어)"),
+ "foot": ("Photographs are for illustration. Dishes and prices may change.", "图片仅供参考，菜品与价格可能调整。", "圖片僅供參考，菜色與價格可能調整。", "사진은 이미지입니다. 내용과 가격은 바뀔 수 있습니다."),
 }
