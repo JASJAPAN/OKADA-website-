@@ -491,22 +491,30 @@ h2 .kicker a{color:inherit}
 .zk,small.zk{font-size:.68em;font-weight:400;letter-spacing:0}
 .hero-cap .cap-in{font-size:13px}
 h1 .zk,h2 .zk,h3 .zk{font-size:.5em}
-/* 定額のグラフ */
-.cchart{margin:28px 0;background:#fff;padding:14px 10px 6px;border-radius:2px}
-.cchart svg{width:100%;height:auto;display:block;font-family:inherit}
-.cc-g{stroke:#eadfcd;stroke-width:1}
-.cc-t{font-size:15px;fill:#7a6a58;font-variant-numeric:tabular-nums}
-.cc-a{font-size:15px;fill:#5e5144;font-weight:700}
-.cc-u{stroke:#a99a87;stroke-width:3;stroke-dasharray:8 7}
-.cc-o{fill:none;stroke:var(--red);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.js .cchart .cc-o{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+/* 定額のグラフ（2026-12-23 デザイン強化） */
+.cchart{max-width:680px;margin:32px auto;background:radial-gradient(120% 90% at 20% 0%,#2a1f15 0%,#15100b 70%);padding:22px 14px 10px;border:1px solid rgba(216,163,74,.35);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 4px rgba(216,163,74,.06);border-radius:2px}
+.cchart svg{width:100%;height:auto;display:block;font-family:inherit;overflow:visible}
+.cc-cap{text-align:center;font-family:var(--m);font-weight:700;font-size:clamp(17px,4.6vw,22px);color:#f3e6cf;margin:0 0 10px;letter-spacing:.04em}
+.cc-g{stroke:rgba(243,230,207,.10);stroke-width:1}
+.cc-t{font-size:14px;fill:rgba(243,230,207,.55);font-variant-numeric:tabular-nums}
+.cc-a{font-size:14px;fill:rgba(243,230,207,.8);font-weight:700}
+.cc-u{stroke:rgba(243,230,207,.45);stroke-width:2.5;stroke-dasharray:7 7}
+.cc-o{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.cc-s{opacity:1}
+.cc-d{fill:#fff}
+.cc-dp{fill:#e05a3a;opacity:.35}
+.cc-lu{font-size:15px;fill:rgba(243,230,207,.6)}
+.cc-lo{font-size:18px;font-weight:900;fill:#e9c47a}
+.cc-og{font-size:18px;font-weight:900;fill:#ff8a6a;letter-spacing:.1em}
+.cc-stc{fill:none;stroke:#e05a3a;stroke-width:3}
+.cc-stc2{fill:rgba(224,90,58,.12);stroke:#e05a3a;stroke-width:1}
+.cc-stt{font-size:13px;font-weight:900;fill:#ff8a6a;letter-spacing:.1em}
+.cc-stn{font-size:15px;font-weight:900;fill:#fff}
+.js .cchart .cc-o{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1)}
+.js .cchart .cc-ar,.js .cchart .cc-s,.js .cchart .cc-og{opacity:0;transition:opacity .8s ease 1.2s}
+.js .cchart .cc-st{opacity:0;transition:opacity .25s ease 1.1s}
 .js .cchart.in .cc-o{stroke-dashoffset:0}
-.cc-s{fill:rgba(190,40,30,.10)}
-.cc-d{fill:var(--red)}
-.cc-k{font-size:26px;font-weight:900;fill:var(--red)}
-.cc-lu{font-size:16px;fill:#8a7b68}
-.cc-lo{font-size:19px;font-weight:900;fill:var(--red)}
-.cc-ls{font-size:19px;font-weight:900;fill:#3a2e22}
-.g-wrap .cchart,.p-guide .cchart{color:var(--text)}
-.cchart{max-width:640px;margin-left:auto;margin-right:auto}
-.cc-cap{text-align:center;font-weight:900;font-size:17px;color:var(--red);margin:6px 0 4px}
+.js .cchart.in .cc-ar,.js .cchart.in .cc-s,.js .cchart.in .cc-og,.js .cchart.in .cc-st{opacity:1}
+.cc-dp{animation:ccp 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ccp{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.6);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.cc-dp{animation:none}.js .cchart .cc-o{transition:none}}

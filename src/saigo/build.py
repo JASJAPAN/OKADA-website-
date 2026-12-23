@@ -174,27 +174,37 @@ def info_table():
 # ---------------------------------------------------------------- トップ
 def cap_chart(lang=None):
     """定額のグラフ：横＝頼んだ金額、縦＝お支払い。3,500円で線が平らになる。"""
-    W, H, L, T, R, Bm = 520, 380, 62, 44, 30, 58
+    W, H, L, T, R, Bm = 560, 400, 58, 40, 26, 62
     mx = 8000
     X = lambda v: L + (W - L - R) * v / mx
     Y = lambda v: H - Bm - (H - Bm - T) * v / mx
-    t = {None: ("頼んだ金額（お一人様・税抜）", "お支払い", "ふつうの居酒屋", "ここまで西郷", "ここから先は、いただきません。", "円"),
-         }.get(lang) or {"en": ("What you order (per person, before tax)", "You pay", "Usual izakaya", "Kokomade Saigo", "Beyond this, it's on us.", ""),
-                         "ko": ("주문 금액(1인·세전)", "결제", "일반 이자카야", "고코마데 사이고", "여기부터는 받지 않습니다.", "엔"),
-                         "zh-cn": ("点单金额（每位·税前）", "实付", "一般居酒屋", "到此为止 西乡", "超出部分不收费。", "日元"),
-                         "zh-tw": ("點單金額（每位·稅前）", "實付", "一般居酒屋", "到此為止 西鄉", "超出部分不收費。", "日圓")}[lang]
-    grid = "".join(f'<line x1="{L}" y1="{Y(v):.0f}" x2="{W-R}" y2="{Y(v):.0f}" class="cc-g"/><text x="{L-8}" y="{Y(v)+4:.0f}" class="cc-t" text-anchor="end">{v:,}</text>' for v in (0, 2000, 4000, 6000, 8000))
-    xt = "".join(f'<text x="{X(v):.0f}" y="{H-Bm+20}" class="cc-t" text-anchor="middle">{v:,}</text>' for v in (0, 2000, 4000, 6000, 8000))
+    t = {None: ("頼んだ金額（お一人様・税抜）", "お支払い", "ふつうの居酒屋", "ここまで西郷", "ここから先は、西郷どんのおごり。", "円", "おごり", "ここまで"),
+         "en": ("What you order (per person, before tax)", "You pay", "Usual izakaya", "Kokomade Saigo", "Beyond ¥3,500, it's on the house.", "", "on us", "CAP"),
+         "ko": ("주문 금액(1인·세전)", "결제", "일반 이자카야", "고코마데 사이고", "3,500엔부터는 가게가 쏩니다.", "엔", "무료", "상한"),
+         "zh-cn": ("点单金额（每位·税前）", "实付", "一般居酒屋", "到此为止 西乡", "超过3,500日元的部分，由本店请客。", "日元", "请客", "封顶"),
+         "zh-tw": ("點單金額（每位·稅前）", "實付", "一般居酒屋", "到此為止 西鄉", "超過3,500日圓的部分，由本店請客。", "日圓", "請客", "封頂")}[lang]
+    u = t[5] or ""
+    ticks = (0, 2000, 4000, 6000, 8000)
+    grid = "".join(f'<line x1="{L}" y1="{Y(v):.0f}" x2="{W-R}" y2="{Y(v):.0f}" class="cc-g"/><text x="{L-10}" y="{Y(v)+5:.0f}" class="cc-t" text-anchor="end">{v:,}</text>' for v in ticks)
+    xt = "".join(f'<text x="{X(v):.0f}" y="{H-Bm+24}" class="cc-t" text-anchor="middle">{v:,}</text>' for v in ticks)
+    defs = ('<defs><linearGradient id="ccA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8a34a" stop-opacity=".45"/><stop offset="1" stop-color="#d8a34a" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="ccL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c47a"/><stop offset=".45" stop-color="#d8a34a"/><stop offset="1" stop-color="#e05a3a"/></linearGradient>'
+            '<pattern id="ccH" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e05a3a" stroke-opacity=".35" stroke-width="3"/></pattern>'
+            '<filter id="ccG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
+    area = f'<polygon points="{X(0)},{Y(0)} {X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(0):.0f}" fill="url(#ccA)" class="cc-ar"/>'
+    gap = f'<polygon points="{X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(mx):.0f}" fill="url(#ccH)" class="cc-s"/>'
     usual = f'<line x1="{X(0)}" y1="{Y(0)}" x2="{X(mx):.0f}" y2="{Y(mx):.0f}" class="cc-u"/>'
-    ours = f'<polyline points="{X(0)},{Y(0)} {X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f}" class="cc-o" pathLength="1"/>'
-    gap = f'<polygon points="{X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(mx):.0f}" class="cc-s"/>'
-    dot = f'<circle cx="{X(CAP):.0f}" cy="{Y(CAP):.0f}" r="7" class="cc-d"/><text x="{X(CAP)-10:.0f}" y="{Y(CAP)-14:.0f}" class="cc-k" text-anchor="end">3,500{t[5]}</text>'
-    lab = (f'<text x="{X(5600):.0f}" y="{Y(5600)-10:.0f}" class="cc-lu" text-anchor="end">{t[2]}</text>'
-           f'<text x="{X(mx)-6:.0f}" y="{Y(CAP)+22:.0f}" class="cc-lo" text-anchor="end">{t[3]}</text>'
-           '')
-    axes = f'<text x="{(L+W-R)/2:.0f}" y="{H-8}" class="cc-a" text-anchor="middle">{t[0]}</text><text x="6" y="18" class="cc-a">{t[1]}（{t[5] or "¥"}）</text>'
-    return (f'<figure class="cchart"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{t[1]}は3,500{t[5]}で止まる">'
-            f'{grid}{xt}{gap}{usual}{ours}{dot}{lab}{axes}</svg><figcaption class="cc-cap">{t[4]}</figcaption></figure>')
+    ours = f'<polyline points="{X(0)},{Y(0)} {X(CAP):.0f},{Y(CAP):.0f} {X(mx):.0f},{Y(CAP):.0f}" class="cc-o" stroke="url(#ccL)" filter="url(#ccG)" pathLength="1"/>'
+    kx, ky = X(CAP), Y(CAP)
+    stamp = (f'<g class="cc-st" transform="translate({kx-62:.0f},{ky-70:.0f}) rotate(-12)"><circle r="34" class="cc-stc"/><circle r="28" class="cc-stc2"/>'
+             f'<text y="-4" text-anchor="middle" class="cc-stt">{t[7]}</text><text y="16" text-anchor="middle" class="cc-stn">3,500{u}</text></g>')
+    dot = f'<circle cx="{kx:.0f}" cy="{ky:.0f}" r="12" class="cc-dp"/><circle cx="{kx:.0f}" cy="{ky:.0f}" r="6" class="cc-d"/>'
+    lab = (f'<text x="{X(6300):.0f}" y="{Y(6300)-12:.0f}" class="cc-lu" text-anchor="end">{t[2]}</text>'
+           f'<text x="{X(mx)-4:.0f}" y="{Y(CAP)+26:.0f}" class="cc-lo" text-anchor="end">{t[3]}</text>'
+           f'<text x="{X(7050):.0f}" y="{Y(5300):.0f}" class="cc-og" text-anchor="middle">{t[6]}</text>')
+    axes = f'<text x="{(L+W-R)/2:.0f}" y="{H-12}" class="cc-a" text-anchor="middle">{t[0]}</text><text x="8" y="22" class="cc-a">{t[1]}（{u or "¥"}）</text>'
+    return (f'<figure class="cchart"><figcaption class="cc-cap">{t[4]}</figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{t[1]}は3,500{u}で止まる">'
+            f'{defs}{grid}{xt}{area}{gap}{usual}{ours}{lab}{dot}{stamp}{axes}</svg></figure>')
 
 
 def cap_strip():
