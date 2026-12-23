@@ -231,3 +231,5 @@ p{margin:0}
 .post h2{font-size:20px;font-weight:500;line-height:1.7;margin:2em 0 .9em}
 .post a{color:#b9757d;text-underline-offset:4px}
 .near{font-size:18px;font-weight:500;margin:0 0 14px}
+@media (min-width:861px) and (max-width:1180px){.head .nav{gap:18px}.head .nav a{font-size:12px;letter-spacing:.04em}.head .tel-btn span{display:none}}
+.head .nav a{white-space:nowrap}

@@ -115,7 +115,7 @@ INFO = f'''<table class="info"><tbody>
 <tr><th scope="row">Wi-Fi</th><td>あり</td></tr>
 <tr><th scope="row">Instagram</th><td><a href="{INSTA}" rel="noopener">@gattonero.kagoshima</a></td></tr>
 </tbody></table>'''
-RESERVE = f'''<section class="reserve"><div class="wrap"><p class="latin">Reservation</p><h2>ご予約・お問い合わせ</h2><p>お席やコース、お祝いのご相談はお電話で。17:00から承ります。</p><a class="big" href="{TEL_LINK}">{TEL}</a><p class="note">カップルシートと個室は数に限りがあります。お早めにどうぞ。</p></div></section>'''
+RESERVE = f'''<section class="reserve"><div class="wrap"><p class="latin">Reservation</p><h2>ご予約・お問い合わせ</h2><p>お席やコース、お祝いのご相談はお電話で。17:00から承ります。</p><a class="big" href="{TEL_LINK}">{TEL}</a><p class="note">カップルシートや個室のご希望は、ご予約のときにお申しつけください。</p></div></section>'''
 
 # ---------- ページ ----------
 P = {}
