@@ -333,7 +333,7 @@ def diary_list(items):
     return '<ul class="diary">' + "".join(f'<li><a href="{{u:blog/{d["slug"]}}}"><time datetime="{d["date"]}">{jdate(d["date"])}</time><h3>{html.escape(d["title"])}</h3><p>{html.escape(d["lead"])}</p></a></li>' for d in items) + "</ul>"
 if DIARY:
     P["blog"] = dict(title=f"黒猫だより｜天文館の個室イタリアン {SHORT}", nav="黒猫だより", h1="黒猫だより", latin="Diario",
-     desc="GATTO NERO 鹿児島天文館店のスタッフ日記。天文館のデート、女子会、誕生日や記念日、個室とカップルシートで過ごす夜のことを、毎日ひとつずつ書いています。",
+     desc="GATTO NERO 鹿児島天文館店のスタッフ日記。天文館の路地の二階、個室イタリアンの毎日と、いいお店づくりのことを、すこしずつ書いています。",
      lead="天文館の路地の二階から。お店の毎日を、すこしずつ。",
      body=f'<section class="ch room"><div class="wrap">{diary_list(DIARY)}</div></section>')
     for i, d in enumerate(DIARY):
