@@ -156,7 +156,7 @@ P[""] = dict(title=f"{SHORT}｜天文館の個室イタリアン・カップル�
  {ch_head("第三話","La Cucina","黒猫の、ごちそう。")}
  <ul class="dishes">
   <li class="dish"><div class="ph">{img("volcano","山盛りのパスタをチーズで覆ったボルケーノパスタ",800,800)}</div><h3>ボルケーノパスタ</h3><span class="p num">1,848円</span><p>山盛りのパスタを、とろけるチーズでつつんだ一皿。割ると、熱いソースがあふれてきます。</p></li>
-  <li class="dish"><div class="ph">{img("chicago","厚い生地にチーズを詰めたシカゴピザ",800,800)}</div><h3>シカゴピザ</h3><span class="p num">2,728円</span><p>厚焼きの生地に、チーズをたっぷり。時間をかけて焼くので、ご予約の方だけにお作りしています。</p></li>
+  <li class="dish"><div class="ph">{img("chicago","厚い生地にチーズを詰めたシカゴピザ",800,800)}</div><h3>シカゴピザ</h3><span class="p num">2,728円</span><p>厚焼きの生地に、チーズをたっぷり。ご予約の方だけにお作りしています。</p></li>
   <li class="dish"><div class="ph">{img("apple","りんごをのせたデザートピッツァ",800,800)}</div><h3>アップルのデザートピッツァ</h3><span class="p num">2,178円</span><p>りんごの甘いピッツァ。食事のおわりに、みんなで一枚。</p></li>
  </ul>
  <a class="more" href="{{u:menu}}">お品書きをすべて見る</a>
