@@ -13,15 +13,15 @@ DIARY = [d for d in _DIARY_ALL if d["date"] <= TODAY]   # 未来の日付の記�
 def jdate(d):
     y, m, dd = map(int, d.split("-")); return f"{y}年{m}月{dd}日"
 
-SITE_URL = "https://gattonero-kagoshima.jp"   # 仮。ドメイン取得後にここだけ直す
+SITE_URL = "https://gattonero-kagoshima.jp"   # 2026-12-25 取得
 NAME = "秘密の隠れ家イタリアン GATTO NERO（ガットネーロ）鹿児島天文館店"
 SHORT = "GATTO NERO 鹿児島天文館店"
 TEL = "099-294-9151"; TEL_LINK = "tel:0992949151"
 ZIP = "892-0843"; ADDR = "鹿児島県鹿児島市千日町9-25 パークサイド天文館2F"
 INSTA = "https://www.instagram.com/gattonero.kagoshima"
-CHECKED = "2026年11月"
+CHECKED = "2026年12月"
 
-COURSES = [  # 出どころ：ホットペッパー掲載（2026年11月）。税込
+COURSES = [  # 出どころ：ホットペッパー掲載（2026年12月）。税込
  dict(id="koneko", name="子ねこコース", tag="日〜木限定", price=3500, s="46%",
       body="選べるピッツァとハンバーグが付いた全9品に、2時間の飲み放題。平日の女子会や、仕事帰りのごほうびに。",
       tags=["全9品","2時間飲み放題","2名さまから","日〜木曜"], extra="祝前日と12/26〜1/3は＋500円"),
@@ -38,41 +38,37 @@ COURSES = [  # 出どころ：ホットペッパー掲載（2026年11月）。�
       body="選べるピッツァに黒毛和牛、魚料理、ユッケ風うにくなど全11品。飲み放題は3時間。ゆっくり話したい夜に。",
       tags=["全11品","3時間飲み放題","2名さまから"], extra="金・土・祝前日と12/26〜1/3は＋500円"),
 ]
-XMAS = [("12/1〜12/23","全7品（お料理のみ）",8000),("12/1〜12/23","全7品＋2時間スパークリング飲み放題＋ホールケーキ",10000),("12/24・12/25","全7品＋2時間スパークリング飲み放題＋ホールケーキ",11000)]
 
-MENU = [  # 出どころ：グランドメニュー（2025年11月更新版）の税込価格
- ("大人のプレミアムメニュー","Premium",[("黒毛和牛×雲丹 うにく",1738),("朝獲れ鮮魚とアサリのアクアパッツァ",1848)],"希少な食材を使うため、それぞれ1日4食までのご用意です。"),
- ("ピッツァ","Pizza",[("ナポリのマルゲリータ",1848),("照り焼きチキンのマヨピッツァ",2178),("激辛！アラビアータのピッツァ",2178),("4種のチーズピッツァ",2288)],"ハーフサイズ（1,100円〜）、2種類を半分ずつの「ハーフ＆ハーフ」もできます。"),
- ("パスタ","Pasta",[("粗挽きソーセージのナポリタン",1078),("本格粗挽きミートパスタ",1188),("太陽のトマトクリーム",1188),("濃厚！カルボナーラ",1298),("ボンゴレの濃厚明太クリームパスタ",1408),("ジェノベーゼパスタ",1408),("ウニクリームパスタ",2508)],"トッピング：温玉・バケット 各110円"),
- ("リボンパスタ","Ribbon Pasta",[("キノコボロネーゼ",1188),("トマトクリーム",1188),("キノコとサーモン",1408)],""),
- ("ハンバーグ","Hamburger Steak",[("特製デミグラスハンバーグ",1188),("ボロネーゼソースのハンバーグ",1298),("たっぷりキノコクリームのハンバーグ",1408),("カルボソースのハンバーグ",1408)],""),
- ("オムライス","Omelette Rice",[("王道！完熟トマトのふわとろオムライス",858),("鉄板！ふわとろ卵のデミグラスオムライス",858),("濃厚カルボ風オムライス",858),("キノコクリームのふわとろオムライス",968)],""),
- ("アンティパスト","Antipasto",[("枝豆（塩ゆで／ペペロン風）",528),("アンチョビキャベツ",528),("トマトスライス",528),("カプレーゼ",748),("チーズ豆腐",968),("いくらのせごちそうポテトサラダ",968)],""),
- ("サラダ","Salad",[("ガットネーロのシーザーサラダ",858),("サーモンのカルパッチョ",1518),("季節フルーツとブッラータのカプレーゼ",1518)],""),
- ("アヒージョ","Ajillo",[("海老とキノコのアヒージョ",1408),("あつあつソーセージのアヒージョ",1408),("カマンベールチーズのアヒージョ",1518)],""),
- ("逸品","Speciality",[("ガーリックトースト（4枚）",638),("ピザトースト（4枚）",638),("えびときのこのトースト（4枚）",748),("スパイシー鴨スライス",748),("月見 de ふわっとつくね",748),("ソーセージの盛り合わせ",968),("若鶏のカリっと岩塩焼き",968),("照り焼きチキン",1078)],""),
- ("揚げもの","Fried",[("サクサク！ポテトフライ",748),("セクシー唐揚げ",748),("プリプリの海老マヨ",1078),("サーモンの親子レアカツ",1078)],""),
+MENU = [  # 出どころ：ホットペッパーの料理ページ（2026-12-02 更新版）の税込価格
+ ("名物","Speciality",[("ボルケーノパスタ",1848),("シカゴピザ（要予約）",2728),("アップルのデザートピッツァ",2178)],"シカゴピザは、ご予約のお客さまだけにお作りしています。"),
+ ("ピッツァ","Pizza",[("ナポリのマルゲリータ",2178),("照り焼きチキンのマヨピッツァ",2178),("4種のチーズピッツァ",2178)],"ハーフサイズは1,408円、2種類を半分ずつの「ハーフ＆ハーフ」は2,288円です。"),
+ ("生パスタ","Pasta",[("本格粗挽きミートパスタ",1408),("太陽のトマトクリーム",1408),("濃厚！カルボナーラ",1518),("ボンゴレの濃厚明太クリームパスタ",1628),("ジェノベーゼパスタ",1628),("サーモンといくらの和風パスタ",2728)],"トッピング：温玉・バケット 各110円"),
+ ("前菜","Antipasto",[("枝豆（塩ゆで／ペペロン風）",528),("トマトスライス",528),("カプレーゼ",968),("ハニーチーズ豆腐",968),("いくらのせごちそうポテトサラダ",968)],""),
+ ("サラダ","Salad",[("ガットネーロのシーザーサラダ",968),("サーモンのカルパッチョ",1518),("季節フルーツとブッラータのカプレーゼ",2728)],""),
+ ("アヒージョ","Ajillo",[("海老とキノコのアヒージョ",1408),("モッツァレラとトマトのアヒージョ",1518)],""),
+ ("揚げもの","Fried",[("選べる4つの味 バケツポテト",968),("セクシー唐揚げ",968),("プリプリの海老マヨ",1078),("サーモンの親子レアカツ",1078)],"バケツポテトの味は、塩・明太・チーズ・ジェノベーゼから。"),
+ ("逸品","Dishes",[("朝獲れ鮮魚とアサリのアクアパッツァ",1848),("ガーリックトースト（4枚）",638),("スパイシー鴨スライス",748),("月見でふわっとつくね",858),("若鶏のカリっと岩塩焼き",1078)],"アクアパッツァは1日4食です。"),
  ("デザート","Dessert",[("生バニラアイス",528),("レアチーズケーキ",638),("ベルギー産のフォンダンショコラ",748),("ガットネーロの濃厚ティラミス",748)],""),
 ]
-DRINKS = [
+DRINKS = [  # 出どころ：ホットペッパーのドリンクページ（2026-12-02 更新版）
  ("フルーツジャー","Fruit Jar",[("生カシスオレンジ",803),("生カシスレモンスパークリング",803),("生ファジーネーブル",803),("生ピーチレモンスパークリング",803)],"皮ごと搾ったオレンジやレモンを瓶に詰めた、果実たっぷりのカクテル。"),
- ("モクテル（ノンアルコール）","Mocktails",[("オレンジジャー",693),("オレンジトニック",693),("ロシアンハート",693),("コーラオレンジ",693),("ライムトニック",693),("ライムソーダ",693)],"お酒を飲まない方も、いっしょに乾杯できます。"),
- ("ビール・ハイボール","Beer / Highball",[("サントリー生ビール",704),("角ハイボール",638),("知多 風香るハイボール",792),("翠ジンソーダ",605)],""),
- ("ワイン・果実酒・焼酎","Wine / Shochu",[("グラスワイン 赤・白",693),("濃厚黒梅酒",660),("三岳（屋久島）",660),("黒伊佐錦",550)],"ボトルワインは店内のワインリストをご覧ください。"),
- ("サワー・ソフトドリンク","Sour / Soft",[("各種サワー",605),("フリーチョイスカクテル",627),("ソフトドリンク各種",418),("コーラフロート",616)],""),
+ ("モクテル（ノンアルコール）","Mocktails",[("オレンジジャー",693),("オレンジトニック",693),("コーラオレンジ",693),("ライムトニック",693),("ライムソーダ",693)],"お酒を飲まない方も、いっしょに乾杯できます。"),
+ ("ビール・ハイボール","Beer / Highball",[("サントリー生ビール",704),("アサヒスーパードライ（小瓶）",748),("キリン一番搾り（小瓶）",748),("オールフリー（小瓶）",660),("ジムビームハイボール",594),("角ハイボール",638),("翠ジンソーダ",605)],""),
+ ("ワイン・果実酒・焼酎","Wine / Shochu",[("グラスワイン 赤・白",693),("新酒 白・ロゼ（グラス）",858),("濃厚黒梅酒",660),("白桃酒・パイン酒",693),("三岳（屋久島）",660),("黒伊佐錦",550)],"ボトルワインは赤・白 各3,278円。"),
+ ("サワー・ソフトドリンク","Sour / Soft",[("各種サワー",605),("選べるカクテル",627),("ソフトドリンク各種",418),("コーラフロート",616)],""),
 ]
 
 FAQ = [
  ("GATTO NERO（ガットネーロ）はどこにありますか？", f"鹿児島市千日町9-25 パークサイド天文館の2階です。市電「天文館通」電停から歩いて約4分。センテラス天文館を抜けて銀座通りに入り、1分ほど歩いた右手、黒猫の看板のある階段をのぼってください。"),
- ("営業時間と定休日を教えてください。", "月〜木曜・日曜・祝日は17:00〜翌1:00（ラストオーダー23:00）、金・土曜と祝前日は17:00〜翌2:00（ラストオーダー翌0:00）です。定休日は不定休です。"),
+ ("営業時間と定休日を教えてください。", "毎日17:00〜翌0:00（ラストオーダー23:00）です。定休日は不定休です。"),
  ("個室はありますか？", "あります。2名用のカップルシートが5室、4名個室が3室、5名個室が1室、7名個室が2室。総席数は45席です。"),
  ("デートで使えるふたり用の席はありますか？", "横ならびで座る2名用の個室「カップルシート」が5室あります。席数が限られるため、ご予約のときに「カップルシート希望」とお伝えください。"),
  ("何名まで入れますか？貸切はできますか？", "4名個室を2室つなげると最大10名さま、貸切は最大45名さままでご利用いただけます。人数が決まったらお電話でご相談ください。"),
  ("誕生日や記念日のお祝いはできますか？", "メッセージ入りのデザートプレートが付く「アニバーサリーコース」（4,500円・全10品・2時間プレミアム飲み放題）があります。単品でのご利用でも、プレートのご用意ができます。ご予約のときにメッセージの内容をお知らせください。"),
  ("コースはいくらからですか？", "飲み放題付きで3,500円（子ねこコース・日〜木限定）から。黒ねこ4,000円、GATTO NERO 4,500円、アニバーサリー4,500円、Premium 5,500円（すべて税込・2名さまから）。金・土・祝前日と年末年始は各＋500円です。"),
- ("コースを頼まず、単品だけでも利用できますか？", "できます。お席だけのご予約も受け付けています。ピッツァ、パスタ、オムライス、ハンバーグなどを一皿からどうぞ。"),
- ("名物は何ですか？", "黒毛和牛に雲丹をのせた「うにく」（1,738円・1日4食限定）、ナポリのマルゲリータをはじめとするピッツァ、果物を瓶に詰めたフルーツジャーのカクテルです。"),
- ("お酒が飲めなくても楽しめますか？", "ノンアルコールのモクテルが6種類（各693円）、ソフトドリンクもそろえています。"),
+ ("コースを頼まず、単品だけでも利用できますか？", "できます。お席だけのご予約も受け付けています。ピッツァ、生パスタ、アヒージョなどを一皿からどうぞ。なお、お通し代をいただいています。"),
+ ("名物は何ですか？", "とろけるチーズを割るとソースがあふれる「ボルケーノパスタ」（1,848円）、ご予約の方だけにお作りする「シカゴピザ」（2,728円）、りんごの「アップルのデザートピッツァ」（2,178円）です。黒毛和牛に雲丹をのせた「うにく」は、GATTO NEROコースとPremiumコースでお出ししています。"),
+ ("お酒が飲めなくても楽しめますか？", "ノンアルコールのモクテルが5種類（各693円）、ソフトドリンクもそろえています。"),
  ("予約はどうすればいいですか？", f"お電話（{TEL}）で承ります。営業時間は17:00からです。"),
  ("支払い方法は？", "現金のほか、クレジットカード（VISA・Mastercard・JCB・American Express・Diners・Discover）、交通系ICなどの電子マネー（Suica・WAON・nanaco・iD・QUICPay ほか）、PayPayが使えます。"),
  ("駐車場はありますか？", "専用の駐車場はありません。近くのコインパーキングをご利用ください。"),
@@ -106,7 +102,7 @@ INFO = f'''<table class="info"><tbody>
 <tr><th scope="row">店名</th><td>{NAME}</td></tr>
 <tr><th scope="row">住所</th><td>〒{ZIP} {ADDR}</td></tr>
 <tr><th scope="row">電話</th><td><a href="{TEL_LINK}">{TEL}</a></td></tr>
-<tr><th scope="row">営業時間</th><td>月〜木・日・祝日　17:00〜翌1:00（L.O. 23:00）<br>金・土・祝前日　17:00〜翌2:00（L.O. 翌0:00）<br><span class="note">混み合う日はお席を2時間制とさせていただくことがあります。</span></td></tr>
+<tr><th scope="row">営業時間</th><td>17:00〜翌0:00（L.O. 23:00）<br><span class="note">混み合う日はお席を2時間制とさせていただくことがあります。</span></td></tr>
 <tr><th scope="row">定休日</th><td>不定休</td></tr>
 <tr><th scope="row">アクセス</th><td>鹿児島市電「天文館通」電停から徒歩約4分</td></tr>
 <tr><th scope="row">席</th><td>45席（カップルシート5室／4名個室3室／5名個室1室／7名個室2室）、貸切は最大45名さま</td></tr>
@@ -120,7 +116,7 @@ RESERVE = f'''<section class="reserve"><div class="wrap"><p class="latin">Reserv
 # ---------- ページ ----------
 P = {}
 P[""] = dict(title=f"{SHORT}｜天文館の個室イタリアン・カップルシート", nav="",
- desc="鹿児島・天文館の銀座通り、階段をのぼった2階にあるイタリアン。2名用カップルシート5室と個室がならぶ隠れ家。デートや大人の女子会、誕生日に、ピッツァ、パスタ、黒毛和牛×雲丹の「うにく」を。飲み放題付きコースは3,500円から。市電 天文館通から徒歩約4分。",
+ desc="鹿児島・天文館の銀座通り、階段をのぼった2階にあるイタリアン。2名用カップルシート5室と個室がならぶ隠れ家。デートや大人の女子会、誕生日に、ボルケーノパスタ、ピッツァ、フルーツたっぷりのカクテルを。飲み放題付きコースは3,500円から。市電 天文館通から徒歩約4分。",
  body=f'''
 <section class="hero"><div class="wrap">
  <p class="hero-v" aria-hidden="true">路地の二階に、<br><em>黒猫</em>の隠れ家。</p>
@@ -130,7 +126,7 @@ P[""] = dict(title=f"{SHORT}｜天文館の個室イタリアン・カップル�
  <figure class="window"><div class="arch">{img("room-b","ランプが灯る塗り壁の個室。木のテーブルをクッションが囲む",1100,1100,False)}</div><span class="sill"></span><span class="cat">{CAT}</span></figure>
  <ul class="facts" style="grid-column:1/-1">
   <li><span>場所</span><b><span>市電 天文館通から</span> <span>徒歩約4分</span></b></li>
-  <li><span>営業</span><b><span>17:00〜翌1:00</span> <span style="font-size:11.5px;opacity:.75">金土祝前は翌2:00</span></b></li>
+  <li><span>営業</span><b><span>17:00〜翌0:00</span> <span>L.O. 23:00</span></b></li>
   <li><span>席</span><b><span>カップルシート5室</span> <span>個室6室</span></b></li>
   <li><span>コース</span><b><span>飲み放題付</span> <span>3,500円〜</span></b></li>
  </ul>
@@ -159,9 +155,9 @@ P[""] = dict(title=f"{SHORT}｜天文館の個室イタリアン・カップル�
 <section class="ch woody"><div class="wrap">
  {ch_head("第三話","La Cucina","黒猫の、ごちそう。")}
  <ul class="dishes">
-  <li class="dish"><div class="ph">{img("uniku","黒毛和牛に雲丹をのせた「うにく」",1000,464)}</div><h3>黒毛和牛×雲丹「うにく」</h3><span class="p num">1,738円</span><p>黒毛和牛に雲丹をのせたひと皿。1日4食だけのご用意です。GATTO NEROコースとPremiumコースにも入っています。</p></li>
-  <li class="dish"><div class="ph">{img("pizza","モッツァレラとバジルのマルゲリータ",1200,906)}</div><h3>ナポリのマルゲリータ</h3><span class="p num">1,848円</span><p>ピッツァは4種類。ハーフサイズや、2種類を半分ずつのハーフ＆ハーフもできます。コースでは好きな一枚を選べます。</p></li>
-  <li class="dish"><div class="ph">{img("pasta","刻み海苔をのせた明太クリームパスタ",1000,782)}</div><h3>パスタとリボンパスタ</h3><span class="p num">1,078円〜</span><p>ボンゴレの濃厚明太クリーム、カルボナーラ、ウニクリーム。蝶のかたちのリボンパスタもあります。</p></li>
+  <li class="dish"><div class="ph">{img("volcano","山盛りのパスタをチーズで覆ったボルケーノパスタ",800,800)}</div><h3>ボルケーノパスタ</h3><span class="p num">1,848円</span><p>山盛りのパスタを、とろけるチーズでつつんだ一皿。割ると、熱いソースがあふれてきます。</p></li>
+  <li class="dish"><div class="ph">{img("chicago","厚い生地にチーズを詰めたシカゴピザ",800,800)}</div><h3>シカゴピザ</h3><span class="p num">2,728円</span><p>厚焼きの生地に、チーズをたっぷり。時間をかけて焼くので、ご予約の方だけにお作りしています。</p></li>
+  <li class="dish"><div class="ph">{img("apple","りんごをのせたデザートピッツァ",800,800)}</div><h3>アップルのデザートピッツァ</h3><span class="p num">2,178円</span><p>りんごの甘いピッツァ。食事のおわりに、みんなで一枚。</p></li>
  </ul>
  <a class="more" href="{{u:menu}}">お品書きをすべて見る</a>
  <p class="note" style="margin-top:14px">価格は税込。写真は盛りつけの一例です。</p>
@@ -171,7 +167,7 @@ P[""] = dict(title=f"{SHORT}｜天文館の個室イタリアン・カップル�
  {ch_head("第四話","Course","子ねこから、<br>Premiumまで。")}
  <p class="lead" style="margin-bottom:30px">コースはすべて飲み放題付き、2名さまから。猫が大きくなるほど、品数と時間がふえていきます。</p>
  {course_cards(COURSES)}
- <a class="more" href="{{u:course}}">コースのくわしい案内・クリスマスコース</a>
+ <a class="more" href="{{u:course}}">コースのくわしい案内</a>
 </div></section>
 
 <section class="ch alley"><div class="wrap two flip">
@@ -226,19 +222,13 @@ P["rooms"] = dict(title=f"個室・カップルシート｜{SHORT}", nav="席", 
 </div></section>''')
 
 P["course"] = dict(title=f"コース（飲み放題付 3,500円〜）｜{SHORT}", nav="コース", h1="コース", latin="Course",
- desc="GATTO NERO 鹿児島天文館店のコース一覧。子ねこ3,500円、黒ねこ4,000円、GATTO NERO 4,500円、アニバーサリー4,500円、Premium 5,500円（税込・飲み放題付・2名から）。12月はクリスマスコースも。",
+ desc="GATTO NERO 鹿児島天文館店のコース一覧。子ねこ3,500円、黒ねこ4,000円、GATTO NERO 4,500円、アニバーサリー4,500円、Premium 5,500円（税込・飲み放題付・2名から）。",
  lead=f"すべて飲み放題付き、2名さまから。価格は税込です（{CHECKED}現在）。",
  body=f'''
 <section class="ch room"><div class="wrap">
  {ch_head("五種","Course","定番のコース")}
  {course_cards(COURSES)}
  <p class="note" style="margin-top:18px">金・土・祝前日と12/26〜1/3は各コース＋500円（子ねこコースは祝前日と12/26〜1/3）。GATTO NEROコースは1日4組限定です。献立は仕入れにより替わることがあります。</p>
-</div></section>
-<section class="ch woody"><div class="wrap two">
- <div>{ch_head("十二月","Natale","クリスマスコース")}
-  <p class="lead">前菜の盛り合わせから牛頬肉の赤ワイン煮込みまで、全7品。2名さまから、前日までのご予約で。</p>
-  <table class="info" style="margin-top:18px"><tbody>{"".join(f'<tr><th scope="row">{d}</th><td>{n}<br><b class="num" style="font-size:20px">{yen(p)}円</b>（税込）</td></tr>' for d,n,p in XMAS)}</tbody></table></div>
- <figure class="arch-ph">{img("lamp-table","ランプの下にピッツァやパスタがならんだテーブル",960,1180)}</figure>
 </div></section>
 <section class="ch alley"><div class="wrap two flip">
  <figure class="arch-ph" style="aspect-ratio:1">{img("course-table","タリアータ、マルゲリータ、明太クリームパスタ、うにくがならぶコースの一例",1400,1400)}</figure>
@@ -247,17 +237,17 @@ P["course"] = dict(title=f"コース（飲み放題付 3,500円〜）｜{SHORT}"
   <a class="more" href="{{u:menu}}">お品書きを見る</a></div>
 </div></section>''')
 
-P["menu"] = dict(title=f"お品書き（ピッツァ・パスタ・うにく）｜{SHORT}", nav="お品書き", h1="お品書き", latin="Menu",
- desc="GATTO NERO 鹿児島天文館店のメニューと価格。黒毛和牛×雲丹「うにく」1,738円、ナポリのマルゲリータ1,848円、パスタ1,078円〜、オムライス858円〜、フルーツジャー803円、モクテル693円（税込）。",
+P["menu"] = dict(title=f"お品書き（ボルケーノパスタ・ピッツァ）｜{SHORT}", nav="お品書き", h1="お品書き", latin="Menu",
+ desc="GATTO NERO 鹿児島天文館店のメニューと価格。名物のボルケーノパスタ1,848円、シカゴピザ2,728円（要予約）、ピッツァ2,178円、生パスタ1,408円〜、フルーツジャー803円、モクテル693円（税込）。",
  lead=f"価格はすべて税込です（{CHECKED}現在）。仕入れにより内容が替わることがあります。",
  body=f'''
 <section class="ch room"><div class="wrap">{ch_head("料理","Food","お料理")}{board(MENU)}</div></section>
 <section class="ch woody"><div class="wrap two">
- <div>{ch_head("名物","Signature","うにく")}<p class="lead">黒毛和牛に雲丹をのせた、GATTO NEROの名物。</p><p style="margin-top:14px">単品は1,738円、1日4食限定。たしかに食べたい日は、うにくが入るGATTO NEROコースかPremiumコースをどうぞ。</p></div>
+ <div>{ch_head("名物","Signature","うにく")}<p class="lead">黒毛和牛に雲丹をのせた、GATTO NEROの名物。</p><p style="margin-top:14px">GATTO NEROコースとPremiumコースでお出ししています。</p></div>
  <figure class="arch-ph" style="aspect-ratio:16/10;border-radius:200px 200px 12px 12px">{img("uniku","白い器に盛った黒毛和牛と雲丹の「うにく」",1000,464)}</figure>
 </div></section>
 <section class="ch room"><div class="wrap">{ch_head("飲物","Drink","お飲みもの")}{board(DRINKS)}
- <p class="note">泡のドームをのせた「シャボン玉カクテル」など、季節のカクテルは店内のメニューでご案内しています。</p></div></section>''')
+ <p class="note">グラスの上にシャボン玉をのせる「シャボン玉カクテル」は、ピーチレモン・カシスレモン・ライムのモクテル・ソフトドリンク（オレンジジュースをのぞく）に＋110円でできます。</p></div></section>''')
 
 P["anniversary"] = dict(title=f"誕生日・記念日（デザートプレート）｜{SHORT}", nav="お祝い", h1="誕生日・記念日", latin="Anniversary",
  desc="天文館で誕生日・記念日のお祝いなら GATTO NERO。メッセージ入りデザートプレート付きのアニバーサリーコースは全10品＋2時間プレミアム飲み放題で4,500円（税込）。2名用カップルシートや個室でお祝いできます。",
@@ -284,7 +274,7 @@ P["anniversary"] = dict(title=f"誕生日・記念日（デザートプレート
 </div></section>''')
 
 P["access"] = dict(title=f"アクセス・店舗情報・よくあるご質問｜{SHORT}", nav="アクセス", h1="アクセス・店舗情報", latin="Access",
- desc=f"GATTO NERO 鹿児島天文館店は鹿児島市千日町9-25 パークサイド天文館2F。市電「天文館通」電停から徒歩約4分。営業は17:00〜翌1:00（金土祝前日は翌2:00）、不定休。電話 {TEL}。",
+ desc=f"GATTO NERO 鹿児島天文館店は鹿児島市千日町9-25 パークサイド天文館2F。市電「天文館通」電停から徒歩約4分。営業は17:00〜翌0:00（L.O. 23:00）、不定休。電話 {TEL}。",
  lead="市電「天文館通」電停から歩いて約4分。銀座通りの右手、黒猫の看板のある階段をのぼった2階です。",
  body=f'''
 <section class="ch room"><div class="wrap two">
@@ -306,7 +296,7 @@ P["en"] = dict(title="GATTO NERO Tenmonkan, Kagoshima | Italian with Private Roo
   <table class="info"><tbody>
   <tr><th scope="row">Address</th><td>2F Parkside Tenmonkan, 9-25 Sennichicho, Kagoshima 892-0843<br><span class="note">Japanese: 〒{ZIP} {ADDR}</span></td></tr>
   <tr><th scope="row">Phone</th><td><a href="tel:+81992949151">+81 99-294-9151</a> (Japanese)</td></tr>
-  <tr><th scope="row">Hours</th><td>Sun–Thu &amp; holidays 17:00–1:00 (last order 23:00)<br>Fri, Sat &amp; day before holidays 17:00–2:00 (last order 0:00)<br>Irregular closing days</td></tr>
+  <tr><th scope="row">Hours</th><td>Daily 17:00–24:00 (last order 23:00)<br>Irregular closing days</td></tr>
   <tr><th scope="row">Access</th><td>About 4 minutes on foot from Tenmonkan-dori tram stop</td></tr>
   <tr><th scope="row">Seats</th><td>45 seats: five couple seats (private rooms for two), three rooms for 4, one for 5, two for 7. Whole-venue hire up to 45.</td></tr>
   <tr><th scope="row">Payment</th><td>Cash, VISA, Mastercard, JCB, AMEX, Diners, Discover, IC cards, PayPay</td></tr>
@@ -322,7 +312,7 @@ P["en"] = dict(title="GATTO NERO Tenmonkan, Kagoshima | Italian with Private Roo
  <tr><th scope="row">GATTO NERO</th><td>12 dishes incl. pizza of your choice and wagyu with sea urchin + 2 h drinks, four parties a day — <b class="num">4,500 yen</b></td></tr>
  <tr><th scope="row">Anniversary</th><td>10 dishes + 2 h premium drinks + message dessert plate — <b class="num">4,500 yen</b></td></tr>
  <tr><th scope="row">Premium</th><td>11 dishes incl. wagyu and fish + 3 h drinks — <b class="num">5,500 yen</b></td></tr></tbody></table>
- <p class="note" style="margin-top:14px">+500 yen on Fridays, Saturdays, days before holidays and 26 Dec–3 Jan. You can also book a table only and order à la carte: Margherita 1,848 yen, pasta from 1,078 yen, “Uniku” (wagyu topped with sea urchin, four servings a day) 1,738 yen.</p>
+ <p class="note" style="margin-top:14px">+500 yen on Fridays, Saturdays, days before holidays and 26 Dec–3 Jan. You can also book a table only and order à la carte: “Volcano” pasta 1,848 yen, Chicago-style pizza 2,728 yen (reservation only), Margherita 2,178 yen, fresh pasta from 1,408 yen.</p>
 </div></section>''')
 
 # ---------- 黒猫だより（毎日の日記） ----------
@@ -351,7 +341,7 @@ def jsonld(slug, p):
     rest = {"@type":"Restaurant","@id":SITE_URL+"/#restaurant","name":NAME,"alternateName":["GATTO NERO","ガットネーロ","ガットネーロ 鹿児島天文館店"],
       "url":SITE_URL+"/","telephone":"+81-99-294-9151","image":[SITE_URL+"/img/ogp.jpg"],"servesCuisine":["イタリアン","ピッツァ","パスタ"],"priceRange":"¥3,000〜¥5,999",
       "address":{"@type":"PostalAddress","postalCode":ZIP,"addressRegion":"鹿児島県","addressLocality":"鹿児島市","streetAddress":"千日町9-25 パークサイド天文館2F","addressCountry":"JP"},
-      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"17:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"02:00"}],
+      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"17:00","closes":"00:00"}],
       "acceptsReservations":True,"hasMenu":SITE_URL+"/menu/","paymentAccepted":"現金, クレジットカード, 電子マネー, PayPay","sameAs":[INSTA],
       "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"個室","value":True},{"@type":"LocationFeatureSpecification","name":"カップルシート","value":True},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":True}]}
     g = [rest, {"@type":"WebSite","@id":SITE_URL+"/#website","url":SITE_URL+"/","name":SHORT,"inLanguage":"ja"},
@@ -379,7 +369,7 @@ def header(cur):
     return f'''<header class="head"><div class="wrap"><a class="brand" href="{{u:}}">{CAT_FLAT}<span><b>GATTO NERO</b><small>鹿児島天文館店</small></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">メニュー</button><ul class="nav" id="nav">{lis}<li><a href="{{u:en}}" lang="en">English</a></li></ul>
 <a class="tel-btn" href="{TEL_LINK}">予約<span>　{TEL}</span></a></div></header>'''
-FOOT = f'''<footer class="foot"><div class="wrap"><div><b>GATTO NERO</b><p style="margin-top:10px">{NAME}<br>〒{ZIP} {ADDR}<br>TEL {TEL}　17:00〜翌1:00（金土祝前日は翌2:00）不定休</p><p style="margin-top:10px;font-size:12px">掲載内容は{CHECKED}現在のものです。最終更新日 <time datetime="{TODAY}">{jdate(TODAY)}</time>。© GATTO NERO</p></div>
+FOOT = f'''<footer class="foot"><div class="wrap"><div><b>GATTO NERO</b><p style="margin-top:10px">{NAME}<br>〒{ZIP} {ADDR}<br>TEL {TEL}　17:00〜翌0:00（L.O. 23:00）不定休</p><p style="margin-top:10px;font-size:12px">掲載内容は{CHECKED}現在のものです。最終更新日 <time datetime="{TODAY}">{jdate(TODAY)}</time>。© GATTO NERO</p></div>
 <ul>{"".join(f'<li><a href="{{u:{s}}}">{t}</a></li>' for s,t in [("","トップ")]+NAV+[("en","English")])}<li><a href="{INSTA}" rel="noopener">Instagram</a></li></ul></div></footer>
 <a class="dock" href="{TEL_LINK}">電話で予約する　{TEL}</a>'''
 JS = "document.addEventListener('click',function(e){var b=e.target.closest('.menu-btn');if(!b)return;var n=b.parentNode.querySelector('.nav');var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});"
@@ -413,7 +403,7 @@ def build():
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(doc)
     open(os.path.join(dist,"favicon.svg"),"w").write(CAT.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"').replace('<svg ','<svg style="background:#c8a872" '))
     open(os.path.join(dist,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
-    open(os.path.join(dist,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}{'/' if not s else '/'+s+'/'}</loc><lastmod>{P[s]["post"]["date"] if P[s].get("post") else TODAY if s in ("","blog") else "2026-12-03"}</lastmod></url>\n" for s in P) + "</urlset>\n")
+    open(os.path.join(dist,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}{'/' if not s else '/'+s+'/'}</loc><lastmod>{P[s]["post"]["date"] if P[s].get("post") else TODAY if s in ("","blog") else "2026-12-25"}</lastmod></url>\n" for s in P) + "</urlset>\n")
     open(os.path.join(dist,"404.html"),"w",encoding="utf-8").write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが見つかりません｜{SHORT}</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/site.css"></head><body><main><section class="door"><div class="wrap"><h1>このページは見つかりませんでした</h1><p>黒猫が道をまちがえたようです。<a href="/">トップへ戻る</a></p></div></section></main></body></html>')
     print("built", len(P), "pages")
     if not prev: return
