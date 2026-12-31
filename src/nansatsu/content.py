@@ -10,7 +10,7 @@ SITE_URL = "https://nansatsu-nojo.jp"
 # 検索エンジンの所有確認ファイル。サイトの直下に置く。消すと確認が外れる。
 VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html",
           "42afddfd5e6bcbbed4267f86703937f5.txt": "42afddfd5e6bcbbed4267f86703937f5"}   # 2つ目は IndexNow（Bing などへ更新を知らせる）の鍵
-VERIFY["_redirects"] = "https://nansatsu-nojo.netlify.app/* https://nansatsu-nojo.jp/:splat 301!\n/blog/hibi-20261205/ /blog/hibi-20261206/ 301\n"   # Netlify：旧アドレスを独自ドメインへ転送
+VERIFY["_redirects"] = "https://nansatsu-nojo.netlify.app/* https://nansatsu-nojo.jp/:splat 301!\n/blog/hibi-20261205/ /blog/hibi-20261206/ 301\n/blog/hibi-20261231/ /blog/ 302\n"   # Netlify：旧アドレスを独自ドメインへ転送
 INDEXNOW_KEY = "42afddfd5e6bcbbed4267f86703937f5"
 API_URL = ""            # 予約リクエストの受け口（全店共通）。空の間は電話の案内だけ
 STORE_ID = "nansatsu"
