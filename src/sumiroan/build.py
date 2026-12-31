@@ -15,6 +15,13 @@ ALL_LABEL = [("ja", "日本語", "/"), ("en", "English", "/en/")] + [(c, INTL[c]
 import datetime as _dt
 _JST_TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime("%Y-%m-%d")
 DIARY = [p for p in _DIARY_ALL if p["date"] <= _JST_TODAY]   # 公開日が未来の記事は出さない
+
+def _src_ok(p):   # 2026-12-31以降：元にした営業日が公開日の1年前（364〜366日前）でない記事は出さない（12月31日付けに1月の話が出た件の歯止め）
+    import datetime as _d
+    if p["date"] < "2026-12-31" or not p.get("src"):
+        return True
+    return 364 <= (_d.date.fromisoformat(p["date"]) - _d.date.fromisoformat(p["src"])).days <= 366
+DIARY = [p for p in DIARY if _src_ok(p)]
 DIARY_NAME = "炭炉庵の毎日"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
