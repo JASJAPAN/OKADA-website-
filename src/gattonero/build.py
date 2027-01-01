@@ -14,6 +14,8 @@ def jdate(d):
     y, m, dd = map(int, d.split("-")); return f"{y}年{m}月{dd}日"
 
 SITE_URL = "https://gattonero-kagoshima.jp"   # 2026-12-25 取得
+INDEXNOW_KEY = "0d72af9acbd9c61c211b377a28e29e40"   # IndexNow（Bing などへ更新を知らせる）の鍵
+VERIFY = {"googlea1df947509643387.html": "google-site-verification: googlea1df947509643387.html", f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY}
 NAME = "秘密の隠れ家イタリアン GATTO NERO（ガットネーロ）鹿児島天文館店"
 SHORT = "GATTO NERO 鹿児島天文館店"
 TEL = "099-294-9151"; TEL_LINK = "tel:0992949151"
@@ -402,6 +404,7 @@ def build():
         out = os.path.join(dist, slug); os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(doc)
     open(os.path.join(dist,"favicon.svg"),"w").write(CAT.replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"').replace('<svg ','<svg style="background:#c8a872" '))
+    for f, t in VERIFY.items(): open(os.path.join(dist, f), "w").write(t)
     open(os.path.join(dist,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     open(os.path.join(dist,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}{'/' if not s else '/'+s+'/'}</loc><lastmod>{P[s]["post"]["date"] if P[s].get("post") else TODAY if s in ("","blog") else "2026-12-25"}</lastmod></url>\n" for s in P) + "</urlset>\n")
     open(os.path.join(dist,"404.html"),"w",encoding="utf-8").write(f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが見つかりません｜{SHORT}</title><meta name="robots" content="noindex">{FONTS}<link rel="stylesheet" href="/site.css"></head><body><main><section class="door"><div class="wrap"><h1>このページは見つかりませんでした</h1><p>黒猫が道をまちがえたようです。<a href="/">トップへ戻る</a></p></div></section></main></body></html>')
